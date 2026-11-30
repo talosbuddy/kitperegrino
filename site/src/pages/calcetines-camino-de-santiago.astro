@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import KitButton from '../components/KitButton.astro';
+import Checklist from '../components/Checklist.astro';
+import Faq from '../components/Faq.astro';
+import GuideLinks from '../components/GuideLinks.astro';
+import { calcetinesChecklist, calcetinesFaqs } from '../data/calcetines';
+import { CART_URL_CALCETINES, cartAsins, pageMeta } from '../data/site';
+import { faqPage } from '../data/schema';
+const total = calcetinesChecklist.reduce((s, g) => s + g.items.length, 0);
+const inKit = cartAsins(CART_URL_CALCETINES).length;
+const meta = pageMeta('/calcetines-camino-de-santiago/');
+const jsonLd = [faqPage(calcetinesFaqs)];
+const h1 = 'Calcetines para el Camino de Santiago: cuáles llevar para evitar ampollas';
+const label = 'Añadir el kit antirroces al carrito de Amazon';
+const note = `Añade ${inKit} artículos de talla única: la barra antifricción y un tendedero de viaje con pinzas. Los calcetines se venden por talla: elígelos en su ficha.`;
+---
+<Base title="Calcetines para el Camino de Santiago: cuáles llevar (2026)" description="Calcetines para el Camino de Santiago: merino o sintético (nunca algodón), grosor según la época, de dedos o doble calcetín, cuántos pares llevar y cómo secarlos en el albergue." jsonLd={jsonLd} crumb="Calcetines para el Camino" h1={h1}>
+  <Hero eyebrow="Calcetines para el Camino" title={h1} highlight="cuáles llevar para evitar ampollas" updated={meta.modified}>
+    <p>Para el Camino de Santiago, lleva <strong>tres pares de calcetines de merino o de fibra técnica, sin costuras en la puntera y de tu talla exacta</strong>, con el grosor adecuado a la época. Nada de algodón: un calcetín húmedo es la forma más rápida de acabar con ampollas.</p>
+    <p>Aquí tienes por qué el calcetín importa tanto, qué material y grosor elegir, cuándo usar calcetines de dedos o el sistema de doble calcetín, cuántos pares llevar, cómo lavarlos en el albergue y una selección de {total} productos comprobados en Amazon.es. El calzado, en la <a href="/calzado/">guía de calzado</a>.</p>
+    <KitButton slot="side" url={CART_URL_CALCETINES} label={label} title="Kit antirroces del peregrino" note={note} />
+  </Hero>
+
+  <section class="block" id="ampollas">
+    <div class="narrow prose">
+      <span class="eyebrow">Ampollas</span>
+      <h2>Por qué los calcetines importan tanto contra las ampollas</h2>
+      <p>Una ampolla aparece cuando se juntan tres cosas: <strong>roce, humedad y calor</strong>. El calcetín está justo entre el pie y el calzado, así que influye en las tres:</p>
+      <ul>
+        <li><strong>Humedad:</strong> un calcetín que saca el sudor mantiene la piel seca y más resistente. Uno que lo retiene (el algodón) la reblandece.</li>
+        <li><strong>Roce:</strong> un calcetín de tu talla, sin arrugas ni costuras gruesas, no se mueve dentro de la zapatilla. Uno grande hace pliegues; uno pequeño tira de los dedos.</li>
+        <li><strong>Calor:</strong> un calcetín demasiado grueso en verano hace sudar más, y el sudor vuelve a la humedad.</li>
+      </ul>
+      <p>El calcetín no lo arregla todo: el calzado ya usado y bien ajustado y una rutina de pies diaria cuentan igual. Si la ampolla ya ha salido, en <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a> explicamos cómo curarla sin que se infecte.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="materiales">
+    <div class="wrap">
+      <span class="eyebrow">Materiales</span>
+      <h2>Calcetines de merino, sintéticos o de algodón: cuál elegir</h2>
+      <p class="lead">Merino y sintético sirven los dos; muchos calcetines de trekking mezclan ambos. El algodón es lo único que conviene dejar en casa.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Criterio</th><th scope="col">Lana merino</th><th scope="col">Sintético técnico</th><th scope="col">Algodón</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sudor</th><td>Lo absorbe y lo saca sin sensación de mojado</td><td>Lo saca muy rápido</td><td>Lo retiene pegado a la piel</td></tr>
+            <tr><th scope="row">Olor</th><td>Retiene poco olor</td><td>Coge olor antes: lávalo cada día</td><td>Coge olor y humedad</td></tr>
+            <tr><th scope="row">Secado</th><td>Algo más lento</td><td>El más rápido</td><td>Muy lento</td></tr>
+            <tr><th scope="row">Húmedo</th><td>Sigue abrigando</td><td>Abriga poco, pero seca enseguida</td><td>Enfría y roza</td></tr>
+            <tr><th scope="row">Duración</th><td>Más delicado si es merino puro</td><td>Muy resistente</td><td>Resistente, pero hace bolas</td></tr>
+            <tr><th scope="row">Para quién</th><td>Casi todos, sobre todo en primavera, otoño e invierno</td><td>Verano y pies que sudan mucho</td><td>Solo para la tarde en el albergue</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem">Mira la composición en la ficha: un calcetín «de merino» puede llevar desde un tercio hasta más de la mitad de lana, mezclada con poliamida o acrílico que le dan resistencia. Para el resto de la ropa vale la misma regla: lo explicamos en <a href="/ropa-del-camino/">Ropa para el Camino</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="grosor">
+    <div class="wrap">
+      <span class="eyebrow">Grosor y acolchado</span>
+      <h2>Qué grosor de calcetín llevar según la época</h2>
+      <p class="lead">El acolchado protege talón y planta en las pistas de piedra, pero cuanto más grueso, más calor y más espacio ocupa en la zapatilla.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Época</th><th scope="col">Grosor</th><th scope="col">Por qué</th><th scope="col">Guía</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Junio a septiembre</th><td>Fino o medio, transpirable; caña baja o media</td><td>Con calor el pie suda e hincha más. Un calcetín grueso multiplica la humedad y el roce.</td><td><a href="/camino-en-verano/">Camino en verano</a></td></tr>
+            <tr><th scope="row">Primavera y otoño</th><td>Medio, acolchado en talón y planta</td><td>Mañanas frescas y etapas con barro; el acolchado amortigua las pistas de piedra.</td><td><a href="/mochila-del-camino/">Mochila del Camino</a></td></tr>
+            <tr><th scope="row">Noviembre a marzo</th><td>Grueso de merino, caña alta</td><td>El merino sigue abrigando aunque el pie se moje. Lleva un par seco solo para la tarde y la noche.</td><td><a href="/camino-en-invierno/">Camino en invierno</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem">La caña importa: con botas, que el calcetín sobresalga por encima del borde para que no roce el tobillo. Con zapatillas bajas, una caña corta o media evita que entren piedrecitas.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="costuras">
+    <div class="narrow prose">
+      <span class="eyebrow">Costuras</span>
+      <h2>Puntera sin costuras y ajuste: lo que hay que mirar en la ficha</h2>
+      <ul>
+        <li><strong>Puntera sin costura o con costura plana:</strong> la costura gruesa de los calcetines de diario queda justo sobre los dedos y roza a los 20 km.</li>
+        <li><strong>Talón anatómico:</strong> el calcetín tiene que tener forma de talón para no girarse ni hacer pliegues.</li>
+        <li><strong>Refuerzo de arco:</strong> una banda elástica en el empeine sujeta el calcetín en su sitio.</li>
+        <li><strong>Talla exacta:</strong> mira la tabla de tallas de la ficha y elige la que corresponde a tu número de pie; uno grande hace arrugas, y una arruga es una ampolla.</li>
+        <li><strong>Sin agujeros ni zonas gastadas:</strong> un calcetín fino por el uso ya no protege. Sal con calcetines casi nuevos, pero ya lavados y probados.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="dedos-y-doble-calcetin">
+    <div class="narrow prose">
+      <span class="eyebrow">Dedos y doble capa</span>
+      <h2>Calcetines de dedos y sistema de doble calcetín</h2>
+      <p>Si en tus entrenamientos te salen ampollas, hay dos trucos que usan muchos peregrinos. No son obligatorios: pruébalos antes de salir.</p>
+      <h3>Calcetines de dedos (tipo Injinji)</h3>
+      <p>Cada dedo va en su propia funda, así que no roza con el de al lado. Ayudan sobre todo con las <strong>ampollas entre los dedos</strong> y en el meñique. No resuelven las del talón, que dependen más del calzado y de la talla. Al principio se hacen raros; dales un par de paseos largos.</p>
+      <h3>Sistema de doble calcetín (liner)</h3>
+      <p>Un calcetín fino interior de fibra sintética o merino, y encima el calcetín normal. El roce se produce entre los dos calcetines y no contra la piel, y el fino saca el sudor hacia fuera. También se puede combinar: <strong>calcetín de dedos fino como capa interior</strong> y uno de merino encima.</p>
+      <p class="callout">Con dos calcetines el pie ocupa más. Si vas a usar este sistema, <a href="/calzado/">pruébate el calzado</a> con los dos puestos: si la zapatilla va justa, el remedio será peor que la enfermedad.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="cuantos-pares">
+    <div class="narrow prose">
+      <span class="eyebrow">Cuántos pares</span>
+      <h2>Cuántos pares de calcetines llevar al Camino de Santiago</h2>
+      <p><strong>Tres pares</strong> cubren cualquier duración, porque se lava cada tarde: uno puesto, otro secándose y otro de reserva para cambiarte a media etapa si llueve o si los pies llegan empapados.</p>
+      <ul>
+        <li><strong>Con el sistema de doble calcetín:</strong> añade dos o tres pares de calcetín fino interior; pesan muy poco.</li>
+        <li><strong>En invierno:</strong> un par extra de merino grueso solo para la tarde y para dormir, que siempre esté seco.</li>
+        <li><strong>Para el albergue:</strong> los pies descansan mejor al aire con chanclas que con otro calcetín.</li>
+      </ul>
+      <p>Más pares no ayudan: suman peso a una mochila que conviene que no pase del 10 % de tu peso corporal. La lista completa está en <a href="/mochila-del-camino/">qué llevar en la mochila del Camino</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="lavar-y-secar">
+    <div class="narrow prose">
+      <span class="eyebrow">Colada</span>
+      <h2>Cómo lavar y secar los calcetines en el albergue</h2>
+      <ol>
+        <li><strong>Lávalos nada más llegar:</strong> los calcetines son lo que más tarda en secar y necesitan toda la tarde.</li>
+        <li><strong>Jabón en pastilla y agua templada,</strong> frotando la planta y el talón, que es donde se acumula la suciedad que endurece el tejido.</li>
+        <li><strong>Escúrrelos con la toalla:</strong> enróllalos en la toalla de microfibra y retuerce. Ganarás horas de secado.</li>
+        <li><strong>Tiéndelos al sol o al aire,</strong> en el tendedero del albergue o en uno de viaje. Dales la vuelta para que seque también el interior.</li>
+        <li><strong>Si siguen húmedos por la mañana,</strong> sujétalos con imperdibles por fuera de la mochila y ponte el par seco.</li>
+      </ol>
+      <p>Merino: agua templada o fría, sin suavizante y nunca en secadora caliente si la ficha lo prohíbe. Más trucos de colada en <a href="/ropa-del-camino/#colada">cómo lavar la ropa en el Camino</a>, y la toalla, la cuerda y las chanclas en el <a href="/kit-de-albergue/">kit de albergue</a>.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="talla">
+    <div class="narrow prose">
+      <span class="eyebrow">Talla</span>
+      <h2>Calcetines y talla del calzado: pruébalos juntos</h2>
+      <p>Un calcetín de trekking abulta más que uno de diario, y el pie se hincha al encadenar etapas. Por eso calcetín y calzado se eligen a la vez:</p>
+      <ul>
+        <li><strong>Pruébate las zapatillas o botas con el calcetín del Camino,</strong> por la tarde y con los dos pies.</li>
+        <li><strong>Si cambias de grosor según la época,</strong> prueba el calzado con el más grueso que vayas a usar.</li>
+        <li><strong>Entrena con la combinación exacta:</strong> mismo calzado, mismos calcetines y la mochila cargada, al menos en dos o tres salidas largas.</li>
+      </ul>
+      <p>Media talla más de calzado suele ir bien, pero no es una regla fija: lo explicamos en <a href="/calzado/">cómo acertar con la talla</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="checklist">
+    <div class="wrap">
+      <span class="eyebrow">Selección comprobada</span>
+      <h2>Qué calcetines comprar para el Camino: {total} productos comprobados</h2>
+      <p class="lead">Dos calcetines de merino (ligero y de invierno), uno de dedos, un calcetín interior fino y el kit antirroces. Los calcetines se compran por talla en su ficha; el botón añade solo los {inKit} artículos de talla única.</p>
+      <Checklist checklist={calcetinesChecklist} cartUrl={CART_URL_CALCETINES} />
+      <div style="margin-top:2rem"><KitButton url={CART_URL_CALCETINES} label={label} variant="band" title="El kit antirroces, en un clic" note={note} /></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="errores">
+    <div class="narrow prose">
+      <span class="eyebrow">Errores comunes</span>
+      <h2>Errores comunes con los calcetines en el Camino</h2>
+      <ol>
+        <li><strong>Caminar con calcetines de algodón.</strong> Retienen el sudor y la piel húmeda se ampolla antes.</li>
+        <li><strong>Estrenar calcetines en la primera etapa.</strong> Lávalos y úsalos antes: así sabes si alguna costura roza.</li>
+        <li><strong>Llevar calcetines gruesos en agosto.</strong> Más calor, más sudor y más roce.</li>
+        <li><strong>No cambiarse a media etapa.</strong> Si llegan empapados de sudor o de lluvia, cámbialos en la siguiente parada.</li>
+        <li><strong>Calcetines grandes o dados de sí.</strong> Las arrugas rozan; la talla exacta importa tanto como el material.</li>
+        <li><strong>Olvidar la barra antifricción.</strong> El calcetín reduce el roce, pero la vaselina o la barra cada mañana sigue haciendo falta. Lo explicamos en <a href="/botiquin-y-ampollas/">cómo evitar ampollas</a>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="guias">
+    <div class="wrap">
+      <span class="eyebrow">Guías</span>
+      <h2>Más guías para preparar tu Camino</h2>
+      <GuideLinks exclude="calcetines-camino-de-santiago" withMochila />
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="narrow"><Faq faqs={calcetinesFaqs} /></div>
+  </section>
+</Base>
+<style>
+  .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
+  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--navy); color: #fff; font-weight: 700; font-size: .85rem; letter-spacing: .04em; }
+  tbody th { font-family: var(--serif); color: var(--navy-2); width: 24%; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:nth-child(even) { background: #fbf7ef; }
+</style>

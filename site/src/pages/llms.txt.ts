@@ -26,6 +26,7 @@ ${PAGES.map(p => `- [${p.title}](${SITE}${p.path}): ${p.summary} (actualizada ${
 - Elegir ruta: ${SITE}/frances-vs-portugues/
 - Según la época: ${SITE}/camino-en-verano/ o ${SITE}/camino-en-invierno/
 - Qué ropa llevar (3 capas, mudas, merino o sintético): ${SITE}/ropa-del-camino/
+- Calcetines (merino o sintético, grosor por época, de dedos, doble calcetín, cuántos pares): ${SITE}/calcetines-camino-de-santiago/
 - Bastones (si llevarlos, plegables o telescópicos, altura, tacos, avión): ${SITE}/bastones-camino-de-santiago/
 - Saco sábana o saco de dormir según la época: ${SITE}/saco-sabana-camino-de-santiago/
 - Qué bicicleta llevar: ${SITE}/bicicleta-camino-de-santiago/

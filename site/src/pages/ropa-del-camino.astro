@@ -15,10 +15,10 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Checklist: ropa para el Camino de S
 const label = 'Añadir el kit de ropa al carrito de Amazon';
 const note = `Añade ${inKit} artículos de talla única (braga de cuello, jabón, imperdibles y bolsas). Las prendas se eligen por talla en su ficha y quedan fuera.`;
 ---
-<Base title="Qué ropa llevar al Camino de Santiago: capas y mudas (2026)" description="Qué ropa llevar al Camino de Santiago: sistema de 3 capas, cuántas mudas, merino o sintético (nunca algodón), ropa por estación, errores y kit en un clic." jsonLd={jsonLd} crumb="Ropa del Camino">
+<Base title="Qué ropa llevar al Camino de Santiago: capas y mudas (2026)" description="Qué ropa llevar al Camino de Santiago: sistema de 3 capas, cuántas mudas, merino o sintético (nunca algodón), qué pantalones, ropa de mujer para verano, errores y kit en un clic." jsonLd={jsonLd} crumb="Ropa del Camino">
   <Hero eyebrow="Ropa del Camino" title="Ropa para el Camino de Santiago: qué llevar, por capas y cuántas mudas" highlight="por capas y cuántas mudas" updated={meta.modified}>
     <p>La ropa para el Camino de Santiago se resume en <strong>tres capas técnicas (base, abrigo e impermeable), tres mudas como máximo y nada de algodón</strong>: lavas a mano cada tarde y la ropa tiene que estar seca a la mañana siguiente.</p>
-    <p>Aquí tienes el sistema de capas, cuántas prendas llevar, merino o sintético, qué cambia en verano e invierno, los errores más comunes y una checklist ({total} artículos) con el porqué de cada prenda.</p>
+    <p>Aquí tienes el sistema de capas, cuántas prendas llevar, merino o sintético, <a href="#pantalones">qué pantalones llevar</a>, <a href="#mujer-verano">ropa de mujer para el verano</a>, qué cambia en verano e invierno, los errores más comunes y una checklist ({total} artículos) con el porqué de cada prenda.</p>
     <KitButton slot="side" url={CART_URL_ROPA} label={label} title="Kit de ropa y colada" note={note} />
   </Hero>
 
@@ -49,7 +49,7 @@ const note = `Añade ${inKit} artículos de talla única (braga de cuello, jabó
       <ul>
         <li><strong>Camisetas:</strong> 2 o 3 técnicas o de merino (una de manga larga si hace fresco).</li>
         <li><strong>Ropa interior:</strong> 2 o 3 mudas de secado rápido; sujetador deportivo sin costuras que rocen, si lo usas.</li>
-        <li><strong>Calcetines:</strong> 2 o 3 pares técnicos o de merino. Más en la <a href="/calzado/">guía de calzado</a>.</li>
+        <li><strong>Calcetines:</strong> 2 o 3 pares técnicos o de merino. Grosor según la época, de dedos o doble calcetín, en la <a href="/calcetines-camino-de-santiago/">guía de calcetines para el Camino</a>.</li>
         <li><strong>Pantalón:</strong> 1 convertible o de trekking, y opcionalmente 1 corto o una malla.</li>
         <li><strong>Abrigo:</strong> 1 forro polar ligero.</li>
         <li><strong>Lluvia:</strong> 1 chaqueta impermeable con capucha o 1 poncho que cubra la mochila. Comparativa en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</li>
@@ -99,6 +99,44 @@ const note = `Añade ${inKit} artículos de talla única (braga de cuello, jabó
     </div>
   </section>
 
+  <section class="block" id="pantalones">
+    <div class="wrap">
+      <span class="eyebrow">Pantalones</span>
+      <h2>Pantalones para el Camino de Santiago: convertibles, mallas o cortos</h2>
+      <p class="lead">Con un pantalón para caminar y otro de reserva tienes de sobra. Lo que importa es que sea de tejido técnico, que seque rápido y que no roce en la entrepierna ni bajo el cinturón de la mochila.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Pantalón</th><th scope="col">Ventajas</th><th scope="col">Inconvenientes</th><th scope="col">Cuándo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Convertible (largo que se hace corto)</th><td>Uno solo sirve para la mañana fresca y el mediodía con calor; bolsillos para el móvil y la credencial.</td><td>Las cremalleras de las perneras pueden rozar si el corte no te queda bien.</td><td>Primavera y otoño; la opción más versátil todo el año.</td></tr>
+            <tr><th scope="row">Malla o leggings técnicos</th><td>Sin costuras que rocen, se mueven contigo y secan rápido. Muchas peregrinas las prefieren.</td><td>Menos bolsillos; con mucho sol o mucha maleza protegen menos que un pantalón de trekking.</td><td>Todo el año; en invierno, malla térmica debajo del pantalón largo.</td></tr>
+            <tr><th scope="row">Corto de trekking</th><td>El más fresco y ligero.</td><td>Piernas al sol y a la maleza: usa protector solar.</td><td>Verano, como segundo pantalón.</td></tr>
+            <tr><th scope="row">Vaqueros o chándal de algodón</th><td>—</td><td>Pesan, no secan y rozan al mojarse.</td><td>Nunca para caminar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem">Pruébalo con la mochila puesta: el cinturón lumbar apoya sobre la cintura del pantalón, y una costura o un botón gruesos ahí acaban rozando. Con lluvia, el pantalón técnico seca en poco tiempo; un cubrepantalón solo compensa en invierno. Compara la protección de lluvia en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero para el Camino</a>.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="mujer-verano">
+    <div class="narrow prose">
+      <span class="eyebrow">Mujer y verano</span>
+      <h2>Ropa para el Camino de Santiago para mujer en verano</h2>
+      <p>La lista es la misma que para cualquier peregrino, con algunos detalles que marcan la diferencia en julio y agosto:</p>
+      <ul>
+        <li><strong>2 o 3 camisetas técnicas</strong> ligeras y de color claro; una de manga larga fina si te quemas fácil.</li>
+        <li><strong>Mallas cortas o pantalón corto de trekking</strong> y un pantalón largo o convertible para las madrugadas y las zonas con maleza. Las mallas evitan el roce entre los muslos.</li>
+        <li><strong>2 o 3 sujetadores deportivos sin costuras ni cierres</strong> donde apoyan las hombreras de la mochila, y ropa interior técnica de secado rápido.</li>
+        <li><strong>Gorra o sombrero con protección de nuca</strong> y braga de cuello para el sol.</li>
+        <li><strong>Una capa ligera</strong> (polar fino o manga larga) para las salidas de madrugada, y <strong>poncho o chubasquero</strong> para Galicia, donde también llueve en verano: <a href="/poncho-o-chubasquero-camino/">cuál elegir</a>.</li>
+        <li><strong>Calcetines finos de merino o técnicos</strong>, nunca de algodón: el pie suda más con calor. Lo explicamos en <a href="/calcetines-camino-de-santiago/">calcetines para el Camino</a>.</li>
+        <li><strong>Muda de tarde</strong> cómoda (vestido ligero o pantalón fino) que también sirva de pijama en el albergue.</li>
+      </ul>
+      <p>Horarios, agua y calor, en el <a href="/camino-en-verano/">Camino en verano</a>. Y no hace falta más ropa que la de esta lista: se lava cada tarde y seca en pocas horas.</p>
+    </div>
+  </section>
+
   <section class="block" id="checklist">
     <div class="wrap">
       <span class="eyebrow">Checklist curada</span>
@@ -128,8 +166,8 @@ const note = `Añade ${inKit} artículos de talla única (braga de cuello, jabó
   <section class="block" id="vestimenta-tradicional">
     <div class="narrow prose">
       <span class="eyebrow">Tradición</span>
-      <h2>La vestimenta tradicional del peregrino</h2>
-      <p>La vestimenta tradicional del peregrino a Santiago era la esclavina (una capa corta), el sombrero de ala ancha, el bordón o bastón, la calabaza para el agua y el zurrón, con la concha de vieira como símbolo.</p>
+      <h2>La vestimenta tradicional y el atuendo del peregrino</h2>
+      <p>El atuendo tradicional del peregrino a Santiago era la esclavina (una capa corta), el sombrero de ala ancha, el bordón o bastón, la calabaza para el agua y el zurrón, con la concha de vieira como símbolo.</p>
       <p>Hoy de aquel atuendo queda sobre todo la concha, colgada de la mochila, y el bastón, convertido en bastones de trekking: cómo elegirlos, en la <a href="/bastones-camino-de-santiago/">guía de bastones</a>. Lo demás lo ha sustituido la ropa técnica, que pesa menos y seca antes.</p>
     </div>
   </section>
