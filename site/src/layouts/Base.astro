@@ -2,13 +2,17 @@
 import { guides } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
 import { PAGES } from '../data/site';
+import { getImage } from 'astro:assets';
+import { PHOTOS } from '../data/photos';
 interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; crumb?: string; h1?: string }
 const { title, description, jsonLd, noindex = false, crumb, h1 } = Astro.props;
 const meta = PAGES.find(p => p.path === Astro.url.pathname);
 const ld: object[] = [...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 if (crumb && !noindex) ld.push(breadcrumbs(Astro.url.pathname, crumb));
 const kind = meta && 'kind' in meta ? (meta as { kind?: string }).kind : undefined;
-if (meta && kind !== 'legal') ld.push(article({ path: meta.path, headline: h1 ?? title, description, datePublished: meta.published, dateModified: meta.modified }));
+const photo = PHOTOS[Astro.url.pathname];
+const ldImage = photo ? new URL((await getImage({ src: photo.src, width: 1200, format: 'jpg', quality: 80 })).src, Astro.site).href : undefined;
+if (meta && kind !== 'legal') ld.push(article({ path: meta.path, headline: h1 ?? title, description, datePublished: meta.published, dateModified: meta.modified, image: ldImage }));
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo' : '#checklist') : null;
@@ -98,6 +102,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       <nav aria-label="Sobre KitPeregrino">
         <a href="/sobre-kitperegrino/">Quiénes somos</a>
         <a href="/como-seleccionamos/">Metodología</a>
+        <a href="/creditos-fotos/">Créditos de las fotos</a>
       </nav>
     </div>
     <div class="wrap foot-bottom">
