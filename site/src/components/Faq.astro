@@ -7,11 +7,11 @@ const { faqs } = Astro.props as { faqs: { q: string; a: string }[] };
 </div>
 <style>
 .faq { display: grid; gap: .7rem; }
-  details { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0 1.3rem; box-shadow: var(--shadow); transition: border-color .15s; }
-  details[open] { border-color: var(--navy); }
-  summary { list-style: none; cursor: pointer; font-weight: 700; padding: 1.1rem 2.6rem 1.1rem 0; position: relative; color: var(--navy-2); }
+  details { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 0 1.3rem; transition: border-color var(--t-state); }
+  details[open] { border-color: var(--primary); }
+  summary { list-style: none; cursor: pointer; font-family: var(--serif); font-weight: 600; font-size: 1.1rem; line-height: 1.35; padding: 1.1rem 2.6rem 1.1rem 0; position: relative; color: var(--on-surface); border-radius: var(--radius-md); }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; position: absolute; right: 0; top: .8rem; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--sky); color: var(--navy); font-size: 1.3rem; transition: transform .25s var(--ease), background .2s; }
-  details[open] summary::after { transform: rotate(45deg); background: var(--sun); color: var(--navy-2); }
-  details p { margin: 0 0 1.2rem; color: #34465e; }
+  summary::after { content: "+"; position: absolute; right: 0; top: .85rem; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-container); color: var(--primary); font-family: var(--sans); font-size: 1.3rem; line-height: 1; transition: transform 260ms var(--ease), background var(--t-state), color var(--t-state); }
+  details[open] summary::after { transform: rotate(45deg); background: var(--primary); color: var(--on-primary); }
+  details p { margin: 0 0 1.2rem; color: var(--on-surface-variant); }
 </style>
