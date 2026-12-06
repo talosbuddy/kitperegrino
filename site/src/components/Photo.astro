@@ -1,0 +1,19 @@
+---
+import { Picture } from 'astro:assets';
+import type { Photo } from '../data/photos';
+interface Props { photo: Photo; sizes: string; priority?: boolean }
+const { photo, sizes, priority = false } = Astro.props;
+---
+<Picture
+  src={photo.src}
+  alt={photo.alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  widths={[480, 800, 1200, 1600]}
+  sizes={sizes}
+  quality={photo.q}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'auto' : 'async'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  style={`object-position: ${photo.pos ?? '50% 50%'}`}
+/>

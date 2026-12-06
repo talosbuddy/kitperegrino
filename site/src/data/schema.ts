@@ -26,8 +26,8 @@ export const breadcrumbs = (path: string, name: string) => ({
   ],
 });
 
-export const article = (o: { path: string; headline: string; description: string; dateModified: string; datePublished: string }) => ({
+export const article = (o: { path: string; headline: string; description: string; dateModified: string; datePublished: string; image?: string }) => ({
   '@context': 'https://schema.org', '@type': 'Article', headline: o.headline, description: o.description,
   mainEntityOfPage: SITE + o.path, inLanguage: 'es-ES', datePublished: o.datePublished, dateModified: o.dateModified,
-  author: ORG, publisher: ORG, image: SITE + '/og.png',
+  author: ORG, publisher: ORG, image: o.image ?? SITE + '/og.png',
 });

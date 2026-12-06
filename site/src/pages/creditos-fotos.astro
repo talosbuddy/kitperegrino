@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProseArticle from '../components/ProseArticle.astro';
+import { PHOTOS } from '../data/photos';
+const real = Object.entries(PHOTOS).filter(([, p]) => p.credit);
+const ai = Object.entries(PHOTOS).filter(([, p]) => !p.credit);
+---
+<Base title="Créditos de las fotos | KitPeregrino" description="Autores, fuentes y licencias de las fotos de KitPeregrino, y qué imágenes son ilustraciones generadas con IA." noindex>
+  <Hero eyebrow="Créditos" title="Créditos de las fotos" crumbs={false}>
+    <p>Las fotos reales del Camino son de sus autores y se usan con licencias libres. Las imágenes ilustrativas están generadas con IA y se indican como tales.</p>
+  </Hero>
+  <section class="block">
+    <ProseArticle>
+      <h2>Fotos reales</h2>
+      <ul>
+        {real.map(([path, p]) => p.credit!.map(c => (
+          <li>{p.what}: <a href={c.source} rel="noopener">foto</a> de {c.author}, <a href={c.licenseUrl} rel="noopener">{c.license}</a>. Se ha recortado y ajustado el color. Aparece en <a href={path}>{path === '/' ? 'la portada' : path}</a>.</li>
+        )))}
+      </ul>
+      <h2>Ilustraciones generadas con IA</h2>
+      <p>Estas imágenes no son fotos de lugares ni de productos reales: son ilustraciones generadas con inteligencia artificial para acompañar la guía.</p>
+      <ul>
+        {ai.map(([path, p]) => <li>{p.what} en <a href={path}>{path}</a>.</li>)}
+      </ul>
+    </ProseArticle>
+  </section>
+</Base>
