@@ -22,13 +22,12 @@ const ready = (s: string) => s === 'mochila-del-camino' || PUBLISHED.has(s);
 </ul>
 <style>
 .guides { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
-  .guides a { display: flex; flex-direction: column; gap: .35rem; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .18s var(--ease), box-shadow .18s, border-color .18s; }
-  .guides a:hover { transform: translateY(-4px); border-color: var(--sun); box-shadow: 0 22px 40px -18px rgba(10,38,71,.35); }
-  .gic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--navy); color: var(--sun); margin-bottom: .5rem; transition: transform .25s var(--ease); }
-  .guides a:hover .gic { transform: rotate(-6deg) scale(1.06); }
-  .t { font-family: var(--serif); font-weight: 700; font-size: 1.18rem; color: var(--navy-2); line-height: 1.2; }
-  .d { font-size: .92rem; color: var(--muted); flex: 1; }
-  .st { align-self: flex-start; margin-top: .6rem; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--navy); font-weight: 800; transition: background .15s, transform .2s var(--ease); }
-  .guides a:hover .st { background: var(--sun); transform: translateX(4px); }
-  .st.soon { width: auto; border-radius: 999px; padding: 0 .7rem; font-size: .75rem; color: #8a6400; background: #fff4d1; }
+  .guides a { display: flex; flex-direction: column; gap: .35rem; height: 100%; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.3rem; text-decoration: none; color: var(--on-surface); transition: border-color var(--t-state), background var(--t-state); }
+  .guides a:hover { border-color: var(--primary); background: var(--surface-lowest); color: var(--on-surface); }
+  .gic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: var(--on-primary); margin-bottom: .5rem; }
+  .t { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--on-surface); line-height: 1.25; }
+  .d { font-size: .95rem; color: var(--on-surface-variant); flex: 1; }
+  .st { align-self: flex-start; margin-top: .6rem; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-container); color: var(--primary); font-weight: 600; transition: background var(--t-state), color var(--t-state), transform 260ms var(--ease); }
+  .guides a:hover .st { background: var(--primary); color: var(--on-primary); transform: translateX(4px); }
+  .st.soon { width: auto; border-radius: var(--pill); padding: 0 .75rem; font-size: .8rem; color: var(--on-secondary-container); background: var(--secondary-container); }
 </style>
