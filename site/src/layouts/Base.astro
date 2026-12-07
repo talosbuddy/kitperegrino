@@ -4,6 +4,7 @@ import { breadcrumbs, article } from '../data/schema';
 import { PAGES } from '../data/site';
 import { getImage } from 'astro:assets';
 import { PHOTOS } from '../data/photos';
+import Logo from '../components/Logo.astro';
 interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; crumb?: string; h1?: string }
 const { title, description, jsonLd, noindex = false, crumb, h1 } = Astro.props;
 const meta = PAGES.find(p => p.path === Astro.url.pathname);
@@ -41,7 +42,12 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   {meta && <meta property="article:modified_time" content={meta.modified} />}
   <meta property="og:locale" content="es_ES" />
   <meta name="theme-color" content="#FBF9F4" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%230B3321'/><path d='M8 16h14l-5-5m5 5-5 5' stroke='%23FDAD57' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+  <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/proza-libre-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/proza-libre-600.woff2" as="font" type="font/woff2" crossorigin />
@@ -53,7 +59,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   <header class="site">
     <div class="wrap hdr">
       <a href="/" class="brand" aria-label="KitPeregrino, inicio">
-        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="40" height="40"><circle cx="16" cy="16" r="16" fill="#0B3321"/><path d="M8 16h14l-5-5m5 5-5 5" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="logo" aria-hidden="true"><Logo size={40} /></span>
         <span>Kit<b>Peregrino</b></span>
       </a>
       <nav class="mainnav" aria-label="Principal">
@@ -75,7 +81,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
     </div>
     <div class="wrap foot">
       <div class="foot-brand">
-        <a href="/" class="brand light"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="36" height="36"><circle cx="16" cy="16" r="16" fill="#A6D0B6"/><path d="M8 16h14l-5-5m5 5-5 5" stroke="#0B3321" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Kit<b>Peregrino</b></span></a>
+        <a href="/" class="brand light"><span class="logo" aria-hidden="true"><Logo size={36} dark /></span><span>Kit<b>Peregrino</b></span></a>
         <p>Checklists razonadas para caminar a Santiago con lo justo. Cada producto se comprueba en su ficha de Amazon.es antes de recomendarlo.</p>
       </div>
       <nav aria-label="Guías del Camino">

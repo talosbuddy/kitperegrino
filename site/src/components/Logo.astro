@@ -1,0 +1,14 @@
+---
+// Vieira del Camino, geométrica. dark = sobre fondo oscuro (pie); por defecto, sobre claro (cabecera).
+interface Props { size?: number; dark?: boolean }
+const { size = 40, dark = false } = Astro.props;
+const bg = dark ? '#FBF9F4' : '#0B3321';
+const shell = dark ? '#0B3321' : '#FBF9F4';
+const hinge = dark ? '#8A5100' : '#C98A2B';
+---
+<svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill={bg} />
+  <path d="M32 44L7.33 33.02A6.91 6.91 0 0 1 14.79 23.20A6.91 6.91 0 0 1 25.83 17.71A6.91 6.91 0 0 1 38.17 17.71A6.91 6.91 0 0 1 49.21 23.20A6.91 6.91 0 0 1 56.67 33.02Z" fill={shell} stroke={shell} stroke-width="1" stroke-linejoin="round" />
+  <path d="M32 44L12.24 20.11M32 44L24.92 13.82M32 44L39.08 13.82M32 44L51.76 20.11" stroke={bg} stroke-width="2.6" fill="none" />
+  <path d="M25.5 47.6h13l-2.4 6h-8.2z" fill={hinge} stroke={hinge} stroke-width="1.2" stroke-linejoin="round" />
+</svg>
