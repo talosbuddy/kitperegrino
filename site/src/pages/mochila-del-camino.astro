@@ -14,37 +14,90 @@ const jsonLd = [faqPage(faqs), itemList('Checklist: Mochila del Camino', checkli
 const meta = pageMeta('/mochila-del-camino/');
 const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, calcetines, chanclas, poncho, riñonera) tienes que elegirlas tú en su ficha, porque cada uno usa una talla distinta.';
 ---
-<Base title="Mochila para el Camino de Santiago: qué llevar y cuál elegir (kit peregrino)" description="Mochila para el Camino de Santiago: qué llevar dentro, cuántos litros, cuál elegir y la pauta del 10 % del peso. Checklist con el porqué de cada cosa y kit peregrino en un clic." jsonLd={jsonLd} crumb="Mochila del Camino">
-  <Hero eyebrow="Mochila del Camino" title="Mochila para el Camino de Santiago: qué llevar, cuántos litros y cómo elegirla" highlight="qué llevar, cuántos litros y cómo elegirla" updated={meta.modified}>
-    <p>Para el Camino de Santiago, una mochila de <strong>30-40 litros, con cinturón lumbar y espalda ventilada</strong>, suele ser suficiente. Una pauta habitual es no pasar del 10 % de tu peso corporal, agua incluida: con 70 kg, unos 7 kg. No es una norma oficial, es una referencia para no sobrecargar espalda y rodillas.</p>
-    <p>Aquí tienes <a href="#que-llevar">qué llevar en la mochila</a> (con la guía de cada cosa), cuántos litros elegir según la época y los días, cómo elegir y ajustar la mochila, y una checklist corta que cabe en 30-35 litros en primavera u otoño. La ropa está en la <a href="/ropa-del-camino/">guía de ropa</a>; el ajuste, paso a paso, en <a href="/ajustar-mochila-camino/">cómo ajustar la mochila</a>. Si vas en bici, las alforjas sustituyen a la mochila: mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar</a>.</p>
+<Base title="Mochila del Camino de Santiago: qué llevar, litros y peso" description="Qué llevar en la mochila del Camino de Santiago: lista por categorías con el porqué de cada cosa, litros, peso (10 %) y el kit del peregrino en un clic." jsonLd={jsonLd} crumb="Mochila del Camino" h1="Qué llevar en la mochila del Camino de Santiago: lista completa, litros y peso">
+  <Hero eyebrow="Mochila del Camino" title="Qué llevar en la mochila del Camino de Santiago: lista completa, litros y peso" highlight="lista completa, litros y peso" updated={meta.modified}>
+    <p><strong>Respuesta corta:</strong> una mochila de <strong>30-40 litros</strong> con cinturón lumbar y espalda ventilada, y dentro lo justo para caminar, dormir, cuidarte los pies y protegerte de la lluvia: <strong>2-3 mudas, calzado ya usado, saco sábana, botiquín de pies y documentación</strong>. Una pauta habitual es que todo pese como mucho el 10 % de tu peso corporal, agua incluida: con 70 kg, unos 7 kg. No es una norma oficial ni sale de un estudio, es una referencia para no sobrecargar espalda y rodillas.</p>
+    <p>Aquí tienes la <a href="#que-llevar">lista completa por categorías</a>, <a href="#litros">cuántos litros elegir</a> según época y duración, <a href="#peso">cuánto debe pesar</a>, <a href="#ajuste">cómo ajustarla</a>, <a href="#no-llevar">qué no llevar</a> y el <a href="#checklist">kit del peregrino con el porqué de cada artículo</a>, con botón para añadirlo todo al carrito. Si vas en bici, las alforjas sustituyen a la mochila: mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>.</p>
     <KitButton slot="side" url={CART_URL} title="Kit básico de mochila" note={note} />
   </Hero>
 
   <section class="block alt" id="que-llevar">
     <div class="narrow prose">
       <span class="eyebrow">Qué llevar</span>
-      <h2>Qué llevar en la mochila del Camino de Santiago</h2>
-      <p>El resumen, de los pies a la cabeza. Cada línea enlaza a su guía, con cuánto llevar y qué elegir:</p>
+      <h2>Qué llevar en la mochila del Camino de Santiago: lista completa por categorías</h2>
+      <p>Esta es la lista base, válida todo el año. Cada categoría dice cuánto llevar y por qué, y enlaza a la guía donde lo desarrollamos. Lo que cambia con la época (abrigo, saco, agua) está en la <a href="#epoca">tabla de más abajo</a>.</p>
+
+      <h3>1. Mochila y protección contra la lluvia</h3>
       <ul>
-        <li><strong>Calzado ya usado</strong> (zapatillas de trekking o botas ligeras) y chanclas para la tarde: <a href="/calzado/">calzado para el Camino</a>.</li>
-        <li><strong>3 pares de calcetines</strong> de merino o técnicos, nunca de algodón: <a href="/calcetines-camino-de-santiago/">calcetines para el Camino</a>.</li>
-        <li><strong>Ropa por capas, 2-3 mudas</strong>: camisetas técnicas, pantalón convertible, forro polar ligero: <a href="/ropa-del-camino/">ropa para el Camino</a>.</li>
-        <li><strong>Lluvia</strong>: poncho que cubra la mochila o chubasquero con funda: <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</li>
-        <li><strong>Para dormir</strong>: saco sábana todo el año y saco de dormir según la época: <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir</a>.</li>
-        <li><strong>Botiquín de pies</strong>: apósitos para ampollas, vaselina o barra antifricción, esparadrapo: <a href="/botiquin-y-ampollas/">botiquín y ampollas</a>.</li>
-        <li><strong>Bastones</strong> (opcionales, muy útiles en las bajadas): <a href="/bastones-camino-de-santiago/">bastones para el Camino</a>.</li>
-        <li><strong>Albergue y aseo</strong>: toalla de microfibra, tapones, frontal y neceser pequeño: <a href="/kit-de-albergue/">kit de albergue</a>.</li>
-        <li><strong>Documentación</strong>: DNI, tarjeta sanitaria y credencial para los sellos: <a href="/#compostela">requisitos de la Compostela</a>.</li>
+        <li><strong>Mochila de 30-35 L</strong> (35-40 L en invierno), con cinturón lumbar y espalda ventilada: el cinturón pasa el peso a la cadera y los hombros no cargan con todo. Cómo elegirla, <a href="#elegir-mochila">más abajo</a>.</li>
+        <li><strong>Funda de lluvia o poncho que cubra la mochila:</strong> casi ninguna mochila es del todo impermeable. Poncho frente a chubasquero, en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero para el Camino</a>.</li>
+        <li><strong>Bolsas estancas o de rejilla:</strong> separan ropa limpia, sucia y saco, y mantienen seco lo importante aunque se moje la mochila.</li>
       </ul>
-      <p>La <a href="#checklist">checklist completa</a>, con el porqué de cada artículo y el kit peregrino en un clic, está más abajo.</p>
+
+      <h3>2. Calzado y calcetines</h3>
+      <ul>
+        <li><strong>Zapatillas de trail o botas ligeras ya usadas</strong>, con media talla de más: el pie se hincha tras horas caminando. Estrenar calzado en el Camino es el error más caro. <a href="/calzado/">Calzado para el Camino de Santiago</a>.</li>
+        <li><strong>Chanclas</strong> para la ducha y para descansar los pies por la tarde.</li>
+        <li><strong>2-3 pares de calcetines</strong> de merino o sintéticos, nunca de algodón: retiene la humedad y roza. Grosor y cuántos pares, en <a href="/calcetines-camino-de-santiago/">calcetines para el Camino</a>.</li>
+      </ul>
+
+      <h3>3. Ropa (2-3 mudas, por capas)</h3>
+      <ul>
+        <li><strong>2 camisetas técnicas de manga corta</strong> y, si hace falta, una de manga larga: se lavan a mano por la tarde y por la mañana están secas.</li>
+        <li><strong>Pantalón o mallas cómodos</strong> (los convertibles sirven en cualquier época) y <strong>ropa interior de secado rápido</strong>.</li>
+        <li><strong>Una capa media</strong> (forro polar ligero) y <strong>una capa exterior</strong> contra la lluvia y el viento.</li>
+        <li><strong>Gorra o gorro y gafas de sol.</strong> En invierno, también guantes.</li>
+        <li>Cómo combinarlo todo, en <a href="/ropa-del-camino/">ropa para el Camino de Santiago</a>.</li>
+      </ul>
+
+      <h3>4. Para dormir y para el albergue</h3>
+      <ul>
+        <li><strong>Saco sábana</strong> todo el año; en invierno, además un saco ligero. Qué dan los albergues y qué llevar según la época, en <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir</a>.</li>
+        <li><strong>Toalla de microfibra:</strong> pesa menos que una de algodón y se seca colgada de la mochila.</li>
+        <li><strong>Tapones para los oídos y antifaz</strong>, y un <strong>frontal</strong> para preparar la mochila sin encender la luz del dormitorio.</li>
+        <li>Candado pequeño, bolsa para la ropa sucia y pinzas o imperdibles para tender, todo en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
+      </ul>
+
+      <h3>5. Botiquín y cuidado de los pies</h3>
+      <ul>
+        <li><strong>Apósitos para ampollas, vaselina o crema antifricción y esparadrapo:</strong> las ampollas se previenen en cuanto notas el roce, no cuando ya han salido.</li>
+        <li><strong>Protector solar y protector labial.</strong></li>
+        <li><strong>Tu medicación personal</strong>, la que ya tomes habitualmente.</li>
+        <li>Qué llevar y cómo curar una ampolla en ruta, en <a href="/botiquin-y-ampollas/">botiquín y ampollas</a>.</li>
+      </ul>
+
+      <h3>6. Aseo</h3>
+      <ul>
+        <li><strong>Neceser pequeño</strong> con cepillo y pasta de dientes, jabón o gel multiusos en formato pequeño y peine. Que quepa en una mano: lo que no lleves, no pesa.</li>
+        <li>Si lavas la ropa a mano, un trozo de jabón sirve para el cuerpo y para la colada.</li>
+      </ul>
+
+      <h3>7. Agua y comida del día</h3>
+      <ul>
+        <li><strong>Una botella o botella plegable:</strong> hay fuentes y bares en la mayor parte de las etapas, pero no en todas. Un litro de agua pesa un kilo, así que cuenta para el peso total. En verano, mira la <a href="/camino-en-verano/">guía del Camino en verano</a>.</li>
+        <li><strong>Algo para picar</strong> (fruta, frutos secos) para no depender de que haya un bar abierto.</li>
+      </ul>
+
+      <h3>8. Documentación, dinero y móvil</h3>
+      <ul>
+        <li><strong>DNI, tarjeta sanitaria y credencial del peregrino</strong>, en una riñonera o un bolsillo accesible para sellar sin descargar la mochila. Requisitos de la Compostela en la <a href="/#compostela">portada</a>.</li>
+        <li><strong>Algo de efectivo y una tarjeta:</strong> en pueblos pequeños y albergues no siempre aceptan tarjeta.</li>
+        <li><strong>Móvil, cargador y un cable corto.</strong> No siempre hay un enchufe junto a la litera.</li>
+      </ul>
+
+      <h3>9. Opcional: bastones</h3>
+      <ul>
+        <li><strong>Bastones plegables:</strong> quitan carga a las rodillas en las bajadas y se pliegan para guardarlos en la mochila. Si llevarlos, altura y cómo volar con ellos, en <a href="/bastones-camino-de-santiago/">bastones para el Camino</a>.</li>
+      </ul>
+
+      <p>La <a href="#checklist">checklist del kit del peregrino</a>, con el porqué de cada artículo y el botón para añadirlo todo al carrito en un clic, está más abajo.</p>
     </div>
   </section>
 
   <section class="block" id="litros">
     <div class="wrap">
       <span class="eyebrow">Capacidad</span>
-      <h2>Cuántos litros debe tener la mochila del Camino</h2>
+      <h2>Cuántos litros debe tener la mochila del Camino de Santiago</h2>
       <p class="lead">Entre 30 y 40 litros cubren casi todos los casos. El número de etapas apenas cambia la capacidad si lavas cada tarde: lo que más ocupa es el saco de dormir y la ropa de invierno, no los días de camino.</p>
       <div class="tw"><table class="dt">
         <thead><tr><th>Duración y época</th><th>Litros</th><th>Por qué</th></tr></thead>
@@ -55,19 +108,37 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
           <tr><td>Más de 40 L</td><td>Mejor evitarlo</td><td>Una mochila grande se acaba llenando y el peso se dispara. Si te sobra volumen, ciérralo y no lo uses.</td></tr>
         </tbody>
       </table></div>
+      <ul class="notes">
+        <li><strong>Los litros son orientativos.</strong> Cada fabricante mide el volumen a su manera: dos mochilas de «35 L» pueden no tener la misma capacidad real. Lo que cuenta es que tu ropa y tu saco quepan sin forzar y sin atar nada por fuera.</li>
+        <li><strong>Primavera y otoño:</strong> el cambio de tiempo se resuelve con una capa media y el impermeable, no con más litros.</li>
+        <li><strong>Con transporte de mochilas:</strong> la grande viaja sola y tú caminas con una mochila de día de 20-25 L (agua, chubasquero, comida y documentación).</li>
+      </ul>
     </div>
   </section>
 
   <section class="block alt" id="peso">
     <div class="wrap">
       <span class="eyebrow">Peso</span>
-      <h2>Cuánto debe pesar la mochila del Camino</h2>
+      <h2>Cuánto debe pesar la mochila del Camino de Santiago</h2>
+      <p class="lead">La referencia más repetida entre peregrinos y senderistas es no pasar del 10 % de tu peso corporal. No es una norma oficial ni la respalda un estudio concreto: es una regla práctica y fácil de calcular. El peso total cuenta mochila vacía, contenido, agua y comida del día.</p>
+      <div class="tw"><table class="dt">
+        <thead><tr><th>Tu peso</th><th>Objetivo (10 %)</th><th>Conviene revisar a partir de (12 %)</th></tr></thead>
+        <tbody>
+          <tr><td>50 kg</td><td>5 kg</td><td>6 kg</td></tr>
+          <tr><td>60 kg</td><td>6 kg</td><td>7,2 kg</td></tr>
+          <tr><td>70 kg</td><td>7 kg</td><td>8,4 kg</td></tr>
+          <tr><td>80 kg</td><td>8 kg</td><td>9,6 kg</td></tr>
+          <tr><td>90 kg</td><td>9 kg</td><td>10,8 kg</td></tr>
+          <tr><td>100 kg</td><td>10 kg</td><td>12 kg</td></tr>
+        </tbody>
+      </table></div>
       <ul class="facts">
-        <li><strong>Pauta del 10 %</strong>Es una referencia habitual, no una norma oficial ni una ley: apunta al 10 % de tu peso corporal, con agua y la comida del día, y procura no pasar del 12 %.</li>
-        <li><strong>Ejemplo</strong>Si pesas 70 kg, el objetivo son unos 7 kg; por encima de 8,5 kg conviene quitar cosas.</li>
+        <li><strong>El agua también pesa</strong>Un litro de agua pesa un kilo. Con 7 kg de objetivo, litro y medio de agua es una quinta parte del presupuesto.</li>
+        <li><strong>Mira el peso en vacío</strong>La mochila ya suma lo suyo antes de meter nada. Compara el peso que indica la ficha entre modelos de litros parecidos.</li>
         <li><strong>3 mudas como máximo</strong>Una puesta, otra secándose y otra de reserva. Cuáles, en <a href="/ropa-del-camino/">Ropa del Camino</a>.</li>
-        <li><strong>Pésala antes de salir</strong>Cárgala como el primer día, agua incluida. Cada cosa que lleves «por si acaso» te pesará en todas las etapas.</li>
+        <li><strong>Pésala antes de salir</strong>Cárgala como el primer día, agua incluida, con una báscula de baño o de cocina. Cada cosa que lleves «por si acaso» te pesará en todas las etapas.</li>
       </ul>
+      <p class="callout" style="margin-top:1.5rem">Si te pasas, quita primero lo duplicado y lo que no has usado en los primeros días; lo que sobre se puede enviar a casa o a Santiago por correo. No hace falta ser exacto al gramo: sirve para saber si vas en el orden de magnitud correcto.</p>
     </div>
   </section>
 
@@ -93,7 +164,7 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
         <li><strong>Espalda pequeña o grande:</strong> antes que los litros, mira que la talla de espalda te encaje; muchas mochilas tienen versión de mujer o respaldo regulable.</li>
       </ul>
       <p>Y para saber <strong>qué llevar en la mochila del Camino de Santiago</strong>, tienes el <a href="#que-llevar">resumen con enlaces a cada guía</a> al principio y la checklist completa, con el porqué de cada artículo, justo debajo.</p>
-      <h3>Cómo ajustar la mochila, paso a paso</h3>
+      <h3 id="ajuste">Cómo ajustar la mochila, paso a paso</h3>
       <ol>
         <li>Afloja todas las correas y carga la mochila con el peso real, agua incluida.</li>
         <li>Cierra el <strong>cinturón lumbar</strong> sobre los huesos de la cadera y apriétalo.</li>
@@ -102,6 +173,14 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
         <li>Cierra la <strong>cinta de pecho</strong> a la altura de las axilas, sin que apriete al respirar.</li>
         <li>Coloca lo pesado pegado a la espalda y a media altura, y lo que uses durante la etapa, arriba o en los bolsillos.</li>
       </ol>
+      <h3>Cómo ordenar la mochila por dentro</h3>
+      <ul>
+        <li><strong>Abajo:</strong> lo ligero y voluminoso, como el saco sábana y la ropa de dormir.</li>
+        <li><strong>Centro, pegado a la espalda:</strong> lo más pesado (comida, neceser, ropa de repuesto) para que el peso quede cerca de tu centro de gravedad.</li>
+        <li><strong>Arriba y en bolsillos:</strong> lo que usas durante la etapa: chubasquero, gorra, protector solar, snacks.</li>
+        <li><strong>En el cinturón o la riñonera:</strong> móvil, credencial y DNI.</li>
+        <li><strong>Nada colgando por fuera:</strong> balancea la carga y se engancha o se moja.</li>
+      </ul>
       <p class="callout">Guía ampliada: <a href="/ajustar-mochila-camino/">cómo ajustar y distribuir el peso de la mochila</a>, con orden de las correas, causas de molestias y qué revisar antes de comprar otra. Para la lluvia, compara <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</p>
     </div>
   </section>
@@ -109,7 +188,7 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
   <section class="block" id="checklist">
     <div class="wrap">
       <span class="eyebrow">Checklist curada</span>
-      <h2>Checklist de la mochila del Camino: {total} artículos con su porqué</h2>
+      <h2>Kit del peregrino: checklist de la mochila del Camino con {total} artículos y su porqué</h2>
       <p class="lead">Lo que de verdad hay que llevar, sin duplicados: cada artículo explica por qué está en la lista. Los marcados «Incluido en el kit» entran con el botón de un clic.</p>
       <Checklist checklist={checklist} cartUrl={CART_URL} />
       <p class="callout" style="margin-top:2rem">Todo lo demás para la noche (candado, pinzas, tapones de repuesto) está en <a href="/kit-de-albergue/">Kit de albergue</a>.</p>
@@ -121,14 +200,18 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
   </section>
 
   <section class="block">
-    <div class="narrow prose">
+    <div class="narrow prose" id="no-llevar">
       <span class="eyebrow">Peso muerto</span>
-      <h2>Qué NO llevar en la mochila del Camino</h2>
+      <h2>Qué NO llevar en la mochila del Camino de Santiago</h2>
       <ul>
         <li>Más de 3 mudas, vaqueros, toallas de algodón o neceseres de tamaño normal.</li>
         <li>Libros en papel (lleva el móvil), portátil y "por si acaso" duplicados.</li>
         <li>Saco de dormir de plumas en verano: el saco sábana es suficiente.</li>
-        <li>Esterilla, si vas a dormir en albergues: todos tienen litera con colchón (lo vemos en las preguntas frecuentes).</li>
+        <li>Esterilla, si vas a dormir en albergues: los albergues tienen litera con colchón (lo vemos en las preguntas frecuentes).</li>
+        <li>Calzado de repuesto «por si acaso»: unas chanclas ligeras bastan para la tarde; unos zapatos extra suman mucho peso.</li>
+        <li>Productos de aseo de tamaño normal, perfume y secador: lleva formatos pequeños y solo lo que usas cada día.</li>
+        <li>Más de una capa gruesa de abrigo fuera del invierno: es mejor sumar capas finas.</li>
+        <li>Herramientas, linternas grandes o «kits de supervivencia»: un frontal pequeño y un botiquín básico cubren lo habitual. Si vuelas, la navaja no pasa en cabina.</li>
       </ul>
     </div>
   </section>
@@ -136,7 +219,7 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
   <section class="block alt">
     <div class="wrap">
       <span class="eyebrow">Tabla de decisión</span>
-      <h2>Cómo cambia la mochila según la época y la forma de viajar</h2>
+      <h2 id="epoca">Cómo cambia la mochila según la época y la forma de viajar</h2>
       <p class="lead">La lista base sirve todo el año; lo que cambia es la capa de abrigo, el saco y el agua.</p>
       <div class="tw"><table class="dt">
         <thead><tr><th>Caso</th><th>Litros</th><th>Saco</th><th>Qué añadir</th><th>Guía</th></tr></thead>
@@ -208,6 +291,10 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
         <li><strong>Olvidar el botiquín de pies.</strong> Las ampollas se previenen; mira <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a>.</li>
         <li><strong>No ajustar la mochila.</strong> El peso va en la cadera, no en los hombros: aprieta el cinturón lumbar antes que las hombreras. Paso a paso en <a href="/ajustar-mochila-camino/">Ajustar la mochila</a>.</li>
         <li><strong>Olvidar la credencial.</strong> Sin sellos no hay Compostela; consulta los <a href="/#compostela">requisitos</a>.</li>
+        <li><strong>Llevar la mochila «por si acaso» más grande.</strong> Si tiene 50 litros, se llenarán. Mejor una de 30-35 L y cerrarla sin forzar.</li>
+        <li><strong>Colgar cosas por fuera.</strong> Botas, toallas o bolsas descompensan la carga y se mojan con la lluvia.</li>
+        <li><strong>Ir sin protección contra la lluvia.</strong> Una mochila empapada pesa más y deja tu ropa y tu saco mojados. Compara <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</li>
+        <li><strong>Copiar la lista de otro sin adaptarla.</strong> La época, la ruta y tu cuerpo cambian lo que necesitas: mira <a href="/camino-en-verano/">Camino en verano</a>, <a href="/camino-en-invierno/">Camino en invierno</a> o <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
       </ol>
     </div>
   </section>
@@ -215,7 +302,23 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
   <section class="block alt" id="guias">
     <div class="wrap">
       <span class="eyebrow">Guías</span>
-      <h2>Adapta la mochila a tu Camino</h2>
+      <h2>Guías para completar tu mochila del Camino de Santiago</h2>
+      <p class="lead">Cada guía desarrolla una parte de la lista: qué elegir, cuánto llevar y qué evitar.</p>
+      <ul class="rel">
+        <li><a href="/calzado/">Calzado para el Camino de Santiago</a>: botas o zapatillas y cómo acertar con la talla.</li>
+        <li><a href="/calcetines-camino-de-santiago/">Calcetines para el Camino</a>: merino o sintético y cuántos pares.</li>
+        <li><a href="/botiquin-y-ampollas/">Botiquín y ampollas del Camino</a>: qué llevar y cómo curarlas.</li>
+        <li><a href="/ropa-del-camino/">Ropa para el Camino de Santiago</a>: capas, mudas y colada.</li>
+        <li><a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero para el Camino</a>: cuál protege mejor tu mochila.</li>
+        <li><a href="/bastones-camino-de-santiago/">Bastones para el Camino de Santiago</a>: si llevarlos y cómo elegirlos.</li>
+        <li><a href="/saco-sabana-camino-de-santiago/">Saco sábana o saco de dormir</a>: según la época.</li>
+        <li><a href="/kit-de-albergue/">Kit de albergue del Camino</a>: dormir bien en albergues públicos.</li>
+        <li><a href="/ajustar-mochila-camino/">Cómo ajustar la mochila del Camino</a>: correas, cadera y molestias.</li>
+        <li><a href="/camino-en-verano/">Camino de Santiago en verano</a>: calor, agua y horarios.</li>
+        <li><a href="/camino-en-invierno/">Camino de Santiago en invierno</a>: capas, luz y saco ligero.</li>
+        <li><a href="/frances-vs-portugues/">Camino Francés o Portugués</a>: qué cambia según la ruta.</li>
+        <li><a href="/bicicleta-camino-de-santiago/">Bicicleta para el Camino de Santiago</a> y <a href="/camino-en-bici-y-con-ninos/">Camino en bici y con niños</a>.</li>
+      </ul>
       <GuideLinks />
     </div>
   </section>
@@ -226,7 +329,11 @@ const note = 'Añade 10 artículos básicos. Las prendas con talla (camiseta, ca
 </Base>
 
 <style>
-  .tw { overflow-x: auto; }
+  .tw { overflow-x: auto; margin-top: 1.2rem; }
+  .notes { margin: 1.4rem 0 0; padding-left: 1.2rem; max-width: 70ch; }
+  .notes li { margin: .6rem 0; }
+  .rel { list-style: none; padding: 0; margin: 1.2rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .6rem 2rem; }
+  .rel li { margin: 0; padding-left: 1rem; border-left: 3px solid var(--outline-variant); }
   .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
   .dt th, .dt td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
   .dt th { background: var(--primary); color: #fff; font-weight: 600; }
