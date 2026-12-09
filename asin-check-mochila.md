@@ -22,3 +22,6 @@ Comprobado el 28/10/2026 hacia las 21:30 (hora de Madrid, UTC+1) con curl a http
 | – | B0H98PPRWV | Gorra con protector de nuca UV50+ | 4,3? | no aparecía en la ficha | – | No | ❌ Pendiente: sin nº de valoraciones, excluido de la página |
 
 Notas: en la ficha de la Deuter, el primer "de 5 estrellas" del HTML ponía 1,0 (era una reseña); la nota global (acrPopover) es 4,7. Los ASIN padre con talla o color se han dejado fuera del carrito, porque add.html puede fallar con ASIN padre.
+
+## Recomprobación 09/12/2026 (~10:10, hora de Madrid, UTC+1)
+Los 10 productos del carrito (cart-url.txt) responden HTTP 200 en https://www.amazon.es/dp/… con su título correcto (Deuter Futura 32, Anykuu bastones, JAICOM saco sábana, NirvanaShape toalla, UNBON frontal, Compeed, ISDIN Fusion Gel Sport, Loop Quiet 2, Shappy bolsas estancas, Soft Flask). Pesos de ficha usados en /calculadora-peso-mochila/: Deuter Futura 32 1440 g (Peso del artículo), JAICOM 540 g (descripción), UNBON 80 g (Peso del producto).
