@@ -1,0 +1,377 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Faq from '../components/Faq.astro';
+import KitButton from '../components/KitButton.astro';
+import GuideLinks from '../components/GuideLinks.astro';
+import { pageMeta, CART_URL } from '../data/site';
+import { faqPage, SITE } from '../data/schema';
+const PATH = '/calculadora-peso-mochila/';
+const meta = pageMeta(PATH);
+const XUNTA_GUIA = 'https://www.caminodesantiago.gal/documents/17639/121503/Guia%20de%20consejos%20del%20camino%20de%20Santiago.pdf?version=1.0';
+const XUNTA_CONSEJOS = 'https://www.caminodesantiago.gal/es/preparate/consejos-y-recomendaciones';
+
+type Item = { id: string; name: string; g: number; on?: boolean; note?: string };
+const groups: { title: string; items: Item[] }[] = [
+  { title: 'Mochila y protección', items: [
+    { id: 'mochila', name: 'Mochila de 30-40 L (vacía)', g: 1440, on: true, note: '1.440 g es el peso que indica la ficha de Amazon.es de la Deuter Futura 32 de nuestro kit.' },
+    { id: 'funda', name: 'Funda impermeable para la mochila', g: 150, on: true },
+    { id: 'bolsas', name: 'Bolsas estancas para ordenar la ropa', g: 100, on: true },
+    { id: 'chubasquero', name: 'Chubasquero o poncho', g: 350, on: true },
+  ] },
+  { title: 'Dormir y albergue', items: [
+    { id: 'saco', name: 'Saco sábana o saco de dormir', g: 540, on: true, note: '540 g es el peso que indica la ficha de Amazon.es del saco sábana JAICOM de nuestro kit. Si llevas saco de dormir, pon su peso: suele ser bastante mayor.' },
+    { id: 'toalla', name: 'Toalla de microfibra', g: 250, on: true },
+    { id: 'chanclas', name: 'Chanclas', g: 300, on: true },
+    { id: 'tapones', name: 'Tapones para los oídos', g: 10, on: true },
+    { id: 'frontal', name: 'Linterna frontal', g: 80, on: true, note: '80 g es el peso que indica la ficha de Amazon.es de la frontal UNBON de nuestro kit.' },
+  ] },
+  { title: 'Ropa de recambio (no cuentes la que llevas puesta)', items: [
+    { id: 'camisetas', name: '2 camisetas técnicas', g: 300, on: true },
+    { id: 'pantalon', name: '1 pantalón de recambio', g: 300, on: true },
+    { id: 'calcetines', name: '2 pares de calcetines', g: 120, on: true },
+    { id: 'interior', name: '2 mudas de ropa interior', g: 120, on: true },
+    { id: 'abrigo', name: 'Forro polar o capa de abrigo', g: 350, on: true },
+    { id: 'gorra', name: 'Gorra o sombrero', g: 60, on: true },
+    { id: 'zapatillas', name: 'Segundo par de zapatillas', g: 700 },
+  ] },
+  { title: 'Higiene y botiquín', items: [
+    { id: 'neceser', name: 'Neceser (gel, cepillo, pasta, desodorante)', g: 400, on: true },
+    { id: 'solar', name: 'Protector solar', g: 120, on: true },
+    { id: 'botiquin', name: 'Botiquín de pies (apósitos para ampollas, vaselina…)', g: 250, on: true },
+  ] },
+  { title: 'Documentos y electrónica', items: [
+    { id: 'docs', name: 'Credencial, DNI, tarjeta y funda', g: 100, on: true },
+    { id: 'movil', name: 'Móvil, cargador y cable', g: 300, on: true },
+    { id: 'bateria', name: 'Batería externa', g: 200 },
+    { id: 'libro', name: 'Libro o guía en papel', g: 300 },
+  ] },
+  { title: 'Agua y comida del día', items: [
+    { id: 'agua', name: 'Agua (1 litro = 1.000 g)', g: 1500, on: true, note: 'Aquí cuentan 1,5 litros. Ajústalo a lo que vayas a cargar en la etapa más larga.' },
+    { id: 'comida', name: 'Comida y tentempiés de la etapa', g: 400, on: true },
+  ] },
+];
+const defaultTotal = groups.flatMap(g => g.items).filter(i => i.on).reduce((s, i) => s + i.g, 0);
+const kg = (g: number) => (g / 1000).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+const faqs = [
+  { q: '¿Cuánto debe pesar la mochila del Camino de Santiago?', a: 'La recomendación habitual es que no pase del 10 % de tu peso corporal, con agua y comida incluidas. Es la cifra que da la guía de consejos de la web oficial del Camino de la Xunta de Galicia, que además aconseja no superar nunca los 10 kg. Con 70 kg serían unos 7 kg en total.' },
+  { q: '¿El 10 % es una norma obligatoria?', a: 'No. Es una pauta práctica, no un límite médico ni una regla que alguien compruebe. Tu forma física, el terreno, la mochila y la duración de las etapas también influyen. Úsala como referencia para saber si vas bien encaminado o si te sobra equipo.' },
+  { q: '¿El agua cuenta en el peso de la mochila?', a: 'Sí. Un litro de agua pesa un kilo, así que litro y medio puede ser una quinta parte de tu presupuesto. Cuenta también la comida del día. La calculadora trae 1,5 litros precargados para que no se te olvide.' },
+  { q: '¿Cuento la ropa y las botas que llevo puestas?', a: 'No. Suma solo lo que va dentro o colgado de la mochila. Lo que llevas puesto no carga la espalda, aunque conviene que el calzado sea ligero y esté ya usado.' },
+  { q: '¿De dónde salen los pesos de la lista?', a: 'Son valores orientativos para empezar. Donde un producto de nuestros kits indica su peso en la ficha de Amazon.es (mochila, saco sábana y frontal), usamos esa cifra. Cambia cada número por el peso de tu equipo: pésalo con una báscula de cocina o mira la etiqueta.' },
+  { q: '¿Se guardan mis datos?', a: 'La calculadora funciona solo en tu navegador. Si lo permites, guarda tu peso y tu lista en el almacenamiento local de ese navegador para que no la pierdas al volver. No se envía nada a ningún servidor. El botón «Empezar de cero» lo borra.' },
+  { q: '¿Qué hago si me paso del límite?', a: 'Quita primero lo duplicado y lo que llevas «por si acaso»: un segundo par de zapatillas, el libro o una muda de más. Cambia el saco por un saco sábana si la época lo permite y lleva el neceser en formato pequeño. No recortes agua necesaria, medicación ni la protección para la lluvia.' },
+];
+
+const webApp = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: 'Calculadora del peso de la mochila del Camino de Santiago',
+  url: SITE + PATH, inLanguage: 'es-ES', applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Cualquiera (navegador web)', browserRequirements: 'Requiere JavaScript',
+  isAccessibleForFree: true,
+  description: 'Calcula el peso máximo recomendado de tu mochila del Camino (10 % de tu peso corporal) y suma el peso de tu equipo artículo a artículo.',
+  publisher: { '@type': 'Organization', name: 'KitPeregrino', url: SITE + '/' },
+};
+const jsonLd = [webApp, faqPage(faqs)];
+---
+<Base title="Calculadora del peso de la mochila del Camino de Santiago" description="Calcula cuánto debe pesar tu mochila del Camino de Santiago: mete tu peso, marca lo que llevas y comprueba en vivo si pasas del 10 %. Gratis y sin registro." jsonLd={jsonLd} crumb="Calculadora del peso de la mochila" h1="Calculadora del peso de la mochila del Camino de Santiago">
+  <Hero eyebrow="Calculadora de peso" title="Calculadora del peso de la mochila del Camino de Santiago" highlight="peso de la mochila" updated={meta.modified}>
+    <p><strong>Respuesta corta:</strong> la mochila cargada, con agua y comida, no debería pasar del <strong>10 % de tu peso corporal</strong>. Con 60 kg son 6 kg; con 80 kg, 8 kg. Mete tu peso, marca lo que vas a llevar y cambia los gramos por los de tu equipo: la calculadora suma en vivo y te avisa si te pasas.</p>
+  </Hero>
+
+  <section class="block" id="calculadora">
+    <div class="wrap">
+      <span class="eyebrow">Calculadora</span>
+      <h2>Calcula el peso de tu mochila</h2>
+      <form class="calc" id="kp-calc" onsubmit="return false" novalidate>
+        <div class="calc-top">
+          <div class="bw">
+            <label for="kp-bw">Tu peso corporal (kg)</label>
+            <input id="kp-bw" name="bw" type="number" inputmode="decimal" min="25" max="250" step="0.5" value="70" aria-describedby="kp-bw-help" />
+            <p id="kp-bw-help" class="help">Se calcula el 10 % como peso máximo recomendado.</p>
+          </div>
+          <div class="result" id="kp-result" aria-live="polite" aria-atomic="true">
+            <p class="r-main">Llevas <b id="kp-total">{kg(defaultTotal)} kg</b> de <b id="kp-limit">7,0 kg</b> recomendados</p>
+            <div class="meter" aria-hidden="true"><span class="fill" id="kp-fill" style={`width:${Math.min(100, Math.round(defaultTotal / 7000 * 100))}%`}></span><span class="mark10"></span></div>
+            <p class="r-status" id="kp-status">Con la lista precargada y 70 kg de peso corporal. Activa JavaScript para recalcular con tus datos.</p>
+          </div>
+        </div>
+        <p class="calc-note"><strong>Los pesos precargados son orientativos.</strong> Cámbialo por el peso de tu equipo: pon cada cosa en una báscula de cocina o mira su etiqueta o ficha. Desmarca lo que no lleves.</p>
+        <noscript><p class="calc-note warn">Sin JavaScript la suma no se actualiza. Puedes usar la lista como guía: el total de lo marcado por defecto es de {kg(defaultTotal)} kg.</p></noscript>
+        <div class="groups">
+          {groups.map(gr => (
+            <fieldset>
+              <legend>{gr.title}</legend>
+              <ul>
+                {gr.items.map(it => (
+                  <li class="row" data-id={it.id}>
+                    <input type="checkbox" id={`c-${it.id}`} checked={it.on} />
+                    <label for={`c-${it.id}`} class="nm">{it.name}</label>
+                    <span class="gw"><label for={`g-${it.id}`} class="sr">Peso en gramos: {it.name}</label><input type="number" id={`g-${it.id}`} inputmode="numeric" min="0" max="20000" step="10" value={it.g} /> <span aria-hidden="true">g</span></span>
+                    {it.note && <p class="nt">{it.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+          ))}
+          <fieldset id="kp-custom-set">
+            <legend>Tus artículos</legend>
+            <ul id="kp-custom"></ul>
+            <div class="add" hidden id="kp-add">
+              <label for="kp-new-name">Artículo</label><input id="kp-new-name" type="text" maxlength="60" placeholder="Por ejemplo, esterilla" />
+              <label for="kp-new-g">Gramos</label><input id="kp-new-g" type="number" inputmode="numeric" min="0" max="20000" step="10" placeholder="300" />
+              <button type="button" id="kp-add-btn">Añadir</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="tips" id="kp-tips" aria-live="polite"></div>
+        <p class="actions" hidden id="kp-actions"><button type="button" id="kp-reset" class="ghost">Empezar de cero</button> <span class="help">Tus datos se guardan solo en este navegador.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="narrow prose">
+      <span class="eyebrow">Cómo usarla</span>
+      <h2>Cómo calcular el peso de la mochila del Camino en tres pasos</h2>
+      <ol>
+        <li><strong>Mete tu peso corporal.</strong> La calculadora fija el máximo recomendado en el 10 %.</li>
+        <li><strong>Marca lo que vas a llevar</strong> y desmarca lo que no. Si falta algo, añádelo en «Tus artículos».</li>
+        <li><strong>Cambia los gramos por los de tu equipo.</strong> Los precargados son una referencia para empezar. El total real solo lo sabrás pesando tus cosas o la mochila ya hecha con una báscula de baño.</li>
+      </ol>
+      <p>Si todavía no sabes qué meter, la <a href="/mochila-del-camino/">lista completa de qué llevar en la mochila del Camino</a> explica el porqué de cada artículo.</p>
+
+      <h2 id="por-que-10">Por qué el 10 % de tu peso corporal</h2>
+      <p>Es la referencia que más se repite entre peregrinos y la que recoge la <a href={XUNTA_GUIA} rel="noopener" target="_blank">guía de consejos del Camino de la Xunta de Galicia</a>: «la mochila no debería sobrepasar el 10% del peso de tu cuerpo». La misma web oficial añade en sus <a href={XUNTA_CONSEJOS} rel="noopener" target="_blank">consejos y recomendaciones</a> que nunca pases de los 10 kg.</p>
+      <p>No es un límite médico ni garantiza que vayas cómodo. Es una cifra fácil de calcular que te avisa a tiempo. Si estás entre el 10 % y el 12 %, revisa la lista. Por encima, casi siempre sobra algo. Si tienes alguna lesión o dolor de espalda, pregunta a tu médico o fisioterapeuta antes de cargar.</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Tu peso corporal</th><th>Máximo recomendado de la mochila</th></tr></thead>
+          <tbody>
+            <tr><td>50 kg</td><td>5 kg</td></tr>
+            <tr><td>60 kg</td><td>6 kg</td></tr>
+            <tr><td>70 kg</td><td>7 kg</td></tr>
+            <tr><td>80 kg</td><td>8 kg</td></tr>
+            <tr><td>90 kg</td><td>9 kg</td></tr>
+            <tr><td>100 kg o más</td><td>10 kg (tope)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Por eso la calculadora nunca recomienda más de 10 kg, aunque el 10 % de tu peso salga más alto.</p>
+
+      <h2 id="agua-comida">El agua y la comida también cuentan</h2>
+      <p>Es lo que más se olvida al hacer la cuenta en casa. Un litro de agua pesa un kilo: con un objetivo de 7 kg, litro y medio de agua es más de una quinta parte. En la Meseta o en verano puede que necesites más entre fuentes. Lo explicamos en la <a href="/camino-en-verano/">guía para hacer el Camino en verano</a>. Suma también la comida de la etapa y pesa la mochila con todo, como la llevarás el primer día.</p>
+
+      <h2 id="reducir-peso">Cómo reducir el peso de la mochila</h2>
+      <ul>
+        <li><strong>Ropa:</strong> con tres mudas basta (una puesta, otra secándose y otra de reserva). Cuáles y de qué tejido, en <a href="/ropa-del-camino/">qué ropa llevar al Camino de Santiago</a>.</li>
+        <li><strong>Calzado:</strong> el segundo par de zapatillas pesa mucho. Las chanclas suelen bastar para el albergue. Si dudas, lee <a href="/calzado/">cómo elegir el calzado para el Camino</a>.</li>
+        <li><strong>Dormir:</strong> en muchas épocas un saco sábana es suficiente y pesa una fracción del saco de dormir. Compáralos en <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir para el Camino</a> y revisa qué más hace falta en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
+        <li><strong>Botiquín y neceser:</strong> envases pequeños y solo lo que vas a usar. Qué es imprescindible, en <a href="/botiquin-y-ampollas/">botiquín para el Camino y cómo curar ampollas</a>.</li>
+        <li><strong>Duplicados y «por si acaso»:</strong> si al tercer día no has usado algo, envíalo a casa o a Santiago por correo.</li>
+      </ul>
+      <p>Pesar poco no sirve si la carga va mal colocada. Después de cuadrar los números, aprende a <a href="/ajustar-mochila-camino/">ajustar la mochila y distribuir el peso</a> antes de salir.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap"><KitButton url={CART_URL} variant="band" title="Kit básico de mochila en un clic" note="Añade 10 artículos básicos de la lista de mochila. Revisa en tu carrito lo que ya tienes antes de pagar." /></div>
+  </section>
+
+  <section class="block alt">
+    <div class="narrow"><Faq faqs={faqs} /></div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow">Sigue preparando</span>
+      <h2>Más guías para el Camino</h2>
+      <GuideLinks withMochila />
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+(function () {
+  var MAX_KG = 10;
+  var Calc = {
+    limitGrams: function (bodyKg) {
+      var w = Number(bodyKg);
+      if (!isFinite(w) || w < 25 || w > 250) return null;
+      return Math.round(Math.min(w * 0.10, MAX_KG) * 1000);
+    },
+    total: function (items) {
+      return items.reduce(function (s, it) { var g = Number(it.g); return s + (it.on && isFinite(g) && g > 0 ? g : 0); }, 0);
+    },
+    status: function (total, limit) {
+      if (!limit) return 'nolimit';
+      var r = total / limit;
+      if (r <= 0.9) return 'ok';
+      if (r <= 1) return 'near';
+      if (r <= 1.2) return 'over';
+      return 'way';
+    },
+    kg: function (g) { return (g / 1000).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' kg'; },
+    heaviest: function (items, n) {
+      return items.filter(function (it) { return it.on && Number(it.g) > 0 && it.id !== 'mochila'; })
+        .sort(function (a, b) { return Number(b.g) - Number(a.g); }).slice(0, n);
+    }
+  };
+  if (typeof window !== 'undefined') window.KPCalc = Calc;
+  if (typeof document === 'undefined') return;
+
+  var form = document.getElementById('kp-calc');
+  if (!form) return;
+  var KEY = 'kp-peso-mochila-v1';
+  var bw = document.getElementById('kp-bw');
+  var customUl = document.getElementById('kp-custom');
+  var MSG = {
+    ok: 'Vas bien: estás por debajo del máximo recomendado.',
+    near: 'Estás cerca del límite. Revisa si queda algo duplicado.',
+    over: 'Te pasas del 10 % recomendado. Conviene quitar algo antes de salir.',
+    way: 'Te pasas bastante del máximo recomendado. Revisa la lista con calma.',
+    nolimit: 'Introduce tu peso corporal (entre 25 y 250 kg) para ver el máximo recomendado.'
+  };
+  var TIPS = {
+    zapatillas: 'Un segundo par de zapatillas pesa mucho: las chanclas suelen bastar para el albergue.',
+    libro: 'Lleva la guía o el libro en el móvil en lugar de en papel.',
+    agua: 'Carga el agua justa hasta la siguiente fuente; consulta el perfil de la etapa.',
+    abrigo: 'Elige una sola capa de abrigo ligera y combínala con el chubasquero.',
+    neceser: 'Pasa el neceser a envases pequeños y compártelo si vas acompañado.',
+    saco: 'Si llevas saco de dormir y la época lo permite, un saco sábana pesa mucho menos.',
+    bateria: 'Si duermes en albergues con enchufes, quizá no necesites batería externa.'
+  };
+
+  function rows() { return Array.prototype.slice.call(form.querySelectorAll('li.row')); }
+  function read() {
+    return rows().map(function (li) {
+      var c = li.querySelector('input[type=checkbox]'), g = li.querySelector('input[type=number]');
+      var nm = li.querySelector('.nm');
+      return { id: li.getAttribute('data-id'), name: nm ? nm.textContent : '', on: c.checked, g: g.value, custom: li.hasAttribute('data-custom') };
+    });
+  }
+  function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
+  function addCustom(name, g, on) {
+    var id = 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+    var li = el('li', { 'class': 'row', 'data-id': id, 'data-custom': '' });
+    var c = el('input', { type: 'checkbox', id: 'c-' + id }); c.checked = on !== false;
+    var l = el('label', { 'for': 'c-' + id, 'class': 'nm' }, name);
+    var gw = el('span', { 'class': 'gw' });
+    gw.appendChild(el('label', { 'for': 'g-' + id, 'class': 'sr' }, 'Peso en gramos: ' + name));
+    var n = el('input', { type: 'number', id: 'g-' + id, inputmode: 'numeric', min: '0', max: '20000', step: '10' }); n.value = g;
+    gw.appendChild(n); gw.appendChild(document.createTextNode(' g'));
+    var del = el('button', { type: 'button', 'class': 'del', 'aria-label': 'Quitar ' + name }, '×');
+    del.addEventListener('click', function () { li.remove(); update(); });
+    li.appendChild(c); li.appendChild(l); li.appendChild(gw); li.appendChild(del);
+    customUl.appendChild(li);
+  }
+  function save(items) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ bw: bw.value, items: items.map(function (i) { return { id: i.id, name: i.custom ? i.name : undefined, on: i.on, g: i.g, custom: i.custom || undefined }; }) }));
+    } catch (e) { /* almacenamiento no disponible */ }
+  }
+  function load() {
+    var s; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || !Array.isArray(s.items)) return;
+    if (s.bw) bw.value = s.bw;
+    s.items.forEach(function (it) {
+      if (it.custom) { addCustom(String(it.name || 'Artículo').slice(0, 60), it.g, it.on); return; }
+      var li = form.querySelector('li.row[data-id="' + String(it.id).replace(/[^a-z0-9-]/gi, '') + '"]');
+      if (!li) return;
+      li.querySelector('input[type=checkbox]').checked = !!it.on;
+      li.querySelector('input[type=number]').value = it.g;
+    });
+  }
+  function update() {
+    var items = read();
+    var limit = Calc.limitGrams(bw.value);
+    var total = Calc.total(items);
+    var st = Calc.status(total, limit);
+    document.getElementById('kp-total').textContent = Calc.kg(total);
+    document.getElementById('kp-limit').textContent = limit ? Calc.kg(limit) : '—';
+    var fill = document.getElementById('kp-fill');
+    fill.style.width = (limit ? Math.min(100, Math.round(total / limit * 100)) : 0) + '%';
+    var res = document.getElementById('kp-result');
+    res.setAttribute('data-st', st);
+    var txt = MSG[st];
+    if (limit && total > limit) txt += ' Te sobran ' + Calc.kg(total - limit) + '.';
+    else if (limit) txt += ' Te quedan ' + Calc.kg(limit - total) + ' de margen.';
+    if (limit && Number(bw.value) * 0.10 > MAX_KG) txt += ' Aunque el 10 % de tu peso sea más, no conviene pasar de 10 kg.';
+    document.getElementById('kp-status').textContent = txt;
+    var tips = document.getElementById('kp-tips');
+    tips.textContent = '';
+    if (limit && (st === 'over' || st === 'way' || st === 'near')) {
+      tips.appendChild(el('h3', {}, 'Qué podrías quitar o cambiar'));
+      var ul = el('ul');
+      Calc.heaviest(items, 3).forEach(function (it) {
+        ul.appendChild(el('li', {}, it.name + ': ' + Calc.kg(Number(it.g)) + '. ' + (TIPS[it.id] || '¿De verdad lo necesitas todos los días?')));
+      });
+      ['zapatillas', 'libro', 'bateria'].forEach(function (id) {
+        var it = items.filter(function (x) { return x.id === id && x.on; })[0];
+        if (it && Calc.heaviest(items, 3).indexOf(it) === -1) ul.appendChild(el('li', {}, TIPS[id]));
+      });
+      tips.appendChild(ul);
+    }
+    save(items);
+  }
+  document.getElementById('kp-add').hidden = false;
+  document.getElementById('kp-actions').hidden = false;
+  document.getElementById('kp-add-btn').addEventListener('click', function () {
+    var n = document.getElementById('kp-new-name'), g = document.getElementById('kp-new-g');
+    var name = n.value.trim();
+    if (!name) { n.focus(); return; }
+    addCustom(name.slice(0, 60), g.value || '0', true);
+    n.value = ''; g.value = ''; n.focus(); update();
+  });
+  document.getElementById('kp-reset').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    window.location.reload();
+  });
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  load();
+  update();
+})();
+</script>
+
+<style is:global>
+  .calc { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 2rem); }
+  .calc .calc-top { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 760px) { .calc .calc-top { grid-template-columns: 1fr; } }
+  .calc .bw label { display: block; font-weight: 600; margin-bottom: .35rem; }
+  .calc .bw input { width: 9rem; font-size: 1.4rem; font-family: var(--mono); padding: .5rem .7rem; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); }
+  .calc .help { font-size: .85rem; color: var(--on-surface-variant); margin: .4rem 0 0; }
+  .calc .result { background: var(--surface-low); border: 1px solid var(--outline-variant); border-left: 5px solid var(--primary); border-radius: var(--radius-md); padding: 1rem 1.2rem; }
+  .calc .result[data-st="near"] { border-left-color: var(--accent); }
+  .calc .result[data-st="over"], .calc .result[data-st="way"] { border-left-color: #A3341F; }
+  .calc .r-main { margin: 0 0 .6rem; font-size: 1.1rem; }
+  .calc .r-main b { font-family: var(--mono); font-weight: 500; font-size: 1.3rem; color: var(--on-surface); }
+  .calc .meter { position: relative; height: 14px; border-radius: var(--pill); background: var(--surface-high); overflow: hidden; }
+  .calc .fill { display: block; height: 100%; background: var(--primary); border-radius: var(--pill); transition: width 200ms var(--ease); }
+  .calc .result[data-st="near"] .fill { background: var(--accent); }
+  .calc .result[data-st="over"] .fill, .calc .result[data-st="way"] .fill { background: #A3341F; }
+  .calc .r-status { margin: .6rem 0 0; font-size: .95rem; color: var(--on-surface); }
+  .calc .calc-note { margin: 1.2rem 0 0; font-size: .92rem; color: var(--on-surface-variant); background: var(--surface-container); border-radius: var(--radius-md); padding: .7rem 1rem; }
+  .calc .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .calc fieldset { border: 1px solid var(--outline-variant); border-radius: var(--radius-md); padding: .6rem 1rem 1rem; margin: 0; min-width: 0; }
+  .calc legend { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; padding: 0 .4rem; }
+  .calc fieldset ul { list-style: none; padding: 0; margin: 0; }
+  .calc .row { display: grid; grid-template-columns: auto 1fr auto auto; gap: .2rem .6rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--surface-high); }
+  .calc .row:last-child { border-bottom: 0; }
+  .calc .row input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--primary); margin: 0; }
+  .calc .nm { font-size: .95rem; line-height: 1.3; cursor: pointer; }
+  .calc .gw { white-space: nowrap; font-family: var(--mono); font-size: .85rem; color: var(--on-surface-variant); }
+  .calc .gw input { width: 5.2rem; font-family: var(--mono); font-size: .95rem; padding: .3rem .4rem; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface); text-align: right; }
+  .calc .nt { grid-column: 2 / -1; margin: 0; font-size: .8rem; color: var(--on-surface-variant); line-height: 1.4; }
+  .calc .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .calc .del { border: 0; background: var(--surface-container); color: var(--on-surface); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+  .calc .add { display: grid; grid-template-columns: 1fr; gap: .3rem; margin-top: .6rem; font-size: .9rem; }
+  .calc .add input { padding: .45rem .6rem; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface); font: inherit; }
+  .calc .add button, .calc .ghost { justify-self: start; margin-top: .3rem; font: inherit; font-weight: 600; border-radius: var(--pill); padding: .5rem 1.1rem; cursor: pointer; border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary); }
+  .calc .ghost { background: transparent; color: var(--primary); }
+  .calc .tips:not(:empty) { margin-top: 1.2rem; background: #FBEDE9; border: 1px solid #E8C3B9; border-radius: var(--radius-md); padding: .9rem 1.2rem; }
+  .calc .tips h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
+  .calc .tips ul { margin: 0; padding-left: 1.2rem; }
+  .calc .actions { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+</style>
