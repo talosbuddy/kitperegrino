@@ -338,13 +338,12 @@ const jsonLd = [webApp, faqPage(faqs)];
 <style is:global>
   .calc { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 2rem); }
   .calc .calc-top { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 1.5rem; align-items: start; }
-  @media (max-width: 760px) { .calc .calc-top { grid-template-columns: 1fr; } }
   .calc .bw label { display: block; font-weight: 600; margin-bottom: .35rem; }
   .calc .bw input { width: 9rem; font-size: 1.4rem; font-family: var(--mono); padding: .5rem .7rem; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); }
   .calc .help { font-size: .85rem; color: var(--on-surface-variant); margin: .4rem 0 0; }
-  .calc .result { background: var(--surface-low); border: 1px solid var(--outline-variant); border-left: 5px solid var(--primary); border-radius: var(--radius-md); padding: 1rem 1.2rem; }
-  .calc .result[data-st="near"] { border-left-color: var(--accent); }
-  .calc .result[data-st="over"], .calc .result[data-st="way"] { border-left-color: #A3341F; }
+  .calc .result { background: var(--surface-low); border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 1rem 1.2rem; }
+  .calc .result[data-st="near"] { border-color: var(--accent); background: #FBF3E6; }
+  .calc .result[data-st="over"], .calc .result[data-st="way"] { border-color: #A3341F; background: #FBEDE9; }
   .calc .r-main { margin: 0 0 .6rem; font-size: 1.1rem; }
   .calc .r-main b { font-family: var(--mono); font-weight: 500; font-size: 1.3rem; color: var(--on-surface); }
   .calc .meter { position: relative; height: 14px; border-radius: var(--pill); background: var(--surface-high); overflow: hidden; }
@@ -357,21 +356,31 @@ const jsonLd = [webApp, faqPage(faqs)];
   .calc fieldset { border: 1px solid var(--outline-variant); border-radius: var(--radius-md); padding: .6rem 1rem 1rem; margin: 0; min-width: 0; }
   .calc legend { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; padding: 0 .4rem; }
   .calc fieldset ul { list-style: none; padding: 0; margin: 0; }
-  .calc .row { display: grid; grid-template-columns: auto 1fr auto auto; gap: .2rem .6rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--surface-high); }
+  .calc .row { display: grid; grid-template-columns: auto 1fr auto auto; gap: .2rem .6rem; align-items: center; padding: .3rem 0; min-height: 48px; border-bottom: 1px solid var(--surface-high); }
   .calc .row:last-child { border-bottom: 0; }
-  .calc .row input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--primary); margin: 0; }
-  .calc .nm { font-size: .95rem; line-height: 1.3; cursor: pointer; }
+  .calc .row input[type=checkbox] { width: 1.4rem; height: 1.4rem; accent-color: var(--primary); margin: 0; cursor: pointer; }
+  .calc .nm { font-size: .95rem; line-height: 1.3; cursor: pointer; padding: .35rem 0; }
   .calc .gw { white-space: nowrap; font-family: var(--mono); font-size: .85rem; color: var(--on-surface-variant); }
-  .calc .gw input { width: 5.2rem; font-family: var(--mono); font-size: .95rem; padding: .3rem .4rem; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface); text-align: right; }
+  .calc .gw input { border-color: var(--outline); width: 5.4rem; min-height: 40px; font-family: var(--mono); font-size: 1rem; padding: .3rem .5rem; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface); text-align: right; }
   .calc .nt { grid-column: 2 / -1; margin: 0; font-size: .8rem; color: var(--on-surface-variant); line-height: 1.4; }
   .calc .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .calc .del { border: 0; background: var(--surface-container); color: var(--on-surface); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+  .calc .del { border: 0; background: var(--surface-container); color: var(--on-surface); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; line-height: 1; }
   .calc .add { display: grid; grid-template-columns: 1fr; gap: .3rem; margin-top: .6rem; font-size: .9rem; }
-  .calc .add input { padding: .45rem .6rem; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface); font: inherit; }
-  .calc .add button, .calc .ghost { justify-self: start; margin-top: .3rem; font: inherit; font-weight: 600; border-radius: var(--pill); padding: .5rem 1.1rem; cursor: pointer; border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary); }
+  .calc .add input { min-height: 44px; padding: .45rem .6rem; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface); font: inherit; font-size: 1rem; }
+  .calc .add button, .calc .ghost { justify-self: start; margin-top: .3rem; min-height: 44px; font: inherit; font-weight: 600; border-radius: var(--pill); padding: .5rem 1.2rem; cursor: pointer; border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary); }
   .calc .ghost { background: transparent; color: var(--primary); }
   .calc .tips:not(:empty) { margin-top: 1.2rem; background: #FBEDE9; border: 1px solid #E8C3B9; border-radius: var(--radius-md); padding: .9rem 1.2rem; }
   .calc .tips h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
   .calc .tips ul { margin: 0; padding-left: 1.2rem; }
   .calc .actions { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+  @media (max-width: 760px) {
+    .calc .calc-top { display: contents; }
+    .calc .bw { margin-bottom: .9rem; }
+    .calc .result { position: sticky; top: 65px; z-index: 10; padding: .55rem .8rem; box-shadow: 0 8px 16px -10px rgba(27,28,25,.35); }
+    .calc .r-main { margin: 0 0 .35rem; font-size: .9rem; }
+    .calc .r-main b { font-size: 1.05rem; }
+    .calc .meter { height: 8px; }
+    .calc .r-status { margin-top: .35rem; font-size: .82rem; line-height: 1.3; }
+    .calc .calc-note { margin-top: 1rem; }
+  }
 </style>
