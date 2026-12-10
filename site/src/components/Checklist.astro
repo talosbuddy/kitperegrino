@@ -44,23 +44,24 @@ let n = 0;
   .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.1rem; }
   .card { display: flex; flex-direction: column; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow: hidden; transition: border-color var(--t-state); }
   .card:hover { border-color: var(--primary); }
-  .card-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--outline-variant); }
-  .pic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--surface-lowest); border: 1px solid var(--outline-variant); color: var(--primary); }
+  .card-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: .7rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--outline-variant); }
+  .pic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--surface-lowest); border: 1px solid var(--outline-variant); color: var(--primary); }
   .num { font-family: var(--mono); font-weight: 500; font-size: 1rem; color: var(--on-surface-variant); line-height: 1; background: var(--surface-container); border-radius: var(--pill); padding: .3rem .7rem; }
   .card > :not(.card-top) { margin-left: 1.25rem; margin-right: 1.25rem; }
-  h4 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; margin: 1rem 0 .3rem; color: var(--on-surface); }
+  h4 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; margin: .9rem 0 .3rem; text-wrap: balance; color: var(--on-surface); }
   .pick { margin: 0 0 .7rem; font-size: .92rem; color: var(--on-surface-variant); }
   .pick strong { color: var(--on-surface); }
   .why, .drawback, .alt { margin: 0 0 .7rem; font-size: .95rem; color: var(--on-surface-variant); }
   .why { flex: 1; margin-bottom: 1rem; }
   .why > span, .drawback > span, .alt > span { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .2px; color: var(--on-secondary-container); background: rgba(253,173,87,.4); border-radius: 6px; padding: .05rem .45rem; margin-right: .25rem; }
   .drawback > span, .alt > span { background: var(--surface-container); color: var(--on-surface); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .9rem 0 1.1rem; border-top: 1px solid var(--outline-variant); }
-  .see { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; font-size: .88rem; text-decoration: none; color: var(--on-primary); background: var(--primary); border-radius: var(--pill); padding: .5rem 1rem; transition: background var(--t-state); }
-  .see:hover { background: var(--primary-container); color: var(--on-primary); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .9rem 0 1.1rem; border-top: 1px solid var(--outline-variant); }
+  .see { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; font-weight: 600; font-size: .9rem; text-decoration: none; color: var(--primary); background: transparent; border: 1.5px solid var(--primary); border-radius: var(--pill); padding: .45rem 1.1rem; transition: background var(--t-state), color var(--t-state); }
+  .see:hover { background: var(--primary); color: var(--on-primary); }
+  @media (max-width: 640px) { .meta { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } .meta .note { align-self: flex-start; order: -1; } }
   .see span { display: inline-block; transition: transform 260ms var(--ease); }
   .see:hover span { transform: translate(2px, -2px); }
-  .note { font-size: .78rem; font-weight: 600; border-radius: var(--pill); padding: .2rem .65rem; }
+  .note { font-size: .82rem; font-weight: 600; border-radius: var(--pill); padding: .25rem .75rem; }
   .note.in { background: var(--surface-variant); color: var(--primary); }
   .note.in::before { content: "✓ "; }
   .note.size { background: var(--secondary-container); color: var(--on-secondary-container); }

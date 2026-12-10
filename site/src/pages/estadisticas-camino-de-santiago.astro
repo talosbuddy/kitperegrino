@@ -27,6 +27,7 @@ const val = (rows: readonly (readonly [string, number])[], k: string) => rows.fi
 
 const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 const serie = years.filter(r => r[0] >= 2010);
+const maxSerie = Math.max(...serie.map(([, v]) => v));
 const TOP_CAMINOS = 9;
 const caminoRows = camino2025.slice(0, TOP_CAMINOS).map(([c, v]) => ({ c, v25: v, v24: val(camino2024, c) }));
 const resto25 = camino2025.slice(TOP_CAMINOS).reduce((s, r) => s + r[1], 0);
@@ -89,7 +90,7 @@ const jsonLd = [faqPage(faqs)];
         <tbody>
           {serie.map(([y, v]) => {
             const prev = years.find(r => r[0] === y - 1)?.[1];
-            return <tr><th scope="row">{y === 2026 ? '2026 (provisional)' : y}</th><td class="num">{n(v)}</td><td class="num">{y === 2026 ? `hasta el ${CORTE}` : prev ? varPct(v, prev) : ''}</td></tr>;
+            return <tr><th scope="row">{y === 2026 ? '2026 (provisional)' : y}</th><td class="num"><span class="bar" style={`--w:${Math.round(v / maxSerie * 100)}%`} aria-hidden="true"></span>{n(v)}</td><td class={y === 2026 ? 'lim' : 'num'}>{y === 2026 ? `hasta el ${CORTE}` : prev ? varPct(v, prev) : ''}</td></tr>;
           })}
         </tbody>
       </table></div>
@@ -245,8 +246,10 @@ const jsonLd = [faqPage(faqs)];
   .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
   .dt tbody th { font-weight: 600; color: var(--on-surface); }
   .dt .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dt .lim { font-size: .9rem; color: var(--on-surface-variant); }
   .dt tr.tot th, .dt tr.tot td { background: var(--surface-container); font-weight: 600; color: var(--on-surface); }
   .bar { display: inline-block; vertical-align: middle; width: 70px; height: .55rem; margin-right: .6rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--w), var(--surface-container) var(--w)); }
+  @media (max-width: 560px) { .dt { font-size: .88rem; } .dt th, .dt td { padding: .55rem .35rem; } .bar { display: none; } .dt .num { white-space: normal; } }
   .src { font-size: .88rem; color: var(--on-surface-variant); }
   .updated { font-size: .85rem; color: var(--on-surface-variant); margin-top: 1rem; }
   .keyfacts { background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
