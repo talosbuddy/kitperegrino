@@ -1,0 +1,259 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Faq from '../components/Faq.astro';
+import GuideLinks from '../components/GuideLinks.astro';
+import AffiliateNotice from '../components/AffiliateNotice.astro';
+import { pageMeta } from '../data/site';
+import { faqPage } from '../data/schema';
+import { years, m2024, m2025, m2026, camino2024, camino2025, medio2024, medio2025, motivo2025, sexo2025, edad2025, nac2024, nac2025, pais2025 } from '../data/estadisticas';
+const PATH = '/estadisticas-camino-de-santiago/';
+const meta = pageMeta(PATH);
+
+// Fuentes oficiales
+const SRC = 'https://oficinadelperegrino.com/estadisticas-nueva/'; // panel oficial «Registro de Compostelas» de la Oficina del Peregrino
+const SRC_OLD = 'https://oficinadelperegrino.com/estadisticas/'; // estadísticas antiguas e informes anuales en PDF (2004-2018)
+const SRC_COMPOSTELA = 'https://oficinadelperegrino.com/peregrinacion/la-compostela/';
+const CONSULTA = '10 de diciembre de 2026';
+const CORTE = '9 de diciembre de 2026';
+
+const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+const n = (x: number) => nf.format(x);
+const pct = (x: number, t: number) => x > 0 && x / t * 100 < 0.05 ? '< 0,1 %' : (x / t * 100).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+const varPct = (a: number, b: number) => { const v = (a - b) / b * 100; return (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %'; };
+const total = (y: number) => years.find(r => r[0] === y)![1];
+const T24 = total(2024), T25 = total(2025), T26 = total(2026);
+const val = (rows: readonly (readonly [string, number])[], k: string) => rows.find(r => r[0] === k)?.[1] ?? 0;
+
+const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const serie = years.filter(r => r[0] >= 2010);
+const TOP_CAMINOS = 9;
+const caminoRows = camino2025.slice(0, TOP_CAMINOS).map(([c, v]) => ({ c, v25: v, v24: val(camino2024, c) }));
+const resto25 = camino2025.slice(TOP_CAMINOS).reduce((s, r) => s + r[1], 0);
+const resto24 = T24 - caminoRows.reduce((s, r) => s + r.v24, 0);
+const francés = val(camino2025, 'Camino Francés');
+const portCentral = val(camino2025, 'Camino Portugués');
+const portCosta = val(camino2025, 'Camino Portugués por la Costa');
+const MEDIO_LABEL: Record<string, string> = { 'A Pie': 'A pie', 'Bicicleta': 'En bicicleta', 'A Caballo': 'A caballo', 'Vela': 'A vela', 'Silla de Ruedas': 'En silla de ruedas', 'Desconocido': 'Sin dato (desconocido)' };
+const pie25 = val(medio2025, 'A Pie'), bici25 = val(medio2025, 'Bicicleta'), bici24 = val(medio2024, 'Bicicleta');
+const mesesOrden = m2025.map((v, i) => ({ mes: MESES[i], v })).sort((a, b) => b.v - a.v);
+const maxMes25 = Math.max(...m2025);
+const maxMes26 = m2026.slice(0, 11).reduce((best, v, i) => (v > best.v ? { v, i } : best), { v: 0, i: 0 });
+const verano25 = m2025[5] + m2025[6] + m2025[7];
+const invierno25 = m2025[0] + m2025[1] + m2025[11];
+const esp25 = val(nac2025, 'Español'), ext25 = val(nac2025, 'Extranjero');
+const mujer25 = val(sexo2025, 'Mujer');
+const topPaises = pais2025.filter(r => r[0] !== 'España').slice(0, 10);
+const EDAD_ORDEN = ['Menor de 18', 'Entre 18 y 45', 'Entre 46 y 65', 'Mayor a 65'];
+const EDAD_LABEL: Record<string, string> = { 'Menor de 18': 'Menos de 18 años', 'Entre 18 y 45': 'De 18 a 45 años', 'Entre 46 y 65': 'De 46 a 65 años', 'Mayor a 65': 'Más de 65 años' };
+const MOTIVO_LABEL: Record<string, string> = { 'Religioso': 'Religioso', 'Otros': 'Otros', 'No Religioso': 'No religioso', 'Desconocido': 'Sin dato (desconocido)' };
+
+const faqs = [
+  { q: '¿Cuántos peregrinos hicieron el Camino de Santiago en 2025?', a: `El panel oficial de la Oficina del Peregrino registra ${n(T25)} peregrinos en 2025 (consulta del ${CONSULTA}). Es la cifra más alta de un año completo en la serie del panel, que empieza en 2003, y supone un aumento del ${varPct(T25, T24).replace('+', '')} frente a los ${n(T24)} de 2024.` },
+  { q: '¿Cuántos peregrinos van en 2026?', a: `Con datos hasta el ${CORTE}, el panel suma ${n(T26)} peregrinos en 2026, ya por encima de todo 2025. Es una cifra provisional: el año no ha terminado y el panel se actualiza a diario.` },
+  { q: '¿Cuál es el Camino más recorrido?', a: `El Camino Francés: ${n(francés)} peregrinos en 2025, el ${pct(francés, T25)} del total. Le siguen el Camino Portugués (${n(portCentral)}, ${pct(portCentral, T25)}) y el Portugués por la Costa (${n(portCosta)}, ${pct(portCosta, T25)}). Sumando las dos variantes portuguesas que distingue el panel salen ${n(portCentral + portCosta)}.` },
+  { q: '¿Cuántos peregrinos hacen el Camino en bici?', a: `En 2025 llegaron en bicicleta ${n(bici25)} peregrinos, el ${pct(bici25, T25)} del total; a pie, ${n(pie25)} (${pct(pie25, T25)}). En 2024 fueron ${n(bici24)} en bici.` },
+  { q: '¿Cuál es el mes con más peregrinos?', a: `En 2025, ${mesesOrden[0].mes.toLowerCase()} (${n(mesesOrden[0].v)}), seguido de ${mesesOrden[1].mes.toLowerCase()} (${n(mesesOrden[1].v)}) y ${mesesOrden[2].mes.toLowerCase()} (${n(mesesOrden[2].v)}). En 2026, con datos hasta el ${CORTE}, el mes con más llegadas ha sido ${MESES[maxMes26.i].toLowerCase()}, con ${n(maxMes26.v)}. En 2024 y 2025, enero, febrero y diciembre fueron los meses con menos peregrinos.` },
+  { q: '¿De dónde son los peregrinos?', a: `En 2025, ${n(esp25)} eran de España (${pct(esp25, T25)}) y ${n(ext25)} de otros países (${pct(ext25, T25)}). Los países con más peregrinos tras España fueron Estados Unidos (${n(val(pais2025, 'Estados Unidos'))}), Italia (${n(val(pais2025, 'Italia'))}) y Alemania (${n(val(pais2025, 'Alemania'))}).` },
+  { q: '¿Estas cifras cuentan a todos los que hacen el Camino?', a: 'No. Son los peregrinos que se registran en la Oficina del Peregrino de Santiago para recoger la Compostela, que se concede a quien acredita al menos 100 km a pie o a caballo, o 200 km en bicicleta, por un mismo camino. Quien camina sin pasar por la Oficina no aparece en el registro.' },
+  { q: '¿Por qué otras webs dan una cifra algo distinta para 2025?', a: `Porque el panel de la Oficina se actualiza y las cifras pueden variar ligeramente según el día en que se consulten. Aquí están tal y como aparecían el ${CONSULTA}; si necesitas el dato del día, consulta directamente el panel oficial.` },
+];
+const jsonLd = [faqPage(faqs)];
+---
+<Base title="Estadísticas del Camino de Santiago: peregrinos 2025 y 2026" description={`Estadísticas oficiales del Camino de Santiago: ${n(T25)} peregrinos en 2025, por año, camino, a pie o en bici, meses, edad, motivo y país. Datos de la Oficina del Peregrino.`} jsonLd={jsonLd} crumb="Estadísticas del Camino de Santiago" h1="Estadísticas del Camino de Santiago: peregrinos por año, camino y mes">
+  <Hero eyebrow="Estadísticas" title="Estadísticas del Camino de Santiago: peregrinos por año, camino y mes" highlight="peregrinos por año" crumbs={true}>
+    <p><strong>Respuesta corta:</strong> en 2025 la Oficina del Peregrino registró <a href={SRC} rel="noopener" target="_blank"><strong>{n(T25)} peregrinos</strong></a>, la cifra más alta de un año completo en su serie y un {varPct(T25, T24).replace('+', '')} más que en 2024. En 2026, con datos hasta el {CORTE}, ya van <a href={SRC} rel="noopener" target="_blank">{n(T26)}</a>.</p>
+    <p>Aquí tienes las cifras oficiales <a href="#por-ano">por año</a>, <a href="#por-camino">por camino</a>, <a href="#a-pie-o-en-bici">a pie o en bici</a>, <a href="#por-meses">por meses</a> y el <a href="#perfil">perfil del peregrino</a>, cada una con su fuente, y qué significan a la hora de <a href="#preparar">preparar tu Camino</a>.</p>
+    <p class="updated">Datos del panel oficial de la Oficina del Peregrino consultados el <time datetime="2026-12-10">{CONSULTA}</time> · Equipo KitPeregrino</p>
+    <aside slot="side" class="keyfacts" aria-label="Cifras clave de 2025">
+      <p class="kf-t">2025 en cifras</p>
+      <dl>
+        <div><dt>Peregrinos registrados</dt><dd>{n(T25)}</dd></div>
+        <div><dt>Por el Camino Francés</dt><dd>{pct(francés, T25)}</dd></div>
+        <div><dt>A pie</dt><dd>{pct(pie25, T25)}</dd></div>
+        <div><dt>Mes con más llegadas</dt><dd>{mesesOrden[0].mes}</dd></div>
+        <div><dt>De fuera de España</dt><dd>{pct(ext25, T25)}</dd></div>
+      </dl>
+      <p class="kf-s">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel de estadísticas (2025)</a>. Porcentajes calculados por KitPeregrino sobre el total del panel.</p>
+    </aside>
+  </Hero>
+
+  <section class="block" id="por-ano">
+    <div class="narrow prose">
+      <span class="eyebrow">Por año</span>
+      <h2>Cuántos peregrinos hacen el Camino de Santiago cada año</h2>
+      <p>El número de peregrinos registrados en la Oficina del Peregrino ha pasado de <a href={SRC} rel="noopener" target="_blank">{n(total(2010))} en 2010</a> a <a href={SRC} rel="noopener" target="_blank">{n(T25)} en 2025</a>. Desde 2022 cada año completo ha superado al anterior: {n(total(2022))} en 2022, {n(total(2023))} en 2023, {n(T24)} en 2024 y {n(T25)} en 2025. Los años más bajos de la tabla son 2020 (<a href={SRC} rel="noopener" target="_blank">{n(total(2020))}</a>) y 2021 ({n(total(2021))}).</p>
+      <div class="tw"><table class="dt">
+        <caption>Peregrinos registrados en la Oficina del Peregrino por año (2010-2026)</caption>
+        <thead><tr><th scope="col">Año</th><th scope="col">Peregrinos</th><th scope="col">Variación frente al año anterior</th></tr></thead>
+        <tbody>
+          {serie.map(([y, v]) => {
+            const prev = years.find(r => r[0] === y - 1)?.[1];
+            return <tr><th scope="row">{y === 2026 ? '2026 (provisional)' : y}</th><td class="num">{n(v)}</td><td class="num">{y === 2026 ? `hasta el ${CORTE}` : prev ? varPct(v, prev) : ''}</td></tr>;
+          })}
+        </tbody>
+      </table></div>
+      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas (Registro de Compostelas)</a>, años 2010-2026, consultado el {CONSULTA}. 2026: datos hasta el {CORTE}. La variación la calcula KitPeregrino a partir de esas cifras. El panel empieza en 2003, con <a href={SRC} rel="noopener" target="_blank">{n(total(2003))} peregrinos</a>.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="por-camino">
+    <div class="narrow prose">
+      <span class="eyebrow">Por camino</span>
+      <h2>Peregrinos por camino: Francés, Portugués, Norte, Primitivo…</h2>
+      <p>El <strong>Camino Francés</strong> sigue siendo la ruta con más llegadas: <a href={SRC} rel="noopener" target="_blank">{n(francés)} peregrinos en 2025</a>, el {pct(francés, T25)}. El panel separa el <strong>Camino Portugués</strong> ({n(portCentral)}) del <strong>Portugués por la Costa</strong> ({n(portCosta)}); juntos suman {n(portCentral + portCosta)}, el {pct(portCentral + portCosta, T25)}. Si dudas entre los dos grandes, compara distancia, etapas y ambiente en <a href="/frances-vs-portugues/">Camino Francés o Portugués: cuál elegir</a>.</p>
+      <div class="tw"><table class="dt">
+        <caption>Peregrinos por camino en 2025 y 2024</caption>
+        <thead><tr><th scope="col">Camino</th><th scope="col">2025</th><th scope="col">% de 2025</th><th scope="col">2024</th></tr></thead>
+        <tbody>
+          {caminoRows.map(r => <tr><th scope="row">{r.c}</th><td class="num">{n(r.v25)}</td><td class="num"><span class="bar" aria-hidden="true" style={`--w:${(r.v25 / francés * 100).toFixed(1)}%`}></span>{pct(r.v25, T25)}</td><td class="num">{n(r.v24)}</td></tr>)}
+          <tr><th scope="row">Resto de caminos y sin dato</th><td class="num">{n(resto25)}</td><td class="num">{pct(resto25, T25)}</td><td class="num">{n(resto24)}</td></tr>
+          <tr class="tot"><th scope="row">Total</th><td class="num">{n(T25)}</td><td class="num">100 %</td><td class="num">{n(T24)}</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas</a>, reparto por camino de 2025 y 2024, consultado el {CONSULTA}. Nombres de los caminos tal como aparecen en el panel; porcentajes calculados por KitPeregrino.</p>
+      <p>Detrás del Francés y los dos Portugueses vienen el <strong>Inglés</strong> (<a href={SRC} rel="noopener" target="_blank">{n(val(camino2025, 'Camino Inglés'))} en 2025</a>), el <strong>Primitivo</strong> ({n(val(camino2025, 'Camino Primitivo'))}) y el <strong>del Norte</strong> ({n(val(camino2025, 'Camino del Norte'))}). Son rutas con bastantes menos peregrinos; el equipo base es el mismo de la <a href="/mochila-del-camino/">lista de qué llevar en la mochila del Camino</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="a-pie-o-en-bici">
+    <div class="narrow prose">
+      <span class="eyebrow">A pie o en bici</span>
+      <h2>A pie, en bici, a caballo: cómo llegan los peregrinos</h2>
+      <p>Casi todos llegan andando: <a href={SRC} rel="noopener" target="_blank">{n(pie25)} peregrinos a pie en 2025</a>, el {pct(pie25, T25)}. En bicicleta fueron <a href={SRC} rel="noopener" target="_blank">{n(bici25)}</a> ({pct(bici25, T25)}), frente a {n(bici24)} en 2024.</p>
+      <div class="tw"><table class="dt">
+        <caption>Peregrinos según el medio en 2025 y 2024</caption>
+        <thead><tr><th scope="col">Medio</th><th scope="col">2025</th><th scope="col">% de 2025</th><th scope="col">2024</th></tr></thead>
+        <tbody>
+          {medio2025.map(([m, v]) => <tr><th scope="row">{MEDIO_LABEL[m] ?? m}</th><td class="num">{n(v)}</td><td class="num">{pct(v, T25)}</td><td class="num">{n(val(medio2024, m))}</td></tr>)}
+        </tbody>
+      </table></div>
+      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas</a>, peregrinos por medio de 2025 y 2024, consultado el {CONSULTA}. «Sin dato» corresponde a la categoría «Desconocido» del panel.</p>
+      <ul>
+        <li><strong>Si vas a pie</strong>, lo que más se nota es el peso: comprueba el tuyo con la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a> y sigue la <a href="/mochila-del-camino/">checklist de la mochila del Camino</a>.</li>
+        <li><strong>Si vas en bici</strong>, la Compostela pide 200 km en lugar de 100: qué bici elegir, alforjas y sellos en la guía de <a href="/bicicleta-camino-de-santiago/">bicicleta para el Camino de Santiago</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" id="por-meses">
+    <div class="narrow prose">
+      <span class="eyebrow">Por meses</span>
+      <h2>Meses con más peregrinos en el Camino de Santiago</h2>
+      <p>En 2025 el mes con más llegadas fue <strong>{mesesOrden[0].mes.toLowerCase()}</strong> (<a href={SRC} rel="noopener" target="_blank">{n(mesesOrden[0].v)}</a>), seguido de {mesesOrden[1].mes.toLowerCase()} ({n(mesesOrden[1].v)}) y {mesesOrden[2].mes.toLowerCase()} ({n(mesesOrden[2].v)}). En 2026 {MESES[maxMes26.i].toLowerCase()} ha marcado <a href={SRC} rel="noopener" target="_blank">{n(maxMes26.v)}</a>. En el otro extremo, enero, febrero y diciembre de 2025 sumaron juntos <a href={SRC} rel="noopener" target="_blank">{n(invierno25)}</a>, frente a {n(verano25)} de junio a agosto.</p>
+      <div class="tw"><table class="dt">
+        <caption>Peregrinos por mes en 2024, 2025 y 2026</caption>
+        <thead><tr><th scope="col">Mes</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+        <tbody>
+          {MESES.map((mes, i) => <tr><th scope="row">{mes}</th><td class="num">{n(m2024[i])}</td><td class="num"><span class="bar" aria-hidden="true" style={`--w:${(m2025[i] / maxMes25 * 100).toFixed(1)}%`}></span>{n(m2025[i])}</td><td class="num">{n(m2026[i])}{i === 11 ? ` (hasta el 9)` : ''}</td></tr>)}
+          <tr class="tot"><th scope="row">Total</th><td class="num">{n(T24)}</td><td class="num">{n(T25)}</td><td class="num">{n(T26)} (provisional)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas</a>, peregrinos por mes de 2024, 2025 y 2026, consultado el {CONSULTA}. Diciembre de 2026, hasta el {CORTE}.</p>
+      <ul>
+        <li><strong>De mayo a septiembre</strong> hay más gente y, en julio y agosto, más calor: agua, horarios y saco sábana en el <a href="/camino-en-verano/">Camino de Santiago en verano</a>.</li>
+        <li><strong>De diciembre a febrero</strong> llegan muy pocos peregrinos: hay más tranquilidad, pero también frío, menos luz y menos albergues abiertos. Lo vemos en el <a href="/camino-en-invierno/">Camino de Santiago en invierno</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="perfil">
+    <div class="narrow prose">
+      <span class="eyebrow">Perfil del peregrino</span>
+      <h2>Quién hace el Camino: nacionalidad, edad, sexo y motivo</h2>
+      <p>En 2025, <a href={SRC} rel="noopener" target="_blank">{n(ext25)} peregrinos ({pct(ext25, T25)}) llegaron de fuera de España</a> y {n(esp25)} de España; en 2024 los de fuera fueron {n(val(nac2024, 'Extranjero'))}. Hubo <a href={SRC} rel="noopener" target="_blank">{n(mujer25)} mujeres</a> ({pct(mujer25, T25)}) y {n(val(sexo2025, 'Hombre'))} hombres.</p>
+
+      <h3>Países con más peregrinos (sin contar España), 2025</h3>
+      <div class="tw"><table class="dt">
+        <caption>Diez países con más peregrinos en 2025, sin contar España</caption>
+        <thead><tr><th scope="col">País</th><th scope="col">Peregrinos</th><th scope="col">% del total</th></tr></thead>
+        <tbody>
+          {topPaises.map(([p, v]) => <tr><th scope="row">{p}</th><td class="num">{n(v)}</td><td class="num">{pct(v, T25)}</td></tr>)}
+        </tbody>
+      </table></div>
+
+      <h3>Edad, 2025</h3>
+      <div class="tw"><table class="dt">
+        <caption>Peregrinos por tramo de edad en 2025</caption>
+        <thead><tr><th scope="col">Edad</th><th scope="col">Peregrinos</th><th scope="col">%</th></tr></thead>
+        <tbody>
+          {EDAD_ORDEN.map(e => <tr><th scope="row">{EDAD_LABEL[e]}</th><td class="num">{n(val(edad2025, e))}</td><td class="num">{pct(val(edad2025, e), T25)}</td></tr>)}
+        </tbody>
+      </table></div>
+
+      <h3>Motivo, 2025</h3>
+      <div class="tw"><table class="dt">
+        <caption>Peregrinos según el motivo declarado en 2025</caption>
+        <thead><tr><th scope="col">Motivo (categorías del panel)</th><th scope="col">Peregrinos</th><th scope="col">%</th></tr></thead>
+        <tbody>
+          {motivo2025.map(([m, v]) => <tr><th scope="row">{MOTIVO_LABEL[m] ?? m}</th><td class="num">{n(v)}</td><td class="num">{pct(v, T25)}</td></tr>)}
+        </tbody>
+      </table></div>
+      <p class="src">Fuente de las tres tablas y del párrafo: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas</a>, datos de 2025 (y 2024 donde se indica), consultado el {CONSULTA}. Tramos de edad y categorías de motivo tal como los define el panel; porcentajes calculados por KitPeregrino.</p>
+      <p>Si vas con menores, adapta etapas y equipo: lo contamos en el <a href="/camino-en-bici-y-con-ninos/">Camino en bici y con niños</a>.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="preparar">
+    <div class="narrow prose">
+      <span class="eyebrow">Para tu Camino</span>
+      <h2>Qué significan estas cifras para preparar tu Camino</h2>
+      <ul>
+        <li><strong>Ruta:</strong> el Francés concentra casi la mitad de las llegadas. Si buscas menos gente, el Portugués, el Inglés, el Primitivo o el del Norte reciben bastantes menos peregrinos. Compara en <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
+        <li><strong>Época:</strong> de mayo a octubre es cuando más peregrinos llegan a Santiago; si sales en esos meses, cuenta con más gente en ruta y en los albergues y, en julio y agosto, con calor (<a href="/camino-en-verano/">guía del Camino en verano</a>); si eliges el invierno, menos gente y más frío (<a href="/camino-en-invierno/">guía del Camino en invierno</a>).</li>
+        <li><strong>Equipo:</strong> sea cual sea tu ruta, empieza por la <a href="/mochila-del-camino/">mochila del Camino de Santiago: qué llevar, litros y peso</a> y no pases del 10 % de tu peso con la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a>.</li>
+        <li><strong>En bici:</strong> son pocos, pero tienen sus propias reglas para la Compostela; mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>.</li>
+      </ul>
+      <AffiliateNotice compact />
+    </div>
+  </section>
+
+  <section class="block" id="metodologia">
+    <div class="narrow prose">
+      <span class="eyebrow">Fuentes</span>
+      <h2>Metodología y fuentes</h2>
+      <ul>
+        <li><strong>Fuente única de las cifras:</strong> el <a href={SRC} rel="noopener" target="_blank">panel de estadísticas de la Oficina de Acogida al Peregrino</a> de la Catedral de Santiago, que aparece en su web como «Registro de Compostelas: reporte diario». Todas las cifras de esta página salen de ese panel, consultado el {CONSULTA}, con datos hasta el {CORTE}.</li>
+        <li><strong>Qué cuenta:</strong> los peregrinos registrados en la Oficina del Peregrino al llegar a Santiago. No es un aforo de todas las personas que caminan: quien no se registra en la Oficina no aparece.</li>
+        <li><strong>Requisitos de la Compostela:</strong> según la <a href={SRC_COMPOSTELA} rel="noopener" target="_blank">Oficina del Peregrino</a>, a pie o a caballo hay que haber recorrido 100 km continuos en dirección a Santiago por un mismo camino de los identificados en su sistema (70 km en territorio español si se empieza fuera de España); en bicicleta, 200 km en las mismas condiciones; a vela, 100 millas náuticas y el resto a pie.</li>
+        <li><strong>Categorías:</strong> nombres de caminos, medios, tramos de edad y motivos se recogen tal como los muestra el panel. «Sin dato» agrupa lo que el panel marca como «Desconocido» o sin valor.</li>
+        <li><strong>Cálculos propios:</strong> los porcentajes, las variaciones interanuales y las sumas (por ejemplo, las dos variantes del Portugués o «Resto de caminos») los calcula KitPeregrino a partir de las cifras del panel, sin estimaciones.</li>
+        <li><strong>Revisiones:</strong> el panel se actualiza a diario y las cifras pueden cambiar ligeramente según el día de consulta. 2026 es provisional hasta que termine el año.</li>
+        <li><strong>Series antiguas:</strong> la Oficina mantiene sus <a href={SRC_OLD} rel="noopener" target="_blank">estadísticas antiguas e informes anuales en PDF de 2004 a 2018</a>.</li>
+      </ul>
+      <p>Puedes enlazar o citar esta página indicando como fuente a la Oficina del Peregrino y a KitPeregrino. Actualizaremos las cifras cuando cierre 2026.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="faq">
+    <div class="narrow"><Faq faqs={faqs} /></div>
+  </section>
+
+  <section class="block" id="guias">
+    <div class="wrap">
+      <span class="eyebrow">Guías</span>
+      <h2>Guías para preparar tu Camino</h2>
+      <GuideLinks withMochila />
+    </div>
+  </section>
+</Base>
+<style>
+  .tw { overflow-x: auto; margin: 1.2rem 0 .6rem; }
+  .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
+  .dt caption { caption-side: top; text-align: left; font-weight: 600; color: var(--on-surface); padding: 0 0 .6rem; }
+  .dt th, .dt td { padding: .65rem .9rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
+  .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
+  .dt tbody th { font-weight: 600; color: var(--on-surface); }
+  .dt .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dt tr.tot th, .dt tr.tot td { background: var(--surface-container); font-weight: 600; color: var(--on-surface); }
+  .bar { display: inline-block; vertical-align: middle; width: 70px; height: .55rem; margin-right: .6rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--w), var(--surface-container) var(--w)); }
+  .src { font-size: .88rem; color: var(--on-surface-variant); }
+  .updated { font-size: .85rem; color: var(--on-surface-variant); margin-top: 1rem; }
+  .keyfacts { background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
+  .kf-t { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin: 0 0 .8rem; color: var(--on-surface); }
+  .keyfacts dl { margin: 0; display: grid; gap: .7rem; }
+  .keyfacts dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--outline-variant); padding-bottom: .55rem; }
+  .keyfacts dt { color: var(--on-surface-variant); }
+  .keyfacts dd { margin: 0; font-family: var(--serif); font-weight: 600; color: var(--primary); font-size: 1.15rem; white-space: nowrap; }
+  .kf-s { font-size: .8rem; color: var(--on-surface-variant); margin: .9rem 0 0; }
+</style>

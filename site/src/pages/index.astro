@@ -36,7 +36,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'G
 const ld = [jsonLd, website(), faqPage(homeFaqs)];
 const paths = [
   { q: 'Es mi primer Camino', a: 'Empieza por la mochila y el calzado: son lo que más se nota en el cuerpo.', links: [['/mochila-del-camino/', 'Mochila'], ['/calculadora-peso-mochila/', 'Calculadora del peso de la mochila'], ['/ajustar-mochila-camino/', 'Ajustar la mochila'], ['/calzado/', 'Calzado'], ['/bastones-camino-de-santiago/', 'Bastones']] },
-  { q: 'Aún no sé qué ruta hacer', a: 'Compara distancia, etapas y ambiente antes de comprar nada.', links: [['/frances-vs-portugues/', 'Francés vs Portugués']] },
+  { q: 'Aún no sé qué ruta hacer', a: 'Compara distancia, etapas y ambiente antes de comprar nada.', links: [['/frances-vs-portugues/', 'Francés vs Portugués'], ['/estadisticas-camino-de-santiago/', 'Estadísticas del Camino']] },
   { q: 'Ya tengo fecha', a: 'La estación cambia la ropa, el agua y dónde dormir.', links: [['/camino-en-verano/', 'Verano'], ['/camino-en-invierno/', 'Invierno'], ['/ropa-del-camino/', 'Ropa'], ['/poncho-o-chubasquero-camino/', 'Poncho o chubasquero']] },
   { q: 'Dormiré en albergues', a: 'Saco sábana, tapones y cómo evitar chinches.', links: [['/kit-de-albergue/', 'Kit de albergue'], ['/saco-sabana-camino-de-santiago/', 'Saco sábana o saco']] },
   { q: 'Me preocupan las ampollas', a: 'Prevención, botiquín y cómo curarlas en ruta.', links: [['/botiquin-y-ampollas/', 'Botiquín'], ['/calcetines-camino-de-santiago/', 'Calcetines'], ['/calzado/#rutina', 'Rutina de pies']] },
@@ -85,6 +85,7 @@ const paths = [
           <tr><td>Invierno (diciembre-marzo)</td><td>Frío, nieve posible en montaña y muchos albergues cerrados.</td><td>Capas térmicas, saco ligero, guantes.</td><td><a href="/camino-en-invierno/">Invierno</a></td></tr>
         </tbody>
       </table></div>
+      <p style="margin-top:1rem">¿Cuándo hay más gente? Mes a mes, en las <a href="/estadisticas-camino-de-santiago/#por-meses">estadísticas de peregrinos del Camino de Santiago por meses</a>, con datos de la Oficina del Peregrino.</p>
     </div>
   </section>
   <section class="block alt" id="compostela">
