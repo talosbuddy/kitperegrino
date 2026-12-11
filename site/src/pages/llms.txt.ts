@@ -25,6 +25,7 @@ ${PAGES.map(p => `- [${p.title}](${SITE}${p.path}): ${p.summary} (actualizada ${
 
 - Primer Camino: ${SITE}/mochila-del-camino/ y luego ${SITE}/calzado/
 - Elegir ruta: ${SITE}/frances-vs-portugues/
+- Presupuesto y etapas (calculadora: etapas, km por etapa, presupuesto total y coste por etapa): ${SITE}/calculadora-presupuesto-camino/
 - Estadísticas oficiales (peregrinos por año, ruta, mes, medio y perfil): ${SITE}/estadisticas-camino-de-santiago/
 - Según la época: ${SITE}/camino-en-verano/ o ${SITE}/camino-en-invierno/
 - Qué ropa llevar (3 capas, mudas, merino o sintético): ${SITE}/ropa-del-camino/
