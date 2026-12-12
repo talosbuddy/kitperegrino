@@ -15,7 +15,7 @@ const jsonLd = [faqPage(biciFaqs), itemList('Checklist: bicicleta para el Camino
 const label = 'Añadir el kit de bici al carrito de Amazon';
 const note = `Añade ${inKit} artículos de talla única (alforjas, reparación, luces y candado). El casco, la cámara de recambio y la ropa de ciclismo se eligen por talla o medida y quedan fuera.`;
 ---
-<Base title="Bicicleta para el Camino de Santiago: cuál elegir y qué llevar" h1="Bicicleta para el Camino de Santiago: cuál elegir, requisitos y kit" description="¿Qué bicicleta llevar al Camino de Santiago? Gravel, montaña, trekking o eléctrica según la ruta y si vas con alforjas, 200 km y sellos para la Compostela, alquiler o tren y el kit del bici peregrino." jsonLd={jsonLd} crumb="Bicicleta para el Camino">
+<Base title="Bicicleta para el Camino de Santiago: ¿gravel, MTB o trekking?" h1="Bicicleta para el Camino de Santiago: cuál elegir, requisitos y kit" description="¿Qué bicicleta llevar al Camino de Santiago? Gravel, MTB o trekking según la ruta, cubiertas y desarrollos con alforjas, 200 km para la Compostela y el kit." jsonLd={jsonLd} crumb="Bicicleta para el Camino">
   <Hero eyebrow="Bicicleta para el Camino" title="Bicicleta para el Camino de Santiago: cuál elegir, requisitos y kit" highlight="cuál elegir, requisitos y kit" updated={meta.modified}>
     <p><strong>Respuesta corta:</strong> la bicicleta más versátil para el Camino de Santiago es una <strong>de montaña rígida o una gravel con cubiertas anchas y anclajes para portabultos</strong>. El trazado alterna pistas de tierra, piedra suelta, barro y asfalto, con subidas largas como O Cebreiro en el Francés. Si vas a ir sobre todo por asfalto y pistas fáciles, como en buena parte del Portugués, basta una de trekking.</p>
     <p>Para la Compostela en bici necesitas <a href="#compostela-bici">200 km continuos y dos sellos al día</a>. Aquí tienes la <a href="#tipo-de-bici">comparativa gravel, MTB, trekking y eléctrica</a>, qué bici elegir <a href="#segun-ruta">según la ruta</a>, si <a href="#gravel-alforjas">una gravel aguanta las alforjas</a>, alquiler o <a href="#transporte-bici">tu bici en tren</a>, y una checklist del bici peregrino ({total} artículos) con kit en un clic. Si vais en familia, sigue en el <a href="/camino-en-bici-y-con-ninos/">Camino en bici y con niños</a>.</p>
@@ -25,7 +25,7 @@ const note = `Añade ${inKit} artículos de talla única (alforjas, reparación,
     <div class="narrow prose">
       <span class="eyebrow">Bici peregrino</span>
       <h2>Bici peregrino: cómo es hacer el Camino de Santiago en bicicleta</h2>
-      <p>Al peregrino que hace el Camino en bicicleta se le suele llamar <strong>bicigrino</strong> o, sin más, bici peregrino. Recorre el mismo Camino, con la misma credencial y los mismos albergues, pero con otro ritmo y otras normas:</p>
+      <p>Al peregrino que hace el Camino en bicicleta se le suele llamar <strong>bicigrino</strong>, <strong>biciperegrino</strong> o, sin más, bici peregrino. Recorre el mismo Camino, con la misma credencial y los mismos albergues, pero con otro ritmo y otras normas:</p>
       <ul>
         <li><strong>Etapas más largas:</strong> la distancia cambia, el desnivel pesa más con alforjas y las bajadas de piedra suelta piden ir despacio.</li>
         <li><strong>Prioridad en el albergue:</strong> en la red pública de la Xunta, quien va a pie tiene preferencia sobre la bici; si llegas pronto en bicicleta, puede tocarte esperar. Lo resumimos en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
@@ -41,8 +41,8 @@ const note = `Añade ${inKit} artículos de talla única (alforjas, reparación,
   <section class="block" id="tipo-de-bici">
     <div class="wrap">
       <span class="eyebrow">Tipo de bicicleta</span>
-      <h2>¿Qué bicicleta elegir para el Camino? Gravel, MTB, trekking o eléctrica</h2>
-      <p class="lead">No hace falta una bici nueva ni de gama alta. Hace falta una que <strong>admita carga</strong>, tenga <strong>cubiertas a la altura del firme</strong> y <strong>desarrollos cortos</strong> para subir con alforjas. Con esos tres requisitos, el tipo de bici depende sobre todo de la ruta y de cuánto quieras seguir el trazado de tierra o tirar de variantes por carretera.</p>
+      <h2>¿Qué bicicleta elegir para el Camino: gravel, MTB o trekking?</h2>
+      <p class="lead">No hace falta una bici nueva ni de gama alta. Hace falta una que <strong>admita carga</strong>, tenga <strong>cubiertas a la altura del firme</strong> y <strong>desarrollos cortos</strong> para subir con alforjas. Con esos tres requisitos, el tipo de bici depende sobre todo de la ruta y de cuánto quieras seguir el trazado de tierra o tirar de variantes por carretera. Abajo tienes también la eléctrica y la de carretera, y una <a href="#gravel-mtb-trekking">ficha de gravel, MTB y trekking con cubiertas y desarrollos</a>.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Tipo de bici</th><th scope="col">Dónde rinde</th><th scope="col">Con alforjas</th><th scope="col">A tener en cuenta</th></tr></thead>
@@ -70,6 +70,24 @@ const note = `Añade ${inKit} artículos de talla única (alforjas, reparación,
         </table>
       </div>
       <p style="margin-top:1rem">La eléctrica vale en cualquier ruta si es de montaña o trekking y planificas dónde cargar la batería. Distancias y ambiente de cada ruta, en la <a href="/frances-vs-portugues/">comparativa Camino Francés o Portugués</a>; los puntos de inicio para sumar 200 km, más abajo en <a href="#rutas">rutas del Camino en bicicleta</a>.</p>
+
+      <h3 id="gravel-mtb-trekking" style="margin-top:1.6rem">Gravel, MTB o trekking: ruta, alforjas, cubiertas y desarrollos</h3>
+      <p>Si dudas entre las tres bicis que más se ven en el Camino, esta ficha resume en qué ruta encaja cada una y qué tiene que llevar montado para ir con alforjas. Las anchuras de cubierta son orientativas: manda el paso de rueda que admitan tu cuadro, tu horquilla y tu llanta.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Aspecto</th><th scope="col">Gravel</th><th scope="col">MTB rígida</th><th scope="col">Trekking o híbrida</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Camino Francés</th><td>Buena opción con cubiertas anchas; en los tramos de piedra suelta y barro, variante por carretera o ir despacio</td><td>La más segura para seguir las flechas por el trazado de tierra</td><td>Se hace, tomando las variantes asfaltadas en los tramos rotos</td></tr>
+            <tr><th scope="row">Camino Portugués</th><td>Muy adecuada: mucho asfalto, adoquín y pistas fáciles</td><td>Sirve, pero rinde menos en asfalto</td><td>Muy adecuada, sobre todo si ya trae portabultos</td></tr>
+            <tr><th scope="row">Camino del Norte</th><td>Adecuada si los desarrollos son cortos: el sube y baja de la costa pesa más que el firme</td><td>Sirve; más lenta en los tramos asfaltados</td><td>Adecuada con desarrollos cortos y poca carga</td></tr>
+            <tr><th scope="row">Terreno donde rinde</th><td>Asfalto y pistas de tierra compacta</td><td>Piedra suelta, barro y sendas</td><td>Asfalto y pistas fáciles</td></tr>
+            <tr><th scope="row">Alforjas y portabultos</th><td>Solo si el cuadro (y la horquilla, para delanteras) tiene anclajes; si no, bolsas de bikepacking</td><td>Muchas tienen anclajes traseros; compruébalo antes</td><td>Casi siempre con anclajes y, a menudo, portabultos de serie</td></tr>
+            <tr><th scope="row">Cubiertas (anchura orientativa)</th><td>Mixtas de unos 40 a 45 mm; más anchas si el cuadro lo admite y vas cargado</td><td>Con algo de taco, desde unos 54 mm (2,1&Prime;)</td><td>De la parte ancha de lo habitual (37 a 52 mm), mejor con protección antipinchazos</td></tr>
+            <tr><th scope="row">Desarrollos</th><td>Revisa la marcha más corta: muchas gravel de carácter rápido traen relaciones largas para subir con carga</td><td>Suelen traer relaciones cortas, buenas para subir cargado</td><td>Varían mucho según el modelo: comprueba la marcha más corta</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem"><strong>Regla práctica para los desarrollos:</strong> con alforjas, busca que en la marcha más corta el plato tenga los mismos dientes que el piñón más grande o menos (relación 1:1 o más corta). Si tu bici no llega, un taller puede valorar cambiar el plato o el cassette. Sobre cubiertas: en la guía de cubiertas gravel de la revista <a href="https://www.tour-magazin.de/en/tyres/gravel-tyres-the-big-tour-buying-guide/" rel="noopener" target="_blank">TOUR</a>, el responsable de producto de Schwalbe sitúa los 40 mm como el mejor compromiso en gravel, y la guía de anchuras de <a href="https://www.bike-mailorder.com/en/blogs/magazin/find-the-right-tire-width-for-your-bike" rel="noopener" target="_blank">Bike-Mailorder</a> da 37 a 52 mm como habitual en trekking y unos 54 mm en MTB de XC o maratón.</p>
 
       <h3 id="gravel-alforjas" style="margin-top:1.6rem">¿Qué bicicleta gravel es recomendable para hacer el Camino con alforjas?</h3>
       <p>Una gravel es buena opción para el Camino con alforjas si cumple estas condiciones. Más que la marca o el modelo, importa cómo está construida:</p>
