@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import KitButton from '../components/KitButton.astro';
+import Checklist from '../components/Checklist.astro';
+import Faq from '../components/Faq.astro';
+import GuideLinks from '../components/GuideLinks.astro';
+import { credencialChecklist, credencialFaqs, SRC } from '../data/credencial';
+import { CART_URL_CREDENCIAL, cartAsins, pageMeta } from '../data/site';
+import { faqPage } from '../data/schema';
+const total = credencialChecklist.reduce((s, g) => s + g.items.length, 0);
+const inKit = cartAsins(CART_URL_CREDENCIAL).length;
+const meta = pageMeta('/credencial-del-peregrino/');
+const jsonLd = [faqPage(credencialFaqs)];
+const h1 = 'Credencial del peregrino: dónde conseguirla, cómo sellarla y qué pide la Compostela';
+const label = 'Añadir el kit para proteger la credencial al carrito de Amazon';
+const note = `Añade ${inKit} productos: una funda estanca, una bolsa plana con cremallera y una riñonera fina para llevar la credencial seca y a mano.`;
+const ext = { rel: 'noopener', target: '_blank' };
+---
+<Base title="Credencial del peregrino: dónde conseguirla y cómo sellarla" description="Credencial del peregrino: qué es, dónde conseguirla en España (Oficina del Peregrino, parroquias, asociaciones), precio oficial, cuántos sellos pide la Compostela y cómo protegerla de la lluvia." jsonLd={jsonLd} crumb="Credencial del peregrino" h1={h1}>
+  <Hero eyebrow="Credencial del peregrino" title={h1} highlight="dónde conseguirla" updated={meta.modified}>
+    <p>La credencial del peregrino es el documento que te identifica como peregrino, te da acceso a los albergues de peregrinos y, sellada, sirve para pedir la Compostela. <strong>Se consigue en persona en la Oficina del Peregrino de Santiago o en parroquias, cofradías, asociaciones de amigos del Camino y albergues autorizados por la Catedral</strong>, y para la Compostela necesitas al menos dos sellos al día en los últimos 100 km a pie o 200 km en bici.</p>
+    <p>Aquí tienes dónde pedirla en España, el precio que fija la Catedral, cómo sellarla, la diferencia entre la Compostela y el certificado de distancia, qué pasa con la credencial digital y cómo llevarla seca, con {total} productos comprobados en Amazon.es. Cada dato enlaza a su fuente oficial.</p>
+    <KitButton slot="side" url={CART_URL_CREDENCIAL} label={label} title="Kit para llevar la credencial seca" note={note} />
+  </Hero>
+
+  <section class="block" id="que-es">
+    <div class="narrow prose">
+      <span class="eyebrow">Qué es</span>
+      <h2>Qué es la credencial del peregrino y para qué sirve</h2>
+      <p>Es una especie de pasaporte del peregrino que tiene su origen en el salvoconducto que se daba a los peregrinos en la Edad Media. Según la <a href={SRC.credencial} {...ext}>Oficina de Acogida al Peregrino</a>, la credencial no genera derechos, pero tiene dos usos prácticos:</p>
+      <ul>
+        <li><strong>Acceso a los albergues de peregrinos.</strong> La Oficina la considera obligatoria si quieres dormir en los albergues de peregrino de la ruta, y la <a href={SRC.xunta} {...ext}>web oficial del Camino de la Xunta</a> también indica que permite el acceso a los albergues.</li>
+        <li><strong>Certificación de paso para la Compostela.</strong> Los sellos con fecha demuestran por dónde y cuándo has pasado.</li>
+      </ul>
+      <h3>Cómo es la credencial oficial</h3>
+      <p>La credencial oficial de la Catedral y las reconocidas por ella son de <strong>cartulina, con dieciséis páginas que se abren en acordeón</strong>. En la primera van tus datos, el sello de la entidad que te la entrega y, al final, la fecha y el sello de la Catedral; después vienen las casillas para los sellos y, en el reverso, mapas de los Caminos. Es un <a href={SRC.planificacion} {...ext}>documento personal</a>: rellena tus datos.</p>
+      <p>Solo valen la credencial oficial de la Catedral de Santiago o las autorizadas por ella, recuerdan las <a href={SRC.faqCredencial} {...ext}>preguntas frecuentes de la Oficina</a>. Una credencial de recuerdo comprada en cualquier tienda puede no servir para la Compostela.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="donde-conseguirla">
+    <div class="narrow prose">
+      <span class="eyebrow">Dónde conseguirla</span>
+      <h2>Dónde conseguir la credencial del peregrino en España</h2>
+      <p>La Oficina del Peregrino explica que la credencial se consigue <strong>pidiéndola en persona</strong> en la propia Oficina o en las instituciones autorizadas por la Catedral para distribuirla:</p>
+      <ul>
+        <li><strong>En Santiago:</strong> Oficina de Acogida al Peregrino, Rúa Carretas, 33. Abre todos los días de 10:00 a 18:00 y cierra el 25 de diciembre y el 1 de enero. Útil si empiezas en Santiago (por ejemplo, hacia Fisterra) o si te faltara al llegar.</li>
+        <li><strong>En tu ciudad o en el punto de salida:</strong> parroquias, obispados, cofradías del Apóstol Santiago, asociaciones de amigos del Camino de Santiago y albergues de peregrinos. La Oficina publica la <a href={SRC.distribuidores} {...ext}>lista de distribuidoras de credenciales en España</a>, ordenada por provincias, y un mapa.</li>
+        <li><strong>Lleva el DNI:</strong> la <a href={SRC.xunta} {...ext}>Xunta</a> indica que hay que presentar un documento de identificación para obtenerla.</li>
+      </ul>
+      <h3>¿Se puede pedir la credencial online?</h3>
+      <p>Las páginas de la Oficina del Peregrino hablan de pedirla en persona en la Oficina o en las entidades autorizadas, y no ofrecen una venta online propia. Si una web te la vende, comprueba antes que sea la credencial oficial de la Catedral o que la entregue una entidad de la <a href={SRC.distribuidores} {...ext}>lista oficial</a>; si vives fuera de España, la Oficina tiene también una lista de entidades autorizadas en otros países.</p>
+      <h3>Precio oficial</h3>
+      <p>En una <a href={SRC.notaPrecio} {...ext}>nota de diciembre de 2015</a>, el Cabildo de la Catedral estableció que el precio de su credencial para el peregrino <strong>no podrá sobrepasar los 2 euros</strong>, y que su gestión no puede tener ánimo de lucro. La Compostela, en cambio, es <a href={SRC.compostela} {...ext}>gratuita</a>.</p>
+      <p>Al presupuesto del viaje súmale la credencial con los demás gastos puntuales en la <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto y etapas del Camino</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="sellos">
+    <div class="narrow prose">
+      <span class="eyebrow">Sellos</span>
+      <h2>Cómo sellar la credencial y cuántos sellos hacen falta</h2>
+      <p>Los sellos se consiguen sobre todo en los albergues donde duermes, pero también en parroquias, monasterios, catedrales, hostales, ayuntamientos y otros sitios del Camino. Estas son las reglas oficiales:</p>
+      <ul>
+        <li><strong>Dos sellos al día en el tramo final:</strong> para la Compostela hacen falta al menos 2 sellos por día en los últimos 100 km a pie o a caballo, y en los últimos 200 km en bicicleta (<a href={SRC.faqCredencial} {...ext}>Oficina del Peregrino</a>; lo mismo dice la <a href={SRC.xunta} {...ext}>Xunta</a>).</li>
+        <li><strong>Siempre con fecha:</strong> cada sello debe llevar la fecha del día.</li>
+        <li><strong>Por etapas, sella el inicio y el final:</strong> si haces solo la distancia mínima en varios viajes, sella al empezar y al terminar cada etapa, aunque ya hubieras sellado en ese mismo sitio al acabar la anterior, para que se vea que retomas el Camino donde lo dejaste (<a href={SRC.compostela} {...ext}>«La Compostela»</a>).</li>
+        <li><strong>No caduca:</strong> la credencial <a href={SRC.planificacion} {...ext}>no tiene fecha de caducidad</a>, así que puedes ir completándola en varios años.</li>
+      </ul>
+      <h3>Consejos prácticos para sellar</h3>
+      <ol>
+        <li><strong>Sella por la mañana y por la tarde:</strong> un sello donde paras a desayunar o en una iglesia, y otro en el albergue. Así cumples con los dos diarios sin pensarlo.</li>
+        <li><strong>Llévala a mano:</strong> en la riñonera o en el bolsillo del cinturón, no al fondo de la mochila. Cómo organizarla, en la <a href="/mochila-del-camino/#que-llevar">checklist de la mochila del Camino</a>.</li>
+        <li><strong>Deja espacio:</strong> si vas a seguir hasta Fisterra o Muxía, puedes seguir sellando la misma credencial si te queda sitio o pedir otra; los ayuntamientos de Fisterra y Muxía expiden su propio documento de peregrinación (<a href={SRC.xunta} {...ext}>Xunta</a>).</li>
+        <li><strong>Apunta el código del registro:</strong> al llegar a la Oficina te registras con un código QR y recibes un código alfanumérico; la Oficina pide anotarlo en el espacio de la credencial habilitado para ello.</li>
+      </ol>
+      <p>Si vas en bicicleta, los 200 km, el punto de salida y el resto de normas para el bicigrino están en la <a href="/bicicleta-camino-de-santiago/#compostela-bici">guía de la bicicleta para el Camino</a>.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="compostela">
+    <div class="wrap">
+      <span class="eyebrow">Compostela y certificado</span>
+      <h2>Compostela o certificado de distancia: qué te dan al llegar</h2>
+      <p class="lead">Con la credencial sellada puedes pedir dos documentos distintos en la Oficina del Peregrino. Comparten requisitos, pero no acreditan lo mismo.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Criterio</th><th scope="col">Compostela</th><th scope="col">Certificado de distancia</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qué acredita</th><td>Que has peregrinado hasta la tumba del Apóstol con sentido cristiano. Está escrita en latín.</td><td>Los kilómetros recorridos, el día y el punto de inicio, el día de llegada y la ruta.</td></tr>
+            <tr><th scope="row">Requisitos</th><td>100 km continuos a pie o a caballo, o 200 km en bici, por un mismo camino reconocido y hacia Santiago. Si empiezas fuera de España, al menos 70 km continuos en España.</td><td>Las mismas condiciones que la Compostela, por una ruta oficial.</td></tr>
+            <tr><th scope="row">Cómo se pide</th><td>En persona e individualmente en la Oficina, tras registrarte con un código QR. No se tramita por teléfono ni por internet.</td><td>En la Oficina. De noviembre a marzo también se puede pedir por correo electrónico, y sirve para peregrinaciones anteriores.</td></tr>
+            <tr><th scope="row">Formato y precio</th><td>Gratuita.</td><td>Algo más grande que la Compostela, en papel pergamino, con una frase en latín y una miniatura del Códice Calixtino.</td></tr>
+            <tr><th scope="row">Fuente</th><td><a href={SRC.compostela} {...ext}>Oficina del Peregrino, «La Compostela»</a></td><td><a href={SRC.distancia} {...ext}>Oficina del Peregrino, «Certificado de distancia»</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem">¿Desde dónde salen los 100 km? En el Francés, la Xunta sitúa el inicio en Sarria o Barbadelo a pie y en Ponferrada en bici; Sarria frente a Tui, en <a href="/frances-vs-portugues/#sarria-o-tui">Camino Francés o Portugués</a>. Cuántos peregrinos recogen la Compostela cada año, en las <a href="/estadisticas-camino-de-santiago/">estadísticas oficiales del Camino de Santiago</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="digital">
+    <div class="narrow prose">
+      <span class="eyebrow">Credencial digital</span>
+      <h2>¿Existe la credencial digital del peregrino?</h2>
+      <p>Sí, pero no sustituye a la de papel. En mayo de 2021 la <a href={SRC.digital} {...ext}>Catedral de Santiago presentó la Credencial Digital del Peregrino</a>, una app para Android e iOS en la que los sellos se añaden escaneando códigos QR en los puntos de sellado. La propia Catedral dejó claro que la app <strong>no sustituye a la credencial tradicional, sino que la complementa</strong>.</p>
+      <p>Nuestra recomendación: lleva siempre la credencial de cartulina. Es la que describe la Oficina en sus requisitos y en la que pone el sello final de la Catedral al llegar. Si usas la app, que sea un extra.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="lluvia">
+    <div class="narrow prose">
+      <span class="eyebrow">Cuidarla</span>
+      <h2>Cómo proteger la credencial de la lluvia y el sudor</h2>
+      <p>Es de cartulina y la vas a sacar dos o más veces al día durante semanas. Un chaparrón o una camiseta empapada bastan para que se ablande y los sellos se corran. Sin credencial legible no hay Compostela, así que merece unos gramos de protección:</p>
+      <ul>
+        <li><strong>Siempre en una bolsa con cierre:</strong> una bolsa plana con cremallera para el día a día y una funda estanca para los días de lluvia.</li>
+        <li><strong>Separada del sudor:</strong> si la llevas en la riñonera o en el bolsillo del pantalón, que vaya dentro de su bolsa, no suelta contra el cuerpo.</li>
+        <li><strong>Seca el sello antes de cerrarla:</strong> la tinta recién puesta mancha la página de enfrente; espera unos segundos.</li>
+        <li><strong>Haz una foto de cada página</strong> cada pocos días. No sustituye a la credencial, pero te sirve de registro si la pierdes.</li>
+      </ul>
+      <p>Para el resto del equipo de lluvia, compara <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>; el poncho que cubre la mochila también protege la riñonera.</p>
+    </div>
+  </section>
+
+  <section class="block" id="checklist">
+    <div class="wrap">
+      <span class="eyebrow">Selección comprobada</span>
+      <h2>Qué comprar para llevar la credencial seca y a mano: {total} productos comprobados</h2>
+      <p class="lead">La credencial no se compra en Amazon: se pide en la Oficina o en una entidad autorizada. Lo que sí conviene comprar es con qué protegerla. El botón añade los {inKit} productos de la lista.</p>
+      <Checklist checklist={credencialChecklist} cartUrl={CART_URL_CREDENCIAL} />
+      <div style="margin-top:2rem"><KitButton url={CART_URL_CREDENCIAL} label={label} variant="band" title="La credencial, seca y a mano, en un clic" note={note} /></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="errores">
+    <div class="narrow prose">
+      <span class="eyebrow">Errores comunes</span>
+      <h2>Errores comunes con la credencial</h2>
+      <ol>
+        <li><strong>Salir sin ella.</strong> Pídela con tiempo en una parroquia o asociación de tu ciudad, o el día de salida en una entidad autorizada del punto de inicio.</li>
+        <li><strong>Usar una credencial no reconocida.</strong> Solo valen la oficial de la Catedral o las autorizadas por ella.</li>
+        <li><strong>Un solo sello al día en los últimos 100 km</strong> (o 200 km en bici). Hacen falta al menos dos.</li>
+        <li><strong>Sellos sin fecha.</strong> Si el sello no la lleva, pide que la escriban a mano.</li>
+        <li><strong>Mezclar caminos.</strong> La Compostela exige una sola ruta; no se pueden alternar ni mezclar caminos.</li>
+        <li><strong>Llevarla suelta en la mochila.</strong> Con lluvia acaba hecha papilla; ve a la <a href="#checklist">selección de fundas</a>.</li>
+      </ol>
+      <p class="muted">Requisitos comprobados en las webs de la Oficina del Peregrino, la Catedral de Santiago y la Xunta el 13 de diciembre de 2026. Pueden cambiar: contrástalos antes de salir. Más contexto en <a href="/#compostela">Credencial y Compostela</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="guias">
+    <div class="wrap">
+      <span class="eyebrow">Guías</span>
+      <h2>Más guías para preparar tu Camino</h2>
+      <GuideLinks exclude="credencial-del-peregrino" withMochila />
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="narrow"><Faq faqs={credencialFaqs} /></div>
+  </section>
+</Base>
+<style>
+  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
+  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
+  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
+  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 22%; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:nth-child(even) { background: var(--surface-low); }
+</style>

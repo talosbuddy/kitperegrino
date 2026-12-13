@@ -23,6 +23,7 @@ const jobs = [
   ['albergue', `${SRC}/gen/albergue.jpg`, 16/9, 0.5, 0.5, 1600, { up: true }],
   ['bici', `${SRC}/gen/bici.jpg`, 16/9, 0.5, 0.5, 1600, { up: true }],
   ['ajustar-mochila', `${SRC}/gen/ajustar.jpg`, 16/9, 0.5, 0.5, 1600, { up: true }],
+  ['credencial', `${SRC}/src/pilgerausweis1.jpg`, 16/9, 0.25, 0.5, 1491, {}],
 ];
 async function crop(file, aspect, fx, fy, width, adj = {}) {
   const img = sharp(file).rotate();

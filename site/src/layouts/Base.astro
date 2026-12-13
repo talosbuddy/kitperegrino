@@ -94,11 +94,12 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       </nav>
       <nav aria-label="Más guías">
         <h2>Rutas y casos</h2>
-        {guides.slice(4).map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
+        {guides.slice(4).filter(g => g.slug !== 'credencial-del-peregrino').map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
       </nav>
       <nav aria-label="Preparación">
         <h2>Antes de salir</h2>
-        <a href="/#compostela">Credencial y Compostela</a>
+        <a href="/credencial-del-peregrino/">Credencial del peregrino</a>
+        <a href="/#compostela">Requisitos de la Compostela</a>
         <a href="/#epoca">Mejor época</a>
         <a href="/#glosario">Glosario del peregrino</a>
         <a href="/calculadora-peso-mochila/">Calculadora del peso de la mochila</a>

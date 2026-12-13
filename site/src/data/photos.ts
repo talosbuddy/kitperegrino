@@ -15,6 +15,7 @@ import ninos from '../assets/photos/ninos.jpg';
 import albergue from '../assets/photos/albergue.jpg';
 import bici from '../assets/photos/bici.jpg';
 import ajustarMochila from '../assets/photos/ajustar-mochila.jpg';
+import credencial from '../assets/photos/credencial.jpg';
 
 export interface Credit { author: string; license: string; licenseUrl: string; source: string }
 export interface Photo {
@@ -56,4 +57,5 @@ export const PHOTOS: Record<string, Photo> = {
   '/kit-de-albergue/': { q: 58, src: albergue, pos: '50% 55%', alt: 'Dormitorio de un albergue de peregrinos con literas de madera, mochilas y botas ordenadas junto a la pared', what: 'Dormitorio de albergue (ilustración)' },
   '/bicicleta-camino-de-santiago/': { q: 64, src: bici, pos: '50% 55%', alt: 'Bicicleta de viaje con alforjas apoyada en el muro de piedra de un puente, con una concha de vieira en el portaequipajes', what: 'Bicicleta de peregrino (ilustración)' },
   '/ajustar-mochila-camino/': { q: 68, src: ajustarMochila, pos: '50% 45%', alt: 'Mochila de 35 litros con cinturón lumbar y tirantes sobre un banco de piedra junto a un camino', what: 'Mochila con cinturón lumbar (ilustración)' },
+  '/credencial-del-peregrino/': { q: 70, src: credencial, pos: '30% 50%', alt: 'Credencial del peregrino del Camino Francés desplegada, con la portada amarilla y las casillas llenas de sellos de albergues y parroquias con su fecha', credit: [{ author: 'Liesel', license: 'Dominio público', licenseUrl: commons('Pilgerausweis1.jpg'), source: commons('Pilgerausweis1.jpg') }], what: 'Credencial del peregrino sellada en el Camino Francés' },
 };
