@@ -34,6 +34,7 @@ ${PAGES.map(p => `- [${p.title}](${SITE}${p.path}): ${p.summary} (actualizada ${
 - Saco sábana o saco de dormir según la época: ${SITE}/saco-sabana-camino-de-santiago/
 - Qué bicicleta llevar: ${SITE}/bicicleta-camino-de-santiago/
 - Con niños: ${SITE}/camino-en-bici-y-con-ninos/
+- Credencial del peregrino (dónde conseguirla, precio oficial, sellos, Compostela vs certificado de distancia, credencial digital): ${SITE}/credencial-del-peregrino/
 - Glosario y requisitos de la Compostela: ${SITE}/#glosario y ${SITE}/#compostela
 
 ## Opcional
