@@ -11,89 +11,93 @@ import { faqPage } from '../data/schema';
 const total = etapasChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/etapas-camino-portugues/');
 const jsonLd = [faqPage(etapasFaqs)];
-const h1 = 'Etapas del Camino Portugués: desde Tui, desde Oporto y por la Costa, con los km oficiales';
+const h1 = 'Etapas del Camino Portugués desde Tui, Oporto y por la Costa';
 const ext = { rel: 'noopener', target: '_blank' };
 const nf = (x: number, d = 1) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: 2 });
 const sumCentral = sum(etapasCentral);
 const compartidas = etapasCentral.slice(2);
 const sumCosta = Math.round((sum(etapasCosta) + sum(compartidas)) * 10) / 10;
+// Suma orientativa de dos fuentes. No mide recorridos de puerta a puerta.
 const portoSantiago = Math.round(PT_CENTRAL_PORTO_VALENCA + XUNTA_CENTRAL_KM);
 const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
+const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 ---
-<Base title="Etapas del Camino Portugués: Tui, Oporto y Costa (km oficiales)" description={meta.summary} jsonLd={jsonLd} crumb="Etapas del Camino Portugués" h1={h1}>
-  <Hero eyebrow="Etapas del Camino Portugués" title={h1} highlight="desde Tui" updated={meta.modified}>
-    <p>El Camino Portugués desde Tui tiene <strong>seis etapas oficiales y {nf(XUNTA_CENTRAL_KM)} km hasta Santiago</strong>, según la web del Camino de la Xunta de Galicia: Tui-O Porriño, O Porriño-Redondela, Redondela-Pontevedra, Pontevedra-Caldas de Reis, Caldas de Reis-Padrón y Padrón-Santiago. Desde Oporto por el interior se suman otros {nf(PT_CENTRAL_PORTO_VALENCA)} km hasta Valença, según los tramos oficiales portugueses, y la variante de la Costa entra en Galicia por A Guarda.</p>
-    <p>Aquí tienes cada etapa con sus kilómetros, la dificultad y el tiempo que estima la fuente oficial, un consejo práctico por etapa, cómo elegir entre central y Costa, y cómo preparar el equipo para el asfalto, el sol y la lluvia. Cada cifra enlaza a su fuente.</p>
-    <KitButton slot="side" href="#checklist" title="Prepara la primera etapa" label="Revisar el equipo">Prueba el calzado sobre asfalto y deja a mano la protección para el sol o la lluvia según la previsión.</KitButton>
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
+  <Hero eyebrow="Distancias y tiempos" title={h1} highlight="desde Tui" updated={meta.modified}>
+    <p>Desde Tui tienes <strong>seis etapas hasta Santiago</strong> en la propuesta de la Xunta. La última, de Padrón a Santiago, es la más larga. Son {nf(larga.km)} km que conviene tener en cuenta antes de comprar el billete de vuelta.</p>
+    <p>Si sales de <a href="#desde-oporto">Oporto</a>, elige por dónde entrar en Galicia. Por el interior llegarás a Tui. Si quieres continuar junto al mar desde A Guarda, <a href="#cruzar-mino">comprueba antes cómo cruzar el Miño</a>.</p>
+    <KitButton slot="side" href="#desde-tui" title="¿Tienes una semana?" label="Ver las seis etapas">Mira los kilómetros y el tiempo de cada jornada desde Tui. Cuenta aparte el viaje hasta la salida y el regreso desde Santiago.</KitButton>
   </Hero>
 
   <section class="block" id="resumen">
     <div class="narrow prose">
-      <span class="eyebrow">En resumen</span>
-      <h2>Las rutas del Camino Portugués y sus kilómetros</h2>
+      <span class="eyebrow">Punto de partida</span>
+      <h2>Cuántos días reservar según dónde empieces</h2>
       <ul>
-        <li><strong>Desde Tui (central):</strong> {nf(XUNTA_CENTRAL_KM)} km y seis etapas en Galicia (<a href={SRC.xuntaCentral} {...ext}>Xunta, Camino Portugués</a>). Es la salida más habitual para conseguir la Compostela con el mínimo de 100 km.</li>
-        <li><strong>Desde Oporto (central):</strong> unos {portoSantiago} km. Son {nf(PT_CENTRAL_PORTO_VALENCA)} km de Oporto a Valença, sumando los tramos del <a href={SRC.ptCentral} {...ext}>mapa oficial de Turismo do Porto e Norte</a>, más los {nf(XUNTA_CENTRAL_KM)} km de Tui a Santiago. Cuadra con los unos 240 km de nuestra <a href="/frances-vs-portugues/">comparativa entre el Camino Francés y el Portugués</a>.</li>
-        <li><strong>Por la Costa:</strong> en Portugal, de Oporto a Valença, {nf(PT_COSTA_PORTO_VALENCA)} km según la web intermunicipal y 137,9 km según la <a href={SRC.certCosta} {...ext}>certificación oficial</a>, en unos siete días (<a href={SRC.ptCosta} {...ext}>Turismo do Porto e Norte</a>). En Galicia, la variante desde A Guarda mide {nf(XUNTA_COSTA_KM)} km (<a href={SRC.xuntaCosta} {...ext}>Xunta, Camino Portugués de la Costa</a>).</li>
-        <li><strong>Variante Espiritual:</strong> sale de Pontevedra hacia la ría de Arousa. No la incluimos en las tablas porque no hemos podido contrastar sus distancias en una fuente oficial.</li>
+        <li><strong>Desde Tui.</strong> Son {nf(XUNTA_CENTRAL_KM)} km según la <a href={SRC.xuntaCentral} {...ext}>Xunta de Galicia</a>. Si haces una de sus etapas cada día, caminarás seis días.</li>
+        <li><strong>Desde A Guarda.</strong> La <a href={SRC.xuntaCosta} {...ext}>ruta gallega de la Costa</a> tiene {nf(XUNTA_COSTA_KM)} km repartidos en ocho etapas. En Redondela se une al Camino central.</li>
+        <li><strong>Desde Oporto por el interior.</strong> Calcula unos {portoSantiago} km como referencia. A 20 km diarios saldrían {Math.ceil(portoSantiago / 20)} jornadas. Comprueba que puedas dormir donde quieras parar.</li>
+        <li><strong>Desde Oporto por la Costa.</strong> Primero decide si sigues hasta Valença o si cruzas hacia A Guarda. Las <a href="#costa">dos tablas de la Costa</a> terminan y empiezan en lugares distintos.</li>
       </ul>
-      <p>¿Dudas entre esta ruta y el Francés? Distancia, ambiente y equipo, cara a cara, en <a href="/frances-vs-portugues/">Camino Francés o Portugués: cuál elegir</a>.</p>
+      <p>Estos cálculos no incluyen la Variante Espiritual. Si solo tienes seis días para caminar, <a href="/frances-vs-portugues/#sarria-o-tui">compara las etapas desde Sarria y Tui</a>.</p>
     </div>
   </section>
 
   <section class="block alt" id="desde-tui">
     <div class="wrap">
       <span class="eyebrow">Desde Tui</span>
-      <h2>Etapas del Camino Portugués desde Tui: 6 etapas y {nf(XUNTA_CENTRAL_KM)} km</h2>
-      <p class="lead">Distancia, dificultad y duración son las que publica la Xunta de Galicia para cada etapa. Cada nombre enlaza a la ficha oficial.</p>
-      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Desde Tui">
+      <h2>Las seis etapas de Tui a Santiago</h2>
+      <p class="lead">Los enlaces llevan a las fichas de la Xunta. Usa los tiempos para comparar las jornadas y añade margen para descansar, comer o llegar al alojamiento.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Distancias y tiempos de Tui a Santiago">
         <table>
-          <caption>Camino Portugués central en Galicia (<a href={SRC.xuntaCentral} {...ext}>Xunta de Galicia</a>)</caption>
-          <thead><tr><th scope="col" class="hide-sm">Etapa</th><th scope="col">Inicio – final</th><th scope="col" class="num">Km</th><th scope="col" class="hide-sm">Dificultad</th><th scope="col">Duración estimada</th></tr></thead>
+          <caption>Camino Portugués central en Galicia según la <a href={SRC.xuntaCentral} {...ext}>Xunta de Galicia</a></caption>
+          <thead><tr><th scope="col" class="hide-sm">Día de marcha</th><th scope="col">Etapa</th><th scope="col" class="num">km</th><th scope="col">Dificultad</th><th scope="col">Tiempo estimado</th></tr></thead>
           <tbody>
-            {etapasCentral.map((e, i) => <tr><td class="hide-sm">{i + 1}</td><th scope="row"><a href={e.src} {...ext}>{e.de} – {e.a}</a></th><td class="num">{nf(e.km)}</td><td class="hide-sm">{e.dif}</td><td>{e.dur}</td></tr>)}
+            {etapasCentral.map((e, i) => <tr><td class="hide-sm">{i + 1}</td><th scope="row"><a href={e.src} {...ext}>{e.de} – {e.a}</a></th><td class="num">{nf(e.km)}</td><td>{e.dif}</td><td>{e.dur}</td></tr>)}
           </tbody>
         </table>
       </div>
-      <p class="src">Las seis etapas suman {nf(sumCentral)} km, algo más que los {nf(XUNTA_CENTRAL_KM)} km que publica la Xunta para la ruta; usamos la longitud publicada como total, igual que en la <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto y etapas del Camino</a>. La más larga es {larga.de}-{larga.a} ({nf(larga.km)} km).</p>
+      <p class="src"><strong>Dos cifras para el mismo recorrido.</strong> La Xunta da {nf(XUNTA_CENTRAL_KM)} km para el recorrido completo y {nf(sumCentral)} km al sumar las fichas. Para organizar cada día usa la distancia de la etapa. La <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto</a> toma el total de la ruta.</p>
     </div>
   </section>
 
   <section class="block" id="consejos">
     <div class="narrow prose">
-      <span class="eyebrow">Etapa a etapa</span>
-      <h2>Consejos para cada etapa de Tui a Santiago</h2>
+      <span class="eyebrow">Qué prever</span>
+      <h2>Dónde reservar más tiempo de camino</h2>
       {etapasCentral.map((e, i) => (
         <>
-          <h3>Etapa {i + 1}: {e.de} – {e.a} ({nf(e.km)} km)</h3>
+          <h3>{i + 1}. {e.de} – {e.a} ({nf(e.km)} km)</h3>
           <p>{e.tip}</p>
         </>
       ))}
-      <p class="muted">Descripciones resumidas de las fichas de etapa de la <a href={SRC.xuntaCentral} {...ext}>web oficial del Camino de la Xunta</a>, consultadas el 14 de diciembre de 2026.</p>
+      <p class="muted">El grado de dificultad de la <a href={SRC.xuntaCentral} {...ext}>Xunta</a> se refiere a cada etapa en conjunto. Puede haber tramos que te exijan más tiempo del que sugiere la media.</p>
     </div>
   </section>
 
   <section class="block alt" id="desde-oporto">
     <div class="wrap">
       <span class="eyebrow">Desde Oporto</span>
-      <h2>Camino Portugués desde Oporto: tramos hasta Valença</h2>
-      <p class="lead">Turismo do Porto e Norte, entidad gestora del itinerario certificado (<a href={SRC.portaria} {...ext}>Portaria n.º 445/2023</a>, 177,8 km desde Oliveira de Azeméis), divide el Camino central en tramos de referencia entre municipios. No son jornadas cerradas: puedes juntar los cortos o partir los largos.</p>
+      <h2>Cómo repartir el Camino central hasta Valença</h2>
+      <p class="lead">Los tramos de <a href={SRC.ptCentral} {...ext}>Turismo do Porto e Norte</a> suman {nf(PT_CENTRAL_PORTO_VALENCA)} km de Oporto a Valença. Puedes agrupar varios en un día o dividir el más largo si encuentras dónde dormir.</p>
+    <p>Los {portoSantiago} km hasta Santiago son la suma aproximada de esos tramos y los {nf(XUNTA_CENTRAL_KM)} km desde Tui. Comprueba el enlace entre Valença y Tui y los desvíos hasta cada alojamiento.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="De Oporto a Valença">
         <table>
-          <caption>Camino Portugués central de Oporto a Valença (<a href={SRC.ptCentral} {...ext}>Turismo do Porto e Norte</a>)</caption>
-          <thead><tr><th scope="col">Tramo de referencia</th><th scope="col" class="num">Km</th></tr></thead>
+          <caption>Tramos de referencia desde Oporto (Porto) hasta Valença</caption>
+          <thead><tr><th scope="col">Tramo</th><th class="num" scope="col">Distancia en km</th></tr></thead>
           <tbody>
             {tramosPtCentral.map(t => <tr><th scope="row">{t.de} – {t.a}</th><td class="num">{nf(t.km, 2)}</td></tr>)}
-            <tr class="total"><th scope="row">Oporto – Valença</th><td class="num">{nf(PT_CENTRAL_PORTO_VALENCA)}</td></tr>
+            <tr class="total"><th scope="row">Total hasta Valença</th><td class="num">{nf(PT_CENTRAL_PORTO_VALENCA)}</td></tr>
           </tbody>
         </table>
       </div>
       <div class="prose" style="margin-top:1.4rem;max-width:var(--narrow, 46rem)">
         <ul>
-          <li><strong>Barcelos – Ponte de Lima ({nf(33.75, 2)} km)</strong> es el tramo de referencia más largo. Conviene partirlo en dos si no estás acostumbrado a etapas de más de 30 km.</li>
-          <li><strong>Serra da Labruja:</strong> después de Ponte de Lima llega la subida a Portela Grande, que Turismo do Porto e Norte describe como uno de los mayores retos físicos de todo el Camino central. Pasa luego por Rubiães, con su iglesia románica.</li>
-          <li><strong>Valença – Tui:</strong> desde el centro amurallado de Valença se cruza el puente internacional sobre el Miño; a mitad del puente entras en Galicia.</li>
+          <li><strong>Barcelos – Ponte de Lima.</strong> Son {nf(tramoLargo.km, 2)} km. Antes de asumir que los harás en una jornada, compáralos con tu salida más larga con mochila.</li>
+          <li><strong>Después de Ponte de Lima.</strong> La subida por la Serra da Labruja hasta Portela Grande exige más esfuerzo. Deja margen aunque ese día vayas a caminar menos kilómetros.</li>
+          <li><strong>En la frontera.</strong> Cruzas el Miño por el puente internacional entre Valença y Tui. Desde ahí sigue la <a href="#desde-tui">tabla de etapas en Galicia</a>.</li>
         </ul>
+      <p class="muted">Los 177,8 km del <a href={SRC.portaria} {...ext}>itinerario portugués certificado</a> se cuentan desde Oliveira de Azeméis, al sur de Oporto. Si sales de Oporto, ya has dejado atrás parte de ese trazado.</p>
       </div>
     </div>
   </section>
@@ -101,23 +105,25 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
   <section class="block" id="costa">
     <div class="wrap">
       <span class="eyebrow">Por la Costa</span>
-      <h2>Etapas del Camino Portugués por la Costa</h2>
-      <p class="lead">En Portugal, la Costa va de Oporto a Valença por Vila do Conde, Esposende, Viana do Castelo y Caminha. En Caminha puedes cruzar el Miño hasta A Guarda y seguir por la costa gallega hasta Redondela, donde se une al Camino central.</p>
+      <h2>De Oporto a Valença o de A Guarda a Santiago</h2>
+      <p class="lead">La tabla portuguesa sigue el Miño desde Caminha hasta Valença. La gallega empieza al otro lado de la desembocadura, en A Guarda. <strong>Sumar los dos totales te daría un recorrido equivocado.</strong></p>
+    <h3 id="cruzar-mino">Cómo cruzar el Miño desde Caminha</h3>
+    <p>El 15 de diciembre de 2026, <a href={SRC.ferry} {...ext}>Turismo de A Guarda</a> indicaba que el ferry regular estaba suspendido. Hay <a href={SRC.cruce} {...ext}>otras opciones para cruzar</a>, entre ellas una embarcación pequeña sujeta a las condiciones de navegación. Confirma la salida, el muelle y si el horario figura en hora portuguesa o española antes de reservar alojamiento.</p>
       <div class="grid2">
         <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Costa en Portugal">
           <table>
-            <caption>Costa en Portugal, por municipios (<a href={SRC.ptCosta} {...ext}>Turismo do Porto e Norte</a>)</caption>
-            <thead><tr><th scope="col">Municipio</th><th scope="col" class="num">Km</th><th scope="col">Tiempo</th></tr></thead>
+            <caption>De Oporto a Valença por municipios, según <a href={SRC.ptCosta} {...ext}>Turismo do Porto e Norte</a></caption>
+            <thead><tr><th scope="col">Municipio</th><th scope="col" class="num">km</th><th scope="col">Tiempo estimado</th></tr></thead>
             <tbody>
               {tramosPtCosta.map(t => <tr><th scope="row">{t.mun}</th><td class="num">{nf(t.km)}</td><td>{t.time}</td></tr>)}
-              <tr class="total"><th scope="row">Oporto – Valença</th><td class="num">{nf(PT_COSTA_PORTO_VALENCA)}</td><td>unos 7 días</td></tr>
+              <tr class="total"><th scope="row">Oporto – Valença</th><td class="num">{nf(PT_COSTA_PORTO_VALENCA)}</td><td>Unos 7 días</td></tr>
             </tbody>
           </table>
         </div>
         <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Desde A Guarda">
           <table>
-            <caption>Costa en Galicia desde A Guarda (<a href={SRC.xuntaCosta} {...ext}>Xunta de Galicia</a>)</caption>
-            <thead><tr><th scope="col">Etapa</th><th scope="col" class="num">Km</th><th scope="col">Duración</th></tr></thead>
+            <caption>Ocho etapas desde A Guarda según la <a href={SRC.xuntaCosta} {...ext}>Xunta de Galicia</a></caption>
+            <thead><tr><th scope="col">Etapa</th><th scope="col" class="num">km</th><th scope="col">Tiempo estimado</th></tr></thead>
             <tbody>
               {etapasCosta.map(e => <tr><th scope="row"><a href={e.src} {...ext}>{e.de} – {e.a}</a></th><td class="num">{nf(e.km)}</td><td>{e.dur}</td></tr>)}
               {compartidas.map(e => <tr><th scope="row"><a href={e.src} {...ext}>{e.de} – {e.a}</a> <span class="tagc">común</span></th><td class="num">{nf(e.km)}</td><td>{e.dur}</td></tr>)}
@@ -125,14 +131,11 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
           </table>
         </div>
       </div>
-      <p class="src">Los tramos portugueses suman {nf(PT_COSTA_PORTO_VALENCA)} km, la distancia de la web intermunicipal; la certificación oficial da 137,9 km y Turismo do Porto e Norte recomienda contar con unos 150 km según las variantes que sigas. Las ocho etapas gallegas desde A Guarda suman {nf(sumCosta)} km, frente a los {nf(XUNTA_COSTA_KM)} km que publica la Xunta para la ruta.</p>
+      <p class="src"><strong>En Portugal,</strong> la tabla por municipios suma {nf(PT_COSTA_PORTO_VALENCA)} km. La <a href={SRC.certCosta} {...ext}>certificación portuguesa de la Costa</a> indica 137,9 km. Comprueba qué trazado vas a seguir antes de repartir los días. <strong>En Galicia,</strong> las ocho fichas suman {nf(sumCosta)} km y la Xunta publica {nf(XUNTA_COSTA_KM)} km para la ruta. Las cuatro etapas marcadas como comunes coinciden con las del Camino central.</p>
       <div class="prose" style="margin-top:1rem;max-width:var(--narrow, 46rem)">
-        <h3>Consejos para la Costa</h3>
+        <h3>Qué tener en cuenta desde A Guarda</h3>
         <ul>
-          {etapasCosta.map(e => <li><strong>{e.de} – {e.a} ({nf(e.km)} km):</strong> {e.tip}</li>)}
-          <li><strong>Senda Litoral al salir de Oporto:</strong> muchos peregrinos siguen el Douro hasta Foz y luego la costa por Matosinhos y Leça da Palmeira. Turismo do Porto e Norte avisa de que es un trazado con más sol y viento y menos sombra que la ruta histórica.</li>
-          <li><strong>Cruce Caminha – A Guarda:</strong> depende de las mareas y de las condiciones de navegación. Comprueba horarios y que el servicio funcione antes de salir.</li>
-          <li><strong>Transporte:</strong> la línea de tren del Miño une Oporto, Viana do Castelo, Caminha, Vila Nova de Cerveira y Valença, y el metro de Oporto llega a Vila do Conde y Póvoa de Varzim. Útil para ajustar etapas o volver.</li>
+          {etapasCosta.map(e => <li><strong>{e.de} – {e.a} ({nf(e.km)} km).</strong> {e.tip}</li>)}
         </ul>
       </div>
     </div>
@@ -140,30 +143,30 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
 
   <section class="block alt" id="compostela">
     <div class="narrow prose">
-      <span class="eyebrow">Compostela</span>
-      <h2>Desde dónde salir para conseguir la Compostela</h2>
-      <p>La <a href={SRC.compostela} {...ext}>Oficina del Peregrino</a> pide <strong>100 km continuos a pie o a caballo</strong> en dirección a Santiago por un mismo camino, y <strong>200 km en bicicleta</strong>. Si empiezas fuera de España, el tramo continuo en territorio español no puede ser inferior a 70 km.</p>
+      <span class="eyebrow">Requisitos y alojamiento</span>
+      <h2>¿Bastan los kilómetros desde Tui o A Guarda para pedir la Compostela?</h2>
+      <p>A pie o a caballo, las dos salidas superan los 100 km. La <a href={SRC.compostela} {...ext}>Oficina del Peregrino</a> pide recorrerlos de forma continua por una misma ruta reconocida hacia Santiago, incluida la última etapa hasta la Catedral. Si sales de Portugal, al menos 70 km continuos deben transcurrir en España.</p>
       <ul>
-        <li><strong>A pie:</strong> Tui ({nf(XUNTA_CENTRAL_KM)} km) y A Guarda ({nf(XUNTA_COSTA_KM)} km) cumplen las dos condiciones. Si empiezas en Valença o más al sur, también.</li>
-        <li><strong>En bicicleta:</strong> ni Tui ni A Guarda llegan a 200 km. Desde Oporto por el central sí (unos {portoSantiago} km). Qué bici llevar y cómo cumplir esos 200 km, en la <a href="/bicicleta-camino-de-santiago/">guía de la bicicleta para el Camino de Santiago</a>.</li>
-        <li><strong>Sellos:</strong> dos al día en los últimos 100 km (200 km en bici). Dónde pedir la credencial y cómo sellarla, en la guía de la <a href="/credencial-del-peregrino/">credencial del peregrino: dónde conseguirla y cómo sellarla</a>.</li>
-        <li><strong>Albergues públicos en Galicia:</strong> la <a href={SRC.albergues} {...ext}>red pública de la Xunta</a> cuesta 10 € por persona y noche, sin reserva y por orden de llegada. Calcula días y presupuesto con la <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto y etapas</a>, que ya trae los {nf(XUNTA_CENTRAL_KM)} km de Tui y los {nf(XUNTA_COSTA_KM)} km de la Costa.</li>
+        <li><strong>En bicicleta.</strong> Desde Tui o A Guarda te quedas por debajo de los 200 km exigidos. Consulta <a href="/bicicleta-camino-de-santiago/#compostela-bici">cómo planificar el recorrido en bici</a>.</li>
+        <li><strong>Al sellar.</strong> Pide al menos dos sellos con fecha cada día en los últimos 100 km a pie o a caballo y 200 km en bici. Consulta <a href="/credencial-del-peregrino/#compostela">los demás requisitos de la Compostela</a>, incluido el sentido cristiano de la peregrinación.</li>
+        <li><strong>Al buscar cama.</strong> La <a href={SRC.albergues} {...ext}>red pública de la Xunta</a> cobra 10 € por persona y día. Las plazas se asignan al llegar, sin reserva y con prioridades. Van primero las personas con limitaciones físicas, después quienes van a pie, a caballo, en bici y, por último, en coche de apoyo.</li>
+        <li><strong>Al repartir los gastos.</strong> Si prevés llegar tarde, busca una segunda opción para dormir. Añade su precio a la <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto</a> para ver si tienes margen.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="que-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Qué llevar</span>
+      <span class="eyebrow">Prepara la mochila</span>
       <h2>Qué llevar al Camino Portugués</h2>
-      <p>El equipo base es el de cualquier Camino; lo que cambia en el Portugués es el asfalto y el adoquín, el sol de la Costa y la lluvia atlántica. Repasa cada parte con nuestras guías:</p>
+      <p>Empieza por las condiciones de tu etapa más larga y por lo que te ofrece cada alojamiento. Prueba el equipo junto, tal y como vas a usarlo.</p>
       <ul>
-        <li><strong>Mochila:</strong> litros, peso y lista completa en la <a href="/mochila-del-camino/">checklist de la mochila del Camino de Santiago</a>; si dudas del peso, prueba la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a>.</li>
-        <li><strong>Pies:</strong> con tanto asfalto, zapatilla amortiguada mejor que bota rígida. Cómo elegir y acertar la talla, en la guía de <a href="/calzado/">calzado para el Camino de Santiago</a>, y cómo prevenir rozaduras, en <a href="/calcetines-camino-de-santiago/">calcetines para el Camino</a>.</li>
-        <li><strong>Botiquín:</strong> qué meter y cómo curar una ampolla en ruta, en <a href="/botiquin-y-ampollas/">botiquín para el Camino y ampollas</a>.</li>
-        <li><strong>Lluvia:</strong> compara <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero para el Camino</a>.</li>
-        <li><strong>Albergue:</strong> saco sábana, chanclas y toalla, en el <a href="/kit-de-albergue/">kit de albergue para dormir mejor</a>.</li>
-        <li><strong>Documentación:</strong> la <a href="/credencial-del-peregrino/">credencial del peregrino</a>, seca y a mano.</li>
+        <li><strong>Carga.</strong> Revisa <a href="/mochila-del-camino/">la lista de la mochila</a> y <a href="/calculadora-peso-mochila/">suma el peso</a> con agua y comida.</li>
+        <li><strong>Calzado.</strong> Prueba <a href="/calzado/">zapatillas o botas</a> con los <a href="/calcetines-camino-de-santiago/">calcetines de la ruta</a> sobre suelo duro y en una bajada.</li>
+        <li><strong>Rozaduras.</strong> Deja el <a href="/botiquin-y-ampollas/">material para los pies</a> a mano para poder parar al primer roce.</li>
+        <li><strong>Lluvia.</strong> Comprueba si te resulta más cómodo un <a href="/poncho-o-chubasquero-camino/">poncho o un chubasquero</a> con la mochila puesta.</li>
+        <li><strong>Noche.</strong> Pregunta por la ropa de cama antes de preparar el <a href="/kit-de-albergue/">equipo para el albergue</a>.</li>
+        <li><strong>Documentos.</strong> Guarda la <a href="/credencial-del-peregrino/">credencial</a> donde puedas sacarla sin mojar el resto de la mochila.</li>
       </ul>
     </div>
   </section>
@@ -171,32 +174,32 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
   <section class="block alt" id="checklist">
     <div class="wrap">
       <span class="eyebrow">Antes de comprar</span>
-      <h2>Equipo para las etapas del Camino Portugués</h2>
-      <p class="lead">Revisa estos {total} elementos antes de salir. Comprueba si ya los llevas en la mochila y ajústalos según el firme y la previsión de tu etapa.</p>
+      <h2>Cómo cuidar los pies y protegerte del sol y la lluvia</h2>
+      <p class="lead">Compara estas {total} opciones con lo que ya te ha funcionado en las salidas de prueba. Ten en cuenta cuánto tiempo vas a caminar al sol y dónde guardarás la muda si llueve.</p>
       <Checklist checklist={etapasChecklist} />
-      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-presupuesto-camino/" title="Convierte las etapas en un presupuesto" label="Calcular el presupuesto">Cuenta las noches que vas a pagar y suma el transporte hasta el punto de partida y el regreso.</KitButton></div>
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-presupuesto-camino/" title="¿Cuánto te costarán las etapas?" label="Calcular el presupuesto">Cuenta las noches que vas a pagar y suma el viaje de ida, la vuelta y el equipo que te falta.</KitButton></div>
     </div>
   </section>
 
   <section class="block" id="errores">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes al planificar las etapas</h2>
+      <span class="eyebrow">Antes de reservar</span>
+      <h2>Cinco preguntas para comprobar tu itinerario</h2>
       <ol>
-        <li><strong>Mezclar central y Costa para la Compostela.</strong> La Oficina pide recorrer los 100 km por un mismo camino.</li>
-        <li><strong>Confiar en el cruce de Caminha sin mirar horarios.</strong> Depende de mareas y navegación.</li>
-        <li><strong>Hacer Barcelos – Ponte de Lima de un tirón sin entrenar.</strong> Son {nf(33.75, 2)} km de tramo de referencia.</li>
-        <li><strong>Calzado rígido en asfalto.</strong> En el Portugués el impacto del suelo duro castiga más los pies.</li>
-        <li><strong>Olvidar el protector solar en la Costa</strong> porque haga fresco: la brisa del mar engaña.</li>
+        <li>¿Has elegido por dónde entrarás en Galicia y cómo acreditarás el recorrido si vas a pedir la Compostela?</li>
+        <li>Si vas por la Costa, ¿has confirmado <a href="#cruzar-mino">el cruce del Miño</a> para ese día?</li>
+        <li>¿Tienes dónde dormir si decides dividir la etapa más larga?</li>
+        <li>¿Has dejado tiempo para las paradas y el tramo hasta tu alojamiento?</li>
+        <li>¿Hay margen entre la llegada a Santiago, la espera en la Oficina del Peregrino y la vuelta a casa?</li>
       </ol>
-      <p class="muted">Distancias comprobadas en las webs de la Xunta de Galicia y de Turismo do Porto e Norte, y requisitos en la de la Oficina del Peregrino, el 14 de diciembre de 2026. Pueden cambiar: contrástalos antes de salir.</p>
+      <p class="muted">Distancias, tiempos, requisitos y avisos revisados el 15 de diciembre de 2026. Confirma las condiciones de tu viaje en las fichas enlazadas antes de salir.</p>
     </div>
   </section>
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Siguiente paso</span>
+      <h2>Elige la ruta y ajusta el equipo</h2>
       <GuideLinks exclude="etapas-camino-portugues" withMochila />
     </div>
   </section>
