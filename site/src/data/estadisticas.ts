@@ -1,9 +1,10 @@
 // Datos del panel oficial de la Oficina del Peregrino (Registro de Compostelas), consultado el 2026-12-10.
+// 2026 (total anual y meses) actualizado con la consulta del 2026-12-15 (Fecha Reporte del panel: 2026-12-14).
 // Generado a partir de la consulta guardada; no editar a mano las cifras.
-export const years = [[2003, 74324], [2004, 179870], [2005, 93923], [2006, 101056], [2007, 114377], [2008, 125601], [2009, 147254], [2010, 272385], [2011, 183374], [2012, 192458], [2013, 215879], [2014, 237882], [2015, 262444], [2016, 277854], [2017, 301036], [2018, 327377], [2019, 347566], [2020, 41217], [2021, 131117], [2022, 437589], [2023, 446081], [2024, 499157], [2025, 530716], [2026, 572121]] as const;
+export const years = [[2003, 74324], [2004, 179870], [2005, 93923], [2006, 101056], [2007, 114377], [2008, 125601], [2009, 147254], [2010, 272385], [2011, 183374], [2012, 192458], [2013, 215879], [2014, 237882], [2015, 262444], [2016, 277854], [2017, 301036], [2018, 327377], [2019, 347566], [2020, 41217], [2021, 131117], [2022, 437589], [2023, 446081], [2024, 499157], [2025, 530716], [2026, 572869]] as const;
 export const m2024 = [2230, 3056, 22937, 42290, 72825, 66446, 64772, 79023, 75442, 55260, 11472, 3404] as const;
 export const m2025 = [2907, 3537, 14068, 54642, 78648, 74043, 67013, 77095, 81532, 62856, 11072, 3303] as const;
-export const m2026 = [2485, 3523, 17823, 56217, 80044, 79399, 71541, 84793, 91127, 72122, 11654, 1393] as const;
+export const m2026 = [2485, 3523, 17823, 56217, 80044, 79399, 71541, 84793, 91127, 72122, 11653, 2142] as const;
 export const camino2024 = [["Camino Francés", 236255], ["Camino Portugués", 95492], ["Camino Portugués por la Costa", 74751], ["Camino Inglés", 28064], ["Camino Primitivo", 24468], ["Camino del Norte", 21416], ["Vía de la Plata", 9027], ["Camino de Invierno", 2868], ["Muxía - Finisterre", 2256], ["Otros Caminos", 2014], ["Camino del Barbanza", 841], ["Camino de Geira - Arrieros", 690], ["Camino de Muros - Noia", 369], ["Camino del Mar", 197], ["Camino Olvidado", 175], ["Camino de San Salvador", 161], ["Vía Céltica", 71], ["Miñoto Ribeiro", 16], ["Camino de Las Américas", 14], ["Camino de San Rosendo", 6], ["Camino de Tenerife Norte", 5], ["Camino Mozárabe", 1]] as const;
 export const medio2024 = [["A Pie", 465144], ["Bicicleta", 22233], ["Desconocido", 10563], ["A Caballo", 626], ["Vela", 296], ["Silla de Ruedas", 295]] as const;
 export const motivo2024 = [["Religioso", 223205], ["Otros", 160669], ["No Religioso", 95080], ["Desconocido", 20203]] as const;

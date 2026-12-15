@@ -14,8 +14,10 @@ const meta = pageMeta(PATH);
 const SRC = 'https://oficinadelperegrino.com/estadisticas-nueva/'; // panel oficial «Registro de Compostelas» de la Oficina del Peregrino
 const SRC_OLD = 'https://oficinadelperegrino.com/estadisticas/'; // estadísticas antiguas e informes anuales en PDF (2004-2018)
 const SRC_COMPOSTELA = 'https://oficinadelperegrino.com/peregrinacion/la-compostela/';
-const CONSULTA = '10 de diciembre de 2026';
-const CORTE = '9 de diciembre de 2026';
+const CONSULTA = '10 de diciembre de 2026'; // consulta de 2003-2025 y desgloses de 2024 y 2025
+const CONSULTA26 = '15 de diciembre de 2026'; // consulta del total y los meses de 2026
+const CORTE = '14 de diciembre de 2026'; // «Fecha Reporte» del panel en la consulta de 2026
+const CORTE_CORTO = '14 de diciembre';
 
 const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions);
 const n = (x: number) => nf.format(x);
@@ -51,7 +53,9 @@ const MOTIVO_LABEL: Record<string, string> = { 'Religioso': 'Religioso', 'Otros'
 
 const faqs = [
   { q: '¿Cuántos peregrinos hicieron el Camino de Santiago en 2025?', a: `El panel oficial de la Oficina del Peregrino registra ${n(T25)} peregrinos en 2025 (consulta del ${CONSULTA}). Es la cifra más alta de un año completo en la serie del panel, que empieza en 2003, y supone un aumento del ${varPct(T25, T24).replace('+', '')} frente a los ${n(T24)} de 2024.` },
-  { q: '¿Cuántos peregrinos van en 2026?', a: `Con datos hasta el ${CORTE}, el panel suma ${n(T26)} peregrinos en 2026, ya por encima de todo 2025. Es una cifra provisional: el año no ha terminado y el panel se actualiza a diario.` },
+  { q: '¿Cuántos peregrinos van en 2026?', a: `Con datos hasta el ${CORTE} (consulta del ${CONSULTA26}), el panel de la Oficina del Peregrino suma ${n(T26)} peregrinos en 2026, ya por encima de todo 2025 (${n(T25)}). Es una cifra provisional: el año no ha terminado y el panel se actualiza a diario.` },
+  { q: '¿Cuántas personas hacen el Camino de Santiago al año?', a: `Según el registro de la Oficina del Peregrino, ${n(T25)} personas en 2025, ${n(T24)} en 2024 y ${n(total(2023))} en 2023. En 2026 ya van ${n(T26)} hasta el ${CORTE}. Son quienes recogen la Compostela en Santiago; quien hace el Camino sin pasar por la Oficina no aparece en estas cifras, así que el número real de personas en ruta es algo mayor.` },
+  { q: '¿Cuántos peregrinos han llegado hoy a Santiago?', a: 'El dato del día solo lo publica la Oficina del Peregrino en su panel oficial de estadísticas (oficinadelperegrino.com/estadisticas-nueva/), que aparece como «Registro de Compostelas: reporte diario». Ahí se ve el acumulado del año y el reparto por mes, camino y país; en nuestras consultas, el panel mostraba los datos hasta el día anterior. KitPeregrino no publica una cifra diaria porque cambia cada día: consulta el panel para el dato exacto.' },
   { q: '¿Cuál es el Camino más recorrido?', a: `El Camino Francés: ${n(francés)} peregrinos en 2025, el ${pct(francés, T25)} del total. Le siguen el Camino Portugués (${n(portCentral)}, ${pct(portCentral, T25)}) y el Portugués por la Costa (${n(portCosta)}, ${pct(portCosta, T25)}). Sumando las dos variantes portuguesas que distingue el panel salen ${n(portCentral + portCosta)}.` },
   { q: '¿Cuántos peregrinos hacen el Camino en bici?', a: `En 2025 llegaron en bicicleta ${n(bici25)} peregrinos, el ${pct(bici25, T25)} del total; a pie, ${n(pie25)} (${pct(pie25, T25)}). En 2024 fueron ${n(bici24)} en bici.` },
   { q: '¿Cuál es el mes con más peregrinos?', a: `En 2025, ${mesesOrden[0].mes.toLowerCase()} (${n(mesesOrden[0].v)}), seguido de ${mesesOrden[1].mes.toLowerCase()} (${n(mesesOrden[1].v)}) y ${mesesOrden[2].mes.toLowerCase()} (${n(mesesOrden[2].v)}). En 2026, con datos hasta el ${CORTE}, el mes con más llegadas ha sido ${MESES[maxMes26.i].toLowerCase()}, con ${n(maxMes26.v)}. En 2024 y 2025, enero, febrero y diciembre fueron los meses con menos peregrinos.` },
@@ -61,11 +65,18 @@ const faqs = [
 ];
 const jsonLd = [faqPage(faqs)];
 ---
-<Base title="Estadísticas del Camino de Santiago: peregrinos 2025 y 2026" description={`Estadísticas oficiales del Camino de Santiago: ${n(T25)} peregrinos en 2025, por año, camino, a pie o en bici, meses, edad, motivo y país. Datos de la Oficina del Peregrino.`} jsonLd={jsonLd} crumb="Estadísticas del Camino de Santiago" h1="Estadísticas del Camino de Santiago: peregrinos por año, camino y mes">
+<Base title="Estadísticas Oficina del Peregrino: número de peregrinos 2026" description={`Número de peregrinos 2026: ${n(T26)} hasta el ${CORTE_CORTO} y ${n(T25)} en 2025 (Oficina del Peregrino). Por año, camino y mes, y cómo ver el dato de hoy.`} jsonLd={jsonLd} crumb="Estadísticas del Camino de Santiago" h1="Estadísticas del Camino de Santiago: peregrinos por año, camino y mes">
   <Hero eyebrow="Estadísticas" title="Estadísticas del Camino de Santiago: peregrinos por año, camino y mes" highlight="peregrinos por año" crumbs={true}>
-    <p><strong>Respuesta corta:</strong> en 2025 la Oficina del Peregrino registró <a href={SRC} rel="noopener" target="_blank"><strong>{n(T25)} peregrinos</strong></a>, la cifra más alta de un año completo en su serie y un {varPct(T25, T24).replace('+', '')} más que en 2024. En 2026, con datos hasta el {CORTE}, ya van <a href={SRC} rel="noopener" target="_blank">{n(T26)}</a>.</p>
+    <div class="answer" id="cuantos-peregrinos">
+      <h2 class="answer-t">¿Cuántos peregrinos hacen el Camino?</h2>
+      <ul>
+        <li><strong>2025:</strong> <a href={SRC} rel="noopener" target="_blank"><strong>{n(T25)} peregrinos</strong></a> registrados en la Oficina del Peregrino, la cifra más alta de un año completo en su serie y un {varPct(T25, T24).replace('+', '')} más que en 2024.</li>
+        <li><strong>2026 (provisional):</strong> <a href={SRC} rel="noopener" target="_blank"><strong>{n(T26)} peregrinos</strong></a> con datos hasta el {CORTE}, ya por encima de todo 2025.</li>
+        <li><strong>¿Y hoy?</strong> El dato diario está en el <a href={SRC} rel="noopener" target="_blank">panel oficial de la Oficina del Peregrino</a>; te explicamos <a href="#hoy">cómo consultarlo</a>.</li>
+      </ul>
+    </div>
     <p>Aquí tienes las cifras oficiales <a href="#por-ano">por año</a>, <a href="#por-camino">por camino</a>, <a href="#a-pie-o-en-bici">a pie o en bici</a>, <a href="#por-meses">por meses</a> y el <a href="#perfil">perfil del peregrino</a>, cada una con su fuente, y qué significan a la hora de <a href="#preparar">preparar tu Camino</a>.</p>
-    <p class="updated">Datos del panel oficial de la Oficina del Peregrino consultados el <time datetime="2026-12-10">{CONSULTA}</time> · Equipo KitPeregrino</p>
+    <p class="updated">Datos del panel oficial de la Oficina del Peregrino: 2026 consultado el <time datetime="2026-12-15">{CONSULTA26}</time> (datos hasta el {CORTE}); años anteriores y desgloses, el <time datetime="2026-12-10">{CONSULTA}</time> · Equipo KitPeregrino</p>
     <aside slot="side" class="keyfacts" aria-label="Cifras clave de 2025">
       <p class="kf-t">2025 en cifras</p>
       <dl>
@@ -94,7 +105,7 @@ const jsonLd = [faqPage(faqs)];
           })}
         </tbody>
       </table></div>
-      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas (Registro de Compostelas)</a>, años 2010-2026, consultado el {CONSULTA}. 2026: datos hasta el {CORTE}. La variación la calcula KitPeregrino a partir de esas cifras. El panel empieza en 2003, con <a href={SRC} rel="noopener" target="_blank">{n(total(2003))} peregrinos</a>.</p>
+      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas (Registro de Compostelas)</a>, años 2010-2025 consultados el {CONSULTA}; 2026 consultado el {CONSULTA26}, con datos hasta el {CORTE}. La variación la calcula KitPeregrino a partir de esas cifras. El panel empieza en 2003, con <a href={SRC} rel="noopener" target="_blank">{n(total(2003))} peregrinos</a>.</p>
     </div>
   </section>
 
@@ -147,11 +158,11 @@ const jsonLd = [faqPage(faqs)];
         <caption>Peregrinos por mes en 2024, 2025 y 2026</caption>
         <thead><tr><th scope="col">Mes</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
         <tbody>
-          {MESES.map((mes, i) => <tr><th scope="row">{mes}</th><td class="num">{n(m2024[i])}</td><td class="num"><span class="bar" aria-hidden="true" style={`--w:${(m2025[i] / maxMes25 * 100).toFixed(1)}%`}></span>{n(m2025[i])}</td><td class="num">{n(m2026[i])}{i === 11 ? ` (hasta el 9)` : ''}</td></tr>)}
+          {MESES.map((mes, i) => <tr><th scope="row">{mes}</th><td class="num">{n(m2024[i])}</td><td class="num"><span class="bar" aria-hidden="true" style={`--w:${(m2025[i] / maxMes25 * 100).toFixed(1)}%`}></span>{n(m2025[i])}</td><td class="num">{n(m2026[i])}{i === 11 ? ` (hasta el 14)` : ''}</td></tr>)}
           <tr class="tot"><th scope="row">Total</th><td class="num">{n(T24)}</td><td class="num">{n(T25)}</td><td class="num">{n(T26)} (provisional)</td></tr>
         </tbody>
       </table></div>
-      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas</a>, peregrinos por mes de 2024, 2025 y 2026, consultado el {CONSULTA}. Diciembre de 2026, hasta el {CORTE}.</p>
+      <p class="src">Fuente: <a href={SRC} rel="noopener" target="_blank">Oficina del Peregrino, panel oficial de estadísticas</a>, peregrinos por mes de 2024 y 2025 consultados el {CONSULTA}; 2026 consultado el {CONSULTA26}, con diciembre hasta el {CORTE}.</p>
       <ul>
         <li><strong>De mayo a septiembre</strong> hay más gente y, en julio y agosto, más calor: agua, horarios y saco sábana en el <a href="/camino-en-verano/">Camino de Santiago en verano</a>.</li>
         <li><strong>De diciembre a febrero</strong> llegan muy pocos peregrinos: hay más tranquilidad, pero también frío, menos luz y menos albergues abiertos. Lo vemos en el <a href="/camino-en-invierno/">Camino de Santiago en invierno</a>.</li>
@@ -216,7 +227,7 @@ const jsonLd = [faqPage(faqs)];
       <span class="eyebrow">Fuentes</span>
       <h2>Metodología y fuentes</h2>
       <ul>
-        <li><strong>Fuente única de las cifras:</strong> el <a href={SRC} rel="noopener" target="_blank">panel de estadísticas de la Oficina de Acogida al Peregrino</a> de la Catedral de Santiago, que aparece en su web como «Registro de Compostelas: reporte diario». Todas las cifras de esta página salen de ese panel, consultado el {CONSULTA}, con datos hasta el {CORTE}.</li>
+        <li><strong>Fuente única de las cifras:</strong> el <a href={SRC} rel="noopener" target="_blank">panel de estadísticas de la Oficina de Acogida al Peregrino</a> de la Catedral de Santiago, que aparece en su web como «Registro de Compostelas: reporte diario». Todas las cifras de esta página salen de ese panel: las de 2026 (total y meses), consultadas el {CONSULTA26} con datos hasta el {CORTE}; el resto, consultadas el {CONSULTA}.</li>
         <li><strong>Qué cuenta:</strong> los peregrinos registrados en la Oficina del Peregrino al llegar a Santiago. No es un aforo de todas las personas que caminan: quien no se registra en la Oficina no aparece.</li>
         <li><strong>Requisitos de la Compostela:</strong> según la <a href={SRC_COMPOSTELA} rel="noopener" target="_blank">Oficina del Peregrino</a>, a pie o a caballo hay que haber recorrido 100 km continuos en dirección a Santiago por un mismo camino de los identificados en su sistema (70 km en territorio español si se empieza fuera de España); en bicicleta, 200 km en las mismas condiciones; a vela, 100 millas náuticas y el resto a pie. Cuántos sellos hacen falta y dónde pedir la credencial, en <a href="/credencial-del-peregrino/">credencial del peregrino: dónde conseguirla y cómo sellarla</a>.</li>
         <li><strong>Categorías:</strong> nombres de caminos, medios, tramos de edad y motivos se recogen tal como los muestra el panel. «Sin dato» agrupa lo que el panel marca como «Desconocido» o sin valor.</li>
@@ -225,6 +236,20 @@ const jsonLd = [faqPage(faqs)];
         <li><strong>Series antiguas:</strong> la Oficina mantiene sus <a href={SRC_OLD} rel="noopener" target="_blank">estadísticas antiguas e informes anuales en PDF de 2004 a 2018</a>.</li>
       </ul>
       <p>Puedes enlazar o citar esta página indicando como fuente a la Oficina del Peregrino y a KitPeregrino. Actualizaremos las cifras cuando cierre 2026.</p>
+    </div>
+  </section>
+
+  <section class="block" id="hoy">
+    <div class="narrow prose">
+      <span class="eyebrow">Dato del día</span>
+      <h2>¿Cuántos peregrinos han llegado hoy a Santiago?</h2>
+      <p>La cifra de llegadas del día solo la publica la Oficina del Peregrino, en su <a href={SRC} rel="noopener" target="_blank">panel oficial de estadísticas</a>, que en su web aparece como «Registro de Compostelas: reporte diario». No la copiamos aquí porque cambia cada día y quedaría desfasada enseguida.</p>
+      <ol>
+        <li>Abre el <a href={SRC} rel="noopener" target="_blank">panel de estadísticas de la Oficina del Peregrino</a> (oficinadelperegrino.com/estadisticas-nueva/).</li>
+        <li>Mira la fecha del reporte: en nuestras consultas, el panel mostraba los datos hasta el día anterior (el {CONSULTA26}, datos hasta el {CORTE}).</li>
+        <li>Fíjate en el acumulado del año en curso y en el reparto por mes: la cifra del mes actual son las llegadas que van en ese mes. El panel también desglosa los datos por camino, medio y país.</li>
+      </ol>
+      <p>Ten en cuenta que el panel cuenta a quien recoge la Compostela en la Oficina, no a todas las personas que caminan ese día. Para el total anual, vuelve a la <a href="#cuantos-peregrinos">respuesta rápida</a> o a la <a href="#por-ano">tabla por año</a>.</p>
     </div>
   </section>
 
@@ -260,5 +285,8 @@ const jsonLd = [faqPage(faqs)];
   .keyfacts dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--outline-variant); padding-bottom: .55rem; }
   .keyfacts dt { color: var(--on-surface-variant); }
   .keyfacts dd { margin: 0; font-family: var(--serif); font-weight: 600; color: var(--primary); font-size: 1.15rem; white-space: nowrap; }
+  .answer { background: var(--surface-low); border: 1px solid var(--outline-variant); border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 1rem; }
+  .answer-t { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 .6rem; color: var(--on-surface); }
+  .answer ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
   .kf-s { font-size: .8rem; color: var(--on-surface-variant); margin: .9rem 0 0; }
 </style>
