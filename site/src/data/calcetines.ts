@@ -2,16 +2,34 @@ import type { Group } from './checklist';
 
 export const calcetinesChecklist: Group[] = [
   { title: 'Calcetines de merino (elige el grosor según la época)', items: [
-    { what: 'Calcetines de merino ligeros para primavera, verano y otoño', name: 'DANISH ENDURANCE, senderismo ligeros de lana merino, pack de 3', asin: 'B07D8WQRVW', why: 'tres pares es justo lo que necesitas para el Camino: uno puesto, otro secándose y otro de reserva. La ficha indica 38 % de merino con poliamida y acrílico, amortiguación ligera y refuerzo de arco: abultan poco dentro de la zapatilla y la mezcla aguanta mejor el roce que la merino pura.', drawback: 'la ficha pide lavarlos a 40 °C como máximo y sin secadora: en el albergue, a mano y al tendedero.' },
-    { what: 'Calcetines de merino gruesos para invierno', name: 'Niorasen, lana merino térmicos sin costuras', asin: 'B0DMWC11BP', why: 'de noviembre a marzo, con barro y mañanas bajo cero, un calcetín grueso de merino sigue abrigando aunque se humedezca. La ficha los describe como gruesos, acolchados y sin costuras, y se venden en packs de 3 o 5 pares.', drawback: 'son gruesos: si los usas, pruébate el calzado con ellos, porque ocupan más y pueden apretar si las zapatillas van justas.' },
+    { what: 'Calcetines de merino ligeros', name: 'DANISH ENDURANCE, senderismo ligeros de lana merino, pack de 3', asin: 'B07D8WQRVW',
+      why: 'te resulta cómoda la lana y prefieres poco grosor dentro de la zapatilla.',
+      drawback: 'Comprueba el ajuste después del lavado. Incluso un tejido fino puede formar arrugas bajo el talón.',
+      alternative: 'Prueba los calcetines sintéticos que ya utilizas en caminatas largas.' },
+    { what: 'Calcetines de merino gruesos', name: 'Niorasen, lana merino térmicos sin costuras', asin: 'B0DMWC11BP',
+      why: 'tienes espacio de sobra en el calzado y esperas días fríos.',
+      drawback: 'Un calcetín grueso puede apretar los dedos o no secarse durante la noche. Pruébalo con el calzado de la ruta.',
+      alternative: 'Lleva el grosor que ya te funciona y reserva un par seco para el final de la etapa.' },
   ]},
   { title: 'Calcetines de dedos y finos para doble capa', items: [
-    { what: 'Calcetines de dedos para caminar (si te salen ampollas entre los dedos)', name: 'Injinji Trail Midweight Crew', asin: 'B07ZTY44WQ', why: 'cada dedo va en su funda, así que no rozan entre sí: es donde salen muchas ampollas de las etapas largas. Son de peso medio y caña alta, pensados para trail y senderismo, y se pueden usar solos o como capa interior.', drawback: 'cuesta un par de días acostumbrarse a ponérselos, y son más caros que un calcetín normal: compra uno y pruébalo en tus entrenamientos antes de comprar más.' },
-    { what: 'Calcetín interior fino (liner) para el sistema de doble calcetín', name: 'Fox River Wick Dry Alturas, ultraligero', asin: 'B001OPQ3DS', why: 'va debajo del calcetín de merino: el roce se queda entre los dos calcetines y no en tu piel. Según la ficha es de polipropileno y ultraligero, pensado para sacar el sudor del pie y prevenir ampollas.', drawback: 'con dos calcetines el pie ocupa más: pruébate el calzado con los dos puestos antes de salir.' },
+    { what: 'Calcetines con dedos separados', name: 'Injinji Trail Midweight Crew', asin: 'B07ZTY44WQ',
+      why: 'notas roce entre los dedos y tienes espacio en la puntera para el tejido adicional.',
+      drawback: 'Si la horma es estrecha pueden apretar más. Haz una salida de prueba antes de llevar varios pares.',
+      alternative: 'Revisa la anchura de la zapatilla y prueba un calcetín liso sin costuras prominentes.' },
+    { what: 'Calcetín interior fino', name: 'Fox River Wick Dry Alturas, ultraligero', asin: 'B001OPQ3DS',
+      why: 'quieres probar dos capas y queda holgura suficiente en el calzado.',
+      drawback: 'Una segunda capa puede dar calor o formar pliegues. Pruébala con el par exterior en una caminata real.',
+      alternative: 'Empieza con un solo calcetín técnico bien ajustado. Añade la segunda capa solo si te funciona.' },
   ]},
-  { title: 'Antirroces y colada (el kit en un clic)', items: [
-    { what: 'Barra antifricción para los pies', name: 'Compeed Stick Anti-fricción, 8 ml', asin: 'B07T2724KV', why: 'el calcetín reduce el roce, pero no lo elimina. Una pasada cada mañana por talones, dedos y planta crea una película que, según la ficha, previene ampollas y rozaduras sin dejar manchas. Es la misma barra del kit de calzado.', drawback: 'no se aplica sobre heridas abiertas: si la ampolla ya ha salido, toca curarla con el botiquín.', link: { pre: 'Cómo curar una ampolla en ruta, en', href: '/botiquin-y-ampollas/', text: 'Botiquín y ampollas' } },
-    { what: 'Tendedero de viaje con pinzas', name: 'Tendedero retráctil de viaje con 12 pinzas', asin: 'B0BJPNTXFJ', why: 'los calcetines son lo que más tarda en secar y en los tendederos del albergue no siempre hay sitio. La ficha indica una cuerda elástica que se estira hasta 3,6 m, ganchos y 12 pinzas: lo cuelgas entre dos literas o en la ventana y no pierdes ningún calcetín.', drawback: 'necesita dos puntos donde enganchar los extremos; pregunta en el albergue dónde se puede tender.' },
+  { title: 'Antirroces y colada', items: [
+    { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción, 8 ml', asin: 'B07T2724KV',
+      why: 'conoces tus zonas de roce y el producto te ha funcionado en piel sana durante los entrenamientos.',
+      drawback: 'Puede irritar la piel y no corrige un calzado que aprieta. Evita estrenarla en plena etapa.',
+      alternative: 'Para al notar el primer roce, revisa los pliegues del calcetín y ajusta el calzado.', link: { pre: 'Cómo curar una ampolla en ruta, en', href: '/botiquin-y-ampollas/', text: 'Botiquín y ampollas' } },
+    { what: 'Tendedero de viaje con pinzas', name: 'Tendedero retráctil de viaje con 12 pinzas', asin: 'B0BJPNTXFJ',
+      why: 'vas a lavar a mano y el alojamiento permite tender en un espacio habilitado.',
+      drawback: 'No siempre hay dos puntos de anclaje. No cruces pasillos ni ocupes las literas con ropa mojada.',
+      alternative: 'Pregunta por el tendedero común. Si lo hay, lleva solo dos o tres pinzas.' },
   ]},
 ];
 

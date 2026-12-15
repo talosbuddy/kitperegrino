@@ -6,22 +6,19 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { credencialChecklist, credencialFaqs, SRC } from '../data/credencial';
-import { CART_URL_CREDENCIAL, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage } from '../data/schema';
 const total = credencialChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_CREDENCIAL).length;
 const meta = pageMeta('/credencial-del-peregrino/');
 const jsonLd = [faqPage(credencialFaqs)];
 const h1 = 'Credencial del peregrino: dónde conseguirla, cómo sellarla y qué pide la Compostela';
-const label = 'Añadir el kit para proteger la credencial al carrito de Amazon';
-const note = `Añade ${inKit} productos: una funda estanca, una bolsa plana con cremallera y una riñonera fina para llevar la credencial seca y a mano.`;
 const ext = { rel: 'noopener', target: '_blank' };
 ---
 <Base title="Credencial del peregrino: dónde conseguirla y cómo sellarla" description="Credencial del peregrino: qué es, dónde conseguirla en España (Oficina del Peregrino, parroquias, asociaciones), edición 2027, sellos y requisitos de la Compostela." jsonLd={jsonLd} crumb="Credencial del peregrino" h1={h1}>
   <Hero eyebrow="Credencial del peregrino" title={h1} highlight="dónde conseguirla" updated={meta.modified}>
     <p>La credencial del peregrino es el documento que te identifica como peregrino. Pueden pedírtela en los albergues y, una vez sellada, sirve para solicitar la Compostela. <strong>Se consigue en persona en la Oficina del Peregrino de Santiago o en parroquias, cofradías, asociaciones de amigos del Camino y albergues autorizados por la Catedral</strong>, y para la Compostela necesitas al menos dos sellos al día en los últimos 100 km a pie o 200 km en bici.</p>
-    <p>Aquí tienes dónde pedirla en España, cómo confirmar el precio, cómo sellarla, la diferencia entre la Compostela y el certificado de distancia, qué pasa con la credencial digital y cómo llevarla seca, con {total} productos comprobados en Amazon.es. Cada dato enlaza a su fuente oficial.</p>
-    <KitButton slot="side" url={CART_URL_CREDENCIAL} label={label} title="Kit para llevar la credencial seca" note={note} />
+    <p>Aquí tienes dónde pedirla en España, cómo confirmar el precio, cómo sellarla, la diferencia entre la Compostela y el certificado de distancia, qué pasa con la credencial digital y cómo llevarla seca. Consulta los enlaces a las fuentes oficiales antes de salir.</p>
+    <KitButton slot="side" href="#checklist" title="Haz la prueba con un papel" label="Ver cómo protegerla">Guarda una hoja doblada en la funda que ya tienes. Comprueba en casa el cierre y si puedes sacarla sin vaciar la mochila.</KitButton>
   </Hero>
 
   <section class="block" id="que-es">
@@ -129,11 +126,11 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Selección comprobada</span>
-      <h2>Qué comprar para llevar la credencial seca y a mano: {total} productos comprobados</h2>
-      <p class="lead">La credencial no se compra en Amazon: se pide en la Oficina o en una entidad autorizada. Lo que sí conviene comprar es con qué protegerla. El botón añade los {inKit} productos de la lista.</p>
-      <Checklist checklist={credencialChecklist} cartUrl={CART_URL_CREDENCIAL} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_CREDENCIAL} label={label} variant="band" title="La credencial, seca y a mano, en un clic" note={note} /></div>
+      <span class="eyebrow">Antes de comprar</span>
+      <h2>Cómo llevar la credencial seca y a mano</h2>
+      <p class="lead">Pide la credencial en una entidad autorizada. Para protegerla, prueba primero con una bolsa que cierre bien. Compara estas {total} opciones según dónde prefieras guardarla.</p>
+      <Checklist checklist={credencialChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/mochila-del-camino/" title="¿Dónde guardarás los documentos?" label="Preparar la mochila">Elige un bolsillo accesible y protegido del agua. Después revisa el resto de la mochila por categorías.</KitButton></div>
     </div>
   </section>
 

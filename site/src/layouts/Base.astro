@@ -1,5 +1,5 @@
 ---
-import { guides } from '../data/site';
+import { guides, hasAffiliateProgram } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
 import { PAGES } from '../data/site';
 import { getImage } from 'astro:assets';
@@ -89,7 +89,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
     <div class="wrap foot">
       <div class="foot-brand">
         <a href="/" class="brand light"><span class="logo" aria-hidden="true"><Logo size={36} dark /></span><span>Kit<b>Peregrino</b></span></a>
-        <p>Checklists razonadas para caminar a Santiago con lo justo. Cada producto se comprueba en su ficha de Amazon.es antes de recomendarlo.</p>
+        <p>Listas y herramientas para preparar el Camino con lo justo. Revisa lo que ya tienes antes de comprar.</p>
       </div>
       <nav aria-label="Guías del Camino">
         <h2>Guías</h2>
@@ -123,8 +123,8 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       </nav>
     </div>
     <div class="wrap foot-bottom">
-      <p class="disclosure">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
-      <p>Sin precios: los fija Amazon. © KitPeregrino</p>
+      {hasAffiliateProgram && <p class="disclosure">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>}
+      <p>© KitPeregrino</p>
     </div>
   </footer>
 </body>

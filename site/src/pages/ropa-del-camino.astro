@@ -6,20 +6,17 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { ropaChecklist, ropaFaqs } from '../data/ropa';
-import { CART_URL_ROPA, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = ropaChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_ROPA).length;
 const meta = pageMeta('/ropa-del-camino/');
 const jsonLd = [faqPage(ropaFaqs), itemList('Checklist: ropa para el Camino de Santiago', ropaChecklist)];
-const label = 'Añadir el kit de ropa al carrito de Amazon';
-const note = `Añade ${inKit} artículos de talla única (braga de cuello, jabón, imperdibles y bolsas). Las prendas se eligen por talla en su ficha y quedan fuera.`;
 ---
-<Base title="Qué ropa llevar al Camino de Santiago: capas y mudas (2026)" description="Qué ropa llevar al Camino de Santiago: sistema de 3 capas, cuántas mudas, merino o sintético (nunca algodón), qué pantalones, ropa de mujer para verano, errores y kit en un clic." jsonLd={jsonLd} crumb="Ropa del Camino">
+<Base title="Qué ropa llevar al Camino de Santiago: capas y mudas (2026)" description={meta.summary} jsonLd={jsonLd} crumb="Ropa del Camino">
   <Hero eyebrow="Ropa del Camino" title="Ropa para el Camino de Santiago: qué llevar, por capas y cuántas mudas" highlight="por capas y cuántas mudas" updated={meta.modified}>
     <p>La ropa para el Camino de Santiago se resume en <strong>tres capas técnicas (base, abrigo e impermeable), tres mudas como máximo y nada de algodón</strong>: lavas a mano cada tarde y la ropa tiene que estar seca a la mañana siguiente.</p>
     <p>Aquí tienes el sistema de capas, cuántas prendas llevar, merino o sintético, <a href="#pantalones">qué pantalones llevar</a>, <a href="#mujer-verano">ropa de mujer para el verano</a>, qué cambia en verano e invierno, los errores más comunes y una checklist ({total} artículos) con el porqué de cada prenda.</p>
-    <KitButton slot="side" url={CART_URL_ROPA} label={label} title="Kit de ropa y colada" note={note} />
+    <KitButton slot="side" href="#checklist" title="¿Se seca de una noche a otra?" label="Ver prendas y alternativas">Lava a mano una camiseta y tiéndela en casa al final de la tarde. Si sigue húmeda al levantarte, ya sabes qué prenda revisar primero.</KitButton>
   </Hero>
 
   <section class="block" id="capas">
@@ -77,7 +74,7 @@ const note = `Añade ${inKit} artículos de talla única (braga de cuello, jabó
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Una combinación habitual: camisetas sintéticas para caminar, y calcetines, braga de cuello y capa base de manga larga de merino. Mira las fichas de cada prenda en Amazon para ver la composición exacta antes de comprar.</p>
+      <p style="margin-top:1.2rem">Si dudas entre dos camisetas, compara la composición de la etiqueta, el tacto con la mochila puesta y cuánto tardan en secarse después de un lavado a mano.</p>
     </div>
   </section>
 
@@ -141,9 +138,9 @@ const note = `Añade ${inKit} artículos de talla única (braga de cuello, jabó
     <div class="wrap">
       <span class="eyebrow">Checklist curada</span>
       <h2>Checklist de ropa para el Camino ({total} artículos)</h2>
-      <p class="lead">Estas {total} prendas y accesorios cubren las tres capas, el pantalón y la colada diaria. Las prendas se compran por talla; el botón añade solo los {inKit} artículos de talla única.</p>
-      <Checklist checklist={ropaChecklist} cartUrl={CART_URL_ROPA} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_ROPA} label={label} variant="band" title="El kit de ropa y colada, en un clic" note={note} /></div>
+      <p class="lead">Estas {total} opciones cubren las capas de ropa, el pantalón y la colada. Prueba las prendas juntas para comprobar si te dejan mover los brazos y si te rozan las costuras bajo los tirantes.</p>
+      <Checklist checklist={ropaChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/" title="Pesa solo la ropa que irá dentro" label="Calcular el peso">Deja aparte la ropa que llevas puesta. Suma el recambio, el abrigo y el impermeable que viajarán en la mochila.</KitButton></div>
     </div>
   </section>
 

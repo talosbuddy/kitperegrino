@@ -5,21 +5,20 @@ import { SITE } from '../data/schema';
 export const GET: APIRoute = () => {
   const body = `# KitPeregrino
 
-> Guías prácticas en español de España para preparar el Camino de Santiago: checklists curadas con el porqué de cada artículo y un kit para añadir al carrito de Amazon.es en un clic. Sin precios. Contiene enlaces de afiliado de Amazon.
+> Guías en español para preparar el Camino de Santiago. Listas de equipamiento por época y ruta, criterios de elección, alternativas y calculadoras de peso y presupuesto.
 
-Cada producto recomendado se comprueba en su ficha de Amazon.es antes de publicarlo. Los artículos que se venden por talla o color se recomiendan pero no entran en el carrito de un clic. No publicamos estadísticas sin fuente primaria.
+Las cifras de ejemplo son orientativas. Antes de viajar, confirma los avisos, requisitos y servicios con las fuentes oficiales enlazadas en cada guía.
 
 ## Guías publicadas
 
 ${PAGES.map(p => `- [${p.title}](${SITE}${p.path}): ${p.summary} (actualizada ${p.modified})`).join('\n')}
 
-## Datos clave
+## Fuentes y alcance
 
-- Compostela: últimos 100 km continuos a pie o a caballo, o 200 km en bicicleta, por un mismo camino y en dirección a Santiago, con la credencial sellada. Es gratuita y se recoge en persona. Fuente: https://oficinadelperegrino.com/peregrinacion/la-compostela/
-- Peso de la mochila: objetivo en torno al 10 % del peso corporal, con agua y comida, y nunca más de 10 kg (recomendación de la web oficial del Camino de la Xunta de Galicia). Calculadora: ${SITE}/calculadora-peso-mochila/ Fuente: https://www.caminodesantiago.gal/es/preparate/consejos-y-recomendaciones
-- Bastones en avión: AENA admite los bastones de senderismo plegables en el equipaje de mano, dentro de la maleta; cada aerolínea fija sus normas (Vueling pide facturar los telescópicos). Fuentes: https://www.aena.es/es/pasajeros/equipajes-controles/equipaje-mano.html y https://help.vueling.com/hc/es/articles/20955280277521-Objetos-permitidos-como-equipaje-de-mano
-- Peregrinos: 530.716 registrados en 2025 en la Oficina del Peregrino (panel oficial, consultado el 2026-12-10); Camino Francés 241.995 (45,6 %); a pie 491.887; en bici 21.042. 2026 (provisional): 572.869 hasta el 2026-12-14 (consultado el 2026-12-15). Página: ${SITE}/estadisticas-camino-de-santiago/ Fuente: https://oficinadelperegrino.com/estadisticas-nueva/
-- Capacidad de mochila: 30-35 L de primavera a otoño; 35-40 L en invierno.
+- Requisitos para la Compostela: https://oficinadelperegrino.com/peregrinacion/la-compostela/ y ${SITE}/credencial-del-peregrino/
+- Peso de la mochila y ejemplos: ${SITE}/calculadora-peso-mochila/
+- Transporte de bastones: ${SITE}/bastones-camino-de-santiago/#avion
+- Estadísticas y fecha de corte: ${SITE}/estadisticas-camino-de-santiago/ Fuente: https://oficinadelperegrino.com/estadisticas-nueva/
 
 ## Por dónde empezar
 

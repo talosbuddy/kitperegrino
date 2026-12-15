@@ -2,13 +2,28 @@ import type { Group } from './checklist';
 
 export const bastonesChecklist: Group[] = [
   { title: 'Bastones de trekking', items: [
-    { what: 'Bastones plegables de aluminio (los más fáciles de llevar en avión)', name: 'Anykuu, aluminio 7075, plegables', asin: 'B08RYQLK92', why: 'se pliegan en cinco tramos hasta 36 cm, así que caben dentro de la mochila o de la maleta de cabina, y se regulan entre 110 y 130 cm. Cada bastón pesa 290 g según la ficha, y trae puntas de goma y rosetas de barro y nieve.', drawback: 'el rango de 110-130 cm es corto: si mides mucho o muy poco, comprueba en la ficha que la altura te encaja antes de comprar.', alternative: 'si no vas a volar o factura de todos modos, un telescópico como los de abajo regula más y se ajusta más rápido en ruta.' },
-    { what: 'Bastones telescópicos de aluminio con mango de corcho', name: 'Alpin Loacker Expedition Pro, aluminio', asin: 'B07Z92HJ49', tag: 'Alternativa · fuera del kit', why: 'tres tramos regulables de 105 a 135 cm, mango de corcho que agarra con la mano sudada y 292 g por bastón según la ficha. Traen bolsa de transporte, que viene bien para facturarlos.', drawback: 'plegados miden 65 cm: no caben en una mochila de cabina y, con Vueling por ejemplo, los telescópicos tienen que ir facturados.' },
-    { what: 'Bastones telescópicos de fibra de carbono (más ligeros)', name: 'Foxelli, 100 % carbono, cierres de palanca', asin: 'B01IC7XZ68', tag: 'Alternativa · fuera del kit', why: 'pesan 215 g cada uno según la ficha, unos 75 g menos que los de aluminio, y se regulan de 61 a 139 cm con cierres de palanca que se ajustan con guantes. Mango de corcho y puntas de goma incluidas.', drawback: 'el carbono no se dobla: con un golpe lateral fuerte (un bastón atrapado entre piedras) puede partirse, mientras que el aluminio suele doblarse. Ojo también con el viaje en avión: son telescópicos.' },
+    { what: 'Bastones plegables de aluminio', name: 'Anykuu, aluminio 7075, plegables', asin: 'B08RYQLK92',
+      why: 'alternas tramos en los que los usas con otros en los que quieres guardarlos dentro de la mochila.',
+      drawback: 'Mide el largo plegado y prueba el bloqueo con guantes. Que entren en la mochila no implica que puedas subirlos a la cabina del avión.',
+      alternative: 'Prueba un par prestado. Si vuelas, consulta las condiciones de facturación y el coste de alquilarlos en destino.' },
+    { what: 'Bastones telescópicos de aluminio', name: 'Alpin Loacker Expedition Pro, aluminio', asin: 'B07Z92HJ49',
+      why: 'quieres variar el largo sin desmontar los tramos según el terreno.',
+      drawback: 'El largo recogido puede sobresalir de tu equipaje. Comprueba que las palancas se bloquean al apoyar peso.',
+      alternative: 'Si ya tienes bastones regulables, revisa sus cierres y mide el largo plegado antes de cambiar de modelo.' },
+    { what: 'Bastones telescópicos de fibra de carbono', name: 'Foxelli, 100 % carbono, cierres de palanca', asin: 'B01IC7XZ68',
+      why: 'das prioridad al peso de lo que llevas en las manos y ya sabes qué empuñadura te resulta cómoda.',
+      drawback: 'Que el tubo sea de carbono no garantiza un par más ligero. Compara el peso de los dos bastones con sus accesorios.',
+      alternative: 'Prueba un modelo de aluminio con un agarre que te guste antes de pagar por una reducción de gramos.' },
   ]},
   { title: 'Tacos y transporte', items: [
-    { what: 'Tacos de goma de repuesto (12 uds., 11 mm)', name: 'OTraki puntas de goma para bastones', asin: 'B08NSW7R43', why: 'en asfalto y adoquín el taco agarra más, protege la punta y quita el «clac-clac» al llegar a los pueblos de madrugada. Se pierden con facilidad en el barro, por eso conviene llevar repuestos. Diámetro interior de 11 mm, válido para la mayoría de bastones de trekking.' },
-    { what: 'Funda para transportar o facturar los bastones', name: 'Chris.W bolsa de transporte para bastones (76 cm)', asin: 'B07Z5YV9TM', tag: 'Opcional · fuera del kit', why: 'agrupa el par con las puntas tapadas para facturarlo o meterlo en el maletero del autobús sin que se pierda una pieza. Mide 76 cm, así que también vale para telescópicos.', drawback: 'la vende y la envía un vendedor externo, con plazo de varios días; si vuelas pronto, cinta americana y cartón para las puntas hacen el mismo papel.' },
+    { what: 'Tacos de goma de repuesto', name: 'OTraki puntas de goma para bastones', asin: 'B08NSW7R43',
+      why: 'usas bastones sobre tramos duros y las conteras actuales están gastadas.',
+      drawback: 'El diámetro y la forma de la punta tienen que ser compatibles. Un taco mal ajustado puede soltarse.',
+      alternative: 'Lleva tus bastones a una tienda y prueba una pareja de recambio antes de comprar un paquete entero.' },
+    { what: 'Funda de transporte para bastones', name: 'Chris.W bolsa de transporte para bastones (76 cm)', asin: 'B07Z5YV9TM',
+      why: 'necesitas agrupar los bastones y proteger las puntas durante el transporte.',
+      drawback: 'Una funda no garantiza que la aerolínea admita bastones en cabina. Comprueba medidas, condiciones y coste antes de viajar.',
+      alternative: 'Si caben protegidos dentro del equipaje facturado, pregunta si puedes llevarlos allí.' },
   ]},
 ];
 

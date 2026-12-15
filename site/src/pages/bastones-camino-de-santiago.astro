@@ -6,23 +6,20 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { bastonesChecklist, bastonesFaqs } from '../data/bastones';
-import { CART_URL_BASTONES, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage } from '../data/schema';
 const total = bastonesChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_BASTONES).length;
 const meta = pageMeta('/bastones-camino-de-santiago/');
 const jsonLd = [faqPage(bastonesFaqs)];
 const h1 = 'Bastones para el Camino de Santiago: si llevarlos, cuáles elegir y cómo usarlos';
-const label = 'Añadir el kit de bastones al carrito de Amazon';
-const note = `Añade ${inKit} artículos: un par de bastones plegables de aluminio y tacos de goma de repuesto. Los telescópicos y la funda son alternativas y se eligen aparte.`;
 const AENA = 'https://www.aena.es/es/pasajeros/equipajes-controles/equipaje-mano.html';
 const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-permitidos-como-equipaje-de-mano';
 ---
 <Base title="Bastones para el Camino de Santiago: cuáles llevar (2026)" description="Bastones para el Camino de Santiago: si llevarlos, trekking o nórdicos, plegables o telescópicos, aluminio o carbono, altura, tacos de goma y cómo llevarlos en avión." jsonLd={jsonLd} crumb="Bastones para el Camino" h1={h1}>
   <Hero eyebrow="Bastones para el Camino" title={h1} highlight="cuáles elegir y cómo usarlos" updated={meta.modified}>
     <p>Para el Camino de Santiago lo más práctico es <strong>un par de bastones de trekking regulables, plegables si vas a volar, con tacos de goma para el asfalto</strong>. No son obligatorios, pero ayudan sobre todo en las bajadas largas y en el barro.</p>
-    <p>Aquí tienes si merece la pena llevarlos, trekking o nórdicos, plegables o telescópicos, aluminio o carbono, cómo ajustar la altura, cuándo usar los tacos, <a href="#avion">cómo llevarlos en avión</a> según AENA y cómo bajar con ellos, más una selección de {total} productos comprobados en Amazon.es. Si los llevas, cuentan en el peso de la <a href="/mochila-del-camino/">mochila del Camino</a>.</p>
-    <KitButton slot="side" url={CART_URL_BASTONES} label={label} title="Kit de bastones" note={note} />
+    <p>Compara bastones de trekking y de marcha nórdica, revisa la altura y descubre <a href="#avion">qué consultar si vuelas</a>. Si los vas a guardar durante parte de la etapa, suma su peso a la <a href="/mochila-del-camino/">mochila</a>.</p>
+    <KitButton slot="side" href="#checklist" title="¿Caben en tu mochila?" label="Comparar tipos de bastón">Mide el hueco disponible y compáralo con la longitud del bastón plegado. Si viajas en avión, consulta antes las condiciones de la compañía.</KitButton>
   </Hero>
 
   <section class="block" id="si-o-no">
@@ -69,14 +66,14 @@ const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-
           <thead><tr><th scope="col">Criterio</th><th scope="col">Plegables</th><th scope="col">Telescópicos</th></tr></thead>
           <tbody>
             <tr><th scope="row">Recogidos</th><td>Unos 35-40 cm: caben dentro de la mochila</td><td>Unos 60-65 cm: van por fuera de la mochila</td></tr>
-            <tr><th scope="row">Avión</th><td>AENA los admite en el equipaje de mano, dentro de la maleta</td><td>Algunas aerolíneas, como Vueling, exigen facturarlos</td></tr>
-            <tr><th scope="row">Ajuste de altura</th><td>Rango más corto (20 cm en nuestra selección), en el tramo superior</td><td>Rango amplio: más fácil alargar en bajadas y acortar en subidas</td></tr>
-            <tr><th scope="row">Robustez</th><td>Más juntas, pero cada vez más sólidas</td><td>Muy robustos si los cierres son de palanca</td></tr>
-            <tr><th scope="row">Mejor para</th><td>Quien vuela con equipaje de mano o los guarda en tramos de asfalto</td><td>Quien llega en tren, autobús o coche, o factura</td></tr>
+            <tr><th scope="row">Avión</th><td>Consulta si tu compañía admite el modelo plegado y sus dimensiones</td><td>Vueling pide facturar los telescópicos</td></tr>
+            <tr><th scope="row">Ajuste de altura</th><td>Puede ser fijo o regulable en el tramo superior</td><td>Varias secciones permiten ajustar la longitud dentro del rango marcado</td></tr>
+            <tr><th scope="row">Qué comprobar</th><td>Que las uniones encajen sin holgura</td><td>Que el cierre bloquee cada tramo al apoyar peso</td></tr>
+            <tr><th scope="row">Mejor para</th><td>Quien necesita guardarlos en poco espacio</td><td>Quien da prioridad al ajuste de la longitud</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Prefiere cierres de <strong>palanca</strong> a los de rosca: se ajustan con guantes y se aprietan sin herramientas si con el uso se aflojan. Las medidas exactas de cada modelo están en su ficha de Amazon.es; las de nuestra selección, en la <a href="#checklist">lista de productos</a>.</p>
+      <p style="margin-top:1.2rem">Prueba el cierre con las manos húmedas o con guantes. Comprueba en la ficha del fabricante la longitud plegada y compara las <a href="#checklist">opciones para tu viaje</a>.</p>
     </div>
   </section>
 
@@ -89,7 +86,7 @@ const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-
         <table>
           <thead><tr><th scope="col">Criterio</th><th scope="col">Aluminio (7075 o similar)</th><th scope="col">Fibra de carbono</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Peso</th><td>En nuestra selección, unos 290 g por bastón</td><td>En nuestra selección, 215 g por bastón</td></tr>
+            <tr><th scope="row">Peso</th><td>Compara modelos de la misma longitud</td><td>Puede ahorrar gramos. Comprueba si el dato de la ficha es del par o de una unidad</td></tr>
             <tr><th scope="row">Ante un golpe fuerte</th><td>Suele doblarse; a veces se puede enderezar y seguir</td><td>Puede partirse, sobre todo con golpes laterales</td></tr>
             <tr><th scope="row">Vibración</th><td>Transmite algo más en asfalto</td><td>Amortigua mejor la vibración</td></tr>
             <tr><th scope="row">Para quién</th><td>Primer Camino, terreno pedregoso, quien los trata sin miramientos</td><td>Quien cuida cada gramo y ya sabe usarlos</td></tr>
@@ -124,7 +121,7 @@ const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-
       <ul>
         <li><strong>Con taco:</strong> asfalto, adoquín, losas, aceras y el interior de los pueblos a primera hora. Agarra más, protege la punta y evita el «clac-clac» que despierta a medio albergue cuando sales de madrugada.</li>
         <li><strong>Sin taco:</strong> barro, hierba, nieve o piedra suelta. La punta metálica clava mejor; guarda el taco en el bolsillo del cinturón.</li>
-        <li><strong>Lleva repuestos:</strong> los tacos se quedan pegados en el barro y se pierden. Comprueba el diámetro interior: los de nuestra selección son de 11 mm, que según el fabricante encaja en la mayoría de bastones de trekking.</li>
+        <li><strong>Revisa los tacos de goma.</strong> Mide el diámetro y comprueba la compatibilidad con la punta. Si un taco se sale al tirar suavemente de él, podrías perderlo en el barro.</li>
         <li><strong>Rosetas:</strong> la pequeña de verano sirve casi siempre; la de nieve solo si cruzas puertos nevados en invierno.</li>
       </ul>
     </div>
@@ -136,12 +133,12 @@ const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-
       <h2>Cómo llevar los bastones en avión</h2>
       <p>Depende del tipo de bastón y de la compañía aérea. Esto es lo que dicen las fuentes oficiales, consultadas el 16 de noviembre de 2026:</p>
       <ul>
-        <li><strong>AENA:</strong> en su página de <a href={AENA} rel="noopener" target="_blank">equipaje de mano</a> incluye entre los objetos que se pueden llevar los «bastones de senderismo plegables, que podrán mantenerse dentro de la maleta para su inspección con el escáner de rayos X».</li>
-        <li><strong>Vueling:</strong> en <a href={VUELING} rel="noopener" target="_blank">objetos permitidos como equipaje de mano</a> admite los palos de trekking plegables dentro o como equipaje de mano, y pide que los telescópicos vayan en el equipaje facturado. Además del equipaje de mano, permite un bastón de peregrino si no tiene punta afilada.</li>
+        <li><strong>Aena</strong> incluye los bastones de senderismo plegables en su lista orientativa de <a href={AENA} rel="noopener" target="_blank">equipaje de mano</a>. Consulta también las reglas del aeropuerto desde el que regresas.</li>
+        <li><strong>Vueling</strong> permite en cabina los de trekking plegables y pide facturar los telescópicos. Consulta su página de <a href={VUELING} rel="noopener" target="_blank">objetos permitidos</a>.</li>
         <li><strong>Otras aerolíneas:</strong> cada una fija sus propias normas de equipaje. Consulta la tuya antes de comprar el billete, sobre todo si vuelas solo con equipaje de mano.</li>
         <li><strong>El control de seguridad decide:</strong> AENA recuerda que su lista es orientativa y que el personal de seguridad puede denegar el acceso con un objeto que le suscite recelo. Si no quieres arriesgarte, factúralos.</li>
       </ul>
-      <p>Para facturarlos, recógelos al mínimo, tapa las puntas con los tacos y únelos con cinta o en una funda. Si vuelas solo con mochila de cabina, unos plegables dentro de la mochila son la opción con menos problemas. Lo demás que no puede ir en cabina (líquidos de más de 100 ml del botiquín, por ejemplo) está en el <a href="/botiquin-y-ampollas/">botiquín del Camino</a>.</p>
+      <p>Información revisada el 15 de diciembre de 2026. Si necesitas facturarlos, pregunta a la aerolínea por el embalaje, el coste y las dimensiones admitidas antes de comprar el billete.</p>
     </div>
   </section>
 
@@ -164,11 +161,11 @@ const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Selección comprobada</span>
-      <h2>Qué bastones comprar para el Camino: {total} productos comprobados</h2>
-      <p class="lead">Un par recomendado (plegables de aluminio), dos alternativas telescópicas, tacos de repuesto y una funda. El botón añade los {inKit} del kit; los demás se eligen en su ficha según cómo vayas a viajar.</p>
-      <Checklist checklist={bastonesChecklist} cartUrl={CART_URL_BASTONES} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_BASTONES} label={label} variant="band" title="El kit de bastones, en un clic" note={note} /></div>
+      <span class="eyebrow">Antes de comprar</span>
+      <h2>Qué bastones comprar y qué accesorios puedes evitar</h2>
+      <p class="lead">Estas {total} opciones incluyen modelos alternativos y accesorios. Escoge un solo par que puedas ajustar y guardar. Comprueba qué incluye antes de pedir repuestos.</p>
+      <Checklist checklist={bastonesChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/ajustar-mochila-camino/" title="¿Puedes guardarlos sin que se muevan?" label="Ajustar la mochila">Prueba los anclajes con la mochila llena y ajusta las correas antes de salir.</KitButton></div>
     </div>
   </section>
 

@@ -2,13 +2,28 @@ import type { Group } from './checklist';
 
 export const rutasChecklist: Group[] = [
   { title: 'Portugués: asfalto, adoquín y lluvia atlántica', items: [
-    { what: 'Apósitos hidrocoloides para ampollas', name: 'Compeed Ampollas Surtido', asin: 'B076C1QQCQ', why: 'el Portugués tiene más tramos de asfalto y adoquín que el Francés, y el pie sufre más por el impacto y el calor del suelo. Lleva apósitos desde el primer día.', link: { pre: 'Más en', href: '/botiquin-y-ampollas/', text: 'Botiquín y ampollas' } },
-    { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción', asin: 'B07T2724KV', why: 'en el adoquín el pie se mueve más dentro de la zapatilla. Una pasada cada mañana en talones y dedos reduce las rozaduras.' },
-    { what: 'Bolsas estancas', name: 'Shappy set de 6 bolsas secas', asin: 'B09C5FKFVD', why: 'por la costa y en Galicia llueve en cualquier época. Las bolsas estancas dentro de la mochila mantienen seca la ropa y el saco.' },
+    { what: 'Apósitos hidrocoloides para ampollas', name: 'Compeed Ampollas Surtido', asin: 'B076C1QQCQ',
+      why: 'una ampolla por roce necesita protección y en farmacia te confirman que el apósito es adecuado.',
+      drawback: 'No los uses para aplazar una consulta si hay pus, fiebre, dolor intenso o enrojecimiento que se extiende.',
+      alternative: 'Pregunta por un apósito acolchado que se adapte al tamaño y a la zona de roce.', link: { pre: 'Más en', href: '/botiquin-y-ampollas/', text: 'Botiquín y ampollas' } },
+    { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción', asin: 'B07T2724KV',
+      why: 'conoces tus zonas de roce y el producto te ha funcionado en piel sana durante los entrenamientos.',
+      drawback: 'Puede irritar la piel y no corrige un calzado que aprieta. Evita estrenarla en plena etapa.',
+      alternative: 'Para al notar el primer roce, revisa los pliegues del calcetín y ajusta el calzado.' },
+    { what: 'Bolsas estancas para ropa y saco', name: 'Shappy set de 6 bolsas secas', asin: 'B09C5FKFVD',
+      why: 'quieres conservar una muda y el equipo de descanso secos aunque se moje la mochila.',
+      drawback: 'Un cierre mal enrollado o una pequeña rotura dejan pasar agua. Prueba las bolsas con papel antes de confiarles el saco.',
+      alternative: 'Reutiliza una bolsa interior resistente con cierre que hayas comprobado en casa.' },
   ]},
   { title: 'Francés: Meseta, sol y altura', items: [
-    { what: 'Protector solar FPS 50 formato viaje', name: 'Ecran Sunnique FPS 50, 100 ml', asin: 'B0BYSRLWPD', why: 'la Meseta tiene muchos kilómetros sin sombra entre Burgos y León. El protector se usa todos los días, también en primavera y otoño.', link: { pre: 'Más en', href: '/camino-en-verano/', text: 'Camino en verano' } },
-    { what: 'Cubrenuca para la gorra', name: 'CoolNES patente cubre cuello', asin: 'B071HLFHX8', why: 'en la Meseta caminas horas con el sol en la nuca. El cubrenuca convierte cualquier gorra en protección para nuca y orejas.' },
+    { what: 'Fotoprotector de alta protección', name: 'Ecran Sunnique FPS 50, 100 ml', asin: 'B0BYSRLWPD',
+      why: 'vas a pasar horas al aire libre y necesitas proteger la piel descubierta de la radiación UVA y UVB.',
+      drawback: 'Un envase de viaje puede quedarse corto al reaplicar. Revisa las indicaciones y no alargues la exposición por llevar crema.',
+      alternative: 'Si tu producto habitual es adecuado y está en buen estado, calcula cuánto llevar. Compleméntalo con ropa y sombra.', link: { pre: 'Más en', href: '/camino-en-verano/', text: 'Camino en verano' } },
+    { what: 'Cubrenuca para la gorra', name: 'CoolNES patente cubre cuello', asin: 'B071HLFHX8',
+      why: 'tu gorra deja el cuello al descubierto en tramos sin sombra.',
+      drawback: 'Al girar la cabeza puede limitar la visión lateral o desprenderse con el viento. Prueba el ajuste antes del viaje.',
+      alternative: 'Un sombrero de ala ancha o una prenda ligera que cubra el cuello pueden cumplir esa función.' },
   ]},
 ];
 

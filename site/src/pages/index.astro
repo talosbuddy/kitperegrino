@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import GuideLinks from '../components/GuideLinks.astro';
-import { CART_URL, CART_URL_CALZADO, cartAsins, guides } from '../data/site';
+import { guides } from '../data/site';
 import Faq from '../components/Faq.astro';
 import { website, faqPage } from '../data/schema';
 const site = 'https://kitperegrino.com';
@@ -38,19 +38,19 @@ const paths = [
   { q: 'Es mi primer Camino', a: 'Empieza por la mochila y el calzado: son lo que más se nota en el cuerpo.', links: [['/mochila-del-camino/', 'Mochila'], ['/calculadora-peso-mochila/', 'Calculadora del peso de la mochila'], ['/ajustar-mochila-camino/', 'Ajustar la mochila'], ['/calzado/', 'Calzado'], ['/bastones-camino-de-santiago/', 'Bastones']] },
   { q: 'Aún no sé qué ruta hacer', a: 'Compara distancia, etapas y ambiente antes de comprar nada.', links: [['/frances-vs-portugues/', 'Francés vs Portugués'], ['/etapas-camino-portugues/', 'Etapas del Camino Portugués'], ['/estadisticas-camino-de-santiago/', 'Estadísticas del Camino'], ['/calculadora-presupuesto-camino/', 'Calculadora de presupuesto y etapas']] },
   { q: 'Ya tengo fecha', a: 'La estación cambia la ropa, el agua y dónde dormir.', links: [['/camino-en-verano/', 'Verano'], ['/camino-en-invierno/', 'Invierno'], ['/ropa-del-camino/', 'Ropa'], ['/poncho-o-chubasquero-camino/', 'Poncho o chubasquero']] },
-  { q: 'Dormiré en albergues', a: 'Saco sábana, tapones y cómo evitar chinches.', links: [['/kit-de-albergue/', 'Kit de albergue'], ['/saco-sabana-camino-de-santiago/', 'Saco sábana o saco']] },
+  { q: 'Dormiré en albergues', a: 'Saco sábana, tapones y precauciones ante las chinches.', links: [['/kit-de-albergue/', 'Kit de albergue'], ['/saco-sabana-camino-de-santiago/', 'Saco sábana o saco']] },
   { q: 'Me preocupan las ampollas', a: 'Prevención, botiquín y cómo curarlas en ruta.', links: [['/botiquin-y-ampollas/', 'Botiquín'], ['/calcetines-camino-de-santiago/', 'Calcetines'], ['/calzado/#rutina', 'Rutina de pies']] },
   { q: 'Voy en bici o con niños', a: 'Qué bicicleta llevar, los 200 km de la Compostela y cómo adaptar el Camino a una familia.', links: [['/bicicleta-camino-de-santiago/', 'Bicicleta para el Camino'], ['/camino-en-bici-y-con-ninos/', 'Con niños']] },
 ];
 ---
-<Base title="Kit del peregrino: lista de qué llevar al Camino de Santiago" description="Kit peregrino para el Camino de Santiago: qué llevar en mochila, ropa, calzado y botiquín, por época y ruta. Checklists, calculadora de peso y kit en un clic." jsonLd={ld}>
+<Base title="Kit del peregrino: lista de qué llevar al Camino de Santiago" description="Qué llevar al Camino de Santiago según tu ruta, la época y dónde duermas. Revisa la lista de equipo, calcula el peso y prepara tu presupuesto." jsonLd={ld}>
   <Hero eyebrow="Kit del peregrino" title="Kit del peregrino: prepara tu Camino de Santiago con lo justo" highlight="con lo justo" crumbs={false}>
-    <p>Checklists cortas y razonadas para que la mochila no pese más de lo necesario. Cada artículo explica <strong>por qué</strong> está en la lista, y el kit entero entra en tu carrito con un clic. Antes de cerrar la mochila, comprueba que no te pasas con la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a>.</p>
-    <p class="hero-ctas"><a class="cta-main" href="/mochila-del-camino/">Ver la lista de la mochila <span class="arr" aria-hidden="true">→</span></a> <a class="cta-ghost" href="/calzado/">Calzado y ampollas</a></p>
+    <p>¿Qué merece un sitio en tu mochila? Decide según <strong>cuándo caminas y dónde duermes</strong>. Compara el equipo que ya tienes con lo que necesitas para tu ruta.</p>
+    <p class="hero-ctas"><a class="cta-main" href="/mochila-del-camino/">Ver la lista de la mochila <span class="arr" aria-hidden="true">→</span></a> <a class="cta-ghost" href="/calculadora-peso-mochila/">Calcular el peso</a></p>
     <ul slot="side" class="steps">
-      <li><b>1</b><span><strong>Lee la checklist.</strong> Cada artículo trae su porqué y nada más.</span></li>
-      <li><b>2</b><span><strong>Añade el kit.</strong> {cartAsins(CART_URL).length} básicos de mochila o {cartAsins(CART_URL_CALZADO).length} de cuidado de pies, en un clic.</span></li>
-      <li><b>3</b><span><strong>Elige tus tallas.</strong> El calzado y la ropa, a tu medida.</span></li>
+      <li><b>1</b><span><strong>Elige las capas.</strong> Ten en cuenta la lluvia y los días entre coladas.</span></li>
+      <li><b>2</b><span><strong>Pregunta al alojamiento.</strong> Confirma si hay ropa de cama antes de elegir saco.</span></li>
+      <li><b>3</b><span><strong>Haz una prueba.</strong> Pesa la mochila con el agua y la comida de la primera etapa.</span></li>
     </ul>
   </Hero>
   <section class="block" id="guias">

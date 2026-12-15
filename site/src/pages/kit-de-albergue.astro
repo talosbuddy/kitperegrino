@@ -6,20 +6,17 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { albergueChecklist, albergueFaqs } from '../data/albergue';
-import { CART_URL_ALBERGUE, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = albergueChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_ALBERGUE).length;
 const meta = pageMeta('/kit-de-albergue/');
 const jsonLd = [faqPage(albergueFaqs), itemList('Checklist: kit de albergue del Camino de Santiago', albergueChecklist)];
-const label = 'Añadir el kit de albergue al carrito de Amazon';
-const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se eligen por talla o color y quedan fuera.`;
 ---
-<Base title="Qué llevar al albergue del Camino para dormir mejor" description="Qué llevar al albergue del Camino: saco sábana o saco, normas de la Xunta, toalla, chanclas y cómo reducir el riesgo de chinches. Kit en un clic." jsonLd={jsonLd} crumb="Kit de albergue">
-  <Hero eyebrow="Kit de albergue" title="Qué llevar al albergue del Camino de Santiago: kit para dormir bien y evitar chinches" highlight="dormir bien y evitar chinches" updated={meta.modified}>
-    <p>Para dormir en los albergues del Camino de Santiago necesitas <strong>tu propia ropa de cama ligera, algo contra el ruido y la luz, lo básico para la ducha y la colada, y un candado</strong>: los albergues públicos dan cama, pero casi nunca toalla ni sábanas.</p>
-    <p>Aquí tienes los tipos de albergue, la checklist ({total} artículos) con el porqué de cada cosa, cómo prevenir y actuar ante chinches y las normas que conviene conocer.</p>
-    <KitButton slot="side" url={CART_URL_ALBERGUE} label={label} title="Kit de albergue del peregrino" note={note} />
+<Base title="Qué llevar al albergue del Camino para dormir mejor" description={meta.summary} jsonLd={jsonLd} crumb="Kit de albergue">
+  <Hero eyebrow="Kit de albergue" title="Qué llevar al albergue del Camino de Santiago: kit para dormir mejor" highlight="dormir mejor" updated={meta.modified}>
+    <p><strong>Confirma qué incluye la cama</strong> y si hay toalla y tendedero. De esas respuestas depende si necesitas saco, una toalla propia o material para la colada. Añade lo que te ayude a descansar en una habitación compartida.</p>
+    <p>Consulta la <a href="#checklist">lista de {total} opciones</a>, las <a href="#chinches">precauciones ante las chinches</a> y los horarios de la red pública de la Xunta.</p>
+    <KitButton slot="side" href="#checklist" title="Pregunta antes de cargar" label="Ver la lista para el albergue">Confirma si tendrás sábanas, manta y un lugar para tender. Son tres respuestas que pueden cambiar el peso de tu mochila.</KitButton>
   </Hero>
 
   <section class="block" id="tipos">
@@ -29,11 +26,11 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
       <p class="lead">En el Camino hay albergues públicos, privados y parroquiales o de donativo, y lo que incluyen cambia: por eso tu kit debe cubrir lo que los públicos no dan.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col">Tipo</th><th scope="col">Reserva</th><th scope="col">Qué suele incluir</th><th scope="col">Qué llevar tú</th></tr></thead>
+          <thead><tr><th scope="col">Tipo de albergue</th><th scope="col">Reserva</th><th scope="col">Servicios</th><th scope="col">Qué preguntar</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Público (municipal o de la Xunta)</th><td>Normalmente no; por orden de llegada con credencial</td><td>Litera y funda desechable de colchón y almohada</td><td>Saco sábana o saco, toalla, chanclas, tapones</td></tr>
-            <tr><th scope="row">Privado</th><td>Sí, en la mayoría</td><td>Cama; a veces sábanas y toalla (incluidas o de alquiler)</td><td>Lo mismo, por si no hay o se cobra aparte</td></tr>
-            <tr><th scope="row">Parroquial o de donativo</th><td>No</td><td>Lo básico, a veces cena comunitaria</td><td>Kit completo y respeto por las normas de la casa</td></tr>
+            <tr><th scope="row">Red pública de la Xunta</th><td>Sin reserva, por orden de llegada y prioridad</td><td>Ropa de cama desechable</td><td>Qué abrigo necesitas y si hay sitio para tender</td></tr>
+            <tr><th scope="row">Privado</th><td>Consulta los plazos y las condiciones</td><td>Las sábanas y la toalla pueden tener un coste aparte</td><td>Qué incluye la tarifa y cuánto cuesta el alquiler</td></tr>
+            <tr><th scope="row">Municipal, parroquial o de donativo</th><td>Depende de cada casa</td><td>Los servicios y horarios varían</td><td>Qué saco piden, cómo se accede y si hay cocina</td></tr>
           </tbody>
         </table>
       </div>
@@ -45,9 +42,9 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
     <div class="wrap">
       <span class="eyebrow">Checklist curada</span>
       <h2>Qué llevar al albergue: checklist ({total} artículos)</h2>
-      <p class="lead">El kit de albergue son {total} artículos ligeros para dormir, ducharte, tender y proteger tus cosas; súmalos a la checklist de la <a href="/mochila-del-camino/">mochila del Camino</a>.</p>
-      <Checklist checklist={albergueChecklist} cartUrl={CART_URL_ALBERGUE} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_ALBERGUE} label={label} variant="band" title="El kit de albergue, en un clic" note={note} /></div>
+      <p class="lead">Compara estas {total} opciones para dormir, ducharte, tender y guardar tus cosas. Evita repetir lo que ya figura en tu <a href="/mochila-del-camino/">lista de mochila</a>.</p>
+      <Checklist checklist={albergueChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/saco-sabana-camino-de-santiago/" title="¿Saco sábana o saco de dormir?" label="Elegir el saco">Compara el abrigo, el volumen y el peso de cada opción con lo que ofrece tu alojamiento.</KitButton></div>
     </div>
   </section>
 
@@ -56,11 +53,11 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
     <div class="narrow prose">
       <span class="eyebrow">Dormir</span>
       <h2>Saco de dormir o saco sábana: qué llevar según la época</h2>
-      <p>El saco sábana y el saco de dormir no son lo mismo. El primero es una funda fina que te separa del colchón y pesa poco; el segundo abriga de verdad. En muchos albergues públicos solo hay una funda desechable, así que lleva al menos el saco sábana.</p>
+      <p>Un saco sábana es una funda fina. Para saber si necesitas además abrigo, pregunta por la temperatura del dormitorio y por las mantas disponibles.</p>
       <ul>
-        <li><strong>Verano (junio a agosto):</strong> suele bastar el saco sábana. En un dormitorio lleno, el calor es más habitual que el frío.</li>
-        <li><strong>De noviembre a marzo:</strong> lleva un saco de dormir. En la red de la Xunta hay ropa de cama desechable, no un edredón, y la calefacción puede ser limitada. Más en el <a href="/camino-en-invierno/">Camino en invierno</a>.</li>
-        <li><strong>Abril, mayo, octubre:</strong> un saco ligero da margen si encadenas albergues públicos; el saco sábana puedes usarlo dentro para ganar higiene y un poco de abrigo.</li>
+        <li><strong>En noches cálidas</strong> puede bastar el saco sábana, si el alojamiento lo permite.</li>
+        <li><strong>En invierno</strong> comprueba primero qué albergues están abiertos. Si la calefacción es limitada y falta ropa de abrigo, valora un saco de dormir adecuado. Consulta la <a href="/camino-en-invierno/">guía de invierno</a>.</li>
+        <li><strong>Si varían las condiciones</strong> entre etapas, decide según la habitación más fría que preveas utilizar. Llevar ambos sacos añade peso.</li>
       </ul>
       <p>Materiales (microfibra, algodón o seda), temperatura de confort, peso y qué modelos llevar, en la guía de <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir para el Camino</a>.</p>
       <p>No es una norma universal llevar saco, pero es la costumbre más sensata. Si vas en bicicleta, el saco viaja en las alforjas: mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar</a> y cómo repartir la carga.</p>
@@ -70,23 +67,23 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
   <section class="block" id="chinches">
     <div class="narrow prose">
       <span class="eyebrow">Chinches</span>
-      <h2>Chinches en albergues: cómo prevenirlas y qué hacer si te pican</h2>
-      <p>Para evitar las chinches en los albergues, revisa la cama antes de acostarte, no dejes la mochila sobre el colchón y duerme en tu propio saco sábana. El saco te separa del colchón; no impide por sí solo una infestación de la cama.</p>
+      <h2>Chinches en los albergues del Camino</h2>
+      <p>Revisa la cama antes de deshacer la mochila. Un saco sábana cubre el colchón, pero las chinches pueden entrar por la abertura.</p>
       <h3>Prevención, cada noche</h3>
       <ol>
         <li><strong>Revisa costuras y esquinas</strong> del colchón y del somier con la linterna del móvil: busca puntos negros, manchas de sangre o insectos pequeños y marrones.</li>
-        <li><strong>Mochila fuera de la cama</strong>, cerrada y, si puedes, colgada o en una silla, nunca en el suelo junto a la pared.</li>
-        <li><strong>Saco sábana siempre</strong>, y la ropa del día siguiente dentro de una bolsa cerrada.</li>
-        <li><strong>Repelente de tejidos</strong> sobre el saco y la mochila si quieres una capa más.</li>
+        <li><strong>Deja la mochila en un soporte</strong>, lejos de la cama y del suelo. Pregunta dónde está la zona de equipaje.</li>
+        <li><strong>Guarda la ropa en bolsas cerradas</strong> y mantén las prendas usadas separadas de las limpias.</li>
+        <li><strong>Si ves indicios,</strong> avisa al personal antes de ocupar la cama y sigue las indicaciones del alojamiento.</li>
       </ol>
-      <h3>Si te pican</h3>
+      <h3>Si sospechas que ha habido chinches</h3>
       <ol>
-        <li>Avisa al hospitalero para que revise y trate la habitación.</li>
-        <li>Lava toda tu ropa y el saco a 60 °C o sécalos en secadora caliente; lo que no se pueda lavar, en bolsa cerrada.</li>
+        <li>Comunícalo al personal. Una picadura puede tener varias causas.</li>
+        <li>Aísla las prendas afectadas para no dispersar insectos. El lavado por sí solo puede ser insuficiente. Usa la secadora a alta temperatura únicamente si la etiqueta del tejido lo permite.</li>
         <li>Revisa la mochila por dentro antes del siguiente albergue para no llevarlas contigo.</li>
-        <li>Para el picor, pregunta en la farmacia; si las picaduras se infectan, ve al centro de salud. Más en el <a href="/botiquin-y-ampollas/">botiquín del Camino</a>.</li>
+        <li>Si aparecen signos de infección, consulta con un profesional sanitario.</li>
       </ol>
-      <p class="callout"><strong>Aviso:</strong> información práctica para peregrinos; no sustituye el consejo sanitario. Ante dudas, pregunta en tu farmacia.</p>
+      <p class="callout">Fuentes consultadas el 15 de diciembre de 2026. La <a href="https://espanol.epa.gov/control-de-plagas/consejos-para-el-viaje">EPA explica cómo revisar el equipaje</a> y <a href="https://medlineplus.gov/spanish/bedbugs.html">MedlinePlus recoge los síntomas y cuidados</a>.</p>
     </div>
   </section>
 
@@ -94,10 +91,11 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
     <div class="narrow prose">
       <span class="eyebrow">Convivencia</span>
       <h2>Normas y horarios de los albergues</h2>
-      <p>Los albergues del Camino tienen horario de entrada, cierre nocturno y salida temprana, y en los públicos necesitas la credencial del peregrino para dormir. En la <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos" rel="noopener" target="_blank">red pública de la Xunta</a>, en Galicia, las normas son fijas.</p>
+      <p>Las normas cambian según el alojamiento. Revisamos las de la <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos" rel="noopener" target="_blank">red pública de la Xunta</a> en Galicia el 15 de diciembre de 2026. Confirma los horarios y precios de tu etapa antes de salir.</p>
       <ul>
-        <li><strong>Credencial</strong>: la sellan al llegar y es obligatoria en los públicos.</li>
-        <li><strong>Red de la Xunta</strong>: 10 € por persona y día, sin reserva, una sola noche. Abren de 13:00 a 22:00, las luces se apagan a las 22:30 (salvo zonas comunes) y hay que salir antes de las 8:00. Tienen prioridad quienes tienen limitaciones físicas y, después, quien va a pie; la bicicleta entra más atrás.</li>
+        <li><strong>Credencial.</strong> Tenla a mano para identificarte y pedir el sello al llegar.</li>
+        <li><strong>Red de la Xunta.</strong> La estancia cuesta 10 € por persona y día. Las plazas se asignan al llegar, sin reserva. Tienen prioridad las personas con limitaciones físicas y después quienes van a pie. El límite es una noche, salvo enfermedad o fuerza mayor.</li>
+        <li><strong>Horario de la Xunta.</strong> Las puertas abren a las 13:00 y cierran a las 22:00. A las 22:30 se apagan las luces, excepto en las zonas comunes. La salida es antes de las 8:00.</li>
         <li><strong>Otros albergues</strong>: el horario puede cambiar; confírmalo al llegar. En temporada alta, reserva el privado o llega pronto al público.</li>
         <li><strong>Botas fuera</strong>: casi todos piden dejar el calzado en la entrada; las chanclas son tu calzado de tarde. Ver la <a href="/calzado/">guía de calzado</a>. Los bastones, plegados junto a la mochila o donde indique el hospitalero; con tacos de goma no harás ruido al salir de madrugada (más en <a href="/bastones-camino-de-santiago/#tacos">bastones para el Camino</a>).</li>
         <li><strong>Madrugar en silencio</strong>: prepara la <a href="/mochila-del-camino/">mochila</a> la noche antes y usa luz roja o frontal baja.</li>
@@ -109,12 +107,12 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
     <div class="narrow prose">
       <span class="eyebrow">Peso muerto</span>
       <h2>Qué no llevar al albergue</h2>
-      <p>No lleves al albergue nada que pese mucho y uses poco: toallas de algodón, almohada hinchable, secador o un saco de invierno en pleno verano.</p>
+      <p>Haz una prueba con la bolsa de aseo y la ropa que usarás por la tarde. Estas cuatro decisiones pueden ahorrar espacio.</p>
       <ul>
-        <li>Toalla de algodón: pesa y no seca de un día para otro.</li>
-        <li>Botes grandes de champú y gel: compra formato viaje o pastilla de jabón.</li>
-        <li>Pijama aparte: duerme con la ropa de tarde.</li>
-        <li>Objetos de valor que no necesites.</li>
+        <li>Lava la toalla y cronometra el secado. Si amanece húmeda, prueba otra más fina.</li>
+        <li>Pasa el gel o el champú a un envase pequeño que cierre bien. Calcula la cantidad hasta la próxima ocasión de reponerlo.</li>
+        <li>Si te resulta cómoda para dormir, aprovecha la muda limpia de la tarde como pijama.</li>
+        <li>Deja en casa los objetos de valor que no vayas a utilizar.</li>
       </ul>
     </div>
   </section>
@@ -123,19 +121,19 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
     <div class="wrap">
       <span class="eyebrow">Llevar o comprar</span>
       <h2>Qué llevar de casa y qué comprar por el Camino</h2>
-      <p class="lead">Lleva de casa lo que debe estar probado o es difícil de encontrar en un pueblo pequeño; lo que se gasta, cómpralo por el camino.</p>
+      <p class="lead">Piensa en la primera noche y en la salida del día siguiente. Lleva lo que necesites hasta el primer punto de compra confirmado, sobre todo si vas a llegar tarde o en festivo.</p>
       <div class="table-wrap"><table>
-        <thead><tr><th>Artículo</th><th>Mejor llevar de casa</th><th>Se compra en ruta</th></tr></thead>
+        <thead><tr><th scope="col">Artículo</th><th scope="col">Qué preparar en casa</th><th scope="col">Qué comprobar en ruta</th></tr></thead>
         <tbody>
-          <tr><td>Saco sábana, tapones, antifaz, candado</td><td>Sí: los usas desde la primera noche</td><td>No siempre</td></tr>
-          <tr><td>Toalla de microfibra y chanclas</td><td>Sí</td><td>En pueblos grandes</td></tr>
-          <tr><td>Gel, champú, crema solar</td><td>Tamaño viaje para los primeros días</td><td>Sí, en supermercados y farmacias</td></tr>
-          <tr><td>Medicación habitual</td><td>Sí, con receta</td><td>Solo con receta</td></tr>
-          <tr><td>Comida y agua</td><td>Lo del día</td><td>Sí, en cada pueblo con servicios</td></tr>
-          <tr><td>Calzado y plantillas</td><td>Sí, ya probados</td><td>Mejor no estrenar</td></tr>
+          <tr><th scope="row">Saco y accesorios</th><td>El abrigo que requiera la primera noche</td><td>Ropa de cama y taquillas disponibles</td></tr>
+          <tr><th scope="row">Toalla y chanclas</th><td>Toalla ligera y calzado para la ducha</td><td>Si el alojamiento incluye toalla</td></tr>
+          <tr><th scope="row">Gel, champú y crema solar</th><td>Cantidad suficiente hasta poder reponerlos</td><td>Horarios de tiendas o farmacias</td></tr>
+          <tr><th scope="row">Medicación habitual</th><td>Planifica el viaje con tu profesional sanitario</td><td>Si necesitas reponerla, consulta con la farmacia con antelación</td></tr>
+          <tr><th scope="row">Comida y agua</th><td>Prepara lo necesario según tu etapa y el tiempo previsto</td><td>Confirma qué establecimientos abren y dónde hay agua potable</td></tr>
+          <tr><th scope="row">Calzado y plantillas</th><td>Usa un conjunto que ya hayas probado</td><td>Revisa si hay roces y deja secar el calzado al llegar</td></tr>
         </tbody>
       </table></div>
-      <p class="callout" style="margin-top:1.5rem">Para el resto del equipo, mira la <a href="/mochila-del-camino/#checklist">checklist de la mochila</a>; para pies, el <a href="/botiquin-y-ampollas/">botiquín</a>.</p>
+      <p class="callout" style="margin-top:1.5rem">Revisa la <a href="/mochila-del-camino/#checklist">lista de la mochila</a> y el <a href="/botiquin-y-ampollas/">material para cuidar los pies</a>.</p>
     </div>
   </section>
 
@@ -143,7 +141,7 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
     <div class="narrow prose">
       <span class="eyebrow">Seguridad</span>
       <h2>Seguridad en el albergue por la noche</h2>
-      <p>Los albergues del Camino son tranquilos, pero se duerme con desconocidos en la misma sala, así que conviene tener a mano lo de valor y saber por dónde salir.</p>
+      <p>Al llegar, localiza la salida y elige dónde dejarás tus cosas. Así podrás moverte de madrugada sin encender la luz de la habitación.</p>
       <ul>
         <li><strong>Objetos de valor:</strong> documentación, dinero y móvil, en una riñonera o bolsa pequeña dentro del saco o bajo la almohada; si hay taquilla, ciérrala con candado.</li>
         <li><strong>Cargadores:</strong> no dejes el móvil cargando lejos de tu cama toda la noche.</li>
@@ -158,13 +156,13 @@ const note = `Añade ${inKit} artículos de talla única. Chanclas y toalla se e
     <div class="narrow prose">
       <span class="eyebrow">Errores comunes</span>
       <h2>Errores comunes en el albergue y cómo evitarlos</h2>
-      <p>Estos son los fallos que más se repiten en esta parte de la preparación, y cómo evitarlos antes de salir.</p>
+      <p>Antes de acostarte, deja listo lo que vas a necesitar por la mañana.</p>
       <ol>
-        <li><strong>Dejar la mochila en la cama.</strong> Para evitar chinches, deja la mochila en la zona indicada o en una bolsa cerrada.</li>
-        <li><strong>No llevar tapones.</strong> En un dormitorio compartido siempre hay ronquidos.</li>
-        <li><strong>Llegar tarde sin reserva en temporada alta.</strong> Los públicos no suelen reservar; si llegas tarde, puede no haber cama.</li>
-        <li><strong>Olvidar el saco sábana.</strong> Muchos albergues solo dan una sábana desechable. Más en <a href="/mochila-del-camino/">la mochila del Camino</a>.</li>
-        <li><strong>Hacer ruido de madrugada.</strong> Prepara la mochila la noche antes y sal sin encender la luz.</li>
+        <li><strong>Apoyar la mochila sobre el colchón.</strong> Guarda el equipaje en el soporte indicado y revisa las costuras de la cama.</li>
+        <li><strong>Olvidarse del ruido.</strong> Si tienes el sueño ligero, deja los tapones y el antifaz a mano.</li>
+        <li><strong>Contar con una cama sin confirmar.</strong> Busca una alternativa si el albergue se llena o llegas después del cierre.</li>
+        <li><strong>Dar por hecho que hay mantas.</strong> Pregunta por la ropa de cama antes de preparar <a href="/mochila-del-camino/">la mochila</a>.</li>
+        <li><strong>Despertar al dormitorio.</strong> Separa la ropa que te pondrás y deja accesible una luz tenue.</li>
       </ol>
     </div>
   </section>

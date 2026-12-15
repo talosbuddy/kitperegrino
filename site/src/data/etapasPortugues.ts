@@ -68,12 +68,24 @@ export const PT_COSTA_PORTO_VALENCA = sum(tramosPtCosta);
 
 export const etapasChecklist: Group[] = [
   { title: 'Pies: asfalto y adoquín', items: [
-    { what: 'Apósitos hidrocoloides para ampollas', name: 'Compeed Ampollas Surtido, pack de 5', asin: 'B076C1QQCQ', why: 'la Xunta describe varias etapas gallegas con tramos por el arcén de la N-550 y cruces continuos con la carretera; en asfalto y adoquín el pie se calienta y roza más. Un apósito puesto a la primera molestia evita que una rojez se convierta en ampolla en la etapa siguiente.', link: { pre: 'Cómo curarlas, en', href: '/botiquin-y-ampollas/', text: 'la guía del botiquín y las ampollas' } },
-    { what: 'Barra antifricción para talones y dedos', name: 'Compeed Stick Anti-fricción, 8 ml', asin: 'B07T2724KV', why: 'una pasada cada mañana en talones, dedos y empeine reduce el roce durante seis etapas seguidas. Es pequeña y va en el neceser de higiene.' },
+    { what: 'Apósitos hidrocoloides para ampollas', name: 'Compeed Ampollas Surtido, pack de 5', asin: 'B076C1QQCQ',
+      why: 'una ampolla por roce necesita protección y en farmacia te confirman que el apósito es adecuado.',
+      drawback: 'No los uses para aplazar una consulta si hay pus, fiebre, dolor intenso o enrojecimiento que se extiende.',
+      alternative: 'Pregunta por un apósito acolchado que se adapte al tamaño y a la zona de roce.', link: { pre: 'Cómo curarlas, en', href: '/botiquin-y-ampollas/', text: 'la guía del botiquín y las ampollas' } },
+    { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción, 8 ml', asin: 'B07T2724KV',
+      why: 'conoces tus zonas de roce y el producto te ha funcionado en piel sana durante los entrenamientos.',
+      drawback: 'Puede irritar la piel y no corrige un calzado que aprieta. Evita estrenarla en plena etapa.',
+      alternative: 'Para al notar el primer roce, revisa los pliegues del calcetín y ajusta el calzado.' },
   ]},
   { title: 'Sol y lluvia atlántica', items: [
-    { what: 'Protector solar FPS 50 en formato viaje', name: 'Ecran Sunnique FPS 50, spray de 100 ml', asin: 'B0BYSRLWPD', why: 'en la Costa, la primera etapa gallega es llana y con apenas sombras según la Xunta, y el viento del mar engaña: quemas sin notar calor. Es formato viaje de 100 ml, fácil de llevar a mano para repetir a mediodía.', link: { pre: 'Más sobre calor y sol, en', href: '/camino-en-verano/', text: 'el Camino en verano' } },
-    { what: 'Bolsas estancas para organizar la mochila', name: 'Shappy, set de 6 bolsas secas (3 a 20 L)', asin: 'B09C5FKFVD', why: 'en Galicia y el norte de Portugal llueve en cualquier época. Con la ropa, el saco y la documentación en bolsas estancas, un día de lluvia no te deja sin muda seca al llegar al albergue.' },
+    { what: 'Fotoprotector de alta protección', name: 'Ecran Sunnique FPS 50, spray de 100 ml', asin: 'B0BYSRLWPD',
+      why: 'vas a pasar horas al aire libre y necesitas proteger la piel descubierta de la radiación UVA y UVB.',
+      drawback: 'Un envase de viaje puede quedarse corto al reaplicar. Revisa las indicaciones y no alargues la exposición por llevar crema.',
+      alternative: 'Si tu producto habitual es adecuado y está en buen estado, calcula cuánto llevar. Compleméntalo con ropa y sombra.', link: { pre: 'Más sobre calor y sol, en', href: '/camino-en-verano/', text: 'el Camino en verano' } },
+    { what: 'Bolsas estancas para ropa y saco', name: 'Shappy, set de 6 bolsas secas (3 a 20 L)', asin: 'B09C5FKFVD',
+      why: 'quieres conservar una muda y el equipo de descanso secos aunque se moje la mochila.',
+      drawback: 'Un cierre mal enrollado o una pequeña rotura dejan pasar agua. Prueba las bolsas con papel antes de confiarles el saco.',
+      alternative: 'Reutiliza una bolsa interior resistente con cierre que hayas comprobado en casa.' },
   ]},
 ];
 

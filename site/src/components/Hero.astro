@@ -16,7 +16,7 @@ const parts = highlight && title.includes(highlight) ? title.split(highlight) : 
       <span class="eyebrow">{eyebrow}</span>
       <h1>{parts ? <>{parts[0]}<mark>{highlight}</mark>{parts[1]}</> : title}</h1>
       <div class="hero-lead"><slot /></div>
-      {updated && <p class="updated">Actualizado el <time datetime={updated}>{fmt(updated)}</time> · Equipo KitPeregrino · Productos comprobados en Amazon.es</p>}
+      {updated && <p class="updated">Actualizado el <time datetime={updated}>{fmt(updated)}</time> · Equipo KitPeregrino</p>}
     </div>
     <div class:list={['hero-side', { 'has-photo': isHome && photo }]}>
       {isHome && photo && (

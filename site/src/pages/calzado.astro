@@ -8,18 +8,15 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { calzadoChecklist, calzadoFaqs } from '../data/calzado';
-import { CART_URL_CALZADO } from '../data/site';
 const total = calzadoChecklist.reduce((s, g) => s + g.items.length, 0);
 const jsonLd = [faqPage(calzadoFaqs), itemList('Checklist: Calzado', calzadoChecklist)];
 const meta = pageMeta('/calzado/');
-const label = 'Añadir el kit de cuidado de pies al carrito de Amazon';
-const note = 'El botón añade los 6 artículos de cuidado (sin talla). Las zapatillas, los calcetines, los cordones y las plantillas tienes que elegirlos en su ficha, según tu talla y tu color.';
 ---
-<Base title="Calzado del Camino de Santiago: botas, zapatillas y talla" description="Elige botas o zapatillas para el Camino, acierta la talla, amóldalas antes de salir y evita ampollas. Kit de cuidado en un clic." jsonLd={jsonLd} crumb="Calzado">
+<Base title="Calzado del Camino de Santiago: botas, zapatillas y talla" description={meta.summary} jsonLd={jsonLd} crumb="Calzado">
   <Hero eyebrow="Calzado" title="Calzado para el Camino de Santiago: botas o zapatillas, calcetines y cuidado de pies" highlight="botas o zapatillas" updated={meta.modified}>
     <p>El calzado decide tu Camino más que ninguna otra cosa de la mochila. Muchos abandonos por lesión empiezan en los pies: ampollas, uñas negras o tendinitis. La buena noticia es que casi todo se previene con <strong>un calzado ya usado, media talla más grande, buenos calcetines y dos minutos de cuidado cada mañana</strong>.</p>
     <p>Esta guía responde a la pregunta de siempre, ¿botas o zapatillas para el Camino de Santiago?, y reúne los {total} artículos que de verdad marcan la diferencia. La lista completa del resto del equipo está en <a href="/mochila-del-camino/">qué llevar en la mochila del Camino</a>.</p>
-    <KitButton slot="side" url={CART_URL_CALZADO} label={label} title="Kit de cuidado de pies" note={note} />
+    <KitButton slot="side" href="#checklist" title="La prueba de la bajada" label="Revisar el equipo de los pies">Ponte los calcetines que llevarás y baja una rampa con la mochila cargada. Revisa si los dedos tocan la puntera o si el talón se levanta.</KitButton>
   </Hero>
 
   <section class="block">
@@ -69,12 +66,12 @@ const note = 'El botón añade los 6 artículos de cuidado (sin talla). Las zapa
     <div class="wrap">
       <span class="eyebrow">Checklist curada</span>
       <h2>Checklist de calzado para el Camino ({total} artículos)</h2>
-      <Checklist checklist={calzadoChecklist} cartUrl={CART_URL_CALZADO} />
+      <Checklist checklist={calzadoChecklist} />
     </div>
   </section>
 
   <section class="block alt">
-    <div class="wrap"><KitButton url={CART_URL_CALZADO} label={label} variant="band" title="Prevenir ampollas cuesta un clic" note={note} /></div>
+    <div class="wrap"><KitButton variant="band" href="/calcetines-camino-de-santiago/" title="Pon a prueba los calcetines" label="Elegir los calcetines">El grosor cambia el espacio que queda en la zapatilla. Prueba el conjunto antes de llevarlo a una etapa larga.</KitButton></div>
   </section>
 
   <section class="block">

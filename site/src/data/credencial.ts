@@ -15,11 +15,20 @@ export const SRC = {
 
 export const credencialChecklist: Group[] = [
   { title: 'Protegerla de la lluvia', items: [
-    { what: 'Funda estanca transparente para la credencial y el DNI', name: 'YUMQUA, set de 5 bolsas estancas (13 × 15,5, 18 × 25 y 25 × 32 cm)', asin: 'B0BRCWYLPC', why: 'la credencial oficial es de cartulina y un día de lluvia en Galicia la deja blanda y con los sellos corridos. Según la ficha, estas bolsas cierran con cremallera más solapa plegada y velcro, y la cara de PVC transparente deja ver la credencial sin abrirla. La mediana sirve para la credencial y el DNI; la pequeña, para el móvil o el dinero, y la grande, para papeles de viaje.', drawback: 'son de PVC algo rígido: pesan más que una bolsa de congelación y no se pliegan tan pequeñas.' },
-    { what: 'Bolsa plana con cremallera para el día a día', name: 'Tatonka, bolsa plana transparente de 20 × 15 cm', asin: 'B09J5754H7', why: 'es fina (unos 40 g según la ficha), de poliuretano transparente y con cremallera: cabe en la riñonera o en el bolsillo del cinturón de la mochila, protege la credencial del sudor y de un chaparrón y la sacas en un segundo cuando toca sellar.', drawback: 'la ficha no da un grado de estanqueidad: para lluvia de todo el día, métela además dentro de la funda estanca o en la mochila.' },
+    { what: 'Funda estanca para la credencial', name: 'YUMQUA, set de 5 bolsas estancas (13 × 15,5, 18 × 25 y 25 × 32 cm)', asin: 'B0BRCWYLPC',
+      why: 'sacas la credencial varias veces al día y quieres mantenerla legible cuando llueve.',
+      drawback: 'Si doblas la cartulina para cerrar la funda, puedes estropear los sellos. Comprueba las medidas interiores.',
+      alternative: 'Prueba en casa una bolsa con cierre reutilizable y una cartulina del mismo tamaño.' },
+    { what: 'Bolsa plana con cremallera', name: 'Tatonka, bolsa plana transparente de 20 × 15 cm', asin: 'B09J5754H7',
+      why: 'necesitas separar la credencial de la ropa húmeda para sacarla sin vaciar la mochila.',
+      drawback: 'Una cremallera normal no garantiza estanqueidad. Guarda el conjunto dentro de una zona protegida del agua.',
+      alternative: 'Aprovecha un bolsillo interior seco y una bolsa que ya cierre bien.' },
   ]},
   { title: 'Llevarla a mano', items: [
-    { what: 'Riñonera fina para la credencial, el móvil y el DNI', name: 'Fitgriff, riñonera de running', asin: 'B07WH7JH6W', why: 'te deja sellar en el bar o en la iglesia sin quitarte la mochila, que es cuando se olvida la credencial encima de una mesa. Es plana, se lleva por dentro o por fuera de la camiseta y tiene tiras reflectantes. Es la misma que recomendamos en la checklist de la mochila.', drawback: 'el fabricante avisa de que no es 100 % impermeable: con lluvia fuerte, la credencial dentro de la bolsa plana o de la funda estanca.' },
+    { what: 'Riñonera para el móvil y la credencial', name: 'Fitgriff, riñonera de running', asin: 'B07WH7JH6W',
+      why: 'quieres tener los objetos de valor contigo al separarte de la mochila.',
+      drawback: 'Puede chocar con el cinturón lumbar. Pruébala con la ropa y la carga que usarás en ruta.',
+      alternative: 'Utiliza un bolsillo interior con cremallera y guarda los documentos en una funda contra la lluvia.' },
   ]},
 ];
 

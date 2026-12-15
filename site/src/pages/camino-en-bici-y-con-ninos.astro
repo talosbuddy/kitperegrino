@@ -6,20 +6,17 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { biciNinosChecklist, biciNinosFaqs } from '../data/bicininos';
-import { CART_URL_BICI_NINOS, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = biciNinosChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_BICI_NINOS).length;
 const meta = pageMeta('/camino-en-bici-y-con-ninos/');
 const jsonLd = [faqPage(biciNinosFaqs), itemList('Checklist: Camino de Santiago en bici y con niños', biciNinosChecklist)];
-const label = 'Añadir el kit de bici y niños al carrito de Amazon';
-const note = `Añade ${inKit} artículos. Quita los de bici si vas a pie con niños, o los de niños si vas solo en bici. La mochila infantil se elige por color y queda fuera.`;
 ---
-<Base title="Camino de Santiago con niños: etapas, equipo y en bici" description="Cómo hacer el Camino de Santiago con niños: etapas cortas, alojamiento, equipo infantil y, si vais en bicicleta, la guía para elegir bici. Kit en un clic." jsonLd={jsonLd} crumb="Camino en bici y con niños">
+<Base title="Camino de Santiago con niños: etapas, equipo y en bici" description={meta.summary} jsonLd={jsonLd} crumb="Camino en bici y con niños">
   <Hero eyebrow="Camino con niños" title="Camino de Santiago con niños: etapas, equipo y cómo ir en familia" highlight="etapas, equipo y cómo ir en familia" updated={meta.modified}>
     <p>El Camino de Santiago se puede hacer <strong>con niños</strong> si adaptas las etapas a su ritmo, reservas el alojamiento y llevas menos peso para poder cargar con lo suyo si se cansa. También se puede hacer <strong>en familia y en bicicleta</strong>: el tipo de bici, las alforjas y los 200 km de la Compostela están en la guía de <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>.</p>
-    <p>Aquí te centras en cómo ir con niños: edades, etapas, equipo infantil y una checklist ({total} artículos) con kit en un clic, que también incluye lo básico si parte del grupo va en bici.</p>
-    <KitButton slot="side" url={CART_URL_BICI_NINOS} label={label} title="Kit de bici y familia" note={note} />
+    <p>Organiza etapas en familia y revisa {total} opciones de equipo. La parte de bicicleta se aplica solo a quienes pedalean.</p>
+    <KitButton slot="side" href="#checklist" title="¿Qué lleváis entre todos?" label="Revisar el equipo familiar">Repartid las herramientas que podáis compartir. Revisad el ajuste del equipo personal de cada niño antes de la primera etapa.</KitButton>
   </Hero>
 
   <section class="block" id="bici-vs-a-pie">
@@ -88,8 +85,8 @@ const note = `Añade ${inKit} artículos. Quita los de bici si vas a pie con ni�
       <span class="eyebrow">Checklist curada</span>
       <h2>Qué llevar al Camino en bici y con niños: checklist ({total} artículos)</h2>
       <p class="lead">Estos {total} artículos se suman a la checklist de la <a href="/mochila-del-camino/">mochila del Camino</a>: reparación y carga para la bici y seguridad y sol para los niños.</p>
-      <Checklist checklist={biciNinosChecklist} cartUrl={CART_URL_BICI_NINOS} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_BICI_NINOS} label={label} variant="band" title="El kit de bici y familia, en un clic" note={note} /></div>
+      <Checklist checklist={biciNinosChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-presupuesto-camino/" title="¿Cuánto costará el viaje en familia?" label="Estimar el presupuesto">Calcula por separado los gastos compartidos y lo que paga cada persona por noche y por día.</KitButton></div>
     </div>
   </section>
 

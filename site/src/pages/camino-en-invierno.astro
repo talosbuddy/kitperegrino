@@ -6,14 +6,11 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { inviernoChecklist, inviernoFaqs } from '../data/invierno';
-import { CART_URL_INVIERNO, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = inviernoChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_INVIERNO).length;
 const meta = pageMeta('/camino-en-invierno/');
 const jsonLd = [faqPage(inviernoFaqs), itemList('Checklist: Camino de Santiago en invierno', inviernoChecklist)];
-const label = 'Añadir el kit de invierno al carrito de Amazon';
-const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda de mochila se eligen por talla o color y quedan fuera.`;
 ---
 <Base title="Camino de Santiago en invierno: qué llevar y qué ruta elegir" description="Cómo elegir ruta, calcular las horas de marcha y confirmar albergue en invierno. Ropa por capas, lluvia y cierre de la ruta de Napoleón." jsonLd={jsonLd} crumb="Camino en invierno">
   <Hero eyebrow="Camino en invierno" title="Camino de Santiago en invierno: qué llevar, dónde dormir y qué ruta elegir" highlight="qué llevar, dónde dormir y qué ruta elegir" updated={meta.modified}>
@@ -52,8 +49,8 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
       <span class="eyebrow">Checklist curada</span>
       <h2>Qué llevar al Camino en invierno: checklist ({total} artículos)</h2>
       <p class="lead">Al equipo básico de la <a href="/mochila-del-camino/">mochila del Camino</a> añade en invierno luz, calor y protección contra la lluvia; elige entre estos {total} ejemplos según lo que ya tienes y la previsión de tu etapa.</p>
-      <Checklist checklist={inviernoChecklist} cartUrl={CART_URL_INVIERNO} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_INVIERNO} label={label} variant="band" title="El kit de invierno, en un clic" note={note} /></div>
+      <Checklist checklist={inviernoChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/" title="¿Cuánto añaden las capas de invierno?" label="Calcular el peso">Pesa por separado el abrigo, el impermeable y el saco. Revisa el conjunto con la comida y el agua de la etapa.</KitButton></div>
     </div>
   </section>
 

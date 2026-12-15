@@ -6,10 +6,9 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { botiquinChecklist, botiquinFaqs } from '../data/botiquin';
-import { CART_URL_BOTIQUIN, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = botiquinChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_BOTIQUIN).length;
 const meta = pageMeta('/botiquin-y-ampollas/');
 const steps: [string, string][] = [
   ['Para y elimina el roce', 'Quítate el calzado en un lugar seguro. Revisa si hay arena, un pliegue en el calcetín o una costura que presiona.'],
@@ -19,8 +18,6 @@ const steps: [string, string][] = [
   ['Revisa antes de seguir', 'Evita el calzado que causó el roce. Si duele mucho, te cuesta apoyar el pie o sospechas infección, interrumpe la etapa y pide atención sanitaria.'],
 ];
 const jsonLd = [faqPage(botiquinFaqs), itemList('Checklist: botiquín del Camino de Santiago', botiquinChecklist)];
-const label = 'Añadir el botiquín al carrito de Amazon';
-const note = `Revisa los ${inKit} artículos antes de elegir. El botiquín completo y la cinta de kinesiología quedan fuera de esta selección.`;
 ---
 <Base title="Botiquín para el Camino de Santiago: qué llevar y ampollas" description="Qué llevar en el botiquín para el Camino de Santiago, cómo proteger una ampolla intacta o abierta y qué señales requieren atención sanitaria." jsonLd={jsonLd} crumb="Botiquín y ampollas">
   <Hero eyebrow="Botiquín y ampollas" title="Botiquín para el Camino de Santiago: qué llevar y cómo cuidar una ampolla en ruta" highlight="cómo cuidar una ampolla en ruta" updated={meta.modified}>
@@ -108,7 +105,7 @@ const note = `Revisa los ${inKit} artículos antes de elegir. El botiquín compl
       <span class="eyebrow">Checklist curada</span>
       <h2>Qué llevar en el botiquín del Camino: checklist ({total} artículos)</h2>
       <p class="lead">Los ejemplos de abajo cubren necesidades distintas. Elige según tu viaje y comprueba dónde podrás reponer material. La disponibilidad de farmacias cambia según la etapa y el horario.</p>
-      <Checklist checklist={botiquinChecklist} cartUrl={CART_URL_BOTIQUIN} />
+      <Checklist checklist={botiquinChecklist} />
       <p class="callout" style="margin-top:2rem">Guarda los medicamentos en sus envases originales con la etiqueta visible y lleva la receta o el informe que corresponda. Consulta los <a href="https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/consejosSanitarios/consejosViajero.htm">consejos para viajeros del Ministerio de Sanidad</a>.</p>
     </div>
   </section>
@@ -118,7 +115,7 @@ const note = `Revisa los ${inKit} artículos antes de elegir. El botiquín compl
       <span class="eyebrow">El kit</span>
       <h2>Kit de botiquín del peregrino</h2>
       <p class="lead">Toma la lista como referencia. Si ya tienes material útil, revisa su estado y evita duplicarlo. Consulta a un profesional si tienes dudas sobre medicamentos o curas.</p>
-      <KitButton url={CART_URL_BOTIQUIN} label={label} variant="band" title="El botiquín, en un clic" note={note} />
+      <KitButton variant="band" href="/calzado/" title="Revisa el ajuste del calzado" label="Comprobar el calzado">Haz una caminata corta con la mochila cargada y con los mismos calcetines que usarás en el Camino.</KitButton>
     </div>
   </section>
 

@@ -6,14 +6,11 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { veranoChecklist, veranoFaqs } from '../data/verano';
-import { CART_URL_VERANO, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = veranoChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_VERANO).length;
 const meta = pageMeta('/camino-en-verano/');
 const jsonLd = [faqPage(veranoFaqs), itemList('Checklist: Camino de Santiago en verano', veranoChecklist)];
-const label = 'Añadir el kit de verano al carrito de Amazon';
-const note = `Añade ${inKit} artículos de talla única. Sombrero y gafas se eligen por talla o color y quedan fuera.`;
 ---
 <Base title="Camino de Santiago en verano: horarios, agua y calor" description="Cómo organizar las etapas del Camino de Santiago en verano, comprobar dónde reponer agua y reconocer cuándo pedir ayuda ante el calor." jsonLd={jsonLd} crumb="Camino en verano">
   <Hero eyebrow="Camino en verano" title="Camino de Santiago en verano: qué llevar y cómo caminar con calor" highlight="cómo caminar con calor" updated={meta.modified}>
@@ -108,8 +105,8 @@ const note = `Añade ${inKit} artículos de talla única. Sombrero y gafas se el
       <span class="eyebrow">Checklist curada</span>
       <h2>Qué llevar al Camino en verano: checklist ({total} artículos)</h2>
       <p class="lead">Al equipo básico de la <a href="/mochila-del-camino/">mochila del Camino</a> añade protección solar y capacidad de agua suficiente para tu etapa. Revisa lo que ya tienes antes de elegir entre estos {total} ejemplos.</p>
-      <Checklist checklist={veranoChecklist} cartUrl={CART_URL_VERANO} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_VERANO} label={label} variant="band" title="El kit de verano, en un clic" note={note} /></div>
+      <Checklist checklist={veranoChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/" title="Cuenta el agua de la salida" label="Pesar la mochila">Suma el agua y la comida a la carga de la mochila. Si necesitas aligerar, empieza por las prendas duplicadas.</KitButton></div>
     </div>
   </section>
 

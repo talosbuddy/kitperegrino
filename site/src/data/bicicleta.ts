@@ -2,16 +2,34 @@ import type { Group } from './checklist';
 
 export const biciChecklist: Group[] = [
   { title: 'Carga', items: [
-    { what: 'Alforjas traseras dobles (con funda de lluvia)', name: 'M-Wave Amsterdam Double', asin: 'B001J3NH2K', why: 'en bici el peso va en el portabultos, no en la espalda: un par de alforjas de unos 30 litros, con cierre rápido y funda de lluvia incluida, te deja pedalear sin mochila. Comprueba antes que tu cuadro admite portaequipajes y no superes la carga máxima que indique el fabricante.' },
+    { what: 'Alforjas traseras', name: 'M-Wave Amsterdam Double', asin: 'B001J3NH2K',
+      why: 'tu bici tiene portabultos compatible y quieres repartir el equipaje entre ambos lados.',
+      drawback: 'Las alforjas pueden tocar el talón al pedalear y cambian el manejo. Comprueba anclajes y límites de carga antes de salir.',
+      alternative: 'Si ya tienes bolsas de cuadro o de sillín, prueba primero si admiten el volumen imprescindible.' },
   ]},
   { title: 'Reparación', items: [
-    { what: 'Kit de parches para cámara, con desmontables', name: 'KOAREL kit de parches vulcanizados', asin: 'B0DMFKWQGK', why: 'el pinchazo es la avería más habitual en las pistas de grava del Camino. Este estuche lleva parches vulcanizados de varios tamaños, dos palancas para desmontar la cubierta y lija, y cabe en la bolsa del cuadro. Lleva también una cámara de recambio de tu medida y de tu tipo de válvula (no está en el kit: la talla no es única).' },
-    { what: 'Minibomba compatible con Presta y Schrader', name: 'Lezyne Pocket Drive', asin: 'B082MQQXCX', why: 'sin bomba, el kit de parches no sirve. Es compacta, de aluminio, y vale para las dos válvulas más habituales, Presta y Schrader, tanto en tu bici como en una de alquiler.' },
-    { what: 'Multiherramienta con llaves Allen y tronzacadenas', name: 'Crank Brothers M19', asin: 'B0768NKHZ9', why: 'con las vibraciones de cada etapa se aflojan sillín, frenos o portabultos. Esta herramienta reúne llaves Allen, destornilladores, llaves de radio y tronzacadenas, y te evita depender de un taller a media etapa.' },
+    { what: 'Parches para cámara y desmontables', name: 'KOAREL kit de parches vulcanizados', asin: 'B0DMFKWQGK',
+      why: 'las ruedas llevan cámara y sabes reparar un pinchazo antes de salir.',
+      drawback: 'Un parche para cámara no sirve para todos los fallos de una cubierta ni para todos los sistemas sin cámara.',
+      alternative: 'Lleva una cámara compatible y confirma dónde podrás pedir ayuda si no puedes seguir pedaleando.' },
+    { what: 'Minibomba para bicicleta', name: 'Lezyne Pocket Drive', asin: 'B082MQQXCX',
+      why: 'puedes conectarla a las válvulas de tus ruedas y alcanzar con ella la presión que necesita tu cubierta.',
+      drawback: 'Con una bomba pequeña puede costar más hinchar una rueda de mucho volumen. Prueba ambas válvulas en casa.',
+      alternative: 'En un grupo que viaja junto, comprobad si una bomba de las que tenéis sirve para todas las bicicletas.' },
+    { what: 'Multiherramienta para bicicleta', name: 'Crank Brothers M19', asin: 'B0768NKHZ9',
+      why: 'quieres resolver ajustes sencillos que ya has practicado en tu propia bici.',
+      drawback: 'Más funciones añaden peso y pueden faltar justo las medidas que usa tu bicicleta. Deja los ajustes delicados a un taller.',
+      alternative: 'Haz una lista de las llaves que necesitas y lleva las que ya tengas si ocupan menos.' },
   ]},
   { title: 'Seguridad', items: [
-    { what: 'Luces delantera y trasera recargables', name: 'REHKITTZ luces delantera y trasera recargables', asin: 'B09MKGPTVJ', why: 'en el Camino compartes tramos con coches y sales con poca luz: una luz blanca delante y una roja detrás te hacen visible. Se recargan y, según el fabricante, la batería aguanta varias horas; cárgalas en el alojamiento.' },
-    { what: 'Candado de cable con llave', name: 'GRIFEMA GA1204-12 candado con llave', asin: 'B0CKP5J77T', why: 'para dejar la bici atada un rato mientras comes o visitas una iglesia. Un cable de 120 cm disuade del robo oportunista; de noche, métela en el albergue o en un garaje. Lleva las dos llaves en sitios distintos.' },
+    { what: 'Luces delantera y trasera', name: 'REHKITTZ luces delantera y trasera recargables', asin: 'B09MKGPTVJ',
+      why: 'necesitas ver y que te vean al pedalear, especialmente si empeora la visibilidad.',
+      drawback: 'Las bolsas pueden tapar la luz trasera. Comprueba que se ve con el equipaje cargado y revisa reflectantes y autonomía.',
+      alternative: 'Revisa los faros, soportes y pilas que ya tienes antes de sustituir el conjunto.' },
+    { what: 'Candado de cable para la bici', name: 'GRIFEMA GA1204-12 candado con llave', asin: 'B0CKP5J77T',
+      why: 'quieres agrupar el casco y otros accesorios en una parada con la bicicleta a la vista.',
+      drawback: 'Un cable ligero ofrece poca resistencia al corte. Evita confiarle la bici durante la noche.',
+      alternative: 'Confirma dónde podrás guardarla bajo llave y valora un cierre más resistente según el lugar.' },
   ]},
 ];
 

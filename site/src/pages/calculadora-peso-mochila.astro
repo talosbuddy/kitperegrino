@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import Faq from '../components/Faq.astro';
 import KitButton from '../components/KitButton.astro';
 import GuideLinks from '../components/GuideLinks.astro';
-import { pageMeta, CART_URL } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, SITE } from '../data/schema';
 const PATH = '/calculadora-peso-mochila/';
 const meta = pageMeta(PATH);
@@ -14,17 +14,17 @@ const XUNTA_CONSEJOS = 'https://www.caminodesantiago.gal/es/preparate/consejos-y
 type Item = { id: string; name: string; g: number; on?: boolean; note?: string };
 const groups: { title: string; items: Item[] }[] = [
   { title: 'Mochila y protección', items: [
-    { id: 'mochila', name: 'Mochila de 30-40 L (vacía)', g: 1440, on: true, note: '1.440 g es el peso que indica la ficha de Amazon.es de la Deuter Futura 32 de nuestro kit.' },
+    { id: 'mochila', name: 'Mochila de 30-40 L (vacía)', g: 1200, on: true, note: 'Pésala vacía, con los accesorios que vayas a utilizar.' },
     { id: 'funda', name: 'Funda impermeable para la mochila', g: 150, on: true },
     { id: 'bolsas', name: 'Bolsas estancas para ordenar la ropa', g: 100, on: true },
     { id: 'chubasquero', name: 'Chubasquero o poncho', g: 350, on: true },
   ] },
   { title: 'Dormir y albergue', items: [
-    { id: 'saco', name: 'Saco sábana o saco de dormir', g: 540, on: true, note: '540 g es el peso que indica la ficha de Amazon.es del saco sábana JAICOM de nuestro kit. Si llevas saco de dormir, pon su peso: suele ser bastante mayor.' },
+    { id: 'saco', name: 'Saco sábana o saco de dormir', g: 400, on: true, note: 'Pesa el saco que vayas a llevar dentro de su funda. Cambia el ejemplo si usas un saco más cálido.' },
     { id: 'toalla', name: 'Toalla de microfibra', g: 250, on: true },
     { id: 'chanclas', name: 'Chanclas', g: 300, on: true },
     { id: 'tapones', name: 'Tapones para los oídos', g: 10, on: true },
-    { id: 'frontal', name: 'Linterna frontal', g: 80, on: true, note: '80 g es el peso que indica la ficha de Amazon.es de la frontal UNBON de nuestro kit.' },
+    { id: 'frontal', name: 'Linterna frontal', g: 100, on: true, note: 'Incluye la batería o las pilas que necesite.' },
   ] },
   { title: 'Ropa de recambio (no cuentes la que llevas puesta)', items: [
     { id: 'camisetas', name: '2 camisetas técnicas', g: 300, on: true },
@@ -59,7 +59,7 @@ const faqs = [
   { q: '¿El 10 % es una norma obligatoria?', a: 'No. Es una pauta práctica, no un límite médico ni una regla que alguien compruebe. Tu forma física, el terreno, la mochila y la duración de las etapas también influyen. Úsala como referencia para saber si vas bien encaminado o si te sobra equipo.' },
   { q: '¿El agua cuenta en el peso de la mochila?', a: 'Sí. Un litro de agua pesa un kilo, así que litro y medio puede ser una quinta parte de tu presupuesto. Cuenta también la comida del día. La calculadora trae 1,5 litros precargados para que no se te olvide.' },
   { q: '¿Cuento la ropa y las botas que llevo puestas?', a: 'No. Suma solo lo que va dentro o colgado de la mochila. Lo que llevas puesto no carga la espalda, aunque conviene que el calzado sea ligero y esté ya usado.' },
-  { q: '¿De dónde salen los pesos de la lista?', a: 'Son valores orientativos para empezar. Donde un producto de nuestros kits indica su peso en la ficha de Amazon.es (mochila, saco sábana y frontal), usamos esa cifra. Cambia cada número por el peso de tu equipo: pésalo con una báscula de cocina o mira la etiqueta.' },
+  { q: '¿De dónde salen los pesos de la lista?', a: 'Son ejemplos de cálculo. Sustituye cada cifra por el peso de tu propio equipo. Puedes medirlo con una báscula de cocina o consultar la etiqueta y añadir el peso de la funda y los accesorios.' },
   { q: '¿Se guardan mis datos?', a: 'La calculadora funciona solo en tu navegador. Si lo permites, guarda tu peso y tu lista en el almacenamiento local de ese navegador para que no la pierdas al volver. No se envía nada a ningún servidor. El botón «Empezar de cero» lo borra.' },
   { q: '¿Qué hago si me paso del límite?', a: 'Quita primero lo duplicado y lo que llevas «por si acaso»: un segundo par de zapatillas, el libro o una muda de más. Cambia el saco por un saco sábana si la época lo permite y lleva el neceser en formato pequeño. No recortes agua necesaria, medicación ni la protección para la lluvia.' },
 ];
@@ -144,7 +144,7 @@ const jsonLd = [webApp, faqPage(faqs)];
 
       <h2 id="por-que-10">Por qué el 10 % de tu peso corporal</h2>
       <p>Es la referencia que más se repite entre peregrinos y la que recoge la <a href={XUNTA_GUIA} rel="noopener" target="_blank">guía de consejos del Camino de la Xunta de Galicia</a>: «la mochila no debería sobrepasar el 10% del peso de tu cuerpo». La misma web oficial añade en sus <a href={XUNTA_CONSEJOS} rel="noopener" target="_blank">consejos y recomendaciones</a> que nunca pases de los 10 kg.</p>
-      <p>No es un límite médico ni garantiza que vayas cómodo. Es una cifra fácil de calcular que te avisa a tiempo. Si estás entre el 10 % y el 12 %, revisa la lista. Por encima, casi siempre sobra algo. Si tienes alguna lesión o dolor de espalda, pregunta a tu médico o fisioterapeuta antes de cargar.</p>
+      <p>Esta referencia sirve para revisar la lista. Si sientes molestias o tienes alguna lesión, consulta con un profesional sanitario antes de cargar la mochila. Mantén el agua, la comida y el equipo de seguridad necesarios para tu etapa.</p>
       <div style="overflow-x:auto">
         <table>
           <thead><tr><th>Tu peso corporal</th><th>Máximo recomendado de la mochila</th></tr></thead>
@@ -176,7 +176,7 @@ const jsonLd = [webApp, faqPage(faqs)];
   </section>
 
   <section class="block">
-    <div class="wrap"><KitButton url={CART_URL} variant="band" title="Kit básico de mochila en un clic" note="Añade 10 artículos básicos de la lista de mochila. Revisa en tu carrito lo que ya tienes antes de pagar." /></div>
+    <div class="wrap"><KitButton variant="band" href="/ajustar-mochila-camino/" title="La prueba con carga" label="Ajustar la mochila">Sal a caminar con la mochila preparada. Revisa el cinturón, los tirantes y la estabilidad al subir y bajar.</KitButton></div>
   </section>
 
   <section class="block alt">
@@ -227,10 +227,10 @@ const jsonLd = [webApp, faqPage(faqs)];
   var bw = document.getElementById('kp-bw');
   var customUl = document.getElementById('kp-custom');
   var MSG = {
-    ok: 'Vas bien: estás por debajo del máximo recomendado.',
+    ok: 'Estás por debajo de la referencia. Comprueba el ajuste con un paseo.',
     near: 'Estás cerca del límite. Revisa si queda algo duplicado.',
-    over: 'Te pasas del 10 % recomendado. Conviene quitar algo antes de salir.',
-    way: 'Te pasas bastante del máximo recomendado. Revisa la lista con calma.',
+    over: 'Superas la referencia de peso. Revisa si hay objetos duplicados.',
+    way: 'La carga supera la referencia. Revisa las alternativas sin retirar material necesario.',
     nolimit: 'Introduce tu peso corporal (entre 25 y 250 kg) para ver el máximo recomendado.'
   };
   var TIPS = {

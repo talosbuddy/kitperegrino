@@ -6,15 +6,12 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { etapasCentral, etapasCosta, tramosPtCentral, tramosPtCosta, etapasChecklist, etapasFaqs, SRC, XUNTA_CENTRAL_KM, XUNTA_COSTA_KM, PT_CENTRAL_PORTO_VALENCA, PT_COSTA_PORTO_VALENCA, sum } from '../data/etapasPortugues';
-import { CART_URL_ETAPAS_PT, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage } from '../data/schema';
 const total = etapasChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_ETAPAS_PT).length;
 const meta = pageMeta('/etapas-camino-portugues/');
 const jsonLd = [faqPage(etapasFaqs)];
 const h1 = 'Etapas del Camino Portugués: desde Tui, desde Oporto y por la Costa, con los km oficiales';
-const label = 'Añadir el kit del Camino Portugués al carrito de Amazon';
-const note = `Añade ${inKit} productos: apósitos y barra antifricción para el asfalto, protector solar para la Costa y bolsas estancas para la lluvia.`;
 const ext = { rel: 'noopener', target: '_blank' };
 const nf = (x: number, d = 1) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: 2 });
 const sumCentral = sum(etapasCentral);
@@ -23,11 +20,11 @@ const sumCosta = Math.round((sum(etapasCosta) + sum(compartidas)) * 10) / 10;
 const portoSantiago = Math.round(PT_CENTRAL_PORTO_VALENCA + XUNTA_CENTRAL_KM);
 const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
 ---
-<Base title="Etapas del Camino Portugués: Tui, Oporto y Costa (km oficiales)" description="Etapas del Camino Portugués con km oficiales: las 6 etapas de Tui a Santiago (118,8 km), la Costa desde A Guarda, los tramos de Oporto a Valença, consejos por etapa y qué llevar." jsonLd={jsonLd} crumb="Etapas del Camino Portugués" h1={h1}>
+<Base title="Etapas del Camino Portugués: Tui, Oporto y Costa (km oficiales)" description={meta.summary} jsonLd={jsonLd} crumb="Etapas del Camino Portugués" h1={h1}>
   <Hero eyebrow="Etapas del Camino Portugués" title={h1} highlight="desde Tui" updated={meta.modified}>
     <p>El Camino Portugués desde Tui tiene <strong>seis etapas oficiales y {nf(XUNTA_CENTRAL_KM)} km hasta Santiago</strong>, según la web del Camino de la Xunta de Galicia: Tui-O Porriño, O Porriño-Redondela, Redondela-Pontevedra, Pontevedra-Caldas de Reis, Caldas de Reis-Padrón y Padrón-Santiago. Desde Oporto por el interior se suman otros {nf(PT_CENTRAL_PORTO_VALENCA)} km hasta Valença, según los tramos oficiales portugueses, y la variante de la Costa entra en Galicia por A Guarda.</p>
-    <p>Aquí tienes cada etapa con sus kilómetros, la dificultad y el tiempo que estima la fuente oficial, un consejo práctico por etapa, cómo elegir entre central y Costa, y {total} productos comprobados en Amazon.es para el asfalto, el sol y la lluvia. Cada cifra enlaza a su fuente.</p>
-    <KitButton slot="side" url={CART_URL_ETAPAS_PT} label={label} title="Kit para el Camino Portugués" note={note} />
+    <p>Aquí tienes cada etapa con sus kilómetros, la dificultad y el tiempo que estima la fuente oficial, un consejo práctico por etapa, cómo elegir entre central y Costa, y cómo preparar el equipo para el asfalto, el sol y la lluvia. Cada cifra enlaza a su fuente.</p>
+    <KitButton slot="side" href="#checklist" title="Prepara la primera etapa" label="Revisar el equipo">Prueba el calzado sobre asfalto y deja a mano la protección para el sol o la lluvia según la previsión.</KitButton>
   </Hero>
 
   <section class="block" id="resumen">
@@ -173,11 +170,11 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Selección comprobada</span>
-      <h2>Kit para las etapas del Camino Portugués: {total} productos comprobados</h2>
-      <p class="lead">Cuatro cosas pequeñas que marcan la diferencia en esta ruta, además del equipo base de la mochila. El botón añade los {inKit} productos de la lista.</p>
-      <Checklist checklist={etapasChecklist} cartUrl={CART_URL_ETAPAS_PT} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_ETAPAS_PT} label={label} variant="band" title="El kit del Camino Portugués en un clic" note={note} /></div>
+      <span class="eyebrow">Antes de comprar</span>
+      <h2>Equipo para las etapas del Camino Portugués</h2>
+      <p class="lead">Revisa estos {total} elementos antes de salir. Comprueba si ya los llevas en la mochila y ajústalos según el firme y la previsión de tu etapa.</p>
+      <Checklist checklist={etapasChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-presupuesto-camino/" title="Convierte las etapas en un presupuesto" label="Calcular el presupuesto">Cuenta las noches que vas a pagar y suma el transporte hasta el punto de partida y el regreso.</KitButton></div>
     </div>
   </section>
 
