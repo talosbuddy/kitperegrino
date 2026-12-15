@@ -6,56 +6,35 @@ import GuideLinks from '../components/GuideLinks.astro';
 import AffiliateNotice from '../components/AffiliateNotice.astro';
 import { pageMeta } from '../data/site';
 import { faqPage, SITE } from '../data/schema';
+import { etapasFrances, fuenteFrances, porSamos, sarriaKm, cebreiroSanXil, cebreiroSamos } from '../data/etapasFrances';
+import { etapasCentral as etapasPortugues, XUNTA_CENTRAL_KM, XUNTA_COSTA_KM, SRC } from '../data/etapasPortugues';
 const PATH = '/calculadora-presupuesto-camino/';
 const meta = pageMeta(PATH);
 
-// Fuentes oficiales (consultadas el 11 de diciembre de 2026)
+// Rutas y albergues de la Xunta de Galicia. Consulta del 15 de diciembre de 2026.
 const XUNTA = 'https://www.caminodesantiago.gal/es/planifica/las-rutas/';
 const R = {
-  frances: XUNTA + 'camino-frances',
-  portugues: XUNTA + 'camino-portugues',
-  costa: XUNTA + 'camino-portugues-de-la-costa',
+  frances: fuenteFrances,
+  portugues: SRC.xuntaCentral,
+  costa: SRC.xuntaCosta,
   norte: XUNTA + 'camino-del-norte',
   primitivo: XUNTA + 'camino-primitivo',
   ingles: XUNTA + 'camino-ingles',
   plata: XUNTA + 'via-de-la-plata',
   invierno: XUNTA + 'camino-de-inverno',
 };
-const ALBERGUES = 'https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos';
-const COMPOSTELA = 'https://oficinadelperegrino.com/peregrinacion/la-compostela/';
-const CONSULTA = '11 de diciembre de 2026';
+const ALBERGUES = SRC.albergues;
+const COMPOSTELA = SRC.compostela;
+const CONSULTA = '15 de diciembre de 2026';
 const nf1 = (x: number) => x.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-// Etapas oficiales del Camino Francés en Galicia (web oficial del Camino de la Xunta)
-const etapasFrances = [
-  { de: 'O Cebreiro', a: 'Triacastela', km: 22.2 },
-  { de: 'Triacastela', a: 'Sarria (por San Xil)', km: 17.9, alt: 'por Samos: 25,1 km' },
-  { de: 'Sarria', a: 'Portomarín', km: 22.0 },
-  { de: 'Portomarín', a: 'Palas de Rei', km: 25.1 },
-  { de: 'Palas de Rei', a: 'Melide', km: 14.6 },
-  { de: 'Melide', a: 'Arzúa', km: 14.5 },
-  { de: 'Arzúa', a: 'Arca (O Pino)', km: 18.4 },
-  { de: 'Arca (O Pino)', a: 'Santiago de Compostela', km: 20.2 },
-];
-const etapasPortugues = [
-  { de: 'Tui', a: 'O Porriño', km: 18.1 },
-  { de: 'O Porriño', a: 'Redondela', km: 16.4 },
-  { de: 'Redondela', a: 'Pontevedra', km: 18.2 },
-  { de: 'Pontevedra', a: 'Caldas de Reis', km: 22.9 },
-  { de: 'Caldas de Reis', a: 'Padrón', km: 18.8 },
-  { de: 'Padrón', a: 'Santiago de Compostela', km: 25.2 },
-];
-const sarriaKm = Math.round(etapasFrances.slice(2).reduce((s, e) => s + e.km, 0) * 10) / 10;
-const cebreiroSanXil = Math.round(etapasFrances.reduce((s, e) => s + e.km, 0) * 10) / 10;
-const cebreiroSamos = Math.round((cebreiroSanXil - 17.9 + 25.1) * 10) / 10;
 
 type Ruta = { id: string; label: string; km: number; src: string; note: string };
 const rutas: Ruta[] = [
   { id: 'fr-sarria', label: `Camino Francés desde Sarria (${nf1(sarriaKm)} km)`, km: sarriaKm, src: R.frances, note: `Suma de las seis etapas oficiales de la Xunta entre Sarria y Santiago: ${etapasFrances.slice(2).map(e => nf1(e.km)).join(' + ')} km.` },
   { id: 'fr-cebreiro-sanxil', label: 'Camino Francés desde O Cebreiro, por San Xil (155 km)', km: 155, src: R.frances, note: `Longitud que publica la Xunta para el tramo gallego por San Xil. Sumando sus etapas sale ${nf1(cebreiroSanXil)} km.` },
   { id: 'fr-cebreiro-samos', label: 'Camino Francés desde O Cebreiro, por Samos (162,2 km)', km: 162.2, src: R.frances, note: `Longitud que publica la Xunta para el tramo gallego por Samos. Sumando sus etapas sale ${nf1(cebreiroSamos)} km.` },
-  { id: 'pt-tui', label: 'Camino Portugués desde Tui (118,8 km)', km: 118.8, src: R.portugues, note: 'Longitud que publica la Xunta para el Camino Portugués, de Tui a Santiago.' },
-  { id: 'pt-costa', label: 'Camino Portugués de la Costa desde A Guarda (163,1 km)', km: 163.1, src: R.costa, note: 'Longitud que publica la Xunta para el Camino Portugués de la Costa, de A Guarda a Santiago.' },
+  { id: 'pt-tui', label: `Camino Portugués desde Tui (${nf1(XUNTA_CENTRAL_KM)} km)`, km: XUNTA_CENTRAL_KM, src: R.portugues, note: 'Distancia total de la ruta desde Tui según la Xunta de Galicia.' },
+  { id: 'pt-costa', label: `Camino Portugués de la Costa desde A Guarda (${nf1(XUNTA_COSTA_KM)} km)`, km: XUNTA_COSTA_KM, src: R.costa, note: 'Distancia total desde A Guarda según la Xunta de Galicia.' },
   { id: 'no-ribadeo', label: 'Camino del Norte desde Ribadeo (190,3 km)', km: 190.3, src: R.norte, note: 'Longitud que publica la Xunta para el Camino del Norte por Ribadeo (tramo gallego).' },
   { id: 'no-abres', label: 'Camino del Norte desde Santiago de Abres (184,3 km)', km: 184.3, src: R.norte, note: 'Longitud que publica la Xunta para el Camino del Norte por Santiago de Abres (tramo gallego).' },
   { id: 'pr-sanxoan', label: 'Camino Primitivo desde Alto do Acevo, por San Xoán de Padrón (166,9 km)', km: 166.9, src: R.primitivo, note: 'Longitud que publica la Xunta para el Camino Primitivo por San Xoán de Padrón (tramo gallego, desde Alto do Acevo).' },
@@ -211,7 +190,7 @@ const jsonLd = [webApp, faqPage(faqs)];
           <caption>Camino Francés en Galicia (<a href={R.frances} rel="noopener" target="_blank">Xunta</a>)</caption>
           <thead><tr><th scope="col">Etapa</th><th scope="col">Km</th></tr></thead>
           <tbody>
-            {etapasFrances.map(e => <tr><th scope="row">{e.de} – {e.a}{e.alt ? ` (${e.alt})` : ''}</th><td class="num">{nf1(e.km)}</td></tr>)}
+            {etapasFrances.map((e, i) => <><tr><th scope="row"><a href={e.src} rel="noopener" target="_blank">{e.de} – {e.a}</a></th><td class="num">{nf1(e.km)}</td></tr>{i === 1 && <tr><th scope="row"><a href={porSamos.src} rel="noopener" target="_blank">Alternativa a San Xil por Samos</a></th><td class="num">{nf1(porSamos.km)}</td></tr>}</>)}
             <tr class="tot"><th scope="row">Desde Sarria</th><td class="num">{nf1(sarriaKm)}</td></tr>
           </tbody>
         </table></div>
@@ -219,8 +198,8 @@ const jsonLd = [webApp, faqPage(faqs)];
           <caption>Camino Portugués en Galicia (<a href={R.portugues} rel="noopener" target="_blank">Xunta</a>)</caption>
           <thead><tr><th scope="col">Etapa</th><th scope="col">Km</th></tr></thead>
           <tbody>
-            {etapasPortugues.map(e => <tr><th scope="row">{e.de} – {e.a}</th><td class="num">{nf1(e.km)}</td></tr>)}
-            <tr class="tot"><th scope="row">Longitud publicada (Tui – Santiago)</th><td class="num">118,8</td></tr>
+            {etapasPortugues.map(e => <tr><th scope="row"><a href={e.src} rel="noopener" target="_blank">{e.de} – {e.a}</a></th><td class="num">{nf1(e.km)}</td></tr>)}
+            <tr class="tot"><th scope="row">Longitud publicada (Tui – Santiago)</th><td class="num">{nf1(XUNTA_CENTRAL_KM)}</td></tr>
           </tbody>
         </table></div>
       </div>
