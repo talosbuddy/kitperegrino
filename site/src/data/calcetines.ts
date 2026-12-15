@@ -1,27 +1,45 @@
 import type { Group } from './checklist';
 
 export const calcetinesChecklist: Group[] = [
-  { title: 'Calcetines de merino (elige el grosor según la época)', items: [
-    { what: 'Calcetines de merino ligeros para primavera, verano y otoño', name: 'DANISH ENDURANCE, senderismo ligeros de lana merino, pack de 3', asin: 'B07D8WQRVW', why: 'tres pares es justo lo que necesitas para el Camino: uno puesto, otro secándose y otro de reserva. La ficha indica 38 % de merino con poliamida y acrílico, amortiguación ligera y refuerzo de arco: abultan poco dentro de la zapatilla y la mezcla aguanta mejor el roce que la merino pura.', drawback: 'la ficha pide lavarlos a 40 °C como máximo y sin secadora: en el albergue, a mano y al tendedero.' },
-    { what: 'Calcetines de merino gruesos para invierno', name: 'Niorasen, lana merino térmicos sin costuras', asin: 'B0DMWC11BP', why: 'de noviembre a marzo, con barro y mañanas bajo cero, un calcetín grueso de merino sigue abrigando aunque se humedezca. La ficha los describe como gruesos, acolchados y sin costuras, y se venden en packs de 3 o 5 pares.', drawback: 'son gruesos: si los usas, pruébate el calzado con ellos, porque ocupan más y pueden apretar si las zapatillas van justas.' },
+  { title: 'Calcetines de merino por grosor', items: [
+    { what: 'Calcetines de merino ligeros', name: 'DANISH ENDURANCE, senderismo ligeros de lana merino, pack de 3', asin: 'B07D8WQRVW',
+      why: 'te resulta cómoda la lana y prefieres poco grosor dentro de la zapatilla.',
+      drawback: 'Comprueba el ajuste después del lavado. Incluso un tejido fino puede formar arrugas bajo el talón.',
+      alternative: 'Prueba los calcetines sintéticos que ya utilizas en caminatas largas.' },
+    { what: 'Calcetines de merino gruesos', name: 'Niorasen, lana merino térmicos sin costuras', asin: 'B0DMWC11BP',
+      why: 'tienes espacio de sobra en el calzado y esperas días fríos.',
+      drawback: 'Un calcetín grueso puede apretar los dedos o no secarse durante la noche. Pruébalo con el calzado de la ruta.',
+      alternative: 'Lleva el grosor que ya te funciona y reserva un par seco para el final de la etapa.' },
   ]},
   { title: 'Calcetines de dedos y finos para doble capa', items: [
-    { what: 'Calcetines de dedos para caminar (si te salen ampollas entre los dedos)', name: 'Injinji Trail Midweight Crew', asin: 'B07ZTY44WQ', why: 'cada dedo va en su funda, así que no rozan entre sí: es donde salen muchas ampollas de las etapas largas. Son de peso medio y caña alta, pensados para trail y senderismo, y se pueden usar solos o como capa interior.', drawback: 'cuesta un par de días acostumbrarse a ponérselos, y son más caros que un calcetín normal: compra uno y pruébalo en tus entrenamientos antes de comprar más.' },
-    { what: 'Calcetín interior fino (liner) para el sistema de doble calcetín', name: 'Fox River Wick Dry Alturas, ultraligero', asin: 'B001OPQ3DS', why: 'va debajo del calcetín de merino: el roce se queda entre los dos calcetines y no en tu piel. Según la ficha es de polipropileno y ultraligero, pensado para sacar el sudor del pie y prevenir ampollas.', drawback: 'con dos calcetines el pie ocupa más: pruébate el calzado con los dos puestos antes de salir.' },
+    { what: 'Calcetines con dedos separados', name: 'Injinji Trail Midweight Crew', asin: 'B07ZTY44WQ',
+      why: 'notas roce entre los dedos y tienes espacio en la puntera para el tejido adicional.',
+      drawback: 'Si la horma es estrecha pueden apretar más. Haz una salida de prueba antes de llevar varios pares.',
+      alternative: 'Revisa la anchura de la zapatilla y prueba un calcetín liso sin costuras prominentes.' },
+    { what: 'Calcetín interior fino', name: 'Fox River Wick Dry Alturas, ultraligero', asin: 'B001OPQ3DS',
+      why: 'quieres probar dos capas y queda holgura suficiente en el calzado.',
+      drawback: 'Una segunda capa puede dar calor o formar pliegues. Pruébala con el par exterior en una caminata real.',
+      alternative: 'Empieza con un solo calcetín técnico bien ajustado. Añade la segunda capa solo si te funciona.' },
   ]},
-  { title: 'Antirroces y colada (el kit en un clic)', items: [
-    { what: 'Barra antifricción para los pies', name: 'Compeed Stick Anti-fricción, 8 ml', asin: 'B07T2724KV', why: 'el calcetín reduce el roce, pero no lo elimina. Una pasada cada mañana por talones, dedos y planta crea una película que, según la ficha, previene ampollas y rozaduras sin dejar manchas. Es la misma barra del kit de calzado.', drawback: 'no se aplica sobre heridas abiertas: si la ampolla ya ha salido, toca curarla con el botiquín.', link: { pre: 'Cómo curar una ampolla en ruta, en', href: '/botiquin-y-ampollas/', text: 'Botiquín y ampollas' } },
-    { what: 'Tendedero de viaje con pinzas', name: 'Tendedero retráctil de viaje con 12 pinzas', asin: 'B0BJPNTXFJ', why: 'los calcetines son lo que más tarda en secar y en los tendederos del albergue no siempre hay sitio. La ficha indica una cuerda elástica que se estira hasta 3,6 m, ganchos y 12 pinzas: lo cuelgas entre dos literas o en la ventana y no pierdes ningún calcetín.', drawback: 'necesita dos puntos donde enganchar los extremos; pregunta en el albergue dónde se puede tender.' },
+  { title: 'Cuidado de los pies y colada', items: [
+    { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción, 8 ml', asin: 'B07T2724KV',
+      why: 'conoces tus zonas de roce y el producto te ha funcionado en piel sana durante los entrenamientos.',
+      drawback: 'Puede irritar la piel y no corrige un calzado que aprieta. Evita estrenarla en plena etapa.',
+      alternative: 'Para al notar el primer roce, revisa los pliegues del calcetín y ajusta el calzado.', link: { pre: 'Consulta', href: '/botiquin-y-ampollas/', text: 'qué hacer si tienes una ampolla' } },
+    { what: 'Tendedero de viaje con pinzas', name: 'Tendedero retráctil de viaje con 12 pinzas', asin: 'B0BJPNTXFJ',
+      why: 'vas a lavar a mano y el alojamiento permite tender en un espacio habilitado.',
+      drawback: 'No siempre hay dos puntos de anclaje. No cruces pasillos ni ocupes las literas con ropa mojada.',
+      alternative: 'Pregunta por el tendedero común. Si lo hay, lleva solo dos o tres pinzas.' },
   ]},
 ];
 
 export const calcetinesFaqs = [
-  { q: '¿Qué calcetines son mejores para el Camino de Santiago?', a: 'Los mejores calcetines para el Camino son de lana merino o de fibra técnica sintética, sin costuras en la puntera, con algo de acolchado en talón y planta y de la talla exacta de tu pie. Evita el algodón. El grosor depende de la época: finos o medios en verano, medios en primavera y otoño y gruesos en invierno.' },
-  { q: '¿Cuántos pares de calcetines hay que llevar al Camino de Santiago?', a: 'Tres pares bastan: uno puesto, otro secándose y otro de reserva. Lavas a mano cada tarde en el albergue. Si usas el sistema de doble calcetín, añade dos o tres pares de calcetín fino interior. En invierno, lleva un par seco solo para dormir.' },
-  { q: '¿Calcetines de merino o sintéticos para el Camino?', a: 'Los dos funcionan. La merino retiene menos olor, regula mejor la temperatura y sigue abrigando húmeda, pero seca algo más despacio y se desgasta antes. Los sintéticos (poliamida, poliéster, Coolmax) secan muy rápido y son más resistentes. Muchos calcetines de trekking mezclan ambos.' },
-  { q: '¿Se pueden usar calcetines de algodón en el Camino?', a: 'No es recomendable. El algodón absorbe el sudor, se queda húmedo pegado a la piel y tarda mucho en secar, y la piel húmeda y reblandecida es la que más se ampolla. Para caminar, usa merino o fibra técnica; el algodón, como mucho, para la tarde en el albergue.' },
-  { q: '¿Los calcetines de dedos evitan las ampollas?', a: 'Ayudan con las ampollas entre los dedos, porque cada dedo va separado y no roza con el de al lado. No hacen milagros con las del talón o la planta, que dependen más del calzado y la talla. Pruébalos en tus entrenamientos antes del Camino: a algunas personas les resultan incómodos.' },
-  { q: '¿Qué es el sistema de doble calcetín?', a: 'Consiste en llevar un calcetín fino interior (liner) de fibra sintética o merino debajo de un calcetín más grueso. El roce se produce entre los dos calcetines en lugar de entre el calcetín y la piel, y el fino saca el sudor hacia fuera. Es útil si tienes tendencia a las ampollas, pero obliga a probar el calzado con los dos puestos.' },
-  { q: '¿Calcetines gruesos o finos para el Camino en verano?', a: 'En verano, finos o de grosor medio y transpirables: el pie se calienta e hincha más y un calcetín grueso aumenta el sudor y el roce. Busca merino ligero o fibra técnica y cámbiate de calcetín a media etapa si llegan húmedos. Los gruesos, para invierno.' },
-  { q: '¿Cómo se lavan y secan los calcetines en el albergue?', a: 'Lávalos al llegar, con jabón en pastilla y agua templada, frotando bien la planta. Escúrrelos enrollándolos en la toalla de microfibra y tiéndelos al sol o al aire. Si por la mañana siguen húmedos, sujétalos con imperdibles por fuera de la mochila y ponte el par seco.' },
+  { q: '¿Qué calcetines son mejores para el Camino de Santiago?', a: 'Los que se mantienen lisos y secos en el calzado que vas a usar. Compara el grosor, la altura de la caña y las costuras. Prueba los dos pies en subida y bajada antes de comprar varios pares.' },
+  { q: '¿Cuántos pares de calcetines hay que llevar al Camino de Santiago?', a: 'Si usas un par al día, lavas cada tarde y todo se seca de noche, prueba con dos pares en total. Añade un tercero si el secado necesita una noche más. Si también cambias de par durante la etapa, calcula los recambios según tu uso.' },
+  { q: '¿Calcetines de merino o sintéticos para el Camino?', a: 'Ambos pueden funcionar. Compara la mezcla de fibras, el grosor y el tiempo que tardan en secarse dos pares lavados a la vez. Si el pie te queda apretado, prioriza el espacio en la puntera.' },
+  { q: '¿Se pueden usar calcetines de algodón en el Camino?', a: 'Prueba los que ya tienes y comprueba cuánto retienen el sudor. Si siguen húmedos durante la caminata o tardan en secarse, compara con una mezcla de lana o de fibras sintéticas y reserva un recambio seco.' },
+  { q: '¿Los calcetines de dedos evitan las ampollas?', a: 'Pueden separar dedos que rozan entre sí. Falta evidencia para asegurar que eviten las ampollas y el tejido entre los dedos ocupa espacio. Si te aprietan, prueba una horma más ancha o un solo calcetín liso.' },
+  { q: '¿Qué es el sistema de doble calcetín?', a: 'Se lleva un calcetín fino por dentro y otro por fuera. Pruébalos juntos y revisa los pliegues, la presión y el espacio en la puntera. Los resultados de los estudios sobre prevención de ampollas son dispares.' },
+  { q: '¿Calcetines gruesos o finos para el Camino en verano?', a: 'Empieza con finos o medios y comprueba si el pie se mantiene cómodo y seco. Si usas botas, elige una caña que sobresalga del borde. Reserva espacio para mover los dedos.' },
+  { q: '¿Cómo se lavan y secan los calcetines en el albergue?', a: 'Sigue las indicaciones de la etiqueta, aclara bien y retira el exceso de agua con una toalla. Tiende los calcetines por separado y revisa el talón y la puntera antes de ponértelos.' },
 ];

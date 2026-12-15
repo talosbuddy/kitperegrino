@@ -1,0 +1,328 @@
+---
+import Icon from './Icon.astro';
+import { iconFor } from '../data/icons';
+import { equipment } from '../data/packing';
+import { calculate, inG, inKg, initial, states } from '../lib/pack.mjs';
+
+const stage = (id: string) => id === 'agua' || id === 'comida';
+const start = calculate(initial, equipment.flatMap(group => group.items.map(row => ({
+  ...row, state: row.skip ? 'skip' : 'pack', stage: stage(row.id),
+}))));
+---
+<section class="block" id="calculadora">
+  <div class="wrap pack">
+    <span class="eyebrow">Mi mochila</span>
+    <div class="ph-head">
+      <h2>¿Qué vas a llevar?</h2>
+      <a href="#mis-datos" id="kp-return">Recuperar mi lista</a>
+    </div>
+    <noscript>
+      <p class="notice">Sin JavaScript verás un ejemplo de {inKg(start.total)}. Para calcular a mano, suma los gramos de lo que irá en la mochila y divide entre mil. <a href="#agua-comida">Ver el ejemplo paso a paso</a>.</p>
+    </noscript>
+
+    <form id="kp-calc" autocomplete="off" novalidate>
+      <div class="workbench">
+        <fieldset class="box trip" disabled>
+          <legend class="sr">Días a pie y colada</legend>
+          <h3>¿Cuándo harás la colada?</h3>
+          <div class="wash-fields">
+            <label>Días a pie
+              <input id="kp-days" inputmode="numeric" value={initial.days} aria-describedby="kp-days-error" />
+            </label>
+            <label>Voy a lavar
+              <select id="kp-wash">
+                <option value="1">Cada tarde</option>
+                <option value="2">Cada dos días</option>
+                <option value="3">Cada tres días</option>
+                <option value="never">No haré colada</option>
+              </select>
+            </label>
+            <label class="dry">¿Qué tarda dos noches en secarse?
+              <select id="kp-dry">
+                <option value="night">Todo se seca en una noche</option>
+                <option value="socks">Solo los calcetines</option>
+                <option value="two">Toda la muda</option>
+              </select>
+            </label>
+          </div>
+          <p id="kp-days-error" class="error" hidden>Escribe un número entero de 1 a 90 días.</p>
+          <div class="suggest">
+            <div class="signal" aria-hidden="true"><Icon name="ropa" size={24} /></div>
+            <div>
+              <strong>Recambios para la mochila</strong>
+              <p id="kp-laundry" aria-live="polite">1 camiseta, 1 muda de ropa interior y 1 par de calcetines.</p>
+              <p class="caption" id="kp-laundry-note">Contamos que ya llevas un juego puesto.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <aside class="weigh" id="peso" aria-label="Peso de salida">
+          <div class="metric" id="kp-result">
+            <div class="amount">
+              <strong>Al salir</strong>
+              <span id="kp-total" aria-live="polite" aria-atomic="true">{inKg(start.total)}</span>
+            </div>
+            <div class="split" aria-hidden="true"><span id="kp-bar" style={`width:${100 * start.base / start.total}%`}></span></div>
+            <dl>
+              <div><dt>Equipo</dt><dd id="kp-base">{inKg(start.base)}</dd></div>
+              <div><dt>Agua y comida</dt><dd id="kp-stage">{inKg(start.food)}</dd></div>
+            </dl>
+            <p id="kp-caution">Pesos de ejemplo. Cambia los gramos por los de tu equipo.</p>
+            <a class="on-dark" id="kp-problems" href="#lista" hidden>Revisar el primer campo</a>
+          </div>
+          <div class="compare">
+            <div id="kp-diff" hidden>
+              <p id="kp-gap" aria-live="polite"></p>
+              <ul id="kp-changes"></ul>
+            </div>
+            <div class="buttons">
+              <button id="kp-pin" type="button" disabled>Comparar con esta carga</button>
+              <button id="kp-unpin" type="button" class="plain" hidden>Dejar de comparar</button>
+            </div>
+            <details class="personal">
+              <summary>Comparar con el 10 % de mi peso</summary>
+              <label>Peso corporal en kg (opcional)
+                <input id="kp-bw" inputmode="decimal" placeholder="Ej. 65,5" aria-describedby="kp-bw-help kp-bw-error" disabled />
+              </label>
+              <p id="kp-bw-error" class="error" hidden>Usa entre 25 y 250 kg, con un máximo de dos decimales.</p>
+              <p id="kp-bw-help" class="caption">Este dato queda fuera del guardado y de la descarga.</p>
+              <p id="kp-ref" aria-live="polite"></p>
+              <a href="#por-que-10">Cómo interpretar el 10 %</a>
+            </details>
+            <a class="to-end" href="#mi-lista">Ver pendientes y llevarme la lista <span aria-hidden="true">↓</span></a>
+          </div>
+        </aside>
+
+        <div class="contents" id="lista">
+          <h3>Revisa el equipo</h3>
+          <p>Pesa cada pieza en gramos. <strong>«Me falta»</strong> la incluye en el peso y la anota como pendiente. Con <strong>«No lo llevo»</strong> la quitas de la suma.</p>
+          <div class="sections">
+            {equipment.map((group, i) => (
+              <details class="box pieces" open={i === 0}>
+                <summary>
+                  <span class="section-title"><Icon name={iconFor(group.title)} size={22} />{group.title}</span>
+                  <span class="subtotal">{inG(group.items.reduce((s, row) => s + (row.skip ? 0 : row.g), 0))}</span>
+                </summary>
+                <p class="hint">{group.hint}</p>
+                <ul>
+                  {group.items.map(item => (
+                    <li class="piece" data-id={item.id} data-stage={stage(item.id) ? '1' : '0'}>
+                      <div class="named">
+                        <span class="item-name">{item.name}</span>
+                        <span class="count"></span>
+                      </div>
+                      <select id={'c-' + item.id} aria-label={'Estado de ' + item.name} disabled>
+                        {Object.entries(states).map(([key, name]) =>
+                          <option value={key} selected={key === (item.skip ? 'skip' : 'pack')}>{name}</option>
+                        )}
+                      </select>
+                      <label class="grams"><span class="sr">{'Gramos por unidad de ' + item.name}</span>
+                        <input id={'g-' + item.id} inputmode="decimal" value={item.g} disabled />
+                        <span aria-hidden="true">g</span>
+                      </label>
+                      <p class="error" hidden></p>
+                      {item.guide && <a class="advice" href={item.guide} target="_blank" rel="noopener" hidden>
+                        Ver guía <span class="sr">para elegir {item.name.toLocaleLowerCase('es')} (abre otra pestaña)</span><span aria-hidden="true">↗</span>
+                      </a>}
+                    </li>
+                  ))}
+                </ul>
+                <a class="subtotal-link" href="#peso">Ver la carga total <span aria-hidden="true">↑</span></a>
+              </details>
+            ))}
+          </div>
+          <fieldset id="otros" class="box extras" disabled>
+            <legend>¿Falta algo en la lista?</legend>
+            <p class="caption">Usa un nombre corto y evita los datos personales. Puedes añadir, por ejemplo, otra capa de abrigo.</p>
+            <ul id="kp-custom"></ul>
+            <div class="extra-fields" id="kp-add">
+              <label>Artículo
+                <input id="kp-new-name" maxlength="60" placeholder="Ej. Guantes" aria-describedby="kp-item-error" />
+              </label>
+              <label>Gramos
+                <input id="kp-new-g" inputmode="decimal" placeholder="Ej. 80" aria-describedby="kp-item-error" />
+              </label>
+            </div>
+            <label class="stage-check"><input id="kp-new-stage" type="checkbox" /> Contarlo como agua o comida</label>
+            <p id="kp-item-error" class="error" role="alert" hidden></p>
+            <button type="button" id="kp-add-btn">Añadir a mi mochila</button>
+            <p role="status" class="status" id="kp-added"></p>
+          </fieldset>
+          <a class="to-end" href="#peso">Volver a la báscula <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+
+      <section id="mi-lista" class="take box">
+        <div class="list-summary">
+          <span class="eyebrow">Antes de cerrar la mochila</span>
+          <h3 id="kp-overview">{inKg(start.total)} al salir</h3>
+          <div id="kp-tips">
+            <p id="kp-remaining">Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.</p>
+            <ul id="kp-needs"></ul>
+          </div>
+          <p class="caption" id="kp-hint">Confirma cuánto necesitas de agua y comida. Repasa tu documentación, tu medicación si la necesitas y la protección para el tiempo previsto.</p>
+          <div class="buttons">
+            <button id="kp-file" class="primary" type="button" disabled>Descargar lista (.txt)</button>
+            <button id="kp-print" type="button" disabled>Imprimir</button>
+          </div>
+          <p class="status" role="status" id="kp-export"></p>
+        </div>
+        <div id="mis-datos">
+          <h3>Para seguir otro día</h3>
+          <p>Guarda la lista y la colada en este navegador. Cualquiera que use este perfil podrá abrirlas. Tu peso corporal queda fuera. Los cambios posteriores requieren volver a guardar.</p>
+          <div class="buttons">
+            <button id="kp-save" type="button" disabled>Guardar aquí</button>
+            <button id="kp-load" type="button" disabled>Recuperar lista</button>
+          </div>
+          <div class="buttons secondary">
+            <button id="kp-reset" class="plain" type="button" disabled>Volver al ejemplo</button>
+            <button id="kp-forget" class="plain" type="button" disabled>Borrar copia guardada</button>
+          </div>
+          <div class="notice" id="kp-confirm" hidden>
+            <p id="kp-confirm-msg"></p>
+            <div class="buttons">
+              <button id="kp-yes" type="button" aria-describedby="kp-confirm-msg">Confirmar</button>
+              <button id="kp-no" type="button">Cancelar</button>
+            </div>
+          </div>
+          <p id="kp-message" class="status" role="status"></p>
+          <a href="#calculadora">Volver al inicio del cálculo <span aria-hidden="true">↑</span></a>
+        </div>
+      </section>
+
+    </form>
+    <pre id="kp-sheet"></pre>
+  </div>
+</section>
+<script>
+  import '../scripts/pack.mjs';
+</script>
+
+<style is:global>
+  .pack { overflow-wrap: anywhere; }
+  .pack [hidden], #kp-sheet, .pack .subtotal-link { display: none; }
+  .pack .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pack h3 { margin: 0 0 .65rem; }
+  .pack p { margin: 0; }
+  .pack .caption, .pack .hint, .pack .status { font-size: .94rem; color: var(--on-surface-variant); }
+  .pack .status:not(:empty), .pack .error, .pack #kp-ref:not(:empty) { margin-top: .65rem; }
+  .pack .error { color: #983b19; font-weight: 600; font-size: .95rem; }
+  .pack .ph-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .45rem; margin-bottom: 1.3rem; }
+  .pack .ph-head h2 { margin: 0; }
+  .pack .ph-head a, .pack .to-end { font-weight: 600; font-size: .96rem; }
+  .pack .to-end { display: inline-block; margin-top: 1rem; }
+  .pack .box, .pack .weigh { border-radius: var(--radius); padding: clamp(1.1rem, 2vw, 1.6rem); border: 1px solid var(--outline-variant); min-width: 0; margin: 0; background: var(--surface-lowest); }
+  .pack .workbench { display: grid; align-items: start; gap: 1.65rem; grid-template-columns: minmax(0, 1.85fr) minmax(19.25rem, 1fr); grid-template-areas: "wash weigh" "kit weigh"; }
+  .pack .trip { grid-area: wash; }
+  .pack .contents { grid-area: kit; }
+  .pack .weigh { grid-area: weigh; position: sticky; top: 96px; padding: 0; }
+  .pack .weigh:has(.personal[open]) { position: static; }
+  .pack .buttons, .pack .secondary { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+  .pack button, .pack select, .pack input { border: 1px solid var(--outline); background: white; font: inherit; font-size: 1rem; border-radius: .55rem; line-height: 1.35; color: var(--on-surface); padding: .6rem .65rem; min-height: 44px; min-width: 0; max-width: 100%; }
+  .pack input:not([type=checkbox]), .pack select { width: 100%; font-weight: 400; }
+  .pack label { display: grid; gap: .35rem; font-size: .96rem; font-weight: 600; }
+  .pack select, .pack button, .pack summary { cursor: pointer; }
+  .pack button { font-weight: 600; color: var(--primary); border-color: var(--primary); padding: .6rem 1rem; border-radius: var(--pill); }
+  .pack button:hover:not(:disabled), .pack summary:hover { background: var(--surface-container); }
+  .pack button.primary { background: var(--primary); color: var(--on-primary); }
+  .pack button.primary:hover:not(:disabled) { background: var(--primary-container); }
+  .pack button.plain { text-decoration: underline; text-underline-offset: .2rem; font-size: .925rem; background: transparent; padding: .35rem 0; border: 0; }
+  .pack :is(input, select, button):disabled { cursor: default; background: var(--surface-container); color: var(--on-surface-variant); border-color: var(--outline-variant); opacity: 1; }
+  .pack [aria-invalid=true] { border-color: #983b19; box-shadow: inset 0 0 0 1px #983b19; }
+  .pack .wash-fields, .pack .extra-fields { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(10rem, 2fr); gap: .85rem; margin: 1rem 0 0; }
+  .pack .dry { grid-column: 1 / -1; }
+  .pack .suggest, .pack .notice { margin-top: 1.15rem; background: #fff2dd; color: #593711; padding: .95rem 1rem; border-radius: .65rem; }
+  .pack .suggest { display: flex; gap: .7rem; }
+  .pack .signal { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--secondary-container); color: var(--primary); }
+  .pack .suggest .caption { margin-top: .25rem; color: inherit; }
+  .pack .metric { padding: clamp(1.1rem, 2vw, 1.6rem); background: var(--primary); color: #fff; border-radius: var(--radius) var(--radius) 0 0; }
+  .pack .amount { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  .pack #kp-total { font: 600 clamp(2.15rem, 3.2vw, 2.8rem)/1.1 var(--serif); color: #fff; font-variant-numeric: tabular-nums; }
+  .pack .split { margin: 1.15rem 0 1rem; height: .6rem; border-radius: .5rem; overflow: hidden; background: var(--secondary-container); }
+  .pack .split span { background: var(--inverse-primary); display: block; height: 100%; }
+  .pack dl { margin: 0; }
+  .pack dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .4rem; }
+  .pack dt::before { content: ''; display: inline-block; margin-right: .55rem; background: var(--inverse-primary); width: .65rem; height: .65rem; border-radius: 50%; }
+  .pack dl div + div dt::before { background: var(--secondary-container); }
+  .pack dd { font-weight: 600; margin: 0; }
+  .pack #kp-caution { font-size: .93rem; color: #e7f2eb; line-height: 1.5; margin-top: .8rem; }
+  .pack .on-dark { color: #fff; }
+  .pack .on-dark:focus-visible { outline-color: white; }
+  .pack .compare { padding: 1.2rem; }
+  .pack #kp-diff { margin-bottom: .85rem; }
+  .pack #kp-gap { font-weight: 600; }
+  .pack #kp-changes, .pack #kp-needs { padding-left: 1.1rem; margin: .45rem 0 0; }
+  .pack #kp-changes { font-size: .95rem; }
+  .pack .personal { margin-top: .9rem; border-bottom: 1px solid var(--outline-variant); }
+  .pack .personal summary { padding: .65rem 0; font-size: .965rem; font-weight: 600; color: var(--primary); }
+  .pack .personal[open] { padding-bottom: .75rem; }
+  .pack .personal label { margin: .45rem 0; }
+  .pack .personal a { font-size: .96rem; }
+  .pack .sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1rem; }
+  .pack .pieces { padding: 0; }
+  .pack .pieces summary { display: grid; grid-template-columns: 1fr auto .7rem; gap: .9rem; align-items: center; padding: 1rem 1.15rem; list-style: none; border-radius: var(--radius); }
+  .pack .pieces summary::-webkit-details-marker { display: none; }
+  .pack .pieces summary::after { content: ''; width: .5rem; height: .5rem; border: solid var(--primary); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .pack .pieces[open] summary::after { transform: rotate(225deg); }
+  .pack .section-title { display: flex; gap: .6rem; align-items: center; font-weight: 600; color: var(--primary); }
+  .pack .section-title svg { flex: none; }
+  .pack .subtotal { font-size: .99rem; background: var(--surface-low); border-radius: var(--pill); padding: .08rem .55rem; }
+  .pack .hint { margin: 0 1.2rem .75rem; }
+  .pack .pieces ul, .pack #kp-custom { display: block; list-style: none; margin: 0 1.15rem .25rem; padding: 0; }
+  .pack #kp-custom { margin: .85rem 0 0; }
+  .pack .piece { display: grid; grid-template-columns: minmax(0,1fr) 9.5rem 6.8rem; gap: .55rem .8rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--outline-variant); }
+  .pack .piece .count { display: block; font-size: .91rem; color: var(--on-surface-variant); }
+  .pack .piece .error, .pack .advice, .pack .delete { grid-column: 1 / -1; margin: 0; justify-self: start; font-size: .94rem; }
+  .pack .grams { display: grid; grid-template-columns: minmax(0, 1fr) 1ch; align-items: center; gap: .45rem; }
+  .pack .grams input { text-align: right; padding-inline: .35rem; }
+  .pack .extras { margin-top: 1.4rem; }
+  .pack .extras legend { font: 600 1.25rem/1.3 var(--serif); padding: 0 .45rem; }
+  .pack .extra-fields { grid-template-columns: 2fr 1fr; }
+  .pack .stage-check { display: flex; align-items: center; gap: .6rem; font-weight: 400; margin: .55rem 0; }
+  .pack input[type=checkbox] { width: 1.25rem; height: 1.25rem; min-height: 1.25rem; margin: .6rem 0; accent-color: var(--primary); }
+  .pack #kp-item-error { margin-bottom: .6rem; }
+  .pack .take { margin-top: 1.8rem; display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem; }
+  .pack .take h3 { margin-top: .15rem; }
+  .pack .take .buttons, .pack .take .caption { margin-top: 1rem; }
+  .pack .take .secondary { gap: .25rem 1rem; margin: .45rem 0; }
+  .pack #kp-needs a { font-weight: 600; }
+  .pack #kp-needs li { margin-bottom: .45rem; }
+  .pack #kp-message:not(:empty) { margin: .6rem 0; }
+  @media (max-width: 980px) {
+    .pack .workbench { grid-template-columns: minmax(0, 1fr) minmax(18rem, .68fr); gap: 1.25rem; }
+    .pack .piece { grid-template-columns: minmax(0, 1fr) 6.8rem; }
+    .pack .named { grid-column: 1/-1; }
+    .pack .piece .count { display: inline-block; margin-left: .4rem; }
+    .pack .take { gap: 1.5rem; }
+  }
+  @media (max-width: 760px) {
+    .pack .workbench { grid-template-areas: "wash" "weigh" "kit"; grid-template-columns: minmax(0,1fr); }
+    .pack .weigh { position: static; }
+    .pack .subtotal-link { display: block; padding: .8rem 1rem; text-align: center; border-top: 1px solid var(--outline-variant); color: var(--primary); font-weight: 600; }
+    .pack .take { grid-template-columns: minmax(0,1fr); }
+    .pack #mis-datos { border-top: 1px solid var(--outline-variant); padding-top: 1.2rem; }
+  }
+  @media (max-width: 31rem) {
+    .pack .box:not(.pieces), .pack .metric, .pack .compare { padding: 1rem; }
+    .pack .pieces summary { gap: .6rem; padding: 1rem .85rem; }
+    .pack .pieces ul, .pack .hint { margin-inline: .85rem; }
+    .pack .pieces .section-title svg, .pack .signal { display: none; }
+    .pack .piece { grid-template-columns: minmax(0,1fr) 5.85rem; column-gap: .55rem; }
+    .pack .piece select { padding-inline: .3rem; }
+    .pack .dry select { white-space: normal; }
+    .pack .suggest { padding: .8rem; }
+  }
+  @media (max-width: 23rem) {
+    .pack .wash-fields, .pack .extra-fields { grid-template-columns: minmax(0, 1fr); }
+    .pack .subtotal { padding: 0; background: none; }
+    .pack .piece { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+  }
+  @media (max-height: 44rem) {
+    .pack .weigh { position: static; }
+  }
+  @media print {
+    body:has(#kp-sheet:not(:empty)) :is(header.site,footer.site,main > :not(#calculadora),.pack > :not(#kp-sheet),.skip) { display: none !important; }
+    #calculadora, .pack { margin: 0 !important; padding: 0 !important; }
+    #kp-sheet:not(:empty) { display: block; font: 10pt/1.4 sans-serif; white-space: pre-wrap; color: #000; overflow-wrap: anywhere; }
+  }
+</style>

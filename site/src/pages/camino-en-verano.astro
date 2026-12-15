@@ -6,39 +6,36 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { veranoChecklist, veranoFaqs } from '../data/verano';
-import { CART_URL_VERANO, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = veranoChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_VERANO).length;
 const meta = pageMeta('/camino-en-verano/');
-const jsonLd = [faqPage(veranoFaqs), itemList('Checklist: Camino de Santiago en verano', veranoChecklist)];
-const label = 'Añadir el kit de verano al carrito de Amazon';
-const note = `Añade ${inKit} artículos de talla única. Sombrero y gafas se eligen por talla o color y quedan fuera.`;
+const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano', veranoChecklist)];
 ---
-<Base title="Camino de Santiago en verano: horarios, agua y calor" description="Cómo organizar las etapas del Camino de Santiago en verano, comprobar dónde reponer agua y reconocer cuándo pedir ayuda ante el calor." jsonLd={jsonLd} crumb="Camino en verano">
-  <Hero eyebrow="Camino en verano" title="Camino de Santiago en verano: qué llevar y cómo caminar con calor" highlight="cómo caminar con calor" updated={meta.modified}>
-    <p><strong>Comprueba los <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">avisos de AEMET</a> y los puntos de agua potable antes de salir.</strong> Evita las horas de más calor. Si el tramo no ofrece una alternativa segura, acorta la etapa o aplázala.</p>
-    <p><a href="#agua">Planifica el agua</a> · <a href="#golpe-de-calor">Cómo actuar ante un golpe de calor</a> · <a href="#checklist">Prepara tu equipo</a></p>
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="El Camino de Santiago en verano, ¿cómo organizar las etapas?">
+  <Hero eyebrow="Camino en verano" title="El Camino de Santiago en verano, ¿cómo organizar las etapas?" highlight="en verano" updated={meta.modified}>
+    <p>Antes de salir, consulta los <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">avisos de AEMET en España</a> y confirma dónde podrás reponer agua potable. Planea el tramo más expuesto para las horas frescas y con luz. <strong>Si no puedes evitar el calor intenso, acorta la etapa o aplázala.</strong></p>
+    <p><a href="#horarios">Elegir la hora de salida</a> · <a href="#agua">Planificar el agua</a> · <a href="#checklist">Revisar el equipo</a></p>
     <aside slot="side" class="callout">
       <strong>Si sospechas un golpe de calor, llama al 112 de inmediato.</strong>
-      <p>Indica dónde estás. Inicia el enfriamiento mientras llega ayuda, sigue las instrucciones de emergencias y quédate con la persona.</p>
+      <p>Indica dónde estás. Sigue las instrucciones del 112, ayuda a enfriar a la persona y quédate con ella. Evita darle nada de beber.</p>
       <a href="#golpe-de-calor">Reconocer las señales de alarma</a>
     </aside>
   </Hero>
 
   <section class="block" id="horarios">
     <div class="wrap">
-      <span class="eyebrow">El día</span>
-      <h2>A qué hora caminar en verano: el día tipo</h2>
-      <p class="lead">En verano conviene caminar desde el amanecer hasta primera hora de la tarde y dedicar las horas de más calor a la ducha, la colada y el descanso.</p>
-      <div class="table-wrap">
+      <span class="eyebrow">Horario de la etapa</span>
+      <h2>A qué hora empezar a caminar en verano</h2>
+      <p class="lead">Busca una hora de salida con visibilidad suficiente y margen para terminar antes del tramo más caluroso del día. Mira la previsión por horas también en las localidades de paso y calcula el tiempo de las paradas.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Horarios y calor">
         <table>
-          <thead><tr><th scope="col">Momento</th><th scope="col">Qué hacer</th><th scope="col">Por qué</th></tr></thead>
+          <thead><tr><th scope="col">Momento</th><th scope="col">Qué comprobar</th><th scope="col">Cuándo cambiar el plan</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Al amanecer</th><td>Salir con luz suficiente y la mochila preparada la noche antes</td><td>Las primeras horas son las más frescas.</td></tr>
-            <tr><th scope="row">Media mañana</th><td>Pausa a la sombra, rellenar agua, aplicar protector</td><td>El sol ya calienta; el protector se renueva cada pocas horas.</td></tr>
-            <tr><th scope="row">Mediodía</th><td>Terminar la etapa o parar a la sombra</td><td>Son las horas de más riesgo de golpe de calor.</td></tr>
-            <tr><th scope="row">Tarde</th><td>Ducha, colada, cuidar los pies, descansar</td><td>La ropa seca rápido al sol; los pies se recuperan.</td></tr>
+            <tr><th scope="row">La víspera</th><td>Anota la primera luz útil, los avisos, las paradas con sombra y la previsión para la llegada.</td><td>Si la etapa te obliga a pasar las horas más calurosas sin refugio, cambia el final o aplaza la salida.</td></tr>
+            <tr><th scope="row">Al salir</th><td>Vuelve a mirar la previsión. Confirma la cantidad de agua que llevas y dónde vas a reponerla.</td><td>Si dependes de una fuente sin confirmar, resuelve el abastecimiento antes de continuar.</td></tr>
+            <tr><th scope="row">En la primera parada</th><td>Busca sombra, revisa cómo te encuentras y cuánto tiempo te queda hasta un lugar fresco.</td><td>Si vas más despacio de lo previsto, ajusta el recorrido sin acelerar para recuperar tiempo.</td></tr>
+            <tr><th scope="row">Al terminar</th><td>Confirma que puedes descansar en un sitio fresco aunque aún no puedas entrar en el alojamiento.</td><td>Si la recepción abre tarde, pregunta dónde esperar a cubierto.</td></tr>
           </tbody>
         </table>
       </div>
@@ -48,119 +45,116 @@ const note = `Añade ${inKit} artículos de talla única. Sombrero y gafas se el
 
   <section class="block alt" id="mejor-epoca">
     <div class="narrow prose">
-      <span class="eyebrow">Cuándo ir</span>
-      <h2>Cuál es la mejor época y qué cambia en julio y agosto</h2>
-      <p>El Camino se puede hacer todo el año. <a href="https://www.spain.info/es/camino-santiago/" rel="noopener" target="_blank">Turismo de España</a> señala la primavera y el tramo de septiembre a octubre como las épocas más agradables, con temperaturas más suaves y menos lluvia. Decide según los avisos y el recorrido concreto.</p>
+      <span class="eyebrow">Fecha de salida</span>
+      <h2>Qué cambia entre junio, julio, agosto y septiembre</h2>
+      <p><a href="https://www.spain.info/es/camino-santiago/" rel="noopener" target="_blank">Turismo de España</a> destaca la primavera y los meses de septiembre y octubre. Si tienes las fechas cerradas en verano, compara el calor y la sombra de las etapas concretas.</p>
       <ul>
-        <li><strong>Mayo, junio y septiembre:</strong> suelen equilibrar mejor el tiempo, la luz y los albergues abiertos, con menos presión que en pleno agosto.</li>
-        <li><strong>Julio y agosto:</strong> hay más peregrinos y más calor, sobre todo en la Meseta del Francés. Sal al amanecer y reserva cama en los tramos concurridos, sobre todo desde Sarria.</li>
-        <li><strong>Dónde aprieta el sol:</strong> en el aeropuerto de Burgos, AEMET da en julio una máxima media de 27,6 °C (periodo 1981-2010); en el de <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?k=gal&amp;l=1428" rel="noopener" target="_blank">Santiago</a>, en agosto, 24,7 °C. Las medias no recogen las olas de calor, que en el interior pueden ser bastante más duras. El Portugués por la costa suele ser más fresco que la Meseta: compáralos en <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
+        <li><strong>Junio y septiembre.</strong> Comprueba los avisos por altas temperaturas aunque viajes fuera de julio y agosto. Verifica también las horas de luz de tu semana.</li>
+        <li><strong>Julio y agosto.</strong> Planifica una alternativa corta para los tramos expuestos y confirma los servicios antes de salir. Si dudas de itinerario, compara el <a href="/frances-vs-portugues/">Camino Francés y el Portugués</a>.</li>
+        <li><strong>Un ejemplo de Galicia.</strong> En el <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?k=gal&amp;l=1428" rel="noopener" target="_blank">aeropuerto de Santiago</a>, la media de las máximas diarias fue de 24,3 °C en julio y 24,7 °C en agosto en el periodo 1981–2010. Son datos históricos de esa estación. Consulta la previsión de tu etapa.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="agua">
     <div class="narrow prose">
-      <span class="eyebrow">Hidratación</span>
-      <h2>Cuánta agua llevar en el Camino en verano</h2>
-      <p>La cantidad depende de la duración, el esfuerzo, la temperatura y tus necesidades. Antes de decidir, calcula cuánto tiempo pasarás entre puntos de agua potable confirmados y deja margen para un imprevisto.</p>
+      <span class="eyebrow">Entre dos puntos de agua</span>
+      <h2>Cuánta agua llevar en la mochila</h2>
+      <p>La cantidad depende del calor, el esfuerzo, la duración y tus necesidades. Calcula el tiempo hasta el siguiente lugar donde sepas que puedes reponer agua potable. Incluye las paradas y un posible retraso.</p>
       <ul>
-        <li><strong>Bebe a sorbos</strong> y con frecuencia, antes de tener sed.</li>
-        <li><strong>Confirma dónde puedes reponer agua.</strong> Una fuente puede estar seca y un establecimiento puede cerrar. Si no puedes cubrir el tramo con seguridad, cambia el plan.</li>
-        <li><strong>Cuenta también el agua al pesar la mochila.</strong> Un litro pesa aproximadamente un kilo. No recortes el agua necesaria para alcanzar una cifra en la <a href="/calculadora-peso-mochila/">calculadora de peso</a>.</li>
-        <li><strong>Agua de fuentes</strong>: bebe solo de las señalizadas como potables.</li>
+        <li><strong>Antes de salir,</strong> confirma con el alojamiento o el servicio local si la fuente funciona y el agua es potable, o a qué hora abre el establecimiento.</li>
+        <li><strong>Si hay dudas,</strong> cuenta el tramo hasta el siguiente punto confirmado. <a href="https://www.caminodesantiago.gal/documents/17639/100607/Folleto_guia_peregrinos_E_V6.pdf?version=1.0" rel="noopener" target="_blank">Protección Civil de Galicia (PDF)</a> recomienda beber agua apta para el consumo.</li>
+        <li><strong>Mientras caminas,</strong> ten agua a mano y bebe con regularidad aunque aún no notes sed. Si tienes una pauta médica de líquidos, consulta cómo adaptarla al calor.</li>
+        <li><strong>Al pesar la mochila,</strong> añade unos 1.000 g por litro y el peso de los envases en la <a href="/calculadora-peso-mochila/">calculadora</a>. Si la carga te resulta excesiva, revisa el itinerario y los duplicados. Conserva el agua que necesites.</li>
       </ul>
     </div>
   </section>
 
   <section class="block alt" id="ropa">
     <div class="narrow prose">
-      <span class="eyebrow">Ropa y pies</span>
-      <h2>Ropa y calzado para el Camino en verano</h2>
-      <p>La ropa para el Camino en verano debe ser técnica, ligera, de colores claros y de secado rápido, con la cabeza y la nuca siempre cubiertas.</p>
+      <span class="eyebrow">Sol, ropa y pies</span>
+      <h2>Qué llevar para caminar con calor</h2>
+      <p>Elige prendas ligeras que dejen moverte y cubran las zonas expuestas. Combina ropa, sombra, sombrero y gafas con protección solar. Consulta las <a href="https://www.aemps.gob.es/consejos-para-una-adecuada-proteccion-solar/" rel="noopener" target="_blank">recomendaciones de la AEMPS sobre protección solar</a>.</p>
       <ul>
-        <li>Dos o tres camisetas técnicas; manga larga fina si tu piel se quema fácilmente.</li>
-        <li>Pantalón corto y uno largo o convertible para las mañanas frescas.</li>
-        <li>Una capa ligera y un chubasquero o poncho: en Galicia puede llover también en verano. Compara opciones en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>; el sistema de capas, en <a href="/ropa-del-camino/">Ropa para el Camino</a>.</li>
-        <li>Zapatillas de trekking transpirables y calcetines técnicos; ver la <a href="/calzado/">guía de calzado</a>.</li>
-        <li>Vaselina o barra antifricción cada mañana: con calor y sudor aumentan las ampollas. Ver el <a href="/botiquin-y-ampollas/">botiquín y ampollas</a>.</li>
+        <li><strong>Protección solar.</strong> Elige un fotoprotector con protección UVA y UVB adecuado para tu piel. Reaplícalo al menos cada dos horas y tras sudar, bañarte o secarte. Sigue la etiqueta.</li>
+        <li><strong>Ropa de recambio.</strong> Cuenta los días entre lavados y el tiempo de secado para decidir <a href="/ropa-del-camino/">cuántas camisetas y mudas llevar</a>.</li>
+        <li><strong>Viento y lluvia.</strong> Comprueba el abrigo que necesitarás al parar. Compara <a href="/poncho-o-chubasquero-camino/">poncho y chubasquero</a> con la mochila puesta.</li>
+        <li><strong>Pies.</strong> Prueba un <a href="/calzado/">calzado que ventile bien</a> y lleva un par de calcetines secos. Si te roza, para y revisa <a href="/botiquin-y-ampollas/">cómo cuidar la zona</a>.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="golpe-de-calor">
     <div class="narrow prose">
-      <span class="eyebrow">Salud</span>
-      <h2>Golpe de calor: señales y qué hacer</h2>
-      <p class="callout"><strong>Si sospechas un golpe de calor, llama al 112 de inmediato.</strong> Indica dónde estás, sigue las instrucciones de emergencias y quédate con la persona.</p>
+      <span class="eyebrow">Emergencias</span>
+      <h2>Cómo reconocer un posible golpe de calor</h2>
+      <p class="callout"><strong>Si sospechas un golpe de calor, llama al 112 de inmediato.</strong> Indica dónde estás y qué ha pasado. Sigue las instrucciones del servicio de emergencias y quédate con la persona.</p>
       <ul>
-        <li><strong>Señales de alarma.</strong> Confusión, desmayo o piel muy caliente tras exponerse al calor. La persona puede seguir sudando.</li>
-        <li><strong>Mientras llega ayuda.</strong> Llévala a un lugar fresco si es seguro, retira el exceso de ropa y comienza a enfriarla con agua fresca o paños húmedos. No le des nada de beber ante un posible golpe de calor.</li>
-        <li><strong>Antes de llegar a ese punto.</strong> Ante mareo o debilidad, detén la marcha y busca sombra y ayuda. No esperes a que aparezcan todos los síntomas para llamar.</li>
+        <li><strong>Señales de alarma.</strong> Confusión o comportamiento extraño, desmayo, convulsiones o piel muy caliente tras exponerse al calor. La persona puede seguir sudando. Actúa sin esperar a que aparezcan todas las señales.</li>
+        <li><strong>Mientras llega ayuda.</strong> Lleva a la persona a un lugar fresco si puedes hacerlo con seguridad. Ayuda a enfriarla con paños fríos. No le des nada de beber.</li>
+        <li><strong>Si empiezas con mareo, dolor de cabeza o debilidad,</strong> deja de caminar, busca un lugar fresco y pide ayuda. Con vómitos, enfermedades crónicas o síntomas que empeoran, busca atención sanitaria inmediata. Si sospechas un golpe de calor, llama al 112.</li>
       </ul>
-      <p class="muted">Fuentes consultadas el 15 de diciembre de 2026. <a href="https://www.comunidad.madrid/salud/calor-salud">Calor y salud, Comunidad de Madrid</a> y <a href="https://www.cdc.gov/extreme-heat/media/pdf/Heat_Related_Illness.pdf">guía de los CDC sobre enfermedades por calor (PDF en inglés)</a>.</p>
-      <p class="callout"><strong>Aviso.</strong> información práctica para peregrinos; no sustituye el consejo sanitario ni los avisos oficiales. Ante dudas, pregunta en tu farmacia o centro de salud.</p>
+      <p class="muted">Fuentes consultadas el 15 de diciembre de 2026. El <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/lesiones/temperaturasExtremas/docs/TemperaturasExtremas_ProtegetedelCalor.pdf" rel="noopener" target="_blank">Ministerio de Sanidad (PDF)</a> distingue entre agotamiento y golpe de calor. Consulta también las <a href="https://www.cdc.gov/extreme-heat/media/pdf/Heat_Related_Illness.pdf" rel="noopener" target="_blank">recomendaciones de los CDC (PDF en inglés)</a>.</p>
+      <p>Esta información es general. Si tienes una enfermedad crónica o sigues un tratamiento, consulta con tu equipo sanitario cómo preparar las etapas de calor.</p>
     </div>
   </section>
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Qué llevar al Camino en verano: checklist ({total} artículos)</h2>
-      <p class="lead">Al equipo básico de la <a href="/mochila-del-camino/">mochila del Camino</a> añade protección solar y capacidad de agua suficiente para tu etapa. Revisa lo que ya tienes antes de elegir entre estos {total} ejemplos.</p>
-      <Checklist checklist={veranoChecklist} cartUrl={CART_URL_VERANO} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_VERANO} label={label} variant="band" title="El kit de verano, en un clic" note={note} /></div>
+      <span class="eyebrow">Equipo de verano</span>
+      <h2>Qué añadir a la mochila para el sol y el agua</h2>
+      <p class="lead">Compara estas {total} opciones con el <a href="/mochila-del-camino/">equipo que ya tienes</a>. Si la gorra te cubre bien la nuca o ya llevas botellas accesibles, quizá puedas prescindir de algún accesorio.</p>
+      <Checklist checklist={veranoChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/" title="¿Cuánto pesa la mochila al salir?" label="Sumar el agua y la comida">Pesa los envases vacíos por separado y añade el agua para el tramo hasta la próxima parada confirmada.</KitButton></div>
     </div>
   </section>
 
   <section class="block" id="albergues-y-rutas">
     <div class="narrow prose">
-      <span class="eyebrow">Planificación</span>
-      <h2>Albergues y rutas en verano</h2>
-      <p>Comprueba los horarios y si admiten reserva antes de decidir dónde dormir. Consulta las condiciones de la <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos">red pública de la Xunta</a>. Lleva una alternativa por si se agotan las plazas.</p>
+      <span class="eyebrow">Al terminar la etapa</span>
+      <h2>Cómo organizar las noches de verano</h2>
+      <p>Pregunta cuándo puedes entrar al alojamiento y si admite reservas. La <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos">red pública de la Xunta de Galicia</a> asigna las plazas al llegar, con <a href="/kit-de-albergue/#normas">prioridades y sin reserva</a>. Consulta del 15 de diciembre de 2026. Elige una alternativa antes de salir.</p>
       <ul>
-        <li>Lo que llevar para dormir y ducharte: <a href="/kit-de-albergue/">kit de albergue</a>. Si basta el saco sábana en julio y agosto, y cuál elegir: <a href="/saco-sabana-camino-de-santiago/">saco sábana para el Camino</a>.</li>
-        <li>Para elegir ruta con menos calor y gente, compara <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
-        <li>Si vas en bicicleta, el calor y el sol en la Meseta piden salir aún más temprano y llevar agua en las alforjas: mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>. Si vas con niños, la guía del <a href="/camino-en-bici-y-con-ninos/">Camino con niños</a>.</li>
-        <li>Y si te planteas ir fuera de temporada, lee el <a href="/camino-en-invierno/">Camino en invierno</a>.</li>
+        <li>Confirma qué incluye la cama y elige <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir</a>. Revisa <a href="/kit-de-albergue/">qué llevar al albergue</a>.</li>
+        <li>Si aún puedes cambiar de ruta, compara las paradas del <a href="/frances-vs-portugues/">Francés y el Portugués</a>.</li>
+        <li>En <a href="/bicicleta-camino-de-santiago/">bicicleta</a>, comprueba dónde guardar la bici y reponer agua. <a href="/camino-en-bici-y-con-ninos/">Si vais con niños</a>, prevé más descansos y finales de etapa alternativos.</li>
+        <li>¿Estás valorando otras fechas? Consulta <a href="/camino-en-invierno/">qué cambia con el frío y las horas de luz</a>.</li>
       </ul>
     </div>
   </section>
 
   <section class="block alt" id="insectos-garrapatas">
     <div class="narrow prose">
-      <span class="eyebrow">Insectos</span>
-      <h2>Mosquitos, garrapatas y otros bichos en verano</h2>
-      <p>En verano hay más insectos en los tramos de campo y bosque; lo importante es revisarte la piel al final del día y saber quitar una garrapata.</p>
+      <span class="eyebrow">Insectos y garrapatas</span>
+      <h2>Cómo revisar la piel después de caminar por hierba alta</h2>
+      <p>El Ministerio de Sanidad recomienda <a href="https://www.sanidad.gob.es/areas/alertasEmergenciasSanitarias/alertasActuales/fiebreHemorragica/docs/PREVENCION-PICADURAS-GARRAPATAS_06.web.pdf" rel="noopener" target="_blank">medidas para prevenir las picaduras de garrapatas (PDF)</a>. Revisa también la etiqueta del repelente. Algunos productos están indicados solo para determinados insectos.</p>
       <ul>
-        <li><strong>Repelente:</strong> úsalo en las zonas húmedas y al atardecer, siguiendo las indicaciones del envase.</li>
-        <li><strong>Ropa:</strong> en tramos con hierba alta, pantalón largo y calcetines por encima; los colores claros ayudan a ver lo que se te sube.</li>
-        <li><strong>Revisión diaria:</strong> después de la ducha, mira piernas, ingles, axilas, cuello y cabeza.</li>
-        <li><strong>Si encuentras una garrapata adherida</strong> y no sabes retirarla o no tienes material adecuado, acude a un centro sanitario. Evita quemarla o aplicar aceite o alcohol. Si aparecen fiebre, sarpullido o cambios en la picadura, busca atención sanitaria y menciona la picadura. Consulta las <a href="https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/vectores/divulgacion/docs/Infografia_Garrapatas_Picaduras.pdf">indicaciones del Ministerio de Sanidad (PDF)</a>.</li>
+        <li><strong>Antes de la etapa,</strong> elige ropa que cubra brazos y piernas, calcetines y calzado cerrado si vas a cruzar zonas de vegetación alta.</li>
+        <li><strong>Si usas repelente,</strong> comprueba que sea adecuado para tu edad y para el tipo de picadura que quieres prevenir. Sigue las instrucciones del producto.</li>
+        <li><strong>Al llegar,</strong> revisa el cuerpo, incluido el cuero cabelludo, las axilas, las ingles y detrás de las rodillas. Usa un espejo para las zonas difíciles de ver.</li>
+        <li><strong>Si hay una garrapata adherida,</strong> consulta las <a href="https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/vectores/divulgacion/docs/Infografia_Garrapatas_Picaduras.pdf" rel="noopener" target="_blank">indicaciones de Sanidad para la retirada (PDF)</a>. Si careces de experiencia o material, acude cuanto antes a un centro sanitario. Evita el fuego, el aceite y el alcohol para desprenderla.</li>
       </ul>
-      <p class="muted">Para picaduras y primeros auxilios, mira <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a>; para urgencias, <a href="/botiquin-y-ampollas/#emergencias">emergencias en el Camino</a>.</p>
+      <p>Si después aparecen fiebre, sarpullido o cambios en la picadura, busca atención sanitaria y menciona la picadura. Ten a mano el <a href="/botiquin-y-ampollas/">botiquín</a> y revisa <a href="/botiquin-y-ampollas/#emergencias">cómo pedir ayuda</a>.</p>
     </div>
   </section>
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes en el Camino en verano y cómo evitarlos</h2>
-      <p>Estos son los fallos que más se repiten en esta parte de la preparación, y cómo evitarlos antes de salir.</p>
+      <span class="eyebrow">La noche anterior</span>
+      <h2>Deja una alternativa preparada</h2>
+      <p>Apunta estas tres cosas junto a tu itinerario para poder consultarlas aunque te quedes sin conexión.</p>
       <ol>
-        <li><strong>Salir tarde.</strong> Las horas centrales son las más duras; sal temprano y termina antes del mediodía.</li>
-        <li><strong>Beber solo cuando hay sed.</strong> Bebe con regularidad y planifica las pausas.</li>
-        <li><strong>Olvidar el protector solar en zonas sin sombra.</strong> En la Meseta hay tramos largos al sol: protector, gorra y gafas.</li>
-        <li><strong>Calzado demasiado caluroso.</strong> Con calor, una zapatilla transpirable seca antes que una bota con membrana. Más en <a href="/calzado/">la guía de calzado</a>.</li>
-        <li><strong>No prevenir ampollas.</strong> Con calor el pie suda y roza más; cambia de calcetín y usa antifricción. Más en <a href="/botiquin-y-ampollas/">botiquín y ampollas</a>.</li>
+        <li>El final de etapa previsto y otro más cercano donde puedas descansar a cubierto. Confirma el acceso.</li>
+        <li>Los puntos de agua potable verificados y el intervalo más largo entre ellos.</li>
+        <li>Las referencias de las localidades de paso para pedir ayuda y un teléfono de contacto del alojamiento.</li>
       </ol>
     </div>
   </section>
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Antes del viaje</span>
+      <h2>Guías para terminar de preparar tu etapa</h2>
       <GuideLinks exclude="camino-en-verano" withMochila />
     </div>
   </section>

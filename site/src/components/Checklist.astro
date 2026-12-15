@@ -1,11 +1,12 @@
 ---
 import type { Group } from '../data/checklist';
-import { amazon, cartAsins } from '../data/site';
+import { reviewedProduct } from '../data/site';
 import { iconFor } from '../data/icons';
 import Icon from './Icon.astro';
 import AffiliateNotice from './AffiliateNotice.astro';
-const { checklist, cartUrl } = Astro.props as { checklist: Group[]; cartUrl: string };
-const inCart = new Set(cartAsins(cartUrl));
+const { checklist } = Astro.props as { checklist: Group[] };
+const itemId = (name: string) => 'equipo-' + name.normalize('NFD').toLowerCase()
+  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 let n = 0;
 ---
 <div class="groups">
@@ -14,22 +15,24 @@ let n = 0;
   <section class="group">
     <h3 class="group-title"><span class="gi"><Icon name={iconFor(group.title)} size={22} /></span>{group.title} <span class="gc">{group.items.length}</span></h3>
     <ol class="cards">
-      {group.items.map(item => { n++; const k = inCart.has(item.asin); return (
-        <li class="card">
+      {group.items.map(item => { n++; const product = reviewedProduct(item.asin); return (
+        <li class="card" id={itemId(item.what)}>
           <div class="card-top">
             <span class="pic"><Icon name={iconFor(item.what, group.title)} size={30} /></span>
             <span class="num">{String(n).padStart(2, '0')}</span>
-            
           </div>
           <h4>{item.what}</h4>
-          <p class="pick">Nuestra elección: <strong>{item.name}</strong></p>
-          <p class="why"><span>Por qué</span> {item.why}{item.link && <>{' '}{item.link.pre}{' '}<a href={item.link.href}>{item.link.text}</a>.</>}</p>
-          {item.drawback && <p class="drawback"><span>Limitación</span> {item.drawback}</p>}
-          {item.alternative && <p class="alt"><span>Alternativa</span> {item.alternative}</p>}
-          <div class="meta">
-            <a class="see" href={amazon(item.asin)} rel="sponsored nofollow noopener" target="_blank">Ver en Amazon · enlace de afiliado <span aria-hidden="true">↗</span></a>
-            {item.tag && !k ? <span class="note size">{item.tag}</span> : <span class:list={['note', k ? 'in' : 'size']}>{k ? 'Incluido en el kit' : 'Elige talla o color'}</span>}
-          </div>
+          <p class="why"><span>Te sirve si</span> {item.why}{item.link && <>{' '}{item.link.pre}{' '}<a href={item.link.href}>{item.link.text}</a>.</>}</p>
+          <p class="drawback"><span>Ten en cuenta</span> {item.drawback}</p>
+          <p class="alt"><span>Alternativa</span> {item.alternative}</p>
+          {product && (
+            <div class="meta">
+              <p class="pick"><strong>{product.name}</strong> · Ficha revisada el <time datetime={product.reviewedOn}>{product.reviewedOn}</time></p>
+              <a class="see" href={product.href} rel="sponsored nofollow noopener" target="_blank">
+                Ver en Amazon.es · enlace de afiliado <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
         </li>
       ); })}
     </ol>
@@ -41,8 +44,8 @@ let n = 0;
   .group-title { display: flex; align-items: center; gap: .7rem; font-size: 1.5rem; margin: 0 0 1.1rem; }
   .gi { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: var(--on-primary); flex: none; }
   .gc { font-family: var(--mono); font-size: .8rem; font-weight: 500; background: var(--surface-container); color: var(--on-surface); border-radius: var(--pill); padding: .15rem .65rem; }
-  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 1.1rem; }
-  .card { display: flex; flex-direction: column; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow: hidden; transition: border-color var(--t-state); }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 1.1rem; }
+  .card { max-width: 44rem; display: flex; flex-direction: column; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow: hidden; transition: border-color var(--t-state); }
   .card:hover { border-color: var(--primary); }
   .card-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: .7rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--outline-variant); }
   .pic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--surface-lowest); border: 1px solid var(--outline-variant); color: var(--primary); }
@@ -52,17 +55,14 @@ let n = 0;
   .pick { margin: 0 0 .7rem; font-size: .92rem; color: var(--on-surface-variant); }
   .pick strong { color: var(--on-surface); }
   .why, .drawback, .alt { margin: 0 0 .7rem; font-size: .95rem; color: var(--on-surface-variant); }
-  .why { flex: 1; margin-bottom: 1rem; }
+  .alt { margin-bottom: 1.15rem; }
+  .card:target { outline: 3px solid var(--primary); outline-offset: 3px; }
   .why > span, .drawback > span, .alt > span { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .2px; color: var(--on-secondary-container); background: rgba(253,173,87,.4); border-radius: 6px; padding: .05rem .45rem; margin-right: .25rem; }
   .drawback > span, .alt > span { background: var(--surface-container); color: var(--on-surface); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .9rem 0 1.1rem; border-top: 1px solid var(--outline-variant); }
+  .meta { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .9rem 0 1.1rem; border-top: 1px solid var(--outline-variant); }
   .see { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; font-weight: 600; font-size: .9rem; text-decoration: none; color: var(--primary); background: transparent; border: 1.5px solid var(--primary); border-radius: var(--pill); padding: .45rem 1.1rem; transition: background var(--t-state), color var(--t-state); }
   .see:hover { background: var(--primary); color: var(--on-primary); }
-  @media (max-width: 640px) { .meta { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } .meta .note { align-self: flex-start; order: -1; } }
+  @media (max-width: 640px) { .meta { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } }
   .see span { display: inline-block; transition: transform 260ms var(--ease); }
   .see:hover span { transform: translate(2px, -2px); }
-  .note { font-size: .82rem; font-weight: 600; border-radius: var(--pill); padding: .25rem .75rem; }
-  .note.in { background: var(--surface-variant); color: var(--primary); }
-  .note.in::before { content: "✓ "; }
-  .note.size { background: var(--secondary-container); color: var(--on-secondary-container); }
 </style>

@@ -6,139 +6,153 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { rutasChecklist, rutasFaqs } from '../data/rutas';
-import { CART_URL_RUTAS, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
+import { desdeSarria, sarriaKm } from '../data/etapasFrances';
+import { etapasCentral, sum, XUNTA_CENTRAL_KM, PT_CENTRAL_PORTO_VALENCA, SRC } from '../data/etapasPortugues';
+const h1 = 'Camino Francés o Portugués: cuál elegir según tus días';
+const ext = { rel: 'noopener', target: '_blank' };
+const km = (v: number) => v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const porto = Math.round(PT_CENTRAL_PORTO_VALENCA + XUNTA_CENTRAL_KM);
 const total = rutasChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_RUTAS).length;
 const meta = pageMeta('/frances-vs-portugues/');
-const jsonLd = [faqPage(rutasFaqs), itemList('Equipo que cambia entre el Camino Francés y el Portugués', rutasChecklist)];
-const label = 'Añadir el kit de ruta al carrito de Amazon';
-const note = `Añade ${inKit} artículos que cambian según la ruta. El equipo base está en la guía de la mochila.`;
+const jsonLd = [faqPage(rutasFaqs), itemList('Equipo según el terreno y la previsión', rutasChecklist)];
 const rows: [string, string, string][] = [
-  ['Inicio clásico', 'Saint-Jean-Pied-de-Port (Francia)', 'Lisboa u Oporto (Portugal)'],
-  ['Distancia total', 'Unos 770 km', 'Unos 620 km desde Lisboa; unos 240 km desde Oporto'],
-  ['Últimos 100 km (Compostela)', 'Desde Sarria, 114,8 km (etapas de la Xunta)', 'Desde Tui, 118,8 km (Xunta)'],
-  ['Etapas habituales', 'Algo más de 30 desde Saint-Jean; 5-6 desde Sarria', '10-12 desde Oporto; 5-6 desde Tui'],
-  ['Dificultad', 'Media-alta: Pirineos, O Cebreiro y la Meseta', 'Media-baja: menos desnivel; más asfalto y adoquín'],
-  ['Paisaje', 'Pirineos, viñedos de La Rioja, Meseta, montes de León y Galicia', 'Ríos, pueblos, viñedos y, por la costa, el Atlántico'],
-  ['Ambiente', 'El más concurrido; mucha vida de albergue', 'Más tranquilo, sobre todo antes de Tui'],
-  ['Albergues y servicios', 'La red más densa del Camino', 'Buena red, con tramos de menos opciones'],
-  ['Clima típico', 'Calor y sol en la Meseta en verano; frío en puertos', 'Más suave; lluvia atlántica frecuente'],
-  ['Para quién', 'Tienes más de un mes o quieres la experiencia clásica', 'Tienes una o dos semanas o prefieres menos gente'],
+  ['Si tienes seis días', 'Sarria. Las dos primeras jornadas son las más largas.', 'Tui. Las tres primeras jornadas tienen menos de 19 km.'],
+  ['Distancia desde ahí', `${km(sarriaKm)} km al sumar las etapas de la Xunta.`, `${km(sum(etapasCentral))} km al sumar las etapas de la Xunta.`],
+  ['Día más largo', 'Día 2. De Portomarín a Palas de Rei.', 'Día 6. De Padrón a Santiago.'],
+  ['Último día', `${km(desdeSarria[5].km)} km desde Arca, en O Pino.`, `${km(etapasCentral[5].km)} km desde Padrón.`],
+  ['Si quieres alargarlo', 'Empieza en O Cebreiro. Elige entre San Xil y Samos al pasar por Triacastela.', 'Empieza en Oporto. Puedes ir por el interior o acercarte al Atlántico.'],
+  ['Si buscas un viaje largo', 'Unos 773 km desde Saint-Jean-Pied-de-Port, según Correos.', 'Unos 600 km desde Lisboa, según Correos.']
 ];
 ---
-<Base title="Camino Francés o Portugués: cuál elegir (comparativa 2026)" description="¿Camino Francés o Portugués? Tabla con km, etapas, dificultad, albergues y ambiente, Sarria o Tui para los últimos 100 km, y qué cambia en la mochila. Decide en 5 minutos." jsonLd={jsonLd} crumb="Francés vs Portugués">
-  <Hero eyebrow="Francés vs Portugués" title="Camino Francés vs Portugués: diferencias y cuál elegir" highlight="cuál elegir" updated={meta.modified}>
-    <p>El <strong>Camino Francés</strong> es la ruta clásica: más larga, con más peregrinos y servicios y paisajes muy variados. El <strong>Camino Portugués</strong> es más corto y tranquilo, con menos desnivel, más asfalto y la opción de caminar junto al mar.</p>
-    <p>Aquí tienes la tabla comparativa, cómo elegir según tus días y gustos, y el equipo que cambia en cada ruta.</p>
-    <KitButton slot="side" url={CART_URL_RUTAS} label={label} title="Kit según la ruta" note={note} />
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
+  <Hero eyebrow="Elección de ruta" title={h1} highlight="cuál elegir" updated={meta.modified}>
+    <p>Si tienes seis días para caminar y prefieres empezar con jornadas cortas, <strong>sal de Tui por el Portugués</strong>. Si necesitas llegar a Santiago con más margen el último día, <strong>considera el Francés desde Sarria</strong>.</p>
+    <p>En las etapas que propone la Xunta, el último día son {km(desdeSarria[5].km)} km desde Arca y {km(etapasCentral[5].km)} km desde Padrón. La diferencia es de {km(etapasCentral[5].km - desdeSarria[5].km)} km justo cuando quizá tengas un tren que coger.</p>
+    <KitButton slot="side" href="#sarria-o-tui" title="¿Sarria o Tui?" label="Comparar las seis etapas">Mira dónde dormirías cada noche y en qué días tendrás que caminar más de 20 km.</KitButton>
   </Hero>
 
   <section class="block" id="comparativa">
     <div class="wrap">
-      <span class="eyebrow">Tabla comparativa</span>
-      <h2>Camino Francés vs Portugués: tabla comparativa</h2>
-      <p class="lead">La diferencia principal entre el Camino Francés y el Portugués es la distancia y el ambiente: el Francés suma unos 770 km desde Saint-Jean y es el más concurrido; el Portugués suma unos 240 km desde Oporto y es más tranquilo.</p>
-      <div class="table-wrap">
+      <span class="eyebrow">Las dos rutas</span>
+      <h2>Camino Francés y Portugués de un vistazo</h2>
+      <p class="lead">Para comparar trayectos parecidos, empieza por las seis últimas etapas en Galicia. Si tienes más días, mira también las salidas desde O Cebreiro, Oporto, Francia o Lisboa.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Camino Francés y Camino Portugués">
         <table>
           <thead><tr><th scope="col">Criterio</th><th scope="col">Camino Francés</th><th scope="col">Camino Portugués</th></tr></thead>
           <tbody>{rows.map(([c, f, p]) => <tr><th scope="row">{c}</th><td>{f}</td><td>{p}</td></tr>)}</tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem;font-size:.92rem">Las distancias son aproximadas y cambian según la variante y la guía. Para la Compostela hay que caminar al menos los últimos 100 km; consulta los requisitos en la <a href="https://oficinadelperegrino.com/" rel="noopener" target="_blank">Oficina del Peregrino</a>.</p>
+      <p style="margin-top:1.2rem;font-size:.92rem">Para los recorridos largos tomamos los itinerarios de Correos por el <a href="https://www.elcaminoconcorreos.com/es/camino-frances" {...ext}>Camino Francés</a> y por el <a href="https://www.elcaminoconcorreos.com/es/camino-portugues" {...ext}>Camino Portugués</a>. La distancia cambia con la variante y los desvíos hasta el alojamiento.</p>
     </div>
   </section>
 
   <section class="block alt" id="cual-elegir">
     <div class="narrow prose">
-      <span class="eyebrow">Decisión</span>
-      <h2>¿Qué Camino elegir: Francés o Portugués?</h2>
-      <p>Elige el Camino Francés si tienes tiempo y buscas la experiencia clásica con mucho ambiente, y el Portugués si tienes menos días, prefieres menos gente o un clima más suave.</p>
+      <span class="eyebrow">Tiempo disponible</span>
+      <h2>Qué puedes hacer en una semana, dos o un mes</h2>
+      <p>Descuenta el tiempo de ida y vuelta antes de elegir la salida. Si llegas el lunes por la tarde y vuelves el domingo por la mañana, te quedan cinco días completos para caminar.</p>
       <ul>
-        <li><strong>Tienes una semana:</strong> Francés desde Sarria o Portugués desde Tui (entre 115 y 119 km cada uno). Las seis etapas desde Tui, con sus km oficiales, en <a href="/etapas-camino-portugues/#desde-tui">etapas del Camino Portugués</a>. El detalle, más abajo, en <a href="#sarria-o-tui">Sarria o Tui</a>.</li>
-        <li><strong>¿Cuántas etapas y cuánto dinero?</strong> Calcula las etapas, los km por etapa y el presupuesto con la <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto y etapas del Camino de Santiago</a>.</li>
-        <li><strong>Tienes dos semanas:</strong> Portugués desde Oporto, por el interior o por la costa.</li>
-        <li><strong>Tienes un mes o más:</strong> Francés completo o Portugués desde Lisboa. El equipo de varias semanas entra en la <a href="/mochila-del-camino/">mochila del Camino</a>.</li>
-        <li><strong>Primer Camino y quieres compañía:</strong> el Francés, con la red de albergues más densa.</li>
-        <li><strong>Buscas tranquilidad o mar:</strong> el Portugués, mejor su variante de la costa.</li>
+        <li><strong>Cinco días.</strong> Comprueba la <a href="#sarria-o-tui">tabla de seis etapas</a>. Unir las de Palas de Rei a Melide y de Melide a Arzúa, por ejemplo, supondría caminar {km(desdeSarria[2].km + desdeSarria[3].km)} km en una jornada. Haz cuentas antes de aceptar ese esfuerzo.</li>
+        <li><strong>Seis días.</strong> Compara los dos primeros días. Desde Sarria suman {km(sum(desdeSarria.slice(0, 2)))} km y desde Tui, {km(sum(etapasCentral.slice(0, 2)))} km.</li>
+        <li><strong>Ocho días.</strong> Mira las <a href="/etapas-camino-portugues/#costa">ocho etapas desde A Guarda</a> si te apetece caminar junto al mar, o la salida desde O Cebreiro si prefieres seguir el Francés.</li>
+        <li><strong>Dos semanas.</strong> Desde Oporto por el interior hay unos {porto} km. A 20 km de media al día, calcula {Math.ceil(porto / 20)} jornadas. Comprueba los <a href="/etapas-camino-portugues/#desde-oporto">tramos y posibles finales de etapa</a> antes de encajar la vuelta.</li>
+        <li><strong>Un mes o más.</strong> Correos reparte en 31 jornadas el Francés desde Saint-Jean-Pied-de-Port y en 25 el Portugués desde Lisboa. Añade días para los traslados y el descanso.</li>
       </ul>
+    <p>Calcula <a href="/calculadora-presupuesto-camino/">cuánto te costaría cada salida</a> con los billetes y noches reales de tu viaje.</p>
     </div>
   </section>
 
   <section class="block" id="sarria-o-tui">
     <div class="narrow prose">
-      <span class="eyebrow">Últimos 100 km</span>
-      <h2>Sarria o Tui: los últimos 100 km para la Compostela</h2>
-      <p>Para obtener la Compostela a pie o a caballo hay que recorrer <strong>100 km continuos</strong> por un mismo camino reconocido, en dirección a Santiago; en bicicleta hacen falta <strong>200 km</strong>, en las mismas condiciones. Lo establece la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener" target="_blank">Oficina del Peregrino</a>. Desde Sarria, en el Francés, hay 114,8 km sumando las etapas de la Xunta, y desde Tui, en el Portugués, 118,8 km según la Xunta: las dos salidas cumplen el mínimo a pie.</p>
+      <span class="eyebrow">Los últimos 100 km</span>
+      <h2>Sarria o Tui en seis etapas</h2>
+      <p>Desde Sarria, después de dos jornadas por encima de 20 km, llegan otras dos de menos de 15. Desde Tui puedes empezar sin superar los 19 km hasta llegar a Pontevedra.</p>
+    <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Seis etapas desde Sarria y Tui">
+        <table class="dias">
+          <caption>Final de cada etapa y kilómetros hasta allí desde la parada anterior</caption>
+          <thead><tr><th scope="col">Día</th><th scope="col">Desde Sarria</th><th scope="col">Desde Tui</th></tr></thead>
+          <tbody>
+            {desdeSarria.map((f, i) => <tr>
+              <th scope="row">{i + 1}</th>
+              {[f, etapasCentral[i]].map(e => <td>
+                <a href={e.src} {...ext} aria-label={e.a + ', desde ' + e.de}>{e.a === 'Santiago de Compostela' ? 'Santiago' : e.a}</a>
+                <span>{km(e.km)} km</span>
+              </td>)}
+            </tr>)}
+          </tbody>
+          <tfoot><tr><th scope="row">Suma</th><td>{km(sarriaKm)} km</td><td>{km(sum(etapasCentral))} km</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="muted">Cada enlace abre la ficha de la Xunta. Para comparar jornadas sumamos las seis fichas de cada ruta. El total que publica la Xunta desde Tui es de {km(XUNTA_CENTRAL_KM)} km, distinto de la suma de las etapas.</p>
+    <h3>Qué comprobar si quieres la Compostela</h3>
       <ul>
-        <li><strong>Etapas:</strong> ambos tramos se suelen hacer en cinco o seis jornadas de unos 20 a 30 km, el ritmo habitual del Camino. Desde Sarria es frecuente hacerlo en cinco; desde Tui, en seis, con etapas un poco más cortas.</li>
-        <li><strong>Dificultad:</strong> ninguna de las dos es llana: en Galicia hay cuestas cortas y repetidas. El Portugués desde Tui suele tener un perfil algo más suave; el Francés desde Sarria exige un poco más de subida. Con una forma normal y un <a href="/calzado/">calzado ya amoldado</a>, las dos son asequibles.</li>
-        <li><strong>Ambiente:</strong> Sarria es la salida más habitual del Francés y, de mayo a octubre, el tramo más lleno del Camino. Desde Tui hay menos gente, aunque en julio y agosto también se nota. Según el <a href="https://oficinadelperegrino.com/estadisticas-nueva/" rel="noopener" target="_blank">panel de estadísticas de la Oficina del Peregrino</a>, en 2025 el Francés fue la ruta con más llegadas (241.995 peregrinos) y el Portugués, la segunda (100.803, más 89.503 por la Costa); el reparto completo está en las <a href="/estadisticas-camino-de-santiago/#por-camino">estadísticas del Camino de Santiago por ruta</a>.</li>
-        <li><strong>Sellos:</strong> si solo haces esta distancia mínima, sella al inicio y al final de cada etapa, con la fecha, para que se vea que retomas el Camino donde lo dejaste.</li>
-        <li><strong>En bicicleta:</strong> ni Sarria ni Tui llegan a 200 km. Hay que salir de un punto más lejano; por ejemplo, el Portugués desde Oporto suma unos 240 km y sí alcanza. El tipo de bici, las alforjas y cómo cumplir esos 200 km están en la guía de <a href="/bicicleta-camino-de-santiago/">bicicleta para el Camino de Santiago (gravel, MTB o trekking según la ruta)</a>.</li>
+        <li><strong>A pie o a caballo.</strong> Las dos salidas superan los 100 km. Debes mantener la continuidad en un mismo camino reconocido hacia Santiago, incluida la última etapa hasta la Catedral.</li>
+        <li><strong>En bicicleta.</strong> Desde Sarria o Tui te faltarán kilómetros para los 200 exigidos. Revisa <a href="/bicicleta-camino-de-santiago/#compostela-bici">las salidas en bici</a>.</li>
+        <li><strong>Sellos y motivación.</strong> Pide al menos dos sellos fechados por día en los últimos 100 km a pie o a caballo y 200 km en bicicleta. La <a href={SRC.compostela} {...ext}>Oficina del Peregrino</a> exige también el sentido cristiano de la peregrinación. Comprueba <a href="/credencial-del-peregrino/">cómo sellar la credencial</a> si vas en varios viajes.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="dificultad">
     <div class="narrow prose">
-      <span class="eyebrow">Terreno</span>
-      <h2>Dificultad y terreno de cada ruta</h2>
-      <p>El Camino Francés completo es más exigente por su longitud y sus puertos de montaña, mientras que el Portugués tiene menos desnivel pero más kilómetros de asfalto y adoquín, que cansan los pies.</p>
+      <span class="eyebrow">Esfuerzo</span>
+      <h2>¿Cuál de los dos Caminos es más fácil?</h2>
+      <p>La jornada más larga en cada una de las salidas gallegas ronda los 25 km. Para elegir, ten en cuenta cuándo te toca hacerla y qué terreno has probado ya.</p>
       <ul>
-        <li><strong>Francés:</strong> subida a los Pirineos (en invierno solo por Valcarlos), la Meseta llana y sin sombra, y la subida a O Cebreiro antes de Galicia.</li>
-        <li><strong>Portugués:</strong> tramos largos de carretera y adoquín en Portugal y subidas moderadas como la de Labruja, entre Ponte de Lima y Rubiães.</li>
+        <li><strong>En el Francés.</strong> Si vas desde Francia o Navarra, la <a href="https://www.spain.info/es/ruta/camino-frances-santiago/" {...ext}>guía de Turismo de España</a> distingue los tramos de los Pirineos, La Rioja, Castilla y León y Galicia. Si empiezas en Sarria, te quedan las etapas gallegas de la tabla.</li>
+        <li><strong>En el Portugués.</strong> Si partes de Oporto por el interior, cuenta con la subida de la Serra da Labruja tras Ponte de Lima. Si empiezas en Tui, ese tramo ya queda atrás.</li>
       </ul>
-      <p>Calzado amortiguado y ya probado es clave en ambos: lee la <a href="/calzado/">guía de calzado</a>.</p>
+      <p>Prueba el <a href="/calzado/">calzado que piensas llevar</a> en una cuesta y sobre suelo duro. Repite al día siguiente con la mochila cargada y comprueba si aparecen roces o molestias.</p>
     </div>
   </section>
 
   <section class="block alt" id="albergues-y-ambiente">
     <div class="narrow prose">
-      <span class="eyebrow">Ambiente</span>
-      <h2>Albergues, servicios y ambiente</h2>
-      <p>El Camino Francés es la ruta con más peregrinos según las estadísticas de la <a href="https://oficinadelperegrino.com/estadisticas-nueva/" rel="noopener" target="_blank">Oficina del Peregrino</a> y la que más albergues y servicios tiene, y el Portugués es la segunda ruta más transitada. Cifras por camino y por mes, con su fuente, en las <a href="/estadisticas-camino-de-santiago/">estadísticas oficiales del Camino de Santiago</a>.</p>
+      <span class="eyebrow">Alojamiento</span>
+      <h2>¿Dónde encontraré más gente y cómo puedo reservar?</h2>
+      <p>En 2025, la <a href="https://oficinadelperegrino.com/estadisticas-nueva/" {...ext}>Oficina del Peregrino</a> registró más llegadas por el Francés que por el Portugués central o el de la Costa. Las <a href="/estadisticas-camino-de-santiago/#por-camino">cifras por ruta</a> no indican cuántas camas quedarán libres al llegar.</p>
       <ul>
-        <li>En el Francés encontrarás albergue en casi cada pueblo; en temporada alta, se llenan desde Sarria.</li>
-        <li>En el Portugués hay buena red desde Tui, pero antes de la frontera conviene planificar etapas.</li>
-        <li>Qué llevar para dormir en cualquiera de los dos: <a href="/kit-de-albergue/">kit de albergue</a>.</li>
+        <li><strong>Si necesitas reservar.</strong> Confirma que el alojamiento acepta reservas para tu fecha y cuándo termina la recepción.</li>
+        <li><strong>Si confías en un albergue público de la Xunta.</strong> La <a href={SRC.albergues} {...ext}>red pública gallega</a> no admite reservas y aplica prioridades. Localiza otra opción si vas a llegar tarde.</li>
+        <li><strong>Si vas en temporada baja.</strong> Confirma la apertura, si hay mantas y qué <a href="/kit-de-albergue/">equipo para dormir</a> te hará falta.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="clima">
     <div class="narrow prose">
-      <span class="eyebrow">Clima</span>
-      <h2>Clima y mejor época para cada Camino</h2>
-      <p>El Portugués tiene un clima más suave por la influencia atlántica, mientras que el Francés pasa por la Meseta, con calor en verano y frío en invierno. <a href="https://www.spain.info/es/camino-santiago/" rel="noopener" target="_blank">Turismo de España</a> señala la primavera y el tramo de septiembre a octubre como las épocas más agradables.</p>
+      <span class="eyebrow">Fecha de salida</span>
+      <h2>Qué mirar antes de elegir mes</h2>
+      <p>Compara las <a href="/estadisticas-camino-de-santiago/#por-meses">llegadas por meses</a> como orientación sobre la afluencia. La fecha de llegada a Santiago puede quedar varias semanas después de la de salida.</p>
       <ul>
-        <li>Primavera y otoño son buenas épocas para ambos, con más servicios abiertos que en invierno y menos calor que en julio y agosto.</li>
-        <li>En verano, la Meseta del Francés pide salir al amanecer; el Portugués por la costa suele ser más fresco. Lo detallamos en el <a href="/camino-en-verano/">Camino en verano</a>.</li>
-        <li>En invierno, el Portugués por la costa es más amable; si haces el Francés, mira el <a href="/camino-en-invierno/">Camino en invierno</a> y confirma qué albergues abren.</li>
+        <li><strong>Con calor.</strong> Consulta la previsión de cada etapa, identifica dónde parar y revisa cómo <a href="/camino-en-verano/">preparar el Camino en verano</a>.</li>
+        <li><strong>Con lluvia o viento.</strong> Si vas por la Costa, piensa en cuánto tiempo pasarás al descubierto. Prueba la <a href="/poncho-o-chubasquero-camino/">protección para la lluvia</a> con la mochila llena.</li>
+        <li><strong>En invierno.</strong> Si sales de Saint-Jean-Pied-de-Port, comprueba el <a href="/camino-en-invierno/">cierre estacional del paso de Lepoeder</a> y el recorrido habilitado.</li>
       </ul>
     </div>
   </section>
 
   <section class="block alt" id="equipo">
     <div class="wrap">
-      <span class="eyebrow">Equipo</span>
-      <h2>Qué equipo cambia según la ruta ({total} artículos)</h2>
-      <p class="lead">El equipo es casi el mismo en el Francés y el Portugués; lo que cambia es el cuidado de los pies por el asfalto en el Portugués y la protección solar en la Meseta del Francés.</p>
-      <Checklist checklist={rutasChecklist} cartUrl={CART_URL_RUTAS} />
-      <p style="margin-top:1.5rem">El resto del equipo está en la <a href="/mochila-del-camino/">checklist de la mochila del Camino</a> y en el <a href="/botiquin-y-ampollas/">botiquín</a>. Si vas en bicicleta, mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>; si vas con niños, el <a href="/camino-en-bici-y-con-ninos/">Camino con niños</a>.</p>
+      <span class="eyebrow">Antes de comprar</span>
+      <h2>Qué cambia en la mochila según el terreno</h2>
+      <p class="lead">Para las dos rutas cuenta con protección solar y una muda seca. Revisa estas {total} opciones según lo que ya tienes y las condiciones de cada etapa.</p>
+      <Checklist checklist={rutasChecklist} />
+      <p style="margin-top:1.5rem">Revisa la <a href="/mochila-del-camino/">lista de la mochila</a> y el <a href="/botiquin-y-ampollas/">botiquín</a>. Si viajas <a href="/bicicleta-camino-de-santiago/">en bicicleta</a> o <a href="/camino-en-bici-y-con-ninos/">con niños</a>, adapta también la carga y los descansos.</p>
     </div>
   </section>
 
-  <section class="block alt" id="fisterra-muxia">
+  <section class="block" id="fisterra-muxia">
     <div class="narrow prose">
       <span class="eyebrow">Después de Santiago</span>
-      <h2>¿Y después de Santiago? Fisterra y Muxía</h2>
-      <p>Muchos peregrinos siguen caminando desde Santiago hasta la costa, a Fisterra o a Muxía, por una ruta propia señalizada con flechas amarillas, sea cual sea el Camino por el que hayan llegado.</p>
+      <h2>¿Te quedan días para Fisterra o Muxía?</h2>
+      <p>Puedes seguir andando desde Santiago por el <a href="https://www.caminodesantiago.gal/documents/17639/903516/Camino%20de%20Fisterra%20y%20Mux%C3%ADa.pdf?version=1.2" {...ext}>Camino de Fisterra y Muxía de la Xunta (PDF)</a>. Antes de prolongar el viaje, mira dónde terminarás y cómo volverás desde allí.</p>
       <ul>
-        <li><strong>Es una ruta aparte:</strong> no cuenta para la Compostela, que ya habrás recogido en Santiago. Consulta los <a href="/#compostela">requisitos</a>.</li>
-        <li><strong>Más tranquila:</strong> hay menos peregrinos y menos servicios entre pueblos, así que lleva agua y comida del día.</li>
-        <li><strong>Clima atlántico:</strong> viento y lluvia frecuentes en la costa; el chubasquero va arriba de la mochila. Lo vemos en <a href="/camino-en-invierno/">Camino en invierno</a>.</li>
-        <li><strong>Sin mochila extra:</strong> el equipo es el mismo que para tu Camino; no necesitas nada nuevo.</li>
+        <li><strong>Si buscas la Compostela.</strong> Los kilómetros que hagas al salir de Santiago no completan los que se exigen <a href="/#compostela">para llegar a la Catedral</a>.</li>
+        <li><strong>Si prolongas la ruta.</strong> Calcula de nuevo las noches, la vuelta y el margen que necesitas para descansar.</li>
+        <li><strong>Si cambia el tiempo.</strong> Comprueba la previsión de los tramos de costa y qué alojamientos abren en tus fechas.</li>
       </ul>
     </div>
   </section>
@@ -146,42 +160,40 @@ const rows: [string, string, string][] = [
   <section class="block alt" id="portugues-central-o-costa">
     <div class="narrow prose">
       <span class="eyebrow">Variantes del Portugués</span>
-      <h2>Camino Portugués: Central, por la Costa o Espiritual</h2>
-      <p>El Camino Portugués tiene tres variantes principales: la Central, por el interior; la de la Costa, junto al Atlántico; y la Variante Espiritual, que sale de Pontevedra hacia la ría de Arousa.</p>
+      <h2>Cómo elegir entre el central, la Costa y la Variante Espiritual</h2>
+      <p>Fíjate en dos decisiones que cambian las etapas del Portugués. La primera es dónde cruzar el Miño. La segunda es por dónde seguir al salir de Pontevedra.</p>
       <ul>
-        <li><strong>Central:</strong> la más recorrida y con más servicios. Pasa por Ponte de Lima, Tui, Redondela y Pontevedra.</li>
-        <li><strong>Por la Costa:</strong> sigue el litoral y se une a la Central en Redondela. Más viento y paisaje de mar; los servicios están más repartidos fuera de temporada.</li>
-        <li><strong>Variante Espiritual:</strong> se desvía en Pontevedra e incluye un tramo en barco por la ría. Infórmate en la <a href="https://oficinadelperegrino.com/" rel="noopener">Oficina del Peregrino</a> sobre cómo sellar ese tramo si quieres la Compostela.</li>
+        <li><strong>Camino central.</strong> Desde Valença cruzas a Tui. Aquí puedes consultar <a href="/etapas-camino-portugues/#desde-tui">las distancias y tiempos hasta Santiago</a>.</li>
+        <li><strong>Camino de la Costa.</strong> Si sigues por A Guarda, pasarás por Oia, Baiona y Vigo antes de unirte al central en Redondela. Si vienes de Caminha, comprueba <a href="/etapas-camino-portugues/#cruzar-mino">las alternativas al ferry suspendido</a>.</li>
+        <li><strong>Variante Espiritual.</strong> Puedes desviarte en la zona de Pontevedra y volver al central en Pontecesures. La <a href="https://osalnes.com/es/experiencia/variante-espiritual" {...ext}>Mancomunidad de O Salnés</a> explica las opciones por tierra y en barco desde Vilanova de Arousa.</li>
       </ul>
-      <p>Kilómetros y consejos de cada etapa, de la Central y de la Costa, en <a href="/etapas-camino-portugues/">etapas del Camino Portugués: desde Tui, Oporto y por la Costa</a>.</p>
-      <p class="callout">Elijas la que elijas, para la Compostela hay que seguir una misma ruta sin mezclar caminos. En la costa, el chubasquero y un calzado que seque rápido marcan la diferencia: mira la <a href="/calzado/">guía de calzado</a>.</p>
+      <p class="muted">Revisamos las fichas y los enlaces de ruta el 15 de diciembre de 2026. Confirma los avisos antes de salir.</p>
+      <p class="callout">Si vas a combinar tramos a pie y en barco, pregunta a la <a href={SRC.compostela} {...ext}>Oficina del Peregrino</a> cómo acreditar tu recorrido antes de organizar el viaje.</p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="decision">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes en la elección de ruta y cómo evitarlos</h2>
-      <p>Estos son los fallos que más se repiten en esta parte de la preparación, y cómo evitarlos antes de salir.</p>
+      <span class="eyebrow">Antes de reservar</span>
+      <h2>Cuatro preguntas para tomar la decisión</h2>
       <ol>
-        <li><strong>Elegir ruta solo por los kilómetros.</strong> El ambiente, los servicios y el paisaje cambian mucho entre rutas.</li>
-        <li><strong>Mezclar rutas a mitad de camino.</strong> Para la Compostela hay que seguir un mismo camino. Más en <a href="/#compostela">los requisitos de la Compostela</a>.</li>
-        <li><strong>No mirar la época.</strong> La Meseta en verano y la montaña en invierno cambian la ruta. Más en <a href="/camino-en-verano/">el Camino en verano</a>.</li>
-        <li><strong>Empezar demasiado cerca de Santiago sin sellos.</strong> Si haces solo la distancia mínima, sella al inicio y al final de cada etapa.</li>
-        <li><strong>Usar el mismo equipo para todo.</strong> La lluvia gallega y portuguesa pide chubasquero y calzado que seque. Más en <a href="/calzado/">la guía de calzado</a>.</li>
+        <li>¿Cuántos días completos tienes para andar después de descontar los viajes?</li>
+        <li>¿Qué jornada te exige más de lo que has caminado con tu mochila?</li>
+        <li>¿Tienes otra opción si el alojamiento está completo o cerrado?</li>
+        <li>¿Te da tiempo a llegar a Santiago y recoger la Compostela sin correr para volver a casa?</li>
       </ol>
     </div>
   </section>
 
-  <section class="block" id="guias">
+  <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Prepara el viaje</span>
+      <h2>Qué llevar una vez elegida la ruta</h2>
       <GuideLinks exclude="frances-vs-portugues" withMochila />
     </div>
   </section>
 
-  <section class="block alt">
+  <section class="block">
     <div class="narrow"><Faq faqs={rutasFaqs} /></div>
   </section>
 </Base>
@@ -193,4 +205,14 @@ const rows: [string, string, string][] = [
   tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
   tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
   tbody tr:nth-child(even) { background: var(--surface-low); }
+  .dias { min-width: 0; font-variant-numeric: tabular-nums; }
+  .dias caption { padding: .8rem 1rem; text-align: left; font-weight: 600; }
+  .dias th:first-child { width: auto; }
+  .dias td { width: 43%; overflow-wrap: anywhere; }
+  .dias span { display: block; font-size: .92em; white-space: nowrap; }
+  .dias tfoot { background: var(--surface-container); font-weight: 700; }
+  @media (max-width: 600px) {
+    .dias th, .dias td, .dias caption { padding: .65rem .45rem; }
+    .dias thead th { letter-spacing: 0; }
+  }
 </style>

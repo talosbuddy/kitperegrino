@@ -4,6 +4,8 @@ const { eyebrow, title, highlight, crumbs = true, updated } = Astro.props;
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 import Photo from './Photo.astro';
 import { PHOTOS } from '../data/photos';
+import { PAGES } from '../data/site';
+const current = PAGES.find(page => page.path === Astro.url.pathname)?.name ?? eyebrow;
 const photo = PHOTOS[Astro.url.pathname];
 const isHome = Astro.url.pathname === '/';
 const credit = (photo?.credit ?? []).filter(c => c.license !== 'CC0 1.0');
@@ -12,11 +14,11 @@ const parts = highlight && title.includes(highlight) ? title.split(highlight) : 
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      {crumbs && <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> <span>/</span> <span>{eyebrow}</span></nav>}
-      <span class="eyebrow">{eyebrow}</span>
+      {crumbs && <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span aria-current="page">{current}</span></nav>}
+      {!crumbs && <span class="eyebrow">{eyebrow}</span>}
       <h1>{parts ? <>{parts[0]}<mark>{highlight}</mark>{parts[1]}</> : title}</h1>
       <div class="hero-lead"><slot /></div>
-      {updated && <p class="updated">Actualizado el <time datetime={updated}>{fmt(updated)}</time> · Equipo KitPeregrino · Productos comprobados en Amazon.es</p>}
+      {updated && <p class="updated">Revisión del <time datetime={updated}>{fmt(updated)}</time> · <a href="/sobre-kitperegrino/">KitPeregrino</a></p>}
     </div>
     <div class:list={['hero-side', { 'has-photo': isHome && photo }]}>
       {isHome && photo && (
@@ -55,6 +57,7 @@ const parts = highlight && title.includes(highlight) ? title.split(highlight) : 
   .hero-lead :global(strong) { color: var(--on-surface); }
   .hero-lead :global(a) { color: var(--primary); }
   .updated { display: block; max-width: 58ch; font-size: .85rem; line-height: 1.5; color: var(--on-surface-variant); margin-top: 1.4rem; padding: .55rem 1rem; border-radius: var(--radius-md); background: var(--surface-container); border: 1px solid var(--outline-variant); }
+  .updated a { color: inherit; }
   .ph { margin: 0; position: relative; }
   .ph :global(picture), .ph :global(img) { display: block; width: 100%; height: 100%; }
   .ph :global(img) { object-fit: cover; }

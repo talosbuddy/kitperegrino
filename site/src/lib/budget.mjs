@@ -26,30 +26,34 @@ export function stages(km, mode, kmDay, days) {
   return { etapas, media: km / etapas, ultima: etapas > 1 && rest ? rest / 100 : null };
 }
 
-export function budget(lodging, food, other, days, extra, once, stagesCount) {
+export function budget(lodging, food, other, days, extra, once, stagesCount, nights = null) {
   if (!dayCount(days) || days === 0 || !dayCount(extra ?? 0)) return null;
   if (stagesCount != null && (!dayCount(stagesCount) || stagesCount === 0)) return null;
+  if (nights != null && !dayCount(nights)) return null;
   if ([lodging, food, other, once].every(n => n == null)) return null;
   const costs = [lodging, food, other, once].map(n => n ?? 0);
   if (!costs.every(nonNegative)) return null;
   const [bed, meals, rest, fixed] = costs.map(hundredths);
-  const dailyCents = bed + meals + rest;
+  const dailyCents = meals + rest;
   const totalDias = days + (extra ?? 0);
-  const totalCents = dailyCents * totalDias + fixed;
+  const totalNoches = nights ?? totalDias;
+  const totalCents = bed * totalNoches + dailyCents * totalDias + fixed;
   if (!Number.isSafeInteger(totalCents)) return null;
   return {
-    diario: dailyCents / 100,
+    porNoche: bed / 100,
+    porDiaSinAlojamiento: dailyCents / 100,
+    totalNoches,
     totalDias,
     total: totalCents / 100,
     porEtapa: stagesCount ? totalCents / 100 / stagesCount : null,
-    partial: lodging == null || food == null || other == null
+    partial: (lodging == null && totalNoches > 0) || food == null || other == null
   };
 }
 
 export function distanceNotice(km, bicycle, fromCoruna) {
   const min = bicycle ? 200 : 100;
   if (km >= min) return '';
-  let text = ' Este recorrido queda por debajo del mínimo general de ' + min + ' km continuos ' + (bicycle ? 'en bicicleta' : 'a pie') + '.';
+  let text = ' Para la Compostela, esta distancia queda por debajo del mínimo general de ' + min + ' km continuos ' + (bicycle ? 'en bicicleta' : 'a pie') + '.';
   if (!bicycle && fromCoruna) text += ' Confirma con la Oficina del Peregrino si cumples las condiciones especiales de A Coruña.';
   return text;
 }

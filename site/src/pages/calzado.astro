@@ -8,127 +8,125 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { calzadoChecklist, calzadoFaqs } from '../data/calzado';
-import { CART_URL_CALZADO } from '../data/site';
 const total = calzadoChecklist.reduce((s, g) => s + g.items.length, 0);
-const jsonLd = [faqPage(calzadoFaqs), itemList('Checklist: Calzado', calzadoChecklist)];
+const jsonLd = [faqPage(calzadoFaqs), itemList('Calzado y cuidado de los pies', calzadoChecklist)];
 const meta = pageMeta('/calzado/');
-const label = 'Añadir el kit de cuidado de pies al carrito de Amazon';
-const note = 'El botón añade los 6 artículos de cuidado (sin talla). Las zapatillas, los calcetines, los cordones y las plantillas tienes que elegirlos en su ficha, según tu talla y tu color.';
 ---
-<Base title="Calzado del Camino de Santiago: botas, zapatillas y talla" description="Elige botas o zapatillas para el Camino, acierta la talla, amóldalas antes de salir y evita ampollas. Kit de cuidado en un clic." jsonLd={jsonLd} crumb="Calzado">
-  <Hero eyebrow="Calzado" title="Calzado para el Camino de Santiago: botas o zapatillas, calcetines y cuidado de pies" highlight="botas o zapatillas" updated={meta.modified}>
-    <p>El calzado decide tu Camino más que ninguna otra cosa de la mochila. Muchos abandonos por lesión empiezan en los pies: ampollas, uñas negras o tendinitis. La buena noticia es que casi todo se previene con <strong>un calzado ya usado, media talla más grande, buenos calcetines y dos minutos de cuidado cada mañana</strong>.</p>
-    <p>Esta guía responde a la pregunta de siempre, ¿botas o zapatillas para el Camino de Santiago?, y reúne los {total} artículos que de verdad marcan la diferencia. La lista completa del resto del equipo está en <a href="/mochila-del-camino/">qué llevar en la mochila del Camino</a>.</p>
-    <KitButton slot="side" url={CART_URL_CALZADO} label={label} title="Kit de cuidado de pies" note={note} />
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="¿Botas o zapatillas para el Camino de Santiago?">
+  <Hero eyebrow="Calzado" title="¿Botas o zapatillas para el Camino de Santiago?" highlight="Botas o zapatillas" updated={meta.modified}>
+    <p>Para pistas firmes y días cálidos, prueba unas <strong>zapatillas de senderismo</strong> que ventilen bien. Si esperas barro, frío o terreno irregular, compáralas con unas <strong>botas ligeras</strong>. Si ya tienes un par cómodo con buen agarre, empieza por ese.</p>
+    <p>Antes de comprar, haz la <a href="#amoldar">prueba con la mochila cargada</a>. Si el talón se levanta al subir o los dedos chocan al bajar, revisa la talla, la horma y los cordones.</p>
+    <KitButton slot="side" href="#checklist" title="Lleva tus calcetines a la tienda" label="Comparar calzado y accesorios">Un calcetín grueso ocupa parte del espacio de los dedos. Prueba los dos pies y las plantillas que llevarás en ruta.</KitButton>
   </Hero>
 
   <section class="block">
     <div class="wrap">
-      <span class="eyebrow">La gran pregunta</span>
-      <h2>¿Botas o zapatillas para el Camino de Santiago?</h2>
+      <span class="eyebrow">Terreno y tiempo</span>
+      <h2>Qué ganas y qué pierdes con cada opción</h2>
       <ul class="facts">
-        <li><strong>👟 Zapatillas de senderismo o de trail</strong>Son la mejor opción para la mayoría de los peregrinos entre abril y octubre. Pesan menos, transpiran mejor y en pistas y asfalto no necesitas más. Las zapatillas de running de ciudad suelen proteger poco en tierra, barro o losa mojada.</li>
-        <li><strong>🥾 Botas de caña media</strong>Para invierno, barro, nieve en O Cebreiro o tobillos con lesiones previas. La caña alta de montaña suele ser demasiado rígida y calurosa para el Camino. Más en <a href="/camino-en-invierno/">Camino en invierno</a>.</li>
-        <li><strong>💧 ¿Impermeable?</strong>En Galicia y fuera del verano, sí. En agosto por la Meseta, mejor una zapatilla transpirable. Más en <a href="/camino-en-verano/">Camino en verano</a>.</li>
+        <li><strong>Zapatilla de senderismo o de trail.</strong> Da libertad de movimiento y suele pesar menos. En tramos de asfalto, comprueba si te resulta cómoda una suela con tacos muy marcados.</li>
+        <li><strong>Bota con caña.</strong> Puede proteger mejor de las piedras y el barro que entran por arriba. Prueba si el borde te roza al flexionar el tobillo y si te da demasiado calor.</li>
+        <li><strong>Con membrana o sin ella.</strong> Una membrana impermeable ayuda a mantener fuera la lluvia. Si el agua entra por arriba, el interior puede tardar en secarse. Para tiempo cálido, compara con un modelo ventilado.</li>
       </ul>
-      <p style="margin-top:1.2rem">Si vas en bicicleta, el calzado de pedaleo no tiene por qué ser el mismo con el que caminas al llegar: lo vemos en <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>.</p>
+      <p>¿Vas a pedalear? Comprueba la compatibilidad con los pedales y prueba a caminar empujando la bici. Consulta la <a href="/bicicleta-camino-de-santiago/">guía de bicicleta y equipaje</a>.</p>
     </div>
   </section>
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Talla</span>
-      <h2>Cómo acertar con la talla</h2>
-      <p>El pie se hincha al encadenar etapas, y un calcetín de senderismo ocupa más que uno de diario. Por eso la talla de la caja es solo el punto de partida: pruébate el par como lo vas a usar en el Camino.</p>
+      <span class="eyebrow">Prueba en tienda</span>
+      <h2>Cómo saber si la talla te va bien</h2>
+      <p>Pruébate el calzado por la tarde con los <a href="/calcetines-camino-de-santiago/">calcetines de ruta</a>. Ponte los dos, átalos y da unos pasos. Si un pie es más grande, empieza por el ajuste de ese pie.</p>
       <ul>
-        <li><strong>Media talla o una más</strong> de la habitual suele ir bien, pero no es una regla fija: lo que cuenta es el ajuste real, no el número impreso.</li>
-        <li>Pruébatelas <strong>por la tarde y con el calcetín del Camino</strong>, los dos pies, y quédate con la medida del pie más largo.</li>
-        <li>En las bajadas, los dedos no deben tocar la puntera; el talón tiene que quedar sujeto, sin bailar. Unos <a href="/bastones-camino-de-santiago/">bastones bien ajustados</a> también frenan el pie contra la puntera.</li>
-        <li>No traspases la talla de una marca a otra: la horma cambia y hay que probar cada modelo.</li>
+        <li><strong>Delante.</strong> Como primera referencia, busca alrededor de 1 cm entre el dedo más largo y la punta. Es la orientación del <a href="https://www.guysandstthomas.nhs.uk/health-information/choosing-shoes-reduce-foot-pain" rel="noopener" target="_blank">servicio de podología de Guy’s and St Thomas’ del NHS</a> (en inglés).</li>
+        <li><strong>A los lados.</strong> Mueve los dedos sin que se monten unos sobre otros. Si tienes largo de sobra y te aprieta a los lados, prueba una horma más ancha.</li>
+        <li><strong>En el talón.</strong> Sube un escalón. Si el talón se levanta y roza, prueba otro ajuste de los cordones. Descarta el modelo si solo lo sujetas apretando hasta sentir presión.</li>
+        <li><strong>En bajada.</strong> En una rampa de prueba o al bajar un escalón, comprueba que los dedos no toquen la puntera y que el pie no resbale hacia delante.</li>
       </ul>
-      <p>El calcetín cuenta tanto como la zapatilla: material, grosor según la época, calcetines de dedos, doble calcetín y cuántos pares llevar, en la <a href="/calcetines-camino-de-santiago/">guía de calcetines para el Camino de Santiago</a>.</p>
+      <p>Lleva tus plantillas si ya las usas. El espacio cambia entre marcas y también entre modelos. El <a href="https://www.kentcht.nhs.uk/leaflet/footwear-advice/" rel="noopener" target="_blank">NHS de Kent</a> explica cómo probar el ajuste de ambos pies (en inglés).</p>
     </div>
   </section>
 
 
   <section class="block" id="amoldar">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de salir</span>
-      <h2>Cómo amoldar el calzado antes del Camino</h2>
-      <p>No estrenes el calzado en la primera etapa. Una prueba en la tienda no enseña dónde roza de verdad: hace falta caminar con el mismo par, los mismos calcetines y la mochila cargada.</p>
+      <span class="eyebrow">Antes del viaje</span>
+      <h2>Cuánto caminar con el calzado nuevo</h2>
+      <p>Haz varias salidas que puedas interrumpir fácilmente. El objetivo es comprobar cómo responden tus pies cuando llevas un rato caminando. Una distancia fija de entrenamiento no garantiza un buen ajuste.</p>
       <ul>
-        <li><strong>Empieza con salidas cortas</strong> y ve alargándolas, en terreno parecido al de tu ruta: pista, asfalto y alguna bajada.</li>
-        <li><strong>Carga la mochila</strong> como en el Camino y <a href="/ajustar-mochila-camino/">ajústala bien</a>: el peso cambia la pisada. Qué llevar, en la <a href="/mochila-del-camino/">mochila del Camino</a>.</li>
-        <li><strong>Una pauta práctica</strong> es acumular 50-100 km en las semanas previas. No es una cifra mágica, pero da margen para cambiar de talla o de modelo si algo no encaja.</li>
-        <li><strong>Si aparece un punto caliente</strong>, para y protégelo; no esperes a que salga la ampolla. Cómo tratarla, en <a href="/botiquin-y-ampollas/">botiquín y ampollas</a>.</li>
+        <li><strong>Primer paseo.</strong> Usa el calcetín previsto y camina cerca de casa. Si notas presión o un roce localizado, vuelve a revisar el ajuste.</li>
+        <li><strong>Prueba con peso.</strong> Carga la <a href="/mochila-del-camino/">mochila</a> y <a href="/ajustar-mochila-camino/">ajusta las correas</a>. Busca un tramo parecido al de tu viaje, con una bajada corta.</li>
+        <li><strong>Segunda salida.</strong> Si la primera fue cómoda, alarga el paseo poco a poco. Si vas a usar <a href="/bastones-camino-de-santiago/">bastones</a>, incorpóralos también a la prueba.</li>
+        <li><strong>Si algo roza.</strong> Para y revisa el calcetín, la plantilla y el interior. Si se ha formado una ampolla, consulta <a href="/botiquin-y-ampollas/">cómo protegerla y cuándo pedir ayuda</a>.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Checklist de calzado para el Camino ({total} artículos)</h2>
-      <Checklist checklist={calzadoChecklist} cartUrl={CART_URL_CALZADO} />
+      <span class="eyebrow">Antes de comprar</span>
+      <h2>{total} opciones de calzado, calcetines y cuidado de los pies</h2>
+      <p class="lead">Elige primero el calzado. Comprueba qué te falta al probarlo y evita añadir plantillas o accesorios que resten espacio sin resolver el roce.</p>
+      <Checklist checklist={calzadoChecklist} />
     </div>
   </section>
 
   <section class="block alt">
-    <div class="wrap"><KitButton url={CART_URL_CALZADO} label={label} variant="band" title="Prevenir ampollas cuesta un clic" note={note} /></div>
+    <div class="wrap"><KitButton variant="band" href="/calcetines-camino-de-santiago/" title="¿Te cambia el ajuste con otro calcetín?" label="Elegir grosor y recambios">Compara los dos pares con el mismo calzado y fíjate en el espacio de los dedos, las costuras y el tiempo de secado.</KitButton></div>
   </section>
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow" id="rutina">Rutina</span>
-      <h2>Rutina diaria de pies del peregrino</h2>
+      <span class="eyebrow" id="rutina">Durante la etapa</span>
+      <h2>Qué hacer cuando empieza un roce</h2>
       <ol>
-        <li><strong>Por la mañana:</strong> barra antifricción, calcetines limpios y secos, y esparadrapo en los puntos que ya te avisaron.</li>
-        <li><strong>Cada 2 horas:</strong> descálzate 10 minutos, airea los pies y cambia de calcetín si están húmedos.</li>
-        <li><strong>Al llegar:</strong> ducha, revisa los pies, ponte chanclas y echa polvos dentro del calzado.</li>
+        <li><strong>Antes de salir.</strong> Empieza con los pies secos y unos calcetines limpios, sin pliegues. Comprueba que no haya arena ni piedras en el calzado.</li>
+        <li><strong>Al notar una molestia.</strong> Para en un lugar seguro y revisa el pie. Corrige el pliegue o cambia el par húmedo por uno seco. Si sigue doliendo, evita continuar con ese calzado.</li>
+        <li><strong>Al llegar.</strong> Revisa los pies, sécalos bien y deja el calzado ventilando. Prepara el par limpio para la mañana siguiente.</li>
       </ol>
-      <p class="callout">Si te sale una ampolla, en <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a> te explicamos cómo tratarla sin infectarla.</p>
+      <p class="callout">Si aparece una ampolla, evita reventarla. <a href="/botiquin-y-ampollas/">Consulta los cuidados y las señales de infección</a>. El <a href="https://www.nhs.uk/conditions/blisters/" rel="noopener" target="_blank">NHS</a> recomienda evitar el calzado que la causó mientras cicatriza.</p>
     </div>
   </section>
 
   <section class="block alt">
     <div class="wrap">
-      <span class="eyebrow">Tabla de decisión</span>
-      <h2>Qué calzado elegir según la época y el terreno</h2>
-      <p class="lead">La zapatilla de trail es la opción por defecto; la bota ligera solo gana con frío, barro o tobillos débiles.</p>
-      <div class="tw"><table class="dt">
-        <thead><tr><th>Situación</th><th>Calzado</th><th>Membrana</th><th>Calcetín</th></tr></thead>
+      <span class="eyebrow">Pruebas según la etapa</span>
+      <h2>Qué calzado probar según el terreno y la época</h2>
+      <p class="lead">Combina lo que sabes del camino con el tiempo previsto. Una pista seca y el mismo tramo embarrado pueden pedir suelas distintas.</p>
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Calzado por temporada y terreno"><table class="dt">
+        <thead><tr><th scope="col">Si esperas…</th><th scope="col">Prueba primero</th><th scope="col">Comprueba</th></tr></thead>
         <tbody>
-          <tr><td>Verano por la Meseta</td><td>Zapatilla de trail</td><td>No, mejor transpirable</td><td>Técnico fino</td></tr>
-          <tr><td>Primavera u otoño</td><td>Zapatilla de trail</td><td>Opcional</td><td>Merino medio</td></tr>
-          <tr><td>Invierno o Galicia con lluvia</td><td>Bota ligera o zapatilla impermeable</td><td>Sí</td><td>Merino grueso</td></tr>
-          <tr><td>Tobillos débiles o mucho peso</td><td>Bota de caña media</td><td>Según época</td><td>Merino medio</td></tr>
-          <tr><td>Tendencia a ampollas entre dedos</td><td>Horma ancha</td><td>Según época</td><td>De dedos</td></tr>
+          <tr><th scope="row">Etapas cálidas y secas</th><td>Zapatilla ventilada y calcetín que evacue el sudor.</td><td>Que la suela se adapte a la mezcla de pista y asfalto y que el pie no se deslice.</td></tr>
+          <tr><th scope="row">Lluvia intermitente</th><td>Compara una zapatilla sin membrana de secado rápido y otra impermeable.</td><td>Cuánto tardan en secarse por dentro y qué ocurre si entra agua por la caña.</td></tr>
+          <tr><th scope="row">Frío y barro</th><td>Bota ligera con dibujo adecuado al terreno y calcetín de abrigo.</td><td>Que puedas mover los dedos y el borde de la bota no roce al flexionar.</td></tr>
+          <tr><th scope="row">Mucha pista dura</th><td>El par con el que ya caminas cómodamente por asfalto.</td><td>Desgaste, agarre y comodidad en tramos de tierra.</td></tr>
+          <tr><th scope="row">Bajadas largas</th><td>Dos hormas con el mismo calcetín y la mochila cargada.</td><td>Que el pie quede sujeto sin golpear la punta ni apretar el empeine.</td></tr>
         </tbody>
       </table></div>
-      <p class="callout" style="margin-top:1.5rem">Más detalle por estación en <a href="/camino-en-verano/">Camino en verano</a> y <a href="/camino-en-invierno/">Camino en invierno</a>; para curar ampollas, <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a>.</p>
+      <p class="callout">Consulta las condiciones de <a href="/camino-en-verano/">calor en verano</a> o de <a href="/camino-en-invierno/">frío y cierres en invierno</a>. Ante hielo, nieve o avisos, revisa si la etapa es practicable y si conviene aplazarla.</p>
     </div>
   </section>
 
   <section class="block" id="cuidado-calzado">
     <div class="narrow prose">
-      <span class="eyebrow">En ruta</span>
-      <h2>Cómo cuidar el calzado durante el Camino</h2>
-      <p>Un calzado seco y limpio roza menos: dedica cinco minutos al llegar cada tarde.</p>
+      <span class="eyebrow">Al terminar</span>
+      <h2>Cómo secar las botas o zapatillas en el albergue</h2>
+      <p>Al llegar, pregunta dónde puedes dejarlas. Comprueba las instrucciones del fabricante para el tejido, la piel y la membrana de tu modelo.</p>
       <ul>
-        <li><strong>Al llegar:</strong> saca las plantillas, afloja los cordones y deja el calzado abierto en un sitio ventilado.</li>
-        <li><strong>Si está mojado:</strong> rellénalo con papel de periódico y cámbialo cada hora; no lo pongas junto a un radiador o estufa, porque el calor fuerte despega suelas y deforma la horma.</li>
-        <li><strong>Barro:</strong> límpialo con agua y un cepillo antes de que se seque, sobre todo si tiene membrana.</li>
-        <li><strong>Cordones:</strong> revisa que no estén deshilachados y lleva unos de repuesto o un trozo de cordino.</li>
-        <li><strong>Señales de alarma:</strong> suela despegada o costuras que rozan: arréglalo en un pueblo grande antes de que te salga una ampolla.</li>
+        <li><strong>Abre el calzado.</strong> Afloja los cordones, separa la lengüeta y saca las plantillas si son extraíbles.</li>
+        <li><strong>Retira el barro.</strong> Usa un cepillo suave y sigue la limpieza indicada para el material. Deja que circule el aire.</li>
+        <li><strong>Absorbe el agua.</strong> Si el material lo admite, coloca papel en el interior y cámbialo cuando se empape.</li>
+        <li><strong>Evita el calor directo.</strong> Los radiadores y secadores pueden dañar la piel. <a href="https://chiruca.com/cuidado-y-mantenimiento/" rel="noopener" target="_blank">Chiruca explica el secado de sus botas</a> y cómo cuidar los distintos acabados.</li>
+        <li><strong>Revisa la suela y los cordones.</strong> Si la suela se despega o una costura se ha abierto, resuelve el problema antes de empezar otra etapa.</li>
       </ul>
-      <p class="callout">Para la lluvia, mira <a href="/camino-en-invierno/#lluvia-galicia">lluvia en Galicia</a>; si ya tienes ampollas, <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a>.</p>
+      <p class="callout">¿Seguirá lloviendo? Prepara <a href="/camino-en-invierno/#lluvia-galicia">el recambio para la próxima etapa</a>. Para esta guía hemos consultado las recomendaciones sobre calzado del <a href="https://cgcop.es/camino-de-santiago/" rel="noopener" target="_blank">Consejo General de Colegios Oficiales de Podólogos</a>.</p>
     </div>
   </section>
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Siguiente paso</span>
+      <h2>Prepara el resto del equipo</h2>
       <GuideLinks exclude="calzado" withMochila />
     </div>
   </section>
@@ -142,5 +140,5 @@ const note = 'El botón añade los 6 artículos de cuidado (sin talla). Las zapa
   .tw { overflow-x: auto; }
   .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
   .dt th, .dt td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
-  .dt th { background: var(--primary); color: #fff; font-weight: 600; }
+  .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
 </style>

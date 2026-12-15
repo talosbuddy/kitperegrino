@@ -3,108 +3,89 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
-import AffiliateNotice from '../components/AffiliateNotice.astro';
+import KitButton from '../components/KitButton.astro';
 import { pageMeta } from '../data/site';
 import { faqPage, SITE } from '../data/schema';
+import { etapasFrances, fuenteFrances, porSamos, sarriaKm, cebreiroSanXil, cebreiroSamos } from '../data/etapasFrances';
+import { etapasCentral as etapasPortugues, XUNTA_CENTRAL_KM, XUNTA_COSTA_KM, SRC } from '../data/etapasPortugues';
 const PATH = '/calculadora-presupuesto-camino/';
 const meta = pageMeta(PATH);
+const h1 = meta.title;
 
-// Fuentes oficiales (consultadas el 11 de diciembre de 2026)
+// Rutas y albergues de la Xunta de Galicia. Consulta del 15 de diciembre de 2026.
 const XUNTA = 'https://www.caminodesantiago.gal/es/planifica/las-rutas/';
 const R = {
-  frances: XUNTA + 'camino-frances',
-  portugues: XUNTA + 'camino-portugues',
-  costa: XUNTA + 'camino-portugues-de-la-costa',
+  frances: fuenteFrances,
+  portugues: SRC.xuntaCentral,
+  costa: SRC.xuntaCosta,
   norte: XUNTA + 'camino-del-norte',
   primitivo: XUNTA + 'camino-primitivo',
   ingles: XUNTA + 'camino-ingles',
   plata: XUNTA + 'via-de-la-plata',
   invierno: XUNTA + 'camino-de-inverno',
 };
-const ALBERGUES = 'https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos';
-const COMPOSTELA = 'https://oficinadelperegrino.com/peregrinacion/la-compostela/';
-const CONSULTA = '11 de diciembre de 2026';
+const ALBERGUES = SRC.albergues;
+const COMPOSTELA = SRC.compostela;
+const CONSULTA = '15 de diciembre de 2026';
 const nf1 = (x: number) => x.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-// Etapas oficiales del Camino Francés en Galicia (web oficial del Camino de la Xunta)
-const etapasFrances = [
-  { de: 'O Cebreiro', a: 'Triacastela', km: 22.2 },
-  { de: 'Triacastela', a: 'Sarria (por San Xil)', km: 17.9, alt: 'por Samos: 25,1 km' },
-  { de: 'Sarria', a: 'Portomarín', km: 22.0 },
-  { de: 'Portomarín', a: 'Palas de Rei', km: 25.1 },
-  { de: 'Palas de Rei', a: 'Melide', km: 14.6 },
-  { de: 'Melide', a: 'Arzúa', km: 14.5 },
-  { de: 'Arzúa', a: 'Arca (O Pino)', km: 18.4 },
-  { de: 'Arca (O Pino)', a: 'Santiago de Compostela', km: 20.2 },
-];
-const etapasPortugues = [
-  { de: 'Tui', a: 'O Porriño', km: 18.1 },
-  { de: 'O Porriño', a: 'Redondela', km: 16.4 },
-  { de: 'Redondela', a: 'Pontevedra', km: 18.2 },
-  { de: 'Pontevedra', a: 'Caldas de Reis', km: 22.9 },
-  { de: 'Caldas de Reis', a: 'Padrón', km: 18.8 },
-  { de: 'Padrón', a: 'Santiago de Compostela', km: 25.2 },
-];
-const sarriaKm = Math.round(etapasFrances.slice(2).reduce((s, e) => s + e.km, 0) * 10) / 10;
-const cebreiroSanXil = Math.round(etapasFrances.reduce((s, e) => s + e.km, 0) * 10) / 10;
-const cebreiroSamos = Math.round((cebreiroSanXil - 17.9 + 25.1) * 10) / 10;
 
 type Ruta = { id: string; label: string; km: number; src: string; note: string };
 const rutas: Ruta[] = [
-  { id: 'fr-sarria', label: `Camino Francés desde Sarria (${nf1(sarriaKm)} km)`, km: sarriaKm, src: R.frances, note: `Suma de las seis etapas oficiales de la Xunta entre Sarria y Santiago: ${etapasFrances.slice(2).map(e => nf1(e.km)).join(' + ')} km.` },
-  { id: 'fr-cebreiro-sanxil', label: 'Camino Francés desde O Cebreiro, por San Xil (155 km)', km: 155, src: R.frances, note: `Longitud que publica la Xunta para el tramo gallego por San Xil. Sumando sus etapas sale ${nf1(cebreiroSanXil)} km.` },
-  { id: 'fr-cebreiro-samos', label: 'Camino Francés desde O Cebreiro, por Samos (162,2 km)', km: 162.2, src: R.frances, note: `Longitud que publica la Xunta para el tramo gallego por Samos. Sumando sus etapas sale ${nf1(cebreiroSamos)} km.` },
-  { id: 'pt-tui', label: 'Camino Portugués desde Tui (118,8 km)', km: 118.8, src: R.portugues, note: 'Longitud que publica la Xunta para el Camino Portugués, de Tui a Santiago.' },
-  { id: 'pt-costa', label: 'Camino Portugués de la Costa desde A Guarda (163,1 km)', km: 163.1, src: R.costa, note: 'Longitud que publica la Xunta para el Camino Portugués de la Costa, de A Guarda a Santiago.' },
-  { id: 'no-ribadeo', label: 'Camino del Norte desde Ribadeo (190,3 km)', km: 190.3, src: R.norte, note: 'Longitud que publica la Xunta para el Camino del Norte por Ribadeo (tramo gallego).' },
-  { id: 'no-abres', label: 'Camino del Norte desde Santiago de Abres (184,3 km)', km: 184.3, src: R.norte, note: 'Longitud que publica la Xunta para el Camino del Norte por Santiago de Abres (tramo gallego).' },
-  { id: 'pr-sanxoan', label: 'Camino Primitivo desde Alto do Acevo, por San Xoán de Padrón (166,9 km)', km: 166.9, src: R.primitivo, note: 'Longitud que publica la Xunta para el Camino Primitivo por San Xoán de Padrón (tramo gallego, desde Alto do Acevo).' },
-  { id: 'pr-proba', label: 'Camino Primitivo desde Alto do Acevo, por A Proba de Burón (168,1 km)', km: 168.1, src: R.primitivo, note: 'Longitud que publica la Xunta para el Camino Primitivo por A Proba de Burón (tramo gallego, desde Alto do Acevo).' },
-  { id: 'in-ferrol', label: 'Camino Inglés desde Ferrol (112,4 km)', km: 112.4, src: R.ingles, note: 'Longitud que publica la Xunta para el Camino Inglés desde Ferrol.' },
-  { id: 'in-coruna', label: 'Camino Inglés desde A Coruña (72,8 km)', km: 72.8, src: R.ingles, note: 'Longitud que publica la Xunta para el Camino Inglés desde A Coruña. Para salidas a pie, consulta los casos específicos de A Coruña.' },
-  { id: 'pl-laza', label: 'Vía de la Plata desde A Canda, por Laza (222,5 km)', km: 222.5, src: R.plata, note: 'Longitud que publica la Xunta para la Vía de la Plata por Laza (tramo gallego, desde A Canda).' },
-  { id: 'pl-verin', label: 'Vía de la Plata desde A Canda, por Verín (253,3 km)', km: 253.3, src: R.plata, note: 'Longitud que publica la Xunta para la Vía de la Plata por Verín (tramo gallego, desde A Canda).' },
-  { id: 'pl-feces', label: 'Vía de la Plata desde Feces (196,7 km)', km: 196.7, src: R.plata, note: 'Longitud que publica la Xunta para la Vía de la Plata por Feces (tramo gallego).' },
-  { id: 'inv-medulas', label: 'Camino de Invierno desde Las Médulas (239,2 km)', km: 239.2, src: R.invierno, note: 'Longitud que publica la Xunta para el Camino de Invierno, que parte de Las Médulas.' },
+  { id: 'fr-sarria', label: `Camino Francés desde Sarria (${nf1(sarriaKm)} km)`, km: sarriaKm, src: R.frances, note: 'Seis etapas de la Xunta desde Sarria. La calculadora divide la distancia total según el ritmo que indiques.' },
+  { id: 'fr-cebreiro-sanxil', label: 'Camino Francés desde O Cebreiro, por San Xil (155 km)', km: 155, src: R.frances, note: `La Xunta publica 155 km por San Xil. La suma de las fichas de etapa da ${nf1(cebreiroSanXil)} km.` },
+  { id: 'fr-cebreiro-samos', label: 'Camino Francés desde O Cebreiro, por Samos (162,2 km)', km: 162.2, src: R.frances, note: `La Xunta publica 162,2 km por Samos. La suma de las fichas de etapa da ${nf1(cebreiroSamos)} km.` },
+  { id: 'pt-tui', label: `Camino Portugués desde Tui (${nf1(XUNTA_CENTRAL_KM)} km)`, km: XUNTA_CENTRAL_KM, src: R.portugues, note: 'Distancia total de la ruta desde Tui según la Xunta de Galicia.' },
+  { id: 'pt-costa', label: `Camino Portugués de la Costa desde A Guarda (${nf1(XUNTA_COSTA_KM)} km)`, km: XUNTA_COSTA_KM, src: R.costa, note: 'Distancia total desde A Guarda según la Xunta de Galicia.' },
+  { id: 'no-ribadeo', label: 'Camino del Norte desde Ribadeo (190,3 km)', km: 190.3, src: R.norte, note: 'Tramo gallego del Camino del Norte con entrada por Ribadeo.' },
+  { id: 'no-abres', label: 'Camino del Norte desde Santiago de Abres (184,3 km)', km: 184.3, src: R.norte, note: 'Tramo gallego del Camino del Norte con entrada por Santiago de Abres.' },
+  { id: 'pr-sanxoan', label: 'Camino Primitivo desde Alto do Acevo, por San Xoán de Padrón (166,9 km)', km: 166.9, src: R.primitivo, note: 'Desde el Alto do Acevo por San Xoán de Padrón.' },
+  { id: 'pr-proba', label: 'Camino Primitivo desde Alto do Acevo, por A Proba de Burón (168,1 km)', km: 168.1, src: R.primitivo, note: 'Desde el Alto do Acevo por A Proba de Burón.' },
+  { id: 'in-ferrol', label: 'Camino Inglés desde Ferrol (112,4 km)', km: 112.4, src: R.ingles, note: 'El punto de salida en Ferrol da un recorrido más largo que la salida de A Coruña.' },
+  { id: 'in-coruna', label: 'Camino Inglés desde A Coruña (72,8 km)', km: 72.8, src: R.ingles, note: 'Si quieres la Compostela, consulta el caso especial de A Coruña antes de elegir esta salida.' },
+  { id: 'pl-laza', label: 'Vía de la Plata desde A Canda, por Laza (222,5 km)', km: 222.5, src: R.plata, note: 'Desde A Canda, siguiendo la variante por Laza.' },
+  { id: 'pl-verin', label: 'Vía de la Plata desde A Canda, por Verín (253,3 km)', km: 253.3, src: R.plata, note: 'Desde A Canda, siguiendo la variante por Verín.' },
+  { id: 'pl-feces', label: 'Vía de la Plata desde Feces (196,7 km)', km: 196.7, src: R.plata, note: 'Distancia de la variante con entrada en Galicia por Feces.' },
+  { id: 'inv-medulas', label: 'Camino de Invierno desde Las Médulas (239,2 km)', km: 239.2, src: R.invierno, note: 'Longitud del Camino de Invierno desde Las Médulas.' },
 ];
 
 const faqs = [
-  { q: '¿Cuánto cuesta hacer el Camino de Santiago?', a: 'Depende de cuántos días estés en ruta y de cómo duermas y comas: no es lo mismo dormir en un albergue público y cocinar que pagar habitación privada y comer en restaurante. Por eso la calculadora no trae precios de comida ni de otros gastos: escribes tu gasto diario previsto, los días de viaje y los días extra, y suma el total y el coste por etapa. El único importe precargado es el alojamiento, con los 10 € por persona y día de los albergues públicos de la Xunta en Galicia.' },
-  { q: '¿Cuánto cuesta dormir en un albergue público en Galicia?', a: 'La web oficial del Camino de la Xunta de Galicia indica que usar un albergue público de su red para pasar la noche cuesta 10 € por persona y día. Las plazas se ocupan por orden de llegada, sin reservas, y la estancia máxima es de una noche. Los albergues privados, parroquiales o de donativo y los de fuera de Galicia tienen sus propias condiciones.' },
-  { q: '¿Cómo calculo cuántas etapas tiene mi Camino?', a: 'Divide los kilómetros totales entre los kilómetros que quieres hacer cada día y redondea hacia arriba, porque la última etapa, aunque sea corta, cuenta como un día de caminata. Por ejemplo, 114,8 km a 22 km por etapa son 6 etapas de 19,1 km de media. Si prefieres fijar los días, divide los kilómetros entre los días: 114,8 km en 5 días son 23 km al día de media.' },
-  { q: '¿Cuántas etapas hay desde Sarria a Santiago?', a: 'La web oficial del Camino de la Xunta divide el Camino Francés en Galicia en etapas que, desde Sarria, suman 114,8 km en seis jornadas: Sarria-Portomarín (22 km), Portomarín-Palas de Rei (25,1 km), Palas de Rei-Melide (14,6 km), Melide-Arzúa (14,5 km), Arzúa-Arca (18,4 km) y Arca-Santiago (20,2 km). Mucha gente lo hace en cinco, juntando alguna jornada corta.' },
-  { q: '¿Por qué las distancias son solo de tramos gallegos?', a: 'Porque son las longitudes que publica la web oficial del Camino de la Xunta de Galicia, con etapas medidas. Para el resto del recorrido, como el Francés desde Saint-Jean-Pied-de-Port o el Portugués desde Oporto o Lisboa, las cifras cambian según la guía y la variante, así que la calculadora te pide escribir los kilómetros de tu guía en lugar de fijar un dato que no podemos verificar en una fuente oficial.' },
-  { q: '¿Sirve la calculadora si hago el Camino en bicicleta?', a: 'Sí. Marca «En bicicleta», elige la ruta o escribe los kilómetros y pon los kilómetros por etapa que quieras pedalear o los días que tienes. Recuerda que la Compostela en bicicleta pide 200 km continuos, frente a 100 km a pie, y la calculadora te avisa si tu distancia no llega.' },
-  { q: '¿Qué gastos se olvidan al hacer el presupuesto?', a: 'El viaje hasta el punto de salida y la vuelta desde Santiago, las noches antes de empezar y después de llegar, los días de descanso, el transporte de la mochila si lo usas, la lavadora y la secadora del albergue, la farmacia, y un margen para imprevistos. La calculadora tiene campos para los días extra y para esos gastos puntuales.' },
-  { q: '¿Se guardan mis datos?', a: 'No. La calculadora funciona solo en tu navegador y no envía nada a ningún servidor. Tampoco guarda lo que escribes: al recargar la página vuelve a los valores iniciales.' },
+  { q: '¿Cuánto cuesta hacer el Camino de Santiago en seis días?', a: 'Depende de las noches, el transporte y tus gastos diarios. En el ejemplo de esta guía, cinco noches a 10 €, seis días a 25 € para comida y otros gastos y 40 € en billetes suman 240 € por persona. Cambia esas cifras por las tuyas.' },
+  { q: '¿Cuánto cuesta dormir en un albergue público de la Xunta?', a: 'El 15 de diciembre de 2026 la tarifa publicada era de 10 € por persona y día. El resto de los alojamientos puede tener otros precios. Comprueba el importe y las condiciones antes de viajar.' },
+  { q: '¿Qué hago si pago menos noches que días de marcha?', a: 'Indica el número real en «Noches que vas a pagar». Escribe 0 si no vas a pagar ninguna. Si borras el número, se volverá a contar una noche por cada día, incluidos los días extra.' },
+  { q: '¿Cuántas etapas hay desde Sarria?', a: 'Las fichas de la Xunta reparten 114,8 km en seis jornadas desde Sarria hasta Santiago. Si cambias tu ritmo, el número calculado puede variar. Comprueba que tengas dónde dormir en tus nuevos finales de etapa.' },
+  { q: '¿Puedo calcular una salida que no aparece en la lista?', a: 'Sí. Elige «Otra salida o tramo con mis kilómetros» y escribe la distancia de tu recorrido. Puedes usar una coma o un punto para los decimales.' },
+  { q: '¿Sirve para viajar en bici?', a: 'Sí. Selecciona «En bicicleta» y escribe cuántos kilómetros harás por etapa o cuántos días vas a pedalear. Si la ruta en bici es distinta, escribe la distancia de tu itinerario.' },
+  { q: '¿Por qué veo un subtotal?', a: 'Queda algún gasto diario por indicar. Si ya sabes que no lo tendrás, escribe 0. Los días extra y los gastos puntuales se cuentan como cero hasta que introduzcas una cifra.' },
+  { q: '¿Puedo recuperar el cálculo al volver?', a: 'La calculadora no guarda el presupuesto. Si quieres compararlo más tarde, anota los importes o guarda una captura en tu dispositivo.' },
 ];
 
 const webApp = {
   '@context': 'https://schema.org', '@type': 'WebApplication',
-  name: 'Calculadora de presupuesto y etapas del Camino de Santiago',
+  name: h1,
   url: SITE + PATH, inLanguage: 'es-ES', applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Cualquiera (navegador web)', browserRequirements: 'Requiere JavaScript',
   isAccessibleForFree: true,
-  description: 'Calcula cuántas etapas tiene tu Camino de Santiago y los km medios por etapa a partir de la ruta o los kilómetros, y suma el presupuesto total y el coste por etapa con tu gasto diario.',
+  description: meta.summary,
   publisher: { '@type': 'Organization', name: 'KitPeregrino', url: SITE + '/' },
 };
 const jsonLd = [webApp, faqPage(faqs)];
 ---
-<Base title="Calculadora de presupuesto y etapas del Camino de Santiago" description="Calcula el presupuesto del Camino de Santiago y sus etapas: elige ruta y salida o escribe los km, tu ritmo diario y tu gasto, y obtén etapas, km por etapa, total y coste por etapa." jsonLd={jsonLd} crumb="Calculadora de presupuesto y etapas" h1="Calculadora de presupuesto y etapas del Camino de Santiago">
-  <Hero eyebrow="Calculadora de presupuesto y etapas" title="Calculadora de presupuesto y etapas del Camino de Santiago" highlight="presupuesto y etapas" updated={meta.modified}>
-    <p>Elige tu ruta y reparte los kilómetros según tu ritmo o los días que tengas. Suma el gasto diario y los importes puntuales, como el viaje de vuelta. El cálculo se hace en tu navegador.</p>
-    <p><a href="#calculadora">Calcular mis etapas y gastos</a> · <a href="#presupuesto">Qué incluir en el presupuesto</a></p>
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
+  <Hero eyebrow="Calculadora de presupuesto y etapas" title={h1} highlight="presupuesto y etapas" updated={meta.modified}>
+    <p>Elige dónde empiezas y cuántos kilómetros quieres hacer al día, a pie o en bici. Verás <strong>cuántas etapas necesitas y cuánto te costará el viaje por persona</strong>.</p>
+    <p>Puedes cambiar las noches que vas a pagar y sumar los billetes de ida y vuelta. Si te falta algún precio diario, verás qué gastos quedan fuera de la cuenta.</p>
+    <KitButton slot="side" href="#calculadora" title="¿Cuántos días tienes?" label="Calcular etapas y gastos">Si ya sabes cuándo vuelves, indica los días de marcha para ver cuántos kilómetros te tocaría hacer de media.</KitButton>
   </Hero>
 
   <section class="block" id="calculadora">
     <div class="wrap">
-      <span class="eyebrow">Calculadora</span>
-      <h2>Calcula tus etapas y tu presupuesto</h2>
+      <span class="eyebrow">A pie o en bicicleta</span>
+      <h2>Tu recorrido y tus gastos por persona</h2>
       <form class="calc" id="kp-pc" novalidate>
         <div class="pc-grid">
           <fieldset>
-            <legend>1. Etapas</legend>
-            <div class="seg" role="radiogroup" aria-label="Cómo haces el Camino">
+            <legend>1. Calcula las etapas</legend>
+            <div class="seg" role="radiogroup" aria-label="¿Cómo vas a hacer el Camino?">
               <label><input type="radio" name="pc-modo" value="pie" checked /> A pie</label>
               <label><input type="radio" name="pc-modo" value="bici" /> En bicicleta</label>
             </div>
@@ -112,169 +93,177 @@ const jsonLd = [webApp, faqPage(faqs)];
             <label class="lb" for="pc-ruta">Ruta y punto de salida</label>
             <select id="pc-ruta" aria-describedby="pc-ruta-note">
               {rutas.map(r => <option value={r.id} data-km={r.km} data-note={r.note} data-source={r.src} selected={r.id === 'fr-sarria'}>{r.label}</option>)}
-              <option value="manual">Otra ruta o salida: escribo los kilómetros</option>
+              <option value="manual">Otra salida o tramo con mis kilómetros</option>
             </select>
-            <p class="help" id="pc-ruta-note">{rutas[0].note} <a href={rutas[0].src} rel="noopener" target="_blank">Fuente: web oficial del Camino (Xunta de Galicia)</a>.</p>
+            <p class="help" id="pc-ruta-note">{rutas[0].note} <a href={rutas[0].src} rel="noopener" target="_blank">Ver la ruta en la web de la Xunta</a>.</p>
 
             <div id="pc-km-wrap" hidden>
-              <label class="lb" for="pc-km">Kilómetros hasta Santiago</label>
-              <input id="pc-km" type="text" inputmode="decimal" placeholder="Por ejemplo, 240" aria-describedby="pc-km-help" />
-              <p class="help" id="pc-km-help">Usa la distancia de tu guía. Las rutas que empiezan fuera de Galicia no tienen aquí una cifra fija porque no la hemos podido verificar en una fuente oficial.</p>
+              <label class="lb" for="pc-km">Kilómetros del recorrido</label>
+              <input id="pc-km" type="text" inputmode="decimal" placeholder="Ej. 243" aria-describedby="pc-km-help" />
+              <p class="help" id="pc-km-help">Usa la distancia de tu guía, aunque solo hagas un tramo del Camino.</p>
             </div>
 
-            <div class="seg" role="radiogroup" aria-label="Cómo repartes el recorrido">
-              <label><input type="radio" name="pc-ritmo" value="km" checked /> Sé cuántos km quiero hacer al día</label>
-              <label><input type="radio" name="pc-ritmo" value="dias" /> Sé cuántos días tengo</label>
+            <div class="seg" role="radiogroup" aria-label="¿Qué dato conoces?">
+              <label><input type="radio" name="pc-ritmo" value="km" checked /> Sé los km por día</label>
+              <label><input type="radio" name="pc-ritmo" value="dias" /> Sé los días que tengo</label>
             </div>
             <div id="pc-kmdia-wrap">
               <label class="lb" for="pc-kmdia">Kilómetros por etapa</label>
-              <input id="pc-kmdia" type="text" inputmode="decimal" placeholder="Por ejemplo, 22" />
+              <input id="pc-kmdia" type="text" inputmode="decimal" placeholder="Ej. 20" aria-describedby="pc-ritmo-help" />
             </div>
             <div id="pc-dias-wrap" hidden>
-              <label class="lb" for="pc-dias">Días de caminata (etapas)</label>
-              <input id="pc-dias" type="text" inputmode="numeric" placeholder="Por ejemplo, 5" />
+              <label class="lb" for="pc-dias">Días para caminar o pedalear</label>
+              <input id="pc-dias" type="text" inputmode="numeric" placeholder="Ej. 6" aria-describedby="pc-ritmo-help" />
             </div>
-            <p class="stage-summary" id="pc-stage-status" aria-live="polite">Escribe tu ritmo o los días que tienes.</p>
-            <p class="help">Esta división es orientativa. Confirma la distancia, el terreno y dónde dormir en cada etapa.</p>
-            <p class="help">Si tu ruta no acaba en Santiago (por ejemplo, haces solo un tramo), escribe los kilómetros de ese tramo en «Otra ruta o salida».</p>
+            <p class="stage-summary" id="pc-stage-status" aria-live="polite">Escribe los kilómetros por etapa o indica los días que tienes.</p>
+            <p class="help" id="pc-ritmo-help">El reparto es orientativo. Compara la media con las <a href="#etapas-galicia">etapas reales</a> antes de elegir dónde dormir.</p>
+            <p class="help">Si tu salida no está en la lista, elige «Otra salida o tramo con mis kilómetros».</p>
           </fieldset>
 
           <fieldset>
-            <legend>2. Presupuesto</legend>
-            <p class="help first">Escribe tu gasto previsto por persona y día. Puedes cambiar el ejemplo de alojamiento. Deja en blanco lo que desconozcas o escribe 0 si no tendrás ese gasto.</p>
-            <label class="lb" for="pc-aloj">Alojamiento (€ al día)</label>
+            <legend>2. Calcula el presupuesto</legend>
+            <p class="help first">Indica lo que pagarás por persona. Si desconoces un importe diario, déjalo en blanco y verás un subtotal. Escribe 0 si no tendrás ese gasto.</p>
+            <label class="lb" for="pc-aloj">Alojamiento (€ por noche)</label>
             <input id="pc-aloj" type="text" inputmode="decimal" value="10" aria-describedby="pc-aloj-help" />
-            <p class="help" id="pc-aloj-help">Precargado con 10 €: es lo que cuesta por persona y día dormir en un albergue público de la red de la Xunta en Galicia, según la <a href={ALBERGUES} rel="noopener" target="_blank">web oficial del Camino, «Red Pública de Albergues»</a> (consultada el {CONSULTA}). Si vas a albergues privados, pensiones u hoteles, pon tu precio.</p>
+            <p class="help" id="pc-aloj-help">Los 10 € son la tarifa por persona y día de la <a href={ALBERGUES} rel="noopener" target="_blank">red pública de la Xunta</a> a {CONSULTA}. Sustituye el ejemplo por el precio medio de tus noches.</p>
+          <label class="lb" for="pc-noches">Noches que vas a pagar</label>
+          <input id="pc-noches" type="text" inputmode="numeric" placeholder="Como los días" aria-describedby="pc-noches-help" />
+          <p class="help" id="pc-noches-help">Si lo dejas en blanco, contamos una noche por cada día de viaje, incluidos los días extra. Para seis días y cinco noches, escribe 5.</p>
 
-            <label class="lb" for="pc-comida">Comida (€ al día)</label>
-            <input id="pc-comida" type="text" inputmode="decimal" placeholder="Tu previsión" aria-describedby="pc-comida-help" />
-            <p class="help" id="pc-comida-help">Desayuno, comida de la etapa, cena, agua y cafés. Cambia mucho si cocinas en el albergue o comes fuera.</p>
+            <label class="lb" for="pc-comida">Comida y bebida (€ al día)</label>
+            <input id="pc-comida" type="text" inputmode="decimal" placeholder="Ej. 20" aria-describedby="pc-comida-help" />
+            <p class="help" id="pc-comida-help">Incluye desayuno, tentempiés, comida, cena y bebidas.</p>
 
             <label class="lb" for="pc-otros">Otros gastos (€ al día)</label>
-            <input id="pc-otros" type="text" inputmode="decimal" placeholder="Tu previsión" aria-describedby="pc-otros-help" />
-            <p class="help" id="pc-otros-help">Transporte de mochila, lavadora y secadora, farmacia, bebidas y pequeños extras.</p>
+            <input id="pc-otros" type="text" inputmode="decimal" placeholder="Ej. 5" aria-describedby="pc-otros-help" />
+            <p class="help" id="pc-otros-help">Incluye el traslado de la mochila o el coste medio de lavar y secar la ropa cada día.</p>
 
             <label class="lb" for="pc-dviaje">Días de viaje</label>
-            <input id="pc-dviaje" type="text" inputmode="numeric" placeholder="Se rellena con las etapas" aria-describedby="pc-dviaje-help" />
-            <p class="help" id="pc-dviaje-help">Se rellena con las etapas calculadas. Si lo cambias, se usará la cifra que escribas aunque cambies de ruta.</p>
-            <button type="button" class="use-stages" id="pc-auto-days" hidden>Volver a usar las etapas calculadas</button>
+            <input id="pc-dviaje" type="text" inputmode="numeric" placeholder="Según las etapas" aria-describedby="pc-dviaje-help" />
+            <p class="help" id="pc-dviaje-help">Usamos las etapas del paso 1. Si escribes otra cifra, la mantendremos aunque cambies de ruta.</p>
+            <button type="button" class="use-stages" id="pc-auto-days" hidden>Usar los días del paso 1</button>
 
             <label class="lb" for="pc-dextra">Días extra</label>
             <input id="pc-dextra" type="text" inputmode="numeric" placeholder="0" aria-describedby="pc-dextra-help" />
-            <p class="help" id="pc-dextra-help">Días de descanso, la noche antes de salir o los días en Santiago.</p>
+            <p class="help" id="pc-dextra-help">Suma los días de descanso y los que pasarás en destino. Si los dejas en blanco, contamos 0.</p>
 
             <label class="lb" for="pc-puntual">Gastos puntuales del viaje (€)</label>
             <input id="pc-puntual" type="text" inputmode="decimal" placeholder="0" aria-describedby="pc-puntual-help" />
-            <p class="help" id="pc-puntual-help">Transporte hasta el inicio y vuelta a casa, credencial, equipo que compres antes de salir.</p>
+            <p class="help" id="pc-puntual-help">Suma la ida, la vuelta, la credencial y el equipo que te falta. Si lo dejas en blanco, contamos 0 €.</p>
           </fieldset>
         </div>
         <div class="result" id="pc-result" tabindex="-1" aria-live="polite" aria-atomic="true">
           <div class="res-grid">
             <p><span class="k">Etapas</span><b id="pc-r-etapas">—</b></p>
-            <p><span class="k">Km medios por etapa</span><b id="pc-r-media">—</b></p>
+            <p><span class="k">Distancia media por etapa</span><b id="pc-r-media">—</b></p>
             <p><span class="k" id="pc-budget-label">Presupuesto total</span><b id="pc-r-total">—</b></p>
-            <p><span class="k">Coste por etapa</span><b id="pc-r-etapa">—</b></p>
+            <p><span class="k">Coste medio por etapa</span><b id="pc-r-etapa">—</b></p>
           </div>
-          <p class="r-status" id="pc-status">Elige la ruta y escribe tu ritmo para ver las etapas. Activa JavaScript para calcular.</p>
+          <p class="r-status" id="pc-status">Completa el paso 1 o escribe los días de viaje en el paso 2.</p>
         </div>
-        <p class="calc-note">La estimación multiplica cada gasto diario por todos los días de viaje y los días extra. Si pagas un número distinto de noches, deja alojamiento en 0 y suma el coste de todas las noches a los gastos puntuales. <a href="#calculadora">Volver a los datos</a></p>
-        <noscript><p class="calc-note warn">Sin JavaScript la calculadora no hace las cuentas. Más abajo explicamos cómo calcular las etapas y el presupuesto a mano.</p></noscript>
+        <div class="calc-note">
+        El resultado cambia al editar los campos. El coste medio por etapa incluye los gastos puntuales y los días extra.
+        <div class="calc-actions">
+          <a href="#calculo">Ver el ejemplo de seis días</a>
+          <a href="#calculadora">Cambiar los datos</a>
+        </div>
+      </div>
+        <noscript><p class="calc-note warn">La calculadora necesita JavaScript. Puedes <a href="#etapas">calcular las etapas</a> y <a href="#calculo">sumar el presupuesto a mano</a> con los ejemplos de esta guía.</p></noscript>
       </form>
     </div>
   </section>
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Etapas</span>
-      <h2 id="etapas">Cómo calcular las etapas del Camino de Santiago</h2>
-      <p>Una etapa es el tramo que recorres en un día, normalmente entre dos poblaciones con albergue. Para saber cuántas etapas tiene tu Camino necesitas dos datos: los kilómetros totales y tu ritmo.</p>
+      <span class="eyebrow">Días de marcha</span>
+      <h2 id="etapas">Cómo calcular las etapas del Camino</h2>
+      <p>Una etapa es el recorrido de una jornada. Para hacer una primera estimación, elige cuál de estos dos datos conoces.</p>
       <ul>
-        <li><strong>Si sabes cuántos kilómetros quieres hacer al día:</strong> etapas = kilómetros ÷ km por etapa, redondeando hacia arriba. Si salen 5,2, son 6 etapas, porque el último tramo, aunque sea corto, también es un día de caminata.</li>
-        <li><strong>Si sabes cuántos días tienes:</strong> km medios por etapa = kilómetros ÷ días. Así ves si el ritmo te encaja antes de reservar nada.</li>
+        <li><strong>Si sabes tu ritmo diario.</strong> Divide la distancia entre los kilómetros que quieres recorrer cada día. Redondea hacia arriba. Desde Tui, 118,8 km a 20 km al día dan seis etapas.</li>
+        <li><strong>Si conoces los días disponibles.</strong> Divide los kilómetros entre tus días de marcha. Con seis días desde Tui, la media es de 19,8 km por etapa.</li>
       </ul>
-      <p>La media es orientativa: las etapas reales no miden lo mismo, y el desnivel, el calor o una lesión pueden obligarte a partir una jornada larga en dos. Deja algún día de margen si puedes.</p>
+      <p>En ese ejemplo la última jornada real desde Padrón tiene 25,2 km si sigues las etapas de la Xunta. Ten en cuenta las distancias entre alojamientos, el desnivel y las paradas.</p>
 
-      <h3 id="distancias">Distancias oficiales que usa la calculadora</h3>
-      <p>Las distancias precargadas salen de la web oficial del Camino de la Xunta de Galicia, que publica la longitud de cada ruta en su tramo gallego. Las consultamos el {CONSULTA}.</p>
-      <div class="tw"><table class="dt">
-        <thead><tr><th scope="col">Ruta y salida</th><th scope="col">Km hasta Santiago</th><th scope="col">Fuente</th></tr></thead>
+      <h3 id="distancias">Distancias de las rutas hasta Santiago</h3>
+      <p>Las distancias del selector proceden de la Xunta de Galicia. Revisamos los tramos el {CONSULTA}. Si sigues una variante, puedes introducir tus propios kilómetros en el <a href="#calculadora">primer paso</a>.</p>
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Distancias de referencia"><table class="dt">
+        <thead><tr><th scope="col">Ruta y salida</th><th scope="col">Distancia en km</th><th scope="col">Fuente</th></tr></thead>
         <tbody>
           {rutas.map(r => <tr><th scope="row">{r.label.replace(/ \([^)]*\)$/, '')}</th><td class="num">{nf1(r.km)}</td><td><a href={r.src} rel="noopener" target="_blank">Xunta de Galicia</a>{r.id === 'fr-sarria' ? ' (suma de etapas)' : ''}</td></tr>)}
         </tbody>
       </table></div>
-      <p class="src">Desde Sarria no hay una longitud publicada como tal: sumamos las seis etapas oficiales entre Sarria y Santiago ({etapasFrances.slice(2).map(e => nf1(e.km)).join(' + ')} = {nf1(sarriaKm)} km). Desde O Cebreiro, la suma de etapas ({nf1(cebreiroSanXil)} km por San Xil y {nf1(cebreiroSamos)} km por Samos) difiere unas décimas de la longitud publicada, que es la que usa la calculadora.</p>
-      <p>Para salidas fuera de Galicia, como Saint-Jean-Pied-de-Port, León, Ponferrada, Oporto o Lisboa, escribe los kilómetros de tu guía. Las cifras que circulan cambian según la guía y la variante elegida, y preferimos no fijar un dato que no podamos comprobar en una fuente oficial.</p>
+      <p class="src">Para Sarria sumamos las seis etapas ({etapasFrances.slice(2).map(e => nf1(e.km)).join(' + ')} = {nf1(sarriaKm)} km). Desde O Cebreiro usamos el total de la ruta que publica la Xunta. Si sumas cada ficha, salen {nf1(cebreiroSanXil)} km por San Xil y {nf1(cebreiroSamos)} km por Samos.</p>
+      <p>Si sales de Oporto, León o Saint-Jean-Pied-de-Port, elige «Otra salida o tramo con mis kilómetros» y escribe la distancia de tu itinerario.</p>
 
-      <h3 id="etapas-galicia">Etapas oficiales en Galicia: Francés desde O Cebreiro y Portugués desde Tui</h3>
+      <h3 id="etapas-galicia">Etapas del Francés desde O Cebreiro y del Portugués desde Tui</h3>
       <div class="two">
-        <div class="tw"><table class="dt">
-          <caption>Camino Francés en Galicia (<a href={R.frances} rel="noopener" target="_blank">Xunta</a>)</caption>
-          <thead><tr><th scope="col">Etapa</th><th scope="col">Km</th></tr></thead>
+        <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Etapas del Camino Francés"><table class="dt">
+          <caption>Francés por San Xil y alternativa por Samos</caption>
+          <thead><tr><th scope="col">Etapa</th><th scope="col">km</th></tr></thead>
           <tbody>
-            {etapasFrances.map(e => <tr><th scope="row">{e.de} – {e.a}{e.alt ? ` (${e.alt})` : ''}</th><td class="num">{nf1(e.km)}</td></tr>)}
+            {etapasFrances.map((e, i) => <><tr><th scope="row"><a href={e.src} rel="noopener" target="_blank">{e.de} – {e.a}</a></th><td class="num">{nf1(e.km)}</td></tr>{i === 1 && <tr><th scope="row"><a href={porSamos.src} rel="noopener" target="_blank">Alternativa a San Xil por Samos</a></th><td class="num">{nf1(porSamos.km)}</td></tr>}</>)}
             <tr class="tot"><th scope="row">Desde Sarria</th><td class="num">{nf1(sarriaKm)}</td></tr>
           </tbody>
         </table></div>
-        <div class="tw"><table class="dt">
-          <caption>Camino Portugués en Galicia (<a href={R.portugues} rel="noopener" target="_blank">Xunta</a>)</caption>
-          <thead><tr><th scope="col">Etapa</th><th scope="col">Km</th></tr></thead>
+        <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Etapas del Camino Portugués"><table class="dt">
+          <caption>Portugués central desde Tui</caption>
+          <thead><tr><th scope="col">Etapa</th><th scope="col">km</th></tr></thead>
           <tbody>
-            {etapasPortugues.map(e => <tr><th scope="row">{e.de} – {e.a}</th><td class="num">{nf1(e.km)}</td></tr>)}
-            <tr class="tot"><th scope="row">Longitud publicada (Tui – Santiago)</th><td class="num">118,8</td></tr>
+            {etapasPortugues.map(e => <tr><th scope="row"><a href={e.src} rel="noopener" target="_blank">{e.de} – {e.a}</a></th><td class="num">{nf1(e.km)}</td></tr>)}
+            <tr class="tot"><th scope="row">Longitud publicada (Tui – Santiago)</th><td class="num">{nf1(XUNTA_CENTRAL_KM)}</td></tr>
           </tbody>
         </table></div>
       </div>
-      <p class="src">Las seis etapas del Portugués desde Tui suman {nf1(etapasPortugues.reduce((s, e) => s + e.km, 0))} km, algo más que los 118,8 km que publica la Xunta para la ruta. Para el Portugués desde Tui la calculadora usa la longitud publicada. Consejos para cada etapa, los tramos desde Oporto y la variante de la Costa, en <a href="/etapas-camino-portugues/">etapas del Camino Portugués desde Tui, Oporto y por la Costa</a>.</p>
-      <p>Si dudas entre rutas, compara distancia, etapas y ambiente en <a href="/frances-vs-portugues/">Camino Francés o Portugués: cuál elegir</a>, y mira cuánta gente llega por cada camino en las <a href="/estadisticas-camino-de-santiago/">estadísticas del Camino de Santiago</a>.</p>
+      <p class="src">Desde Tui, las seis fichas suman {nf1(etapasPortugues.reduce((s, e) => s + e.km, 0))} km. Usamos los {nf1(XUNTA_CENTRAL_KM)} km que publica la Xunta para la ruta completa. Revisa <a href="/etapas-camino-portugues/#desde-tui">cuánto tiempo reservar en cada etapa</a>.</p>
+      <p>¿Tienes seis días? <a href="/frances-vs-portugues/#sarria-o-tui">Compara Sarria y Tui día a día</a>.</p>
 
-      <h3 id="bici">Etapas en bicicleta</h3>
-      <p>En bici las etapas suelen ser más largas que a pie, pero el ritmo depende de la bici, el desnivel, el viento y el peso de las alforjas, así que no fijamos una cifra: escribe los kilómetros por etapa que quieras pedalear. Ten en cuenta que la <a href={COMPOSTELA} rel="noopener" target="_blank">Oficina del Peregrino</a> pide 200 km continuos en bicicleta para la Compostela, frente a 100 km a pie; por eso Sarria o Tui no bastan si vas en bici. La calculadora compara distancias. La concesión la decide la Oficina. Si sales a pie de A Coruña, revisa los <a href="https://www.coruna.gal/tourism/en/what-to-do-in-a-coruna/the-english-way/credential?argIdioma=es">casos especiales</a> y consúltalo antes de salir. Condiciones revisadas el 15 de diciembre de 2026. Qué bici llevar y cómo cumplir los 200 km, en la guía de <a href="/bicicleta-camino-de-santiago/">bicicleta para el Camino de Santiago</a>.</p>
+      <h3 id="bici">¿Y si voy en bicicleta?</h3>
+      <p>Elige «En bicicleta» y usa la distancia que te resulte cómoda con las alforjas cargadas. Si tu itinerario ciclista se desvía del peatonal, introduce los kilómetros de tu trazado. Desde Sarria o Tui no llegas al mínimo general de <a href="/bicicleta-camino-de-santiago/#compostela-bici">200 km para la Compostela en bici</a>.</p>
     </div>
   </section>
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Presupuesto</span>
-      <h2 id="presupuesto">Cómo se reparte el presupuesto del Camino de Santiago</h2>
-      <p>Casi todo el gasto del Camino se va en tres bloques, más lo que cuesta llegar y volver:</p>
+      <span class="eyebrow">Lo que vas a pagar</span>
+      <h2 id="presupuesto">Qué incluir en el presupuesto del Camino</h2>
+      <p>Cuenta cada gasto una sola vez. Si pagas un paquete con cena incluida, descuenta esa cena del dinero que reservas para comer.</p>
       <ul>
-        <li><strong>Alojamiento:</strong> albergue público, parroquial o de donativo, albergue privado, pensión u hotel. Es la partida que más cambia según lo que elijas. En Galicia, los <a href={ALBERGUES} rel="noopener" target="_blank">albergues públicos de la Xunta</a> cuestan 10 € por persona y día (consultado el {CONSULTA}). Qué llevar para dormir, en el <a href="/kit-de-albergue/">kit de albergue para el Camino</a>.</li>
-        <li><strong>Comida:</strong> desayuno, comida de la etapa, cena, agua y cafés. Cocinar en el albergue o comprar en el supermercado suele salir más barato que comer fuera cada día.</li>
-        <li><strong>Otros gastos diarios:</strong> transporte de mochila entre etapas, lavadora y secadora, farmacia, bebidas y recuerdos.</li>
-        <li><strong>Antes y después:</strong> transporte hasta el punto de salida y vuelta desde Santiago, noches extra, credencial (dónde pedirla y cómo confirmar su precio, en la guía de la <a href="/credencial-del-peregrino/">credencial del peregrino</a>) y el equipo que compres. Si aún estás preparando la mochila, revisa la <a href="/mochila-del-camino/">lista de qué llevar en la mochila del Camino</a> y comprueba el peso con la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a>.</li>
+        <li><strong>Alojamiento.</strong> Si vas a pagar precios distintos, suma el importe de todas las noches y divídelo entre las noches de pago.</li>
+        <li><strong>Comida y bebida.</strong> Si vas a cocinar, confirma antes que el alojamiento tenga cocina y utensilios disponibles.</li>
+        <li><strong>Otros gastos diarios.</strong> Si lavas la ropa una sola vez, puedes incluir la colada en «Gastos puntuales del viaje» y ahorrarte la división.</li>
+        <li><strong>Ida y vuelta.</strong> Añade billetes, el precio de la <a href="/credencial-del-peregrino/">credencial</a> y el equipo que aún tengas que comprar.</li>
       </ul>
 
-      <h3 id="calculo">Cómo se calcula el presupuesto</h3>
-      <p>Presupuesto total = (alojamiento + comida + otros) × (días de viaje + días extra) + gastos puntuales. El coste por etapa es el total dividido entre el número de etapas. Los días de viaje se rellenan con las etapas calculadas, porque cada etapa es un día caminando; si pasas más días en ruta, cámbialos.</p>
-      <p>Ejemplo con cifras de prueba, no con precios reales: con 10 € de alojamiento, 20 € de comida y 5 € de otros al día, 6 etapas y 1 día extra, salen 35 € al día × 7 días = 245 €, es decir, unos 40,83 € por etapa.</p>
+      <h3 id="calculo">Ejemplo de seis días y cinco noches</h3>
+      <p>Multiplica el precio del alojamiento por las noches de pago. Suma el gasto en comida y otros gastos diarios multiplicado por los días de viaje, incluidos los extra. Añade los gastos puntuales al final.</p>
+      <p>Ejemplo con cifras supuestas para una persona. Cinco noches a 10 € son 50 €. Seis días a 20 € de comida y 5 € de otros gastos suman 150 €. Si los billetes cuestan 40 € en total, el viaje sale por <strong>240 €</strong>. Si haces seis etapas, son 40 € por etapa.</p>
 
-      <h3 id="ruta-epoca">Qué cambia según la ruta y la época</h3>
+      <h3 id="ruta-epoca">Cómo cambia el presupuesto según la fecha y la ruta</h3>
       <ul>
-        <li><strong>Ruta:</strong> cuantos más kilómetros, más días y más gasto. La oferta de albergues también cambia: el Francés es la ruta con más peregrinos y más servicios, según las <a href="/estadisticas-camino-de-santiago/">estadísticas oficiales del Camino</a>. Compara las dos rutas principales en <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
-        <li><strong>Temporada alta:</strong> de mayo a octubre llegan más peregrinos. Si los albergues públicos se llenan, puede tocarte dormir en uno privado o en una pensión, más caros.</li>
-        <li><strong>Invierno:</strong> hay menos albergues abiertos y menos servicios en ruta, lo que puede obligarte a cambiar de plan o a dormir en alojamientos de otro tipo. Lo explicamos en la guía del <a href="/camino-en-invierno/">Camino de Santiago en invierno</a>.</li>
-        <li><strong>Verano:</strong> el calor cambia los horarios y el consumo de agua; más en la guía del <a href="/camino-en-verano/">Camino de Santiago en verano</a>.</li>
-        <li><strong>En bicicleta:</strong> menos días para la misma distancia, pero hay que contar el transporte de la bici, posibles reparaciones y dónde guardarla por la noche.</li>
+        <li><strong>Punto de salida.</strong> Compara los billetes a dos puntos de inicio y las noches de diferencia. A veces pesa más el traslado que una etapa adicional.</li>
+        <li><strong>Fechas concurridas.</strong> Las <a href="/estadisticas-camino-de-santiago/#por-meses">llegadas por meses</a> te ayudan a elegir fechas. Confirma los precios y piensa qué harás si tu primer alojamiento está completo.</li>
+        <li><strong>Invierno.</strong> Comprueba la apertura de cada alojamiento y el coste de la alternativa. Revisa también <a href="/camino-en-invierno/">los avisos de invierno</a>.</li>
+        <li><strong>Verano.</strong> Si vas a acortar etapas por el calor, suma los días extra al viaje. Consulta <a href="/camino-en-verano/">cómo preparar un Camino en verano</a>.</li>
+        <li><strong>Bicicleta.</strong> Añade el transporte de la bici, el embalaje si lo necesitas y lo que quieras reservar para averías.</li>
       </ul>
 
-      <h3 id="ahorrar">Cómo ahorrar en el Camino</h3>
+      <h3 id="ahorrar">Cómo comparar dos presupuestos</h3>
       <ul>
-        <li>Duerme en albergues públicos o de donativo siempre que haya plaza y llega pronto: en los públicos de Galicia las plazas se ocupan por orden de llegada.</li>
-        <li>Cocina o compra en el supermercado algunas cenas y lleva tentempiés para la etapa.</li>
-        <li>Lleva solo lo necesario: menos peso significa menos cansancio y menos tentación de pagar el transporte de mochila o un taxi.</li>
-        <li>Reserva margen para imprevistos: una ampolla, un día de descanso o un cambio de alojamiento. Lleva preparado el <a href="/botiquin-y-ampollas/">botiquín para el Camino y las ampollas</a>.</li>
-        <li>Compara el transporte hasta el inicio y la vuelta con tiempo.</li>
+        <li>Apunta el total con tu primera opción de alojamiento.</li>
+        <li>Cambia el precio medio usando otra oferta y comprueba la diferencia por persona.</li>
+        <li>Revisa <a href="/mochila-del-camino/">qué puedes aprovechar de casa</a> antes de comprar material.</li>
+        <li>Incluye lo que te falte en el <a href="/botiquin-y-ampollas/">botiquín</a> y algo para imprevistos.</li>
+        <li>Prueba a añadir un día extra. Si fijaste el número de noches a mano, añade también la noche si la vas a pagar.</li>
       </ul>
 
-      <h3 id="metodologia">Metodología y fuentes</h3>
+      <h3 id="metodologia">Fuentes y límites del cálculo</h3>
       <ul>
-        <li><strong>Distancias:</strong> longitudes publicadas por la web oficial del Camino de la Xunta de Galicia en las páginas de cada ruta, consultadas el {CONSULTA}. La distancia desde Sarria es la suma de las etapas oficiales de esa web. No incluimos distancias de tramos fuera de Galicia porque no las hemos podido verificar en una fuente oficial.</li>
-        <li><strong>Alojamiento:</strong> 10 € por persona y día en los albergues públicos de la Xunta, según su página de la <a href={ALBERGUES} rel="noopener" target="_blank">Red Pública de Albergues</a>, consultada el {CONSULTA}. Es el único importe precargado y se puede cambiar.</li>
-        <li><strong>Comida y otros gastos:</strong> sin valores precargados. No usamos precios de terceros ni de tiendas.</li>
-        <li><strong>Compostela:</strong> 100 km a pie o a caballo y 200 km en bicicleta, según la <a href={COMPOSTELA} rel="noopener" target="_blank">Oficina del Peregrino</a>.</li>
-        <li><strong>Cálculo:</strong> todo se hace en tu navegador con las fórmulas explicadas arriba. Es una estimación para planificar, no un precio cerrado.</li>
+        <li><strong>Distancias.</strong> Usamos las <a href="#distancias">fichas de la Xunta de Galicia</a> y el total publicado de cada ruta salvo para Sarria. Las etapas calculadas dependen del ritmo que elijas.</li>
+        <li><strong>Alojamiento.</strong> La <a href={ALBERGUES} rel="noopener" target="_blank">red pública de la Xunta</a> cobra 10 € por persona y día. Las plazas se asignan al llegar, sin reserva y por prioridad. Primero van las personas con limitaciones físicas, después quienes van a pie, a caballo, en bici y en coche de apoyo. Consulta del {CONSULTA}.</li>
+        <li><strong>Comida, transporte y otros gastos.</strong> Introduce los importes que preveas. Los ejemplos no son tarifas de los comercios.</li>
+        <li><strong>Compostela.</strong> El aviso de distancia solo compara kilómetros. Consulta las <a href="/credencial-del-peregrino/">condiciones de sellado</a> y los requisitos de la <a href={COMPOSTELA} rel="noopener" target="_blank">Oficina del Peregrino</a>. Para salidas de A Coruña, revisa los <a href="https://www.coruna.gal/tourism/en/what-to-do-in-a-coruna/the-english-way/credential?argIdioma=es" rel="noopener" target="_blank">casos especiales que recoge el Ayuntamiento</a>.</li>
+        <li><strong>Privacidad.</strong> La calculadora hace las cuentas en este navegador. Los importes y distancias que introduzcas no se envían a KitPeregrino ni se guardan en la web.</li>
       </ul>
-      <AffiliateNotice compact />
     </div>
   </section>
 
@@ -284,8 +273,8 @@ const jsonLd = [webApp, faqPage(faqs)];
 
   <section class="block">
     <div class="wrap">
-      <span class="eyebrow">Sigue preparando</span>
-      <h2>Más guías para el Camino</h2>
+      <span class="eyebrow">Prepara el equipo</span>
+      <h2>Qué llevar y cómo elegir la ruta</h2>
       <GuideLinks withMochila />
     </div>
   </section>
@@ -298,7 +287,6 @@ const jsonLd = [webApp, faqPage(faqs)];
   .calc { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 2rem); }
   .calc .result { background: var(--surface-low); border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-top: 1.4rem; overflow-wrap: anywhere; }
   .calc .pc-error { color: #962e1c; font-weight: 600; margin: .4rem 0 0; font-size: .92rem; }
-  .calc input[aria-invalid=true] { border-color: #962e1c; }
   .calc .stage-summary { padding: .8rem 1rem; border-left: 3px solid var(--primary); background: var(--surface-low); }
   .calc .use-stages { min-height: 44px; margin-top: .5rem; border: 1px solid var(--primary); font: inherit; padding: .5rem .75rem; background: var(--surface); color: var(--primary); border-radius: var(--radius-md); cursor: pointer; }
   .calc .res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem 1rem; }
@@ -312,12 +300,15 @@ const jsonLd = [webApp, faqPage(faqs)];
   .calc .lb { display: block; font-weight: 600; margin: 1rem 0 .35rem; }
   .calc input[type=text], .calc select { width: 100%; max-width: 100%; min-height: 46px; font: inherit; font-size: 1rem; padding: .5rem .7rem; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); color: var(--on-surface); }
   .calc input[type=text] { font-family: var(--mono); max-width: 14rem; }
+  .calc input[type=text][aria-invalid=true] { border-color: #962e1c; }
   .calc .help { font-size: .85rem; color: var(--on-surface-variant); margin: .4rem 0 0; line-height: 1.45; }
   .calc .help.first { margin-top: .2rem; }
   .calc .seg { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 .2rem; }
   .calc .seg label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .9rem; border: 1px solid var(--outline-variant); border-radius: var(--pill); cursor: pointer; font-size: .95rem; }
   .calc .seg label:has(input:checked) { border-color: var(--primary); background: var(--surface-low); font-weight: 600; }
   .calc .seg input { width: 1.15rem; height: 1.15rem; accent-color: var(--primary); margin: 0; }
+  .calc .calc-actions { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; margin-top: .25rem; }
+  .calc .calc-actions a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
   .calc .calc-note { margin: 1.2rem 0 0; font-size: .92rem; color: var(--on-surface-variant); background: var(--surface-container); border-radius: var(--radius-md); padding: .7rem 1rem; }
   .tw { overflow-x: auto; margin: 1rem 0; }
   .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .95rem; }

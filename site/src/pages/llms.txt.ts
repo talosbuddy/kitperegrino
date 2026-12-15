@@ -3,45 +3,34 @@ import { PAGES } from '../data/site';
 import { SITE } from '../data/schema';
 
 export const GET: APIRoute = () => {
+  const listing = (kind: 'tool' | 'method' | 'guide') => PAGES
+    .filter(p => ('kind' in p && (p.kind === 'tool' || p.kind === 'method') ? p.kind : 'guide') === kind)
+    .map(p => `- [${p.name}](${SITE}${p.path}) — ${p.summary} Revisión del ${p.modified}.`)
+    .join('\n');
   const body = `# KitPeregrino
 
-> Guías prácticas en español de España para preparar el Camino de Santiago: checklists curadas con el porqué de cada artículo y un kit para añadir al carrito de Amazon.es en un clic. Sin precios. Contiene enlaces de afiliado de Amazon.
+> [KitPeregrino](${SITE}/) ayuda a preparar el Camino de Santiago en español. Permite comparar el equipo que ya tienes, sumar el peso de la mochila y calcular el coste del viaje.
 
-Cada producto recomendado se comprueba en su ficha de Amazon.es antes de publicarlo. Los artículos que se venden por talla o color se recomiendan pero no entran en el carrito de un clic. No publicamos estadísticas sin fuente primaria.
+Las cantidades de ejemplo son orientativas. Confirma los avisos, las condiciones de viaje y los servicios con las fuentes enlazadas para tu fecha y tu recorrido.
 
-## Guías publicadas
+## Calculadoras
 
-${PAGES.map(p => `- [${p.title}](${SITE}${p.path}): ${p.summary} (actualizada ${p.modified})`).join('\n')}
+${listing('tool')}
 
-## Datos clave
+## Equipo, rutas y preparación
 
-- Compostela: últimos 100 km continuos a pie o a caballo, o 200 km en bicicleta, por un mismo camino y en dirección a Santiago, con la credencial sellada. Es gratuita y se recoge en persona. Fuente: https://oficinadelperegrino.com/peregrinacion/la-compostela/
-- Peso de la mochila: objetivo en torno al 10 % del peso corporal, con agua y comida, y nunca más de 10 kg (recomendación de la web oficial del Camino de la Xunta de Galicia). Calculadora: ${SITE}/calculadora-peso-mochila/ Fuente: https://www.caminodesantiago.gal/es/preparate/consejos-y-recomendaciones
-- Bastones en avión: AENA admite los bastones de senderismo plegables en el equipaje de mano, dentro de la maleta; cada aerolínea fija sus normas (Vueling pide facturar los telescópicos). Fuentes: https://www.aena.es/es/pasajeros/equipajes-controles/equipaje-mano.html y https://help.vueling.com/hc/es/articles/20955280277521-Objetos-permitidos-como-equipaje-de-mano
-- Peregrinos: 530.716 registrados en 2025 en la Oficina del Peregrino (panel oficial, consultado el 2026-12-10); Camino Francés 241.995 (45,6 %); a pie 491.887; en bici 21.042. 2026 (provisional): 572.869 hasta el 2026-12-14 (consultado el 2026-12-15). Página: ${SITE}/estadisticas-camino-de-santiago/ Fuente: https://oficinadelperegrino.com/estadisticas-nueva/
-- Capacidad de mochila: 30-35 L de primavera a otoño; 35-40 L en invierno.
+${listing('guide')}
 
-## Por dónde empezar
+## Criterios editoriales
 
-- Primer Camino: ${SITE}/mochila-del-camino/ y luego ${SITE}/calzado/
-- Elegir ruta: ${SITE}/frances-vs-portugues/
-- Presupuesto y etapas (calculadora: etapas, km por etapa, presupuesto total y coste por etapa): ${SITE}/calculadora-presupuesto-camino/
-- Estadísticas oficiales (peregrinos por año, ruta, mes, medio y perfil): ${SITE}/estadisticas-camino-de-santiago/
-- Según la época: ${SITE}/camino-en-verano/ o ${SITE}/camino-en-invierno/
-- Qué ropa llevar (3 capas, mudas, merino o sintético): ${SITE}/ropa-del-camino/
-- Calcetines (merino o sintético, grosor por época, de dedos, doble calcetín, cuántos pares): ${SITE}/calcetines-camino-de-santiago/
-- Bastones (si llevarlos, plegables o telescópicos, altura, tacos, avión): ${SITE}/bastones-camino-de-santiago/
-- Saco sábana o saco de dormir según la época: ${SITE}/saco-sabana-camino-de-santiago/
-- Qué bicicleta llevar: ${SITE}/bicicleta-camino-de-santiago/
-- Con niños: ${SITE}/camino-en-bici-y-con-ninos/
-- Etapas del Camino Portugués (6 etapas oficiales de Tui a Santiago, 118,8 km según la Xunta; Costa desde A Guarda, 163,1 km; tramos de Oporto a Valença): ${SITE}/etapas-camino-portugues/
-- Credencial del peregrino (dónde conseguirla, precio oficial, sellos, Compostela vs certificado de distancia, credencial digital): ${SITE}/credencial-del-peregrino/
-- Glosario y requisitos de la Compostela: ${SITE}/#glosario y ${SITE}/#compostela
+${listing('method')}
 
-## Opcional
+## Fuentes de consulta
 
-- Mapa del sitio: ${SITE}/sitemap.xml
-- Inicio: ${SITE}/
+- [Oficina del Peregrino](https://oficinadelperegrino.com/) — Contador de llegadas de hoy.
+- [Panel de la Oficina del Peregrino](https://oficinadelperegrino.com/estadisticas-nueva/) — Acumulados y último día registrado. Comprueba la fecha de corte.
+- [La Compostela](https://oficinadelperegrino.com/peregrinacion/la-compostela/) — Condiciones de distancia, recorrido y acreditación.
+- [Mapa del sitio](${SITE}/sitemap.xml)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
