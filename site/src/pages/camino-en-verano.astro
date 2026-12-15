@@ -19,7 +19,11 @@ const note = `Añade ${inKit} artículos de talla única. Sombrero y gafas se el
   <Hero eyebrow="Camino en verano" title="Camino de Santiago en verano: qué llevar y cómo caminar con calor" highlight="cómo caminar con calor" updated={meta.modified}>
     <p><strong>Comprueba los <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">avisos de AEMET</a> y los puntos de agua potable antes de salir.</strong> Evita las horas de más calor. Si el tramo no ofrece una alternativa segura, acorta la etapa o aplázala.</p>
     <p><a href="#agua">Planifica el agua</a> · <a href="#golpe-de-calor">Cómo actuar ante un golpe de calor</a> · <a href="#checklist">Prepara tu equipo</a></p>
-    <KitButton slot="side" url={CART_URL_VERANO} label={label} title="Kit de verano del peregrino" note={note} />
+    <aside slot="side" class="callout">
+      <strong>Si sospechas un golpe de calor, llama al 112 de inmediato.</strong>
+      <p>Indica dónde estás. Inicia el enfriamiento mientras llega ayuda, sigue las instrucciones de emergencias y quédate con la persona.</p>
+      <a href="#golpe-de-calor">Reconocer las señales de alarma</a>
+    </aside>
   </Hero>
 
   <section class="block" id="horarios">
@@ -52,16 +56,6 @@ const note = `Añade ${inKit} artículos de talla única. Sombrero y gafas se el
         <li><strong>Julio y agosto:</strong> hay más peregrinos y más calor, sobre todo en la Meseta del Francés. Sal al amanecer y reserva cama en los tramos concurridos, sobre todo desde Sarria.</li>
         <li><strong>Dónde aprieta el sol:</strong> en el aeropuerto de Burgos, AEMET da en julio una máxima media de 27,6 °C (periodo 1981-2010); en el de <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?k=gal&amp;l=1428" rel="noopener" target="_blank">Santiago</a>, en agosto, 24,7 °C. Las medias no recogen las olas de calor, que en el interior pueden ser bastante más duras. El Portugués por la costa suele ser más fresco que la Meseta: compáralos en <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="block alt" id="checklist">
-    <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Qué llevar al Camino en verano: checklist ({total} artículos)</h2>
-      <p class="lead">Al equipo básico de la <a href="/mochila-del-camino/">mochila del Camino</a> añade en verano protección solar y más capacidad de agua; estos {total} artículos cubren lo que cambia con el calor.</p>
-      <Checklist checklist={veranoChecklist} cartUrl={CART_URL_VERANO} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_VERANO} label={label} variant="band" title="El kit de verano, en un clic" note={note} /></div>
     </div>
   </section>
 
@@ -109,7 +103,17 @@ const note = `Añade ${inKit} artículos de talla única. Sombrero y gafas se el
     </div>
   </section>
 
-  <section class="block alt" id="albergues-y-rutas">
+  <section class="block alt" id="checklist">
+    <div class="wrap">
+      <span class="eyebrow">Checklist curada</span>
+      <h2>Qué llevar al Camino en verano: checklist ({total} artículos)</h2>
+      <p class="lead">Al equipo básico de la <a href="/mochila-del-camino/">mochila del Camino</a> añade protección solar y capacidad de agua suficiente para tu etapa. Revisa lo que ya tienes antes de elegir entre estos {total} ejemplos.</p>
+      <Checklist checklist={veranoChecklist} cartUrl={CART_URL_VERANO} />
+      <div style="margin-top:2rem"><KitButton url={CART_URL_VERANO} label={label} variant="band" title="El kit de verano, en un clic" note={note} /></div>
+    </div>
+  </section>
+
+  <section class="block" id="albergues-y-rutas">
     <div class="narrow prose">
       <span class="eyebrow">Planificación</span>
       <h2>Albergues y rutas en verano</h2>
