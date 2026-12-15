@@ -11,7 +11,6 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
 ---
 <section class="block" id="calculadora">
   <div class="wrap pack">
-    <span class="eyebrow">Mi mochila</span>
     <div class="ph-head">
       <h2>¿Qué vas a llevar?</h2>
       <a href="#mis-datos" id="kp-return">Recuperar mi lista</a>
@@ -67,7 +66,7 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
               <div><dt>Equipo</dt><dd id="kp-base">{inKg(start.base)}</dd></div>
               <div><dt>Agua y comida</dt><dd id="kp-stage">{inKg(start.food)}</dd></div>
             </dl>
-            <p id="kp-caution">Pesos de ejemplo. Cambia los gramos por los de tu equipo.</p>
+            <p id="kp-caution">Sustituye los pesos de ejemplo por los de tu equipo.</p>
             <a class="on-dark" id="kp-problems" href="#lista" hidden>Revisar el primer campo</a>
           </div>
           <div class="compare">
@@ -154,7 +153,6 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
 
       <section id="mi-lista" class="take box">
         <div class="list-summary">
-          <span class="eyebrow">Antes de cerrar la mochila</span>
           <h3 id="kp-overview">{inKg(start.total)} al salir</h3>
           <div id="kp-tips">
             <p id="kp-remaining">Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.</p>
@@ -211,14 +209,17 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .ph-head h2 { margin: 0; }
   .pack .ph-head a, .pack .to-end { font-weight: 600; font-size: .96rem; }
   .pack .to-end { display: inline-block; margin-top: 1rem; }
-  .pack .box, .pack .weigh { border-radius: var(--radius); padding: clamp(1.1rem, 2vw, 1.6rem); border: 1px solid var(--outline-variant); min-width: 0; margin: 0; background: var(--surface-lowest); }
+  .pack .box, .pack .weigh { border: 0; padding: 0; min-width: 0; margin: 0; }
+  .pack .weigh { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
+  .pack .trip { padding-top: 1.2rem; border-top: 1px solid var(--outline); }
+  .pack .extras { padding-top: 1.4rem; }
   .pack .workbench { display: grid; align-items: start; gap: 1.65rem; grid-template-columns: minmax(0, 1.85fr) minmax(19.25rem, 1fr); grid-template-areas: "wash weigh" "kit weigh"; }
   .pack .trip { grid-area: wash; }
   .pack .contents { grid-area: kit; }
   .pack .weigh { grid-area: weigh; position: sticky; top: 96px; padding: 0; }
   .pack .weigh:has(.personal[open]) { position: static; }
   .pack .buttons, .pack .secondary { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
-  .pack button, .pack select, .pack input { border: 1px solid var(--outline); background: white; font: inherit; font-size: 1rem; border-radius: .55rem; line-height: 1.35; color: var(--on-surface); padding: .6rem .65rem; min-height: 44px; min-width: 0; max-width: 100%; }
+  .pack button, .pack select, .pack input { border: 1px solid var(--outline); background: white; font: inherit; font-size: 1rem; border-radius: var(--radius-md); line-height: 1.35; color: var(--on-surface); padding: .6rem .65rem; min-height: 44px; min-width: 0; max-width: 100%; }
   .pack input:not([type=checkbox]), .pack select { width: 100%; font-weight: 400; }
   .pack label { display: grid; gap: .35rem; font-size: .96rem; font-weight: 600; }
   .pack select, .pack button, .pack summary { cursor: pointer; }
@@ -233,7 +234,7 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .dry { grid-column: 1 / -1; }
   .pack .suggest, .pack .notice { margin-top: 1.15rem; background: #fff2dd; color: #593711; padding: .95rem 1rem; border-radius: .65rem; }
   .pack .suggest { display: flex; gap: .7rem; }
-  .pack .signal { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--secondary-container); color: var(--primary); }
+  .pack .signal { flex: 0 0 auto; align-self: start; display: inline-flex; color: var(--secondary); }
   .pack .suggest .caption { margin-top: .25rem; color: inherit; }
   .pack .metric { padding: clamp(1.1rem, 2vw, 1.6rem); background: var(--primary); color: #fff; border-radius: var(--radius) var(--radius) 0 0; }
   .pack .amount { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
@@ -258,15 +259,15 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .personal[open] { padding-bottom: .75rem; }
   .pack .personal label { margin: .45rem 0; }
   .pack .personal a { font-size: .96rem; }
-  .pack .sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1rem; }
-  .pack .pieces { padding: 0; }
+  .pack .sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 1rem; border-bottom: 1px solid var(--outline-variant); }
+  .pack .pieces { padding: 0; border-top: 1px solid var(--outline-variant); }
   .pack .pieces summary { display: grid; grid-template-columns: 1fr auto .7rem; gap: .9rem; align-items: center; padding: 1rem 1.15rem; list-style: none; border-radius: var(--radius); }
   .pack .pieces summary::-webkit-details-marker { display: none; }
   .pack .pieces summary::after { content: ''; width: .5rem; height: .5rem; border: solid var(--primary); border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .pack .pieces[open] summary::after { transform: rotate(225deg); }
   .pack .section-title { display: flex; gap: .6rem; align-items: center; font-weight: 600; color: var(--primary); }
   .pack .section-title svg { flex: none; }
-  .pack .subtotal { font-size: .99rem; background: var(--surface-low); border-radius: var(--pill); padding: .08rem .55rem; }
+  .pack .subtotal { font-size: .99rem; font-variant-numeric: tabular-nums; }
   .pack .hint { margin: 0 1.2rem .75rem; }
   .pack .pieces ul, .pack #kp-custom { display: block; list-style: none; margin: 0 1.15rem .25rem; padding: 0; }
   .pack #kp-custom { margin: .85rem 0 0; }
@@ -303,7 +304,7 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
     .pack #mis-datos { border-top: 1px solid var(--outline-variant); padding-top: 1.2rem; }
   }
   @media (max-width: 31rem) {
-    .pack .box:not(.pieces), .pack .metric, .pack .compare { padding: 1rem; }
+    .pack .metric, .pack .compare { padding: 1rem; }
     .pack .pieces summary { gap: .6rem; padding: 1rem .85rem; }
     .pack .pieces ul, .pack .hint { margin-inline: .85rem; }
     .pack .pieces .section-title svg, .pack .signal { display: none; }

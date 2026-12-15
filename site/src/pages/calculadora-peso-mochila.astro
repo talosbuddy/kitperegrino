@@ -35,17 +35,14 @@ const webApp = {
 const jsonLd = [webApp, faqPage(faqs)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Mi mochila" title={h1} highlight="peso de la mochila" updated={meta.modified}>
-    <p>Calcula <strong>cuánto pesará tu mochila al salir cada mañana</strong>, con agua y comida. Elige cada cuánto vas a lavar y verás cuántos recambios meter.</p>
-    <p>Prueba dos cargas, apunta lo que te falta y descarga tu lista. Puedes hacer la cuenta sin indicar tu peso.</p>
-    <KitButton slot="side" href="#calculadora" title="¿Otro par o una muda entera?" label="Preparar mi mochila">Si solo amanecen húmedos los calcetines, comprueba cuántos gramos te ahorras llevando un par más.</KitButton>
+  <Hero title={h1} updated={meta.modified} tool>
+    <p>Ajusta los recambios según la colada, suma el agua y la comida y compara dos listas. Puedes descargar la tuya sin indicar tu peso.</p>
   </Hero>
 
   <Pack />
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Un ejemplo de siete días</span>
       <h2>¿Cuántas mudas meto en la mochila?</h2>
       <p>Si lavas cada tarde y todo se seca durante la noche, prueba con un juego puesto y otro en la mochila. Pesa por separado una camiseta, una muda de ropa interior y un par de calcetines.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Peso de los recambios según el secado">
@@ -107,7 +104,6 @@ const jsonLd = [webApp, faqPage(faqs)];
 
   <section class="block">
     <div class="wrap">
-      <span class="eyebrow">Sigue preparando</span>
       <h2>Más guías para el Camino</h2>
       <GuideLinks withMochila />
     </div>

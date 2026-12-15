@@ -20,7 +20,7 @@ const steps: [string, string][] = [
 const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del Camino', botiquinChecklist)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="Botiquín para el Camino de Santiago y cuidados de las ampollas">
-  <Hero eyebrow="Botiquín y ampollas" title="Botiquín para el Camino de Santiago y cuidados de las ampollas" highlight="cuidados de las ampollas" updated={meta.modified}>
+  <Hero title="Botiquín para el Camino de Santiago y cuidados de las ampollas" updated={meta.modified}>
     <p><strong>Si te roza el pie, para y revisa la zona.</strong> Limpia y protege la ampolla sin pincharla. Si hay pus, fiebre, dolor intenso o enrojecimiento que se extiende, pide atención sanitaria cuanto antes.</p>
     <p><a href="#curar-ampolla">Cuidar una ampolla</a> · <a href="#centro-de-salud">Cuándo pedir ayuda</a> · <a href="#checklist">Preparar el botiquín</a></p>
     <aside slot="side" class="callout"><strong>Antes de salir</strong><p>Prepara tu medicación habitual, la documentación sanitaria y material de cura sencillo. Revisa con tu farmacia qué necesitas para las etapas previstas.</p><a href="#emergencias">Qué decir al llamar al 112</a></aside>
@@ -28,13 +28,12 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block" id="curar-ampolla">
     <div class="narrow prose">
-      <span class="eyebrow">Ampollas por roce</span>
       <h2>Cómo cuidar una ampolla en el pie</h2>
       <p>Estas pautas sirven para una ampolla por rozamiento. Si no sabes qué la ha causado, tienes diabetes o problemas de circulación, consulta cuanto antes con un profesional sanitario.</p>
       <ol class="steps">
         {steps.map(([n, t]) => <li><strong>{n}.</strong> {t}</li>)}
       </ol>
-      <p class="muted">Fuentes consultadas el 15 de diciembre de 2026. El <a href="https://www.nhs.uk/conditions/blisters/">NHS</a> recomienda evitar abrir la ampolla uno mismo. <a href="https://medlineplus.gov/spanish/blisters.html">MedlinePlus</a> describe excepciones. En ruta, deja que un profesional valore si hace falta drenarla. Consulta también los <a href="https://medlineplus.gov/spanish/diabeticfoot.html">cuidados del pie si tienes diabetes</a>.</p>
+      <p class="source-note">Fuentes consultadas el 15 de diciembre de 2026. El <a href="https://www.nhs.uk/conditions/blisters/">NHS</a> recomienda evitar abrir la ampolla uno mismo. <a href="https://medlineplus.gov/spanish/blisters.html">MedlinePlus</a> describe excepciones. En ruta, deja que un profesional valore si hace falta drenarla. Consulta también los <a href="https://medlineplus.gov/spanish/diabeticfoot.html">cuidados del pie si tienes diabetes</a>.</p>
       <h3 id="apositos">Qué es un apósito y cómo elegirlo</h3>
       <p>Un apósito cubre y protege una zona de la piel. Para elegir el formato, fíjate en el tamaño del roce, dónde está y si la ampolla sigue cerrada.</p>
       <ul>
@@ -48,7 +47,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block alt" id="aguja-compeed-tirita">
     <div class="wrap">
-      <span class="eyebrow">Qué hacer en cada caso</span>
       <h2>¿Qué hago si la ampolla se ha abierto sola?</h2>
       <p class="lead">Lávate las manos, deja que salga el líquido, limpia con cuidado y cubre la zona. Evita arrancar los bordes de piel. Si aumenta el dolor o la zona está caliente e hinchada, pide atención sanitaria.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Cuidados de los pies">
@@ -67,7 +65,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block" id="evitar-ampollas">
     <div class="narrow prose">
-      <span class="eyebrow">Antes del primer roce</span>
       <h2>Cómo reducir el roce al caminar</h2>
       <p>Empieza por comprobar en casa el calzado y los calcetines. Durante la marcha, revisa el pie en cuanto notes presión o escozor.</p>
       <ol>
@@ -82,7 +79,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block alt" id="centro-de-salud">
     <div class="narrow prose">
-      <span class="eyebrow">Señales de alarma</span>
       <h2>Cuándo buscar atención sanitaria</h2>
       <p><strong>Ante un <a href="https://medlineplus.gov/spanish/ency/article/000045.htm">sangrado intenso o que no puedes controlar</a>, llama al 112 de inmediato.</strong></p>
       <p>Pide valoración cuanto antes si la ampolla duele mucho, se repite, te impide apoyar el pie o aparece cualquiera de estas señales.</p>
@@ -99,7 +95,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Preparar el viaje</span>
       <h2>Qué llevar en el botiquín del Camino de Santiago</h2>
       <p class="lead">Empieza por tu medicación habitual y por material para cubrir y proteger un roce. Estas {total} opciones responden a necesidades distintas. Elige solo lo que sepas usar y confirma qué servicios tendrás en cada etapa.</p>
       <Checklist checklist={botiquinChecklist} />
@@ -109,7 +104,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block" id="kit">
     <div class="wrap">
-      <span class="eyebrow">Lo que ya tienes</span>
       <h2>Cómo revisar un botiquín de casa</h2>
       <p>Ábrelo y comprueba las fechas, el estado de los envases y el tamaño de los apósitos. Sustituye lo caducado o deteriorado y deja las piezas de uso frecuente en un bolsillo accesible.</p>
       <KitButton variant="band" href="/calzado/#amoldar" title="Prueba el calzado con carga" label="Hacer la prueba de ajuste">Camina con la mochila y los calcetines de ruta. Anota si aparece algún roce y revisa el ajuste antes del viaje.</KitButton>
@@ -118,7 +112,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block" id="que-no-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Revisar el contenido</span>
       <h2>Qué puedes dejar fuera del botiquín</h2>
       <p>Para reducir peso, empieza por las piezas repetidas. Mantén la medicación indicada y el material que necesites para el viaje.</p>
       <ul>
@@ -131,7 +124,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block alt" id="emergencias">
     <div class="narrow prose">
-      <span class="eyebrow">Emergencias</span>
       <h2>Cómo pedir ayuda en el Camino</h2>
       <p>Si hay una emergencia en España o en otro país de la Unión Europea, <strong>llama al 112</strong>. La llamada es gratuita.</p>
       <ul>
@@ -140,13 +132,12 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
         <li><strong>Para una consulta leve,</strong> localiza una farmacia o un centro de salud y confirma el horario antes de desplazarte.</li>
         <li><strong>Prepara un contacto de emergencia.</strong> Guarda su teléfono en un lugar accesible y lleva contigo la información sanitaria que puedas necesitar.</li>
       </ul>
-      <p class="muted">Más información sobre el 112 en la <a href="https://digital-strategy.ec.europa.eu/es/policies/112" rel="noopener">Comisión Europea</a> y sobre la Tarjeta Sanitaria Europea en la <a href="https://pssc.seg-social.es/tarjeta-sanitaria-europea" rel="noopener">Seguridad Social</a>.</p>
+      <p class="source-note">Más información sobre el 112 en la <a href="https://digital-strategy.ec.europa.eu/es/policies/112" rel="noopener">Comisión Europea</a> y sobre la Tarjeta Sanitaria Europea en la <a href="https://pssc.seg-social.es/tarjeta-sanitaria-europea" rel="noopener">Seguridad Social</a>.</p>
     </div>
   </section>
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de la primera etapa</span>
       <h2>Tres comprobaciones antes de cerrar la mochila</h2>
       <ol>
         <li>Repasa dónde guardarás lo necesario para un roce. Debe estar a mano en la <a href="/mochila-del-camino/">mochila de marcha</a>.</li>
@@ -158,7 +149,6 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Sigue con la preparación</span>
       <h2>Calzado, calcetines y equipo de ruta</h2>
       <GuideLinks exclude="botiquin-y-ampollas" withMochila />
     </div>
@@ -168,12 +158,3 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del 
     <div class="narrow"><Faq faqs={botiquinFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); color: var(--on-surface); width: 22%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

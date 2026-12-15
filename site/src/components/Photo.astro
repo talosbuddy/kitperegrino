@@ -1,19 +1,21 @@
 ---
 import { Picture } from 'astro:assets';
 import type { Photo } from '../data/photos';
-interface Props { photo: Photo; sizes: string; priority?: boolean }
-const { photo, sizes, priority = false } = Astro.props;
+interface Props { photo: Photo; sizes: string; priority?: boolean; cover?: boolean }
+const { photo, sizes, priority = false, cover = false } = Astro.props;
+const widths = (cover ? [800, 1200, 1600, 2000, 2400, 2880] : [480, 720, 960, 1280, 1600])
+  .filter(w => w <= photo.src.width);
 ---
 <Picture
   src={photo.src}
   alt={photo.alt}
   formats={['avif', 'webp']}
   fallbackFormat="jpg"
-  widths={[480, 800, 1200, 1600]}
+  widths={widths}
   sizes={sizes}
   quality={photo.q}
   loading={priority ? 'eager' : 'lazy'}
   decoding={priority ? 'auto' : 'async'}
   fetchpriority={priority ? 'high' : 'auto'}
-  style={`object-position: ${photo.pos ?? '50% 50%'}`}
+  style={`--position: ${photo.pos ?? '50% 50%'}`}
 />

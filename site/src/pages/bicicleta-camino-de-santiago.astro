@@ -14,7 +14,7 @@ const h1 = 'Qué bicicleta elegir para el Camino de Santiago';
 const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', biciChecklist)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Camino en bici" title={h1} highlight="Qué bicicleta elegir" updated={meta.modified}>
+  <Hero title={h1} updated={meta.modified}>
     <p>Para asfalto y pistas firmes, prueba primero la <strong>gravel o la bici de trekking</strong> que ya usas. Si vas a encontrar mucha piedra suelta y surcos, una <strong>bici de montaña</strong> con suspensión delantera puede darte más control.</p>
     <p>La prueba que más te dirá es subir, girar y frenar con las alforjas llenas. Antes de decidir, <a href="#tipo-de-bici">compara las bicis</a> y comprueba <a href="#transporte-bici">cómo llevar la tuya en tren</a>.</p>
   <KitButton slot="side" href="#gravel-alforjas" title="¿Te rozan los talones al pedalear?" label="Comprobar mi gravel">Monta las bolsas con el calzado del viaje. Comprueba el espacio, los anclajes y el peso que admite la bici.</KitButton>
@@ -22,7 +22,6 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
 
   <section class="block alt" id="gravel-alforjas">
     <div class="narrow prose">
-      <span class="eyebrow">Viajar con equipaje</span>
       <h2>¿Qué gravel elegir para hacer el Camino con alforjas?</h2>
       <p class="lead">Busca una que admita portabultos, tenga una marcha corta que puedas mover en cuesta y deje espacio para las cubiertas que exige tu recorrido. Antes de comprar, pide la ficha de tu talla y revisa cuatro puntos.</p>
       <ol>
@@ -37,7 +36,6 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
 
   <section class="block" id="tipo-de-bici">
     <div class="wrap">
-      <span class="eyebrow">Comparativa</span>
       <h2>Gravel, bici de montaña o trekking según el terreno</h2>
       <p class="lead">Mira primero el tramo más difícil que piensas hacer montado. Localiza los pasos donde tendrás que bajarte y comprueba si hay una variante señalizada para bicicletas.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Comparativa de bicicletas por terreno y equipaje">
@@ -67,7 +65,6 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
 
   <section class="block alt" id="alquilar-o-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Ida y vuelta</span>
       <h2>¿Cuánto te cuesta llevar tu bici o alquilar una?</h2>
       <p>Compara los dos importes para toda la ruta, incluido el regreso. Si llegas a Santiago en bici y vuelves en tren, cuenta dónde vas a conseguir la funda y cómo llevarás el resto del equipaje.</p>
       <ul>
@@ -82,13 +79,12 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
         <li><strong>Desmontada.</strong> Quita al menos una rueda, coloca el manillar paralelo al cuadro y usa una funda de hasta 140 × 90 × 40 cm. En AVE, AVE Francia, AVE Euromed e Intercity añade el complemento gratuito de bicicleta. En Avlo necesitas el de equipaje adicional. En Avant, Regional y Cercanías no hace falta complemento.</li>
         <li><strong>Plegable.</strong> Ya plegada, la suma de largo, ancho y alto no debe superar 180 cm. La funda es opcional. En Avlo añade el extra de equipaje adicional.</li>
       </ul>
-      <p class="muted">Consulta del 15 de diciembre de 2026. Revisa <a href="https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patinetes" rel="noopener" target="_blank">las condiciones de Renfe para tu tren</a> antes de pagar. Si enlazas con otra compañía, confirma también sus medidas y reservas.</p>
+      <p class="source-note">Consulta del 15 de diciembre de 2026. Revisa <a href="https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patinetes" rel="noopener" target="_blank">las condiciones de Renfe para tu tren</a> antes de pagar. Si enlazas con otra compañía, confirma también sus medidas y reservas.</p>
     </div>
   </section>
 
   <section class="block" id="compostela-bici">
     <div class="narrow prose">
-      <span class="eyebrow">Credencial</span>
       <h2>Cómo acreditar los últimos 200 km en bicicleta</h2>
       <p>Para obtener la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener" target="_blank">Compostela</a>, la Oficina del Peregrino pide una peregrinación con sentido cristiano y, en bicicleta, <strong>al menos 200 km continuos por una misma ruta reconocida hacia Santiago</strong>. Debes completar la etapa que llega a la Catedral.</p>
       <ul>
@@ -96,17 +92,16 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
         <li><strong>Sella dos veces al día</strong> como mínimo durante los últimos 200 km. Pide la fecha en cada sello. Las <a href="https://oficinadelperegrino.com/preguntas-frecuentes/" rel="noopener" target="_blank">preguntas frecuentes de la Oficina</a> citan albergues, iglesias, hostales y ayuntamientos.</li>
         <li><strong>Si haces justo el mínimo,</strong> sella al principio y al final de cada etapa. Si interrumpes el viaje, vuelve al mismo punto y sella allí con la nueva fecha antes de continuar.</li>
       </ul>
-      <p class="muted">Requisitos revisados el 15 de diciembre de 2026. Consulta <a href="/credencial-del-peregrino/">cómo obtener la credencial y recoger la Compostela en Santiago</a>.</p>
+      <p class="source-note">Requisitos revisados el 15 de diciembre de 2026. Consulta <a href="/credencial-del-peregrino/">cómo obtener la credencial y recoger la Compostela en Santiago</a>.</p>
     </div>
   </section>
 
   <section class="block alt" id="alforjas">
     <div class="narrow prose">
-      <span class="eyebrow">Ejemplo de carga</span>
       <h2>¿Cuánto peso puedes llevar en las alforjas?</h2>
       <p>Empieza por leer qué incluye el límite de tu bicicleta. Algunos fabricantes, como explica el <a href="https://media.trekbikes.com/image/upload/v1692651979/TK_OwnersManual_ES-ES_June2023_WEB.pdf" rel="noopener" target="_blank">manual de Trek (PDF)</a>, cuentan el conjunto de ciclista, bici y equipaje. El portabultos tiene su propio límite.</p>
       <ol>
-        <li><strong>Suma el peso de partida.</strong> En este ejemplo ficticio, una persona de 78 kg con casco y ropa lleva una bici de 14 kg con portabultos. Suman 92 kg.</li>
+        <li><strong>Suma el peso de partida.</strong> Por ejemplo, si con el casco y la ropa pesas 78 kg y tu bici con portabultos pesa 14 kg, el conjunto suma 92 kg.</li>
         <li><strong>Resta esa suma al máximo del conjunto.</strong> Si la ficha admite 120 kg en total, quedan 28 kg para todo lo demás. Cuenta el agua y lo que lleves en el cuadro.</li>
         <li><strong>Comprueba el portabultos.</strong> Si admite 15 kg y las dos alforjas vacías pesan 2 kg, en ellas cabrían <strong>como máximo 13 kg de contenido entre las dos</strong>, aunque la cuenta anterior dé 28.</li>
         <li><strong>Revisa cada bolsa.</strong> Si una alforja admite menos peso del que vas a meter en ella, reduce la carga. Respeta también las restricciones de los anclajes y del cuadro.</li>
@@ -117,7 +112,6 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
 
   <section class="block" id="herramientas">
     <div class="narrow prose">
-      <span class="eyebrow">Pinchazos y ajustes</span>
       <h2>Qué repuestos te sirven en tu bicicleta</h2>
       <p>Antes de llenar una bolsa de herramientas, haz una prueba en casa. Identifica qué ruedas llevas y comprueba si puedes inflarlas y montar el recambio sin ayuda.</p>
       <ul>
@@ -131,7 +125,6 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
 
   <section class="block alt" id="rutas">
     <div class="wrap">
-      <span class="eyebrow">Punto de partida</span>
       <h2>Desde dónde empezar el Camino en bicicleta</h2>
       <p class="lead">Si solo tienes unos días para pedalear, puedes salir de Sarria o Tui. Para pedir la Compostela en bici tendrás que empezar antes. Estas dos salidas te permiten planear un recorrido más largo.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Puntos de salida para el Camino en bicicleta">
@@ -149,7 +142,6 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Antes de salir</span>
       <h2>{total} cosas que revisar antes de llenar las alforjas</h2>
       <p class="lead">Anota qué piezas tienes en casa y cuáles vienen con la bici de alquiler. Después añade <a href="/ropa-del-camino/">los recambios según cuándo puedas lavar</a>, la <a href="/poncho-o-chubasquero-camino/">protección para la lluvia</a> adecuada para pedalear y tu <a href="/botiquin-y-ampollas/">botiquín</a>.</p>
       <Checklist checklist={biciChecklist} />
@@ -159,7 +151,6 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
 
   <section class="block alt" id="normas-dgt">
     <div class="narrow prose">
-      <span class="eyebrow">Circular en España</span>
       <h2>Casco, luces y transporte de equipaje por carretera</h2>
       <p>Si llevas alforjas, calcula a qué hora tendrás que terminar la etapa. Desde el 1 de octubre de 2026, el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514" rel="noopener" target="_blank">Reglamento General de Circulación</a> establece estas condiciones para quienes viajan en bicicleta por ocio en España.</p>
       <ul>
@@ -169,13 +160,12 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
         <li><strong>Visibilidad.</strong> En vías interurbanas, desde que se pone el sol hasta que vuelve a salir o si disminuye mucho la visibilidad, el ciclista debe usar un elemento luminoso o reflectante que cumpla la normativa de protección individual y sea visible al menos a 150 m. Este requisito no permite seguir con carga en esas condiciones.</li>
         <li><strong>Senderos.</strong> Comprueba que se pueda circular en bici. Reduce la velocidad al acercarte a otras personas y deja espacio al pasar. Si el sendero es estrecho, baja y camina.</li>
       </ul>
-      <p class="muted">Revisión del 15 de diciembre de 2026. Consulta los <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889" rel="noopener" target="_blank">artículos 118 y 154 de la reforma</a>, su <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener" target="_blank">entrada en vigor</a> y el <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-bicicleta" rel="noopener" target="_blank">alumbrado que detalla la DGT</a>. Fuera de España, revisa la normativa del país que recorres.</p>
+      <p class="source-note">Revisión del 15 de diciembre de 2026. Consulta los <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889" rel="noopener" target="_blank">artículos 118 y 154 de la reforma</a>, su <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener" target="_blank">entrada en vigor</a> y el <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-bicicleta" rel="noopener" target="_blank">alumbrado que detalla la DGT</a>. Fuera de España, revisa la normativa del país que recorres.</p>
     </div>
   </section>
 
   <section class="block" id="bicigrino">
     <div class="narrow prose">
-      <span class="eyebrow">Al final de la etapa</span>
       <h2>Dónde dormir y guardar la bici</h2>
       <p>En la <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos" rel="noopener" target="_blank">red pública de albergues de Galicia</a> las plazas se asignan al llegar, sin reserva. Si vas en bici, tienen prioridad las personas con limitaciones físicas y quienes llegan a pie o a caballo. Ten localizado un segundo alojamiento accesible de día.</p>
       <ul>
@@ -183,13 +173,12 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
         <li><strong>Si viajas con una eléctrica,</strong> confirma si permiten guardar la batería y dónde está autorizado cargarla. Prepara una alternativa por si no puedes hacerlo.</li>
         <li><strong>Si tienes que compartir habitación,</strong> deja a mano lo que usarás al llegar y al levantarte. Puedes prepararlo siguiendo la <a href="/kit-de-albergue/">lista para dormir en albergue</a>.</li>
       </ul>
-    <p class="muted">Condiciones de la red pública consultadas el 15 de diciembre de 2026. Otros alojamientos fijan sus propias reglas.</p>
+    <p class="source-note">Condiciones de la red pública consultadas el 15 de diciembre de 2026. Otros alojamientos fijan sus propias reglas.</p>
     </div>
   </section>
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Planifica el resto del Camino</span>
       <h2>Ropa, alojamiento y credencial</h2>
       <GuideLinks exclude="bicicleta-camino-de-santiago" withMochila />
     </div>
@@ -199,12 +188,3 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
     <div class="narrow"><Faq faqs={biciFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

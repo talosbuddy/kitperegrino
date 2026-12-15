@@ -58,6 +58,31 @@ for (const file of files) {
     schemas.push(JSON.parse(json));
     assert.doesNotMatch(json, /amazon\.es/i, path + ' · comercio oculto en JSON-LD');
   }
+  for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
+    assert.ok(attr(img, 'alt').trim(), path + ' · la foto necesita un texto alternativo');
+    assert.ok(+attr(img, 'width') && +attr(img, 'height'), path + ' · dimensiones de la foto');
+    const src = attr(img, 'src');
+    assert.ok(src.startsWith('/') && inventory.has(src.slice(1).split('/').join(sep)), path + ' · foto local ausente');
+  }
+  for (const [, set] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const option of set.split(',')) {
+      const [src, width] = option.trim().split(/\s+/);
+      assert.match(width, /^\d+w$/, path + ' · anchura del recurso');
+      assert.ok(src.startsWith('/') && inventory.has(src.slice(1).split('/').join(sep)), path + ' · variante ausente ' + src);
+    }
+  }
+  if (path === '/') {
+    const photos = [...html.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
+    assert.ok(photos[0] && attr(photos[0], 'sizes') && attr(photos[0], 'srcset'), 'La portada necesita una foto adaptable');
+    assert.equal(attr(photos[0], 'loading'), 'eager');
+    assert.equal(attr(photos[0], 'fetchpriority'), 'high');
+    assert.ok(photos.slice(1).every(img => attr(img, 'loading') === 'lazy'), 'Limitar la carga inicial a la foto de portada');
+    const section = html.match(/<section\b[^>]* id="guias"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert.ok(section, 'Falta la sección de guías');
+    const links = [...section.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(m => new URL(m[1], base).href);
+    const list = schemas.find(s => s['@type'] === 'ItemList');
+    assert.deepEqual(list?.itemListElement.map(item => item.url), links, 'Orden de las guías en portada y en JSON-LD');
+  }
   const hasArticle = schemas.some(s => s['@type'] === 'Article');
   assert.equal(social.get('og:type'), hasArticle ? 'article' : 'website', path + ' · tipo de contenido');
   if (schemas.some(s => s['@type'] === 'WebApplication')) {

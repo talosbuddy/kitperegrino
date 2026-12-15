@@ -11,7 +11,7 @@ export const GET: APIRoute = () => {
 
 > [KitPeregrino](${SITE}/) ayuda a preparar el Camino de Santiago en español. Permite comparar el equipo que ya tienes, sumar el peso de la mochila y calcular el coste del viaje.
 
-Las cantidades de ejemplo son orientativas. Confirma los avisos, las condiciones de viaje y los servicios con las fuentes enlazadas para tu fecha y tu recorrido.
+Confirma los avisos, las condiciones de viaje y los servicios con las fuentes enlazadas para tu fecha y tu recorrido.
 
 ## Calculadoras
 

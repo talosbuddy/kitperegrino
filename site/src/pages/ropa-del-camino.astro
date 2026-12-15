@@ -13,7 +13,7 @@ const meta = pageMeta('/ropa-del-camino/');
 const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino', ropaChecklist)];
 ---
 <Base title="Qué ropa llevar al Camino de Santiago según la época" description={meta.summary} jsonLd={jsonLd} crumb="Ropa y colada" h1="Qué ropa llevar al Camino de Santiago">
-  <Hero eyebrow="Ropa y colada" title="Qué ropa llevar al Camino de Santiago" highlight="Qué ropa llevar" updated={meta.modified}>
+  <Hero title="Qué ropa llevar al Camino de Santiago" updated={meta.modified}>
     <p>Para una semana con lavado diario y secado rápido, empieza con <strong>dos camisetas, dos mudas de ropa interior y dos pares de calcetines</strong>. Cuenta lo que llevas puesto. Si la ropa tarda más de una noche en secarse, añade un cambio.</p>
     <p>Completa la lista con pantalón, abrigo y protección para la lluvia. Consulta <a href="#cantidades">cuántas mudas llevar</a>, <a href="#estaciones">qué cambia con la época</a>, <a href="#pantalones">cómo elegir pantalón</a> y <a href="#mujer-verano">qué probar en verano</a>.</p>
     <KitButton slot="side" href="#checklist" title="¿Se seca de una noche a otra?" label="Ver prendas y alternativas">Lava a mano una camiseta y tiéndela en casa al final de la tarde. Si sigue húmeda al levantarte, ya sabes qué prenda revisar primero.</KitButton>
@@ -21,7 +21,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block" id="cantidades">
     <div class="narrow prose">
-      <span class="eyebrow">Ejemplos de equipaje</span>
       <h2>¿Cuántas mudas llevo para una semana?</h2>
       <p>Cuenta una camiseta, una muda de ropa interior y un par de calcetines por día entre lavados. Reserva un juego limpio para cambiarte al llegar. Si la ropa necesita otro día de secado, añade un recambio solo de las prendas que sigan húmedas.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Mudas entre coladas">
@@ -50,7 +49,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block alt" id="capas">
     <div class="wrap">
-      <span class="eyebrow">Frío, viento y lluvia</span>
       <h2>Cómo combinar las tres capas</h2>
       <p class="lead">Puedes salir con frío y entrar en calor en la primera subida. Lleva el abrigo y el impermeable donde puedas sacarlos sin deshacer la mochila.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Capas de ropa">
@@ -69,7 +67,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block" id="tejidos">
     <div class="wrap">
-      <span class="eyebrow">Tejidos</span>
       <h2>¿Merino, tejido sintético o algodón?</h2>
       <p class="lead">Si tienes poco tiempo para lavar y secar, prueba primero una camiseta sintética fina. Si prefieres el tacto del merino, fíjate en el grosor y la mezcla. El algodón húmedo suele tardar más en secar.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Tejidos de las prendas">
@@ -90,7 +87,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block alt" id="estaciones">
     <div class="wrap">
-      <span class="eyebrow">Por temporada</span>
       <h2>Qué cambia con la época del año</h2>
       <p class="lead">Mira la temperatura a la hora de salida, la prevista al mediodía y la exposición al viento. Ajusta también el equipo a las paradas.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Ropa según la época">
@@ -108,7 +104,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block" id="pantalones">
     <div class="wrap">
-      <span class="eyebrow">Ajuste y movimiento</span>
       <h2>¿Pantalón largo, corto, convertible o mallas?</h2>
       <p class="lead">Ponte la mochila cargada y sube un escalón alto. Si el pantalón tira de la entrepierna o el cinturón aprieta sobre un botón, pruébate otro corte.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Tipos de pantalón">
@@ -128,7 +123,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block alt" id="mujer-verano">
     <div class="narrow prose">
-      <span class="eyebrow">Verano</span>
       <h2>Ropa de mujer para el Camino en verano</h2>
       <p>La cantidad de mudas depende de la colada. Al probar el conjunto con la mochila puesta, presta especial atención a los tirantes, la cintura y el roce en los muslos.</p>
       <ul>
@@ -144,7 +138,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Antes de comprar</span>
       <h2>Prendas y accesorios para el Camino</h2>
       <p class="lead">Estas {total} opciones cubren las capas de ropa, el pantalón y la colada. Prueba las prendas juntas para comprobar si te dejan mover los brazos y si te rozan las costuras bajo los tirantes.</p>
       <Checklist checklist={ropaChecklist} />
@@ -154,7 +147,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block alt" id="colada">
     <div class="narrow prose">
-      <span class="eyebrow">Al llegar al albergue</span>
       <h2>Cómo lavar y secar la ropa entre etapas</h2>
       <p>Pregunta dónde se permite lavar y tender. Si llegas tarde y no hay secadora, empieza por las prendas que necesitarás al día siguiente.</p>
       <ol>
@@ -170,7 +162,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block" id="vestimenta-tradicional">
     <div class="narrow prose">
-      <span class="eyebrow">Historia del Camino</span>
       <h2>Cómo vestía el peregrino tradicional</h2>
       <p>En las representaciones históricas reconocerás el sombrero de ala ancha, la esclavina que cubría los hombros y el bordón para caminar. El zurrón permitía llevar las pertenencias y la vieira identificaba al peregrino jacobeo.</p>
       <p>El <a href="https://museoperegrinacions.xunta.gal/sites/default/files/inline-files/textos-sala_completo-cast_0.pdf#page=12">Museo de las Peregrinaciones y de Santiago (PDF)</a> explica cómo fue cambiando la indumentaria. Si vas a caminar con apoyo, consulta <a href="/bastones-camino-de-santiago/">cómo elegir los bastones actuales</a>.</p>
@@ -179,7 +170,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Prueba antes de salir</span>
       <h2>Un ensayo con la mochila cargada</h2>
       <p>Reserva una tarde para caminar con la ropa de la primera etapa. Al volver, comprueba tres cosas.</p>
       <ol>
@@ -192,7 +182,6 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Equipo y ruta</span>
       <h2>Otras decisiones antes de salir</h2>
       <GuideLinks exclude="ropa-del-camino" withMochila />
     </div>
@@ -203,15 +192,8 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
   </section>
 </Base>
 <style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
   .wash { min-width: 0; font-size: clamp(.9rem, 3.8vw, 1rem); }
   .wash th, .wash td { padding: .65rem .5rem; overflow-wrap: anywhere; }
   .wash th:first-child { width: 46%; }
   .wash td { text-align: center; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
 </style>

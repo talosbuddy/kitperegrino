@@ -2,7 +2,8 @@
 import { PAGES, guides, hasAffiliateProgram } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
 import { getImage } from 'astro:assets';
-import { PHOTOS } from '../data/photos';
+import { PHOTOS, canShare } from '../data/photos';
+import Arrow from '../components/Arrow.astro';
 import Logo from '../components/Logo.astro';
 interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; crumb?: string; h1?: string }
 const { title, description, jsonLd, noindex = false, crumb, h1 } = Astro.props;
@@ -14,21 +15,23 @@ const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 const isArticle = meta && !noindex && (!kind || kind === 'article');
 const photo = PHOTOS[path];
-// Las redes no siempre muestran los créditos. Usa una ilustración del proyecto
-// cuando la foto exige atribución o la guía carece de foto.
+// Los servicios que generan vistas previas no suelen mostrar los créditos.
 const relatedPhoto: Record<string, string> = {
   '/calzado/': '/calcetines-camino-de-santiago/',
-  '/frances-vs-portugues/': '/bastones-camino-de-santiago/',
-  '/etapas-camino-portugues/': '/bastones-camino-de-santiago/',
-  '/estadisticas-camino-de-santiago/': '/bastones-camino-de-santiago/',
-  '/calculadora-presupuesto-camino/': '/kit-de-albergue/',
+  '/botiquin-y-ampollas/': '/calcetines-camino-de-santiago/',
+  '/frances-vs-portugues/': '/#empieza',
+  '/etapas-camino-portugues/': '/#empieza',
+  '/estadisticas-camino-de-santiago/': '/#empieza',
+  '/calculadora-presupuesto-camino/': '/mochila-del-camino/',
+  '/kit-de-albergue/': '/mochila-del-camino/',
+  '/ropa-del-camino/': '/mochila-del-camino/',
 };
-const share = photo && !photo.credit?.some(c => c.license !== 'CC0 1.0')
-  ? photo : PHOTOS[relatedPhoto[path] ?? '/ajustar-mochila-camino/'];
+const share = photo && canShare(photo) ? photo : PHOTOS[relatedPhoto[path] ?? '/'];
+if (!canShare(share)) throw new Error('Elige una foto apta para compartir en ' + path);
 const prepare = (p: typeof share) => getImage({ src: p.src, width: 1200, format: 'jpg', quality: 80 });
 const card = await prepare(share);
 const cardUrl = new URL(card.src, Astro.site).href;
-const cardAlt = share.credit ? share.alt : 'Ilustración de KitPeregrino. ' + share.alt + '.';
+const cardAlt = share.alt;
 if (meta && isArticle) {
   const img = photo && photo !== share ? await prepare(photo) : photo ? card : undefined;
   ld.push(article({
@@ -53,7 +56,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content="KitPeregrino" />
   <meta property="og:image" content={cardUrl} />
-    <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content={String(card.attributes.width)} />
   <meta property="og:image:height" content={String(card.attributes.height)} />
   <meta property="og:image:alt" content={cardAlt} />
@@ -61,11 +64,11 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={cardUrl} />
-    <meta name="twitter:image:alt" content={cardAlt} />
+  <meta name="twitter:image:alt" content={cardAlt} />
   {meta && isArticle && <meta property="article:published_time" content={meta.published} />}
-    {meta && isArticle && <meta property="article:modified_time" content={meta.modified} />}
+  {meta && isArticle && <meta property="article:modified_time" content={meta.modified} />}
   <meta property="og:locale" content="es_ES" />
-  <meta name="theme-color" content="#FBF9F4" />
+  <meta name="theme-color" content="#fcfaf5" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
   <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
@@ -87,16 +90,24 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
         <span>Kit<b>Peregrino</b></span>
       </a>
       <nav class="mainnav" id="mainnav" aria-label="Principal" popover>
-        <a href="/mochila-del-camino/" aria-current={path === '/mochila-del-camino/' ? 'page' : undefined}>Mochila</a>
-        <a href="/calzado/" aria-current={path === '/calzado/' ? 'page' : undefined}>Calzado</a>
-        <a href="/botiquin-y-ampollas/" aria-current={path === '/botiquin-y-ampollas/' ? 'page' : undefined}>Botiquín</a>
-        <a href="/kit-de-albergue/" aria-current={path === '/kit-de-albergue/' ? 'page' : undefined}>Albergue</a>
-        <a href="/calculadora-peso-mochila/" aria-current={path === '/calculadora-peso-mochila/' ? 'page' : undefined}>Calcular peso</a>
+        <a href="/#guias">Guías</a>
+        <a href="/mochila-del-camino/" aria-current={path === '/mochila-del-camino/' ? 'page' : undefined}>Equipo</a>
+        <a href="/frances-vs-portugues/" aria-current={path === '/frances-vs-portugues/' ? 'page' : undefined}>Rutas</a>
+        <a href="/#epoca">Cuándo ir</a>
         <a href="/calculadora-presupuesto-camino/" aria-current={path === '/calculadora-presupuesto-camino/' ? 'page' : undefined}>Presupuesto</a>
-        <a href="/#guias">Todas las guías</a>
+        {kitAnchor || kind === 'tool' ? <a href="/calculadora-peso-mochila/" aria-current={path === '/calculadora-peso-mochila/' ? 'page' : undefined}>Mi mochila</a> : null}
       </nav>
       <a class="hdr-cta" href={kitAnchor ?? (kind === 'tool' ? '#calculadora' : '/calculadora-peso-mochila/')}>
-        {kitAnchor ? 'Ver lista' : kind === 'tool' ? 'Calcular' : 'Mi mochila'} <span class="arr" aria-hidden="true">{kitAnchor || kind === 'tool' ? '↓' : '→'}</span>
+        {kitAnchor || kind === 'tool' ? (
+          <>{kitAnchor ? 'Ver lista' : 'Calcular'} <Arrow down /></>
+        ) : (
+          <>
+            <svg class="pack-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5Q9 1 12 1T15 5 M4 10Q4 5 10 5H14Q20 5 20 10V20Q20 22 17 22H7Q4 22 4 20Z M8 18V14Q8 13 9 13H15Q16 13 16 14V18ZM10 9H14" />
+            </svg>
+            Mi mochila
+          </>
+        )}
       </a>
       <a class="nav-fallback" href="/#guias">Guías</a>
       <button class="menu-btn" type="button" popovertarget="mainnav" aria-label="Menú de guías y calculadoras">
@@ -108,7 +119,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   <footer class="site">
     <div class="wrap foot-top">
       <p class="foot-claim">Antes de cerrar la mochila,<br /><span>prueba a caminar con ella.</span></p>
-      <a class="foot-cta" href="/mochila-del-camino/#checklist">Revisar el equipo <span class="arr" aria-hidden="true">→</span></a>
+      <a class="foot-cta" href="/mochila-del-camino/#checklist">Revisar el equipo <Arrow /></a>
     </div>
     <div class="wrap foot">
       <div class="foot-brand">
@@ -141,7 +152,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       <nav aria-label="Sobre KitPeregrino">
         <a href="/sobre-kitperegrino/">Sobre KitPeregrino</a>
         <a href="/como-seleccionamos/">Cómo elegimos el equipo</a>
-        <a href="/creditos-fotos/">Fotos e ilustraciones</a>
+        <a href="/creditos-fotos/">Créditos fotográficos</a>
       </nav>
     </div>
     <div class="wrap foot-bottom">
@@ -150,6 +161,11 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
     </div>
   </footer>
   <script>
+    // Cierra el menú nativo también al saltar a otra sección de esta página.
+    const menu = document.getElementById('mainnav');
+    menu?.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a') && menu.hidePopover && menu.matches(':popover-open')) menu.hidePopover();
+    });
     // Las tablas sin espacio lateral se pueden recorrer también con el teclado.
     const areas = document.querySelectorAll<HTMLElement>('[data-scroll-table]');
     if (areas.length && 'ResizeObserver' in window) {
@@ -174,11 +190,12 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/dm-mono-500.woff2") format("woff2"); }
   /* Sistema de diseño «Bosque Atlántico» */
   :root {
-    --primary: #0B3321; --on-primary: #fff; --primary-container: #244A36; --on-primary-container: #90B99F; --inverse-primary: #A6D0B6;
-    --secondary: #8A5100; --secondary-container: #FDAD57; --on-secondary-container: #724100; --accent: #C47D2B;
-    --surface: #FBF9F4; --surface-lowest: #fff; --surface-low: #F5F3EE; --surface-container: #F0EEE9; --surface-high: #EAE8E3;
-    --on-surface: #1B1C19; --on-surface-variant: #414843; --outline: #717973; --outline-variant: #C1C8C1; --surface-variant: #DDE4DD;
-    --radius: 16px; --radius-md: 12px; --pill: 9999px;
+    --primary: #103828; --on-primary: #fff; --primary-container: #28523a; --on-primary-container: #a6c5b4; --inverse-primary: #c3d6c6;
+    --secondary: #804900; --secondary-container: #ffda7c; --on-secondary-container: #583300; --accent: #b27520; --sun: #f7ca56;
+    --surface: #fcfaf5; --surface-lowest: #fff; --surface-low: #f5f3ea; --surface-container: #efede2; --surface-high: #e9e8dc;
+    --on-surface: #182b21; --on-surface-variant: #3e4c43; --muted-ink: #556259; --outline: #68776a; --outline-variant: #cfd4c9; --surface-variant: #dce5da;
+    --radius: .55rem; --radius-md: .35rem; --pill: .35rem;
+    --edge: clamp(1.2rem, 5.6vw, 6rem); --mast: 5rem;
     --serif: "Fraunces", Georgia, "Times New Roman", serif;
     --sans: "Proza Libre", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -187,83 +204,88 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
     --t-state: 120ms ease-out;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--mast) + 1rem); accent-color: var(--primary); caret-color: var(--primary); scrollbar-color: var(--outline) var(--surface-low); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
   body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.65; color: var(--on-surface); background: var(--surface); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   strong, b { font-weight: 600; }
   ::selection { background: var(--secondary-container); color: var(--on-secondary-container); }
   a { color: var(--primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--accent); transition: color var(--t-state), text-decoration-color var(--t-state); }
   a:hover { color: var(--primary-container); text-decoration-color: currentColor; }
-  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; border-radius: 3px; }
   h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; font-optical-sizing: auto; color: var(--on-surface); }
-  h2 { font-size: clamp(1.75rem, 3.2vw, 2rem); line-height: 1.2; letter-spacing: -.25px; margin: 0 0 1.1rem; max-width: 26ch; text-wrap: balance; }
-  h3 { font-size: 1.5rem; line-height: 1.25; letter-spacing: 0; }
+  h2 { font-size: clamp(1.8rem, 3.1vw, 2.45rem); line-height: 1.15; letter-spacing: -.022em; margin: 0 0 1.1rem; max-width: 26ch; text-wrap: balance; }
+  h3 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
   [data-scroll-table] { max-width: 100%; }
-  [data-scroll-table][data-wide]::before { content: "Desliza la tabla o usa las flechas ← →"; position: sticky; left: 0; display: block; padding: .5rem .75rem; background: var(--surface-low); color: var(--on-surface-variant); font-size: .85rem; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
+  [data-scroll-table][data-wide]::before { content: "Desliza la tabla o usa las flechas del teclado"; position: sticky; left: 0; display: block; padding: .5rem .75rem; background: var(--surface-low); color: var(--on-surface-variant); font-size: .85rem; }
+  .wrap { max-width: 86rem; margin: 0 auto; padding-inline: var(--edge); }
   .narrow { max-width: 740px; margin: 0 auto; padding: 0 1.5rem; }
-  @media (max-width: 640px) { .wrap { padding: 0 1rem; } .narrow { padding: 0 1rem; } }
-  /* cabecera */
+  @media (max-width: 640px) { .narrow { padding: 0 var(--edge); } }
+  /* Cabecera y menú nativo */
   header.site { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--outline-variant); }
-  .hdr { display: flex; align-items: center; gap: 1.15rem; min-height: 72px; }
-  .brand { display: inline-flex; align-items: center; gap: .65rem; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; text-decoration: none; color: var(--on-surface); border-radius: var(--radius-md); }
-  .brand b { font-weight: 600; color: var(--primary); }
-  .brand.light, .brand.light b { color: #fff; }
+  .hdr { max-width: 100rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: calc(var(--mast) - 1px); }
+  .brand { display: inline-flex; align-items: center; gap: .45em; font: 600 1.55rem/1.1 var(--serif); letter-spacing: -.03em; text-decoration: none; color: var(--primary); }
+  .brand.light { color: #fff; }
   .logo { display: inline-flex; }
-  .mainnav { display: flex; gap: .25rem; margin-left: auto; }
-  .mainnav[popover] { position: static; inset: auto; width: auto; height: auto; padding: 0; border: 0; background: none; overflow: visible; color: inherit; }
-  .menu-btn { display: none; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--outline-variant); border-radius: var(--pill); background: var(--surface-lowest); color: var(--on-surface); cursor: pointer; transition: background var(--t-state); }
-  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--surface-container); }
-  .mainnav a { white-space: nowrap; text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--on-surface-variant); padding: .45rem .85rem; border-radius: var(--pill); transition: color var(--t-state), background var(--t-state); }
-  .mainnav a:hover { color: var(--on-surface); background: var(--surface-container); }
-  .mainnav a[aria-current="page"] { color: var(--on-primary); background: var(--primary); }
-  .hdr-cta, .foot-cta { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; padding: .6rem 1.25rem; border-radius: var(--pill); font-size: .9rem; white-space: nowrap; transition: background var(--t-state); }
-  .hdr-cta:hover { background: var(--primary-container); color: var(--on-primary); }
-  .arr { display: inline-block; transition: transform 260ms var(--ease); }
-  a:hover > .arr { transform: translateX(3px); }
-  .nav-fallback { display: none; }
-  @media (max-width: 760px) { body { font-size: 16.5px; } }
-  @media (max-width: 78rem) {
-    .mainnav a { padding-inline: .5rem; }
-    .hdr { gap: .75rem; }
+  .mainnav { display: flex; gap: clamp(.55rem, 1.7vw, 2.1rem); }
+  .mainnav[popover] { position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; color: inherit; }
+  .menu-btn { display: none; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--primary); cursor: pointer; }
+  .menu-btn:hover { background: var(--surface-container); }
+  .mainnav a, .hdr-cta, .foot-cta { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .5rem .3rem; text-decoration: none; white-space: nowrap; color: var(--primary); font-weight: 600; font-size: .94rem; line-height: 1.35; }
+  .mainnav a:hover, .mainnav a[aria-current="page"], .hdr-cta:hover {
+    text-decoration: underline; text-underline-offset: .4em; text-decoration-color: var(--accent);
   }
-  @media (max-width: 70rem) {
+  .foot-cta { padding: .85rem 1.35rem; border-radius: var(--radius-md); }
+  .nav-fallback { display: none; }
+  @media (max-width: 66rem) {
+    :root { --mast: 4.25rem; }
     .mainnav { display: none; }
     .hdr-cta { margin-left: auto; }
-    .hdr { min-height: 64px; gap: .6rem; }
+    .hdr { gap: .7rem; }
     @supports not selector(:popover-open) {
       .nav-fallback { display: inline-flex; align-items: center; min-height: 44px; }
     }
     @supports selector(:popover-open) {
-      .menu-btn { display: inline-flex; }
-      .mainnav[popover]:popover-open { display: flex; flex-direction: column; gap: 0; position: fixed; inset: 68px .75rem auto auto; margin: 0; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; width: min(18rem, calc(100vw - 1.5rem)); padding: .4rem; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); box-shadow: 0 12px 32px -12px rgba(27,28,25,.35); }
-      .mainnav[popover]:popover-open a { display: flex; align-items: center; min-height: 48px; padding: .5rem 1rem; font-size: 1rem; border-radius: var(--radius-md); }
+      .menu-btn { display: inline-flex; margin-right: -.55rem; }
+      .mainnav[popover]:popover-open {
+        display: flex; flex-direction: column; gap: 0; position: fixed; inset: var(--mast) .6rem auto auto;
+        margin: 0; max-height: calc(100dvh - var(--mast) - .8rem); overflow-y: auto;
+        width: min(20rem, calc(100vw - 1.2rem)); padding: .4rem 1.3rem; background: var(--surface);
+        border: 1px solid var(--outline-variant); border-radius: var(--radius-md);
+        box-shadow: 0 15px 40px -15px rgb(22 46 28 / .32);
+      }
+      .mainnav[popover]:popover-open a { min-height: 49px; padding: .65rem 0; font-size: 1rem; }
+      .mainnav[popover]:popover-open a + a { border-top: 1px solid var(--outline-variant); }
     }
   }
-  @media (max-width: 27rem) {
-    .hdr { gap: .4rem; padding: 0 .75rem; }
-    .hdr .brand { gap: .4rem; font-size: 1.05rem; }
-    .hdr .logo svg { width: 34px; height: 34px; }
-    .hdr-cta { padding: .5rem .75rem; }
-    .hdr-cta .arr { display: none; }
+  @media (max-width: 760px) { body { font-size: 16.5px; } }
+  @media (max-width: 34rem) {
+    .hdr { gap: .48rem; }
+    .hdr .brand { gap: .38rem; font-size: 1.23rem; }
+    .hdr .logo svg { width: 33px; height: 33px; }
+    .hdr-cta { padding-inline: 0; font-size: .88rem; gap: .35rem; }
+    .hdr-cta svg { width: 19px; }
   }
-  @media (max-width: 22.5rem) {
-    .hdr { gap: .25rem; padding: 0 .5rem; }
-    .hdr .brand { font-size: 1rem; gap: .25rem; }
-    .hdr-cta { padding: .45rem .6rem; font-size: .86rem; }
-    .hdr .logo svg { width: 30px; height: 30px; }
+  @media (max-width: 23rem) {
+    .hdr { gap: .25rem; padding-inline: .85rem; }
+    .hdr .brand { font-size: 1.1rem; gap: .3rem; }
+    .hdr .logo svg { width: 29px; height: 29px; }
+    .hdr-cta svg { display: none; }
   }
   @media (max-width: 19.5rem) { .hdr .brand > span:not(.logo) { display: none; } }
   @media (max-height: 26rem) { header.site { position: relative; } }
   .prose { overflow-wrap: anywhere; }
   /* secciones */
   section.block { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  section.block[id] { scroll-margin-block-start: -1rem; }
+  section.block#calculadora { padding-top: clamp(1.8rem, 3.5vw, 3.5rem); }
   section.alt { background: var(--surface-low); }
   section.block + section.block:not(.alt) { border-top: 1px solid var(--outline-variant); }
   section.alt + section.block:not(.alt) { border-top: 0; }
-  .eyebrow { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 600; letter-spacing: .2px; color: var(--secondary); background: var(--surface-container); border-radius: var(--pill); padding: .3rem .85rem; margin-bottom: 1rem; }
-  .eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
-  section.alt .eyebrow { background: var(--surface-container); }
+  .source-note, .prose .source-note, .prose-article .source-note {
+    font-size: .84rem; line-height: 1.55; color: var(--muted-ink); margin: 1.1rem 0 0; max-width: 76ch;
+  }
+  .source-note a { color: inherit; text-decoration-color: var(--outline); }
+  .source-note a:hover { color: var(--primary); text-decoration-color: currentColor; }
   .lead { font-size: 1.15rem; color: var(--on-surface-variant); max-width: 62ch; }
   .muted { color: var(--on-surface-variant); }
   .prose ul, .prose ol { padding-left: 1.2rem; }
@@ -271,10 +293,24 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   .prose li::marker { color: var(--secondary); font-weight: 600; }
   .prose h3 { margin: 2rem 0 .5rem; font-size: 1.5rem; }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 0; list-style: none; }
-  .facts li { padding: 1.4rem; margin: 0; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); color: var(--on-surface-variant); font-size: .95rem; }
+  .facts li { padding: 1rem 0; margin: 0; border-top: 1px solid var(--outline-variant); color: var(--on-surface-variant); font-size: .95rem; }
   .facts li strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.25; color: var(--secondary); margin-bottom: .25rem; }
-  .callout { background: var(--surface-container); border: 1px solid var(--outline-variant); border-left: 4px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.2rem; color: var(--on-surface); }
-  /* pie */
+  .callout { background: #f7efd9; border: none; border-radius: var(--radius-md); padding: 1rem 1.2rem; color: var(--on-surface); }
+  table { font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+  .table-wrap th, .table-wrap td { padding: .85rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--outline-variant); }
+  .table-wrap thead th { background: var(--primary); color: var(--on-primary); font-size: .91rem; font-weight: 600; }
+  .table-wrap tbody th { color: var(--on-surface); font-weight: 600; }
+  .table-wrap table:not([class]):has(thead tr > :nth-child(4)) { min-width: 40rem; }
+  .table-wrap table:not([class]):not(:has(.num)) tbody th { width: 24%; }
+  @media (max-width: 40rem) { .table-wrap :is(th, td), .dt :is(th, td) { padding: .65rem .5rem; } }
+  .tw, .prose-article [data-scroll-table] { overflow-x: auto; }
+  .dt { width: 100%; border-collapse: collapse; font-size: .97rem; }
+  .dt th, .dt td { padding: .85rem .95rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--outline-variant); }
+  .dt thead th { background: var(--primary); color: var(--on-primary); font-size: .91rem; font-weight: 600; }
+  .dt tbody th { color: var(--primary); }
+  /* Pie */
   footer.site { background: var(--primary); color: var(--inverse-primary); padding: 0 0 1.5rem; font-size: .95rem; margin-top: 0; }
   footer.site a { color: #fff; text-decoration: none; }
   footer.site a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--secondary-container); }

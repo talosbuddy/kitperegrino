@@ -14,7 +14,7 @@ const h1 = 'Camino de Santiago con niños: cómo elegir las etapas';
 const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en familia, a pie o en bici', biciNinosChecklist)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Camino en familia" title={h1} highlight="con niños" updated={meta.modified}>
+  <Hero title={h1} updated={meta.modified}>
     <p>Para elegir la primera etapa, pensad en <strong>una salida que hayáis disfrutado juntos y que os apetecería repetir al día siguiente</strong>. Buscad un tramo parecido, con tiempo para parar y un lugar donde podáis terminar antes.</p>
     <p>Antes de reservar, comprobad que el alojamiento admite menores y cómo llegaríais si alguien se cansa a mitad de camino. Si vais a pedalear, revisad también las <a href="#normas-dgt">normas para viajar en bici</a>.</p>
     <KitButton slot="side" href="#ninos" title="¿Cuánto podéis caminar?" label="Preparar la primera etapa">Haced una salida de prueba con la ropa y la carga del viaje. Anotad cuánto duran las paradas y cómo os encontráis después.</KitButton>
@@ -22,7 +22,6 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
 
   <section class="block" id="ninos">
     <div class="wrap">
-      <span class="eyebrow">Primera etapa</span>
       <h2>Cuántos kilómetros hacer con niños</h2>
       <p class="lead">La edad por sí sola dice poco. Empezad por la distancia y el desnivel que ya conocéis. <a href="https://montanasegura.com/la-montana-con-ninos/" rel="noopener" target="_blank">Montaña Segura</a> recomienda adaptar la excursión a la experiencia y las ganas de los niños y reservar tiempo para descansar.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Etapas con niños">
@@ -49,7 +48,6 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
 
   <section class="block alt" id="bici-vs-a-pie">
     <div class="wrap">
-      <span class="eyebrow">A pie o en bici</span>
       <h2>¿Qué cambia si vais pedaleando?</h2>
       <p class="lead">Si el niño va a pedalear, elegid la etapa según su manejo de la bici y del tráfico. Si viaja como pasajero, revisad antes el sistema de transporte, las condiciones del trayecto y la normativa.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Caminar o pedalear">
@@ -71,7 +69,6 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
 
   <section class="block" id="bici">
     <div class="narrow prose">
-      <span class="eyebrow">Prueba con la bicicleta</span>
       <h2>Si el niño pedalea, ¿cómo elegís el tramo?</h2>
       <p>Empezad por un trayecto que conozcáis, separado del tráfico, y comprobad si puede frenar, girar y detenerse a una señal. Mirad los cruces y el firme de la ruta antes de decidir los kilómetros.</p>
       <ul>
@@ -84,7 +81,6 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Equipo familiar</span>
       <h2>Qué llevar con niños y qué podéis compartir</h2>
       <p class="lead">Las tres primeras fichas sirven tanto para caminar como para pedalear. El resto trata de la bicicleta. Revisad estas {total} opciones junto a la <a href="/mochila-del-camino/">lista de la mochila</a> y evitad duplicar el material que podéis compartir.</p>
       <Checklist checklist={biciNinosChecklist} />
@@ -94,7 +90,6 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
 
   <section class="block" id="seguridad">
     <div class="narrow prose">
-      <span class="eyebrow">Durante la jornada</span>
       <h2>Qué hacer si alguien se cansa o cambia el tiempo</h2>
       <p>Parad juntos en un lugar seguro. Preguntad cómo se encuentra cada uno y decidid si conviene seguir, acortar o terminar. Dejad las decisiones de distancia y seguridad en manos de los adultos.</p>
       <ul>
@@ -108,7 +103,6 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
 
   <section class="block alt" id="normas-dgt">
     <div class="narrow prose">
-      <span class="eyebrow">En bicicleta por España</span>
       <h2>Casco, visibilidad y asiento infantil</h2>
       <p>Para llevar a un menor de pasajero hay que ser mayor de edad. El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514" rel="noopener" target="_blank">Reglamento General de Circulación</a> también fija condiciones para la carga y los asientos. Revisad los artículos 118 y 154 antes de salir.</p>
       <ul>
@@ -118,13 +112,12 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
         <li><strong>Asiento en una bici de una plaza.</strong> El menor debe poder sentarse solo y pesar como máximo 22 kg. Comprobad que el asiento está homologado, es compatible con la bicicleta y admite el peso del niño. Si el fabricante marca un límite inferior, respetadlo.</li>
         <li><strong>Pasajeros, remolques y carga.</strong> En vías interurbanas, el transporte previsto en el artículo 154 se limita al día y a condiciones de buena visibilidad. Sujetad la carga sin comprometer el equilibrio. Para el remolque, revisad también las especificaciones técnicas y las posibles restricciones municipales en tramos urbanos.</li>
       </ul>
-      <p class="muted">Comprobado el 15 de diciembre de 2026 con el <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889" rel="noopener" target="_blank">Real Decreto 518/2026</a>, incluida su disposición transitoria segunda, y el <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener" target="_blank">resumen de la reforma de la DGT</a>. La reforma entró en vigor el 1 de octubre de 2026. Si vais a cruzar a otro país, consultad allí la normativa.</p>
+      <p class="source-note">Comprobado el 15 de diciembre de 2026 con el <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889" rel="noopener" target="_blank">Real Decreto 518/2026</a>, incluida su disposición transitoria segunda, y el <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener" target="_blank">resumen de la reforma de la DGT</a>. La reforma entró en vigor el 1 de octubre de 2026. Si vais a cruzar a otro país, consultad allí la normativa.</p>
     </div>
   </section>
 
   <section class="block" id="compostela-ninos">
     <div class="narrow prose">
-      <span class="eyebrow">Credencial y Compostela</span>
       <h2>¿Reciben los niños la Compostela?</h2>
       <p>La <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener" target="_blank">Oficina del Peregrino</a> distingue varias situaciones cuando los niños peregrinan con sus padres o en grupo. Revisad con ella los requisitos de vuestro caso, sobre todo si un menor va de pasajero.</p>
       <ul>
@@ -138,7 +131,6 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Prepara el viaje</span>
       <h2>Rutas, ropa y material para cada etapa</h2>
       <GuideLinks exclude="camino-en-bici-y-con-ninos" withMochila />
     </div>
@@ -148,12 +140,3 @@ const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en
     <div class="narrow"><Faq faqs={biciNinosFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

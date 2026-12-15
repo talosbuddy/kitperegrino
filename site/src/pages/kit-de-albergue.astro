@@ -13,7 +13,7 @@ const meta = pageMeta('/kit-de-albergue/');
 const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en un albergue', albergueChecklist)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="Qué llevar a un albergue del Camino de Santiago">
-  <Hero eyebrow="Kit de albergue" title="Qué llevar a un albergue del Camino de Santiago" highlight="albergue" updated={meta.modified}>
+  <Hero title="Qué llevar a un albergue del Camino de Santiago" updated={meta.modified}>
     <p>Para la primera noche, prepara <strong>ropa seca, chanclas, aseo y una toalla</strong> si el albergue no la incluye. Antes de meter el saco, pregunta qué hay en la cama, si exigen llevar uno y si el dormitorio cuenta con calefacción.</p>
     <p><a href="#tipos">Qué preguntar al reservar</a> · <a href="#normas">Precios y horarios de la Xunta</a> · <a href="#chinches">Cómo revisar la litera</a></p>
     <KitButton slot="side" href="#checklist" title="¿Qué vas a usar esta noche?" label="Ver la lista para el albergue">Pon a mano lo que necesitas para la ducha y para dormir. Así podrás dejar la mochila cerrada si llegas cuando ya están descansando.</KitButton>
@@ -21,7 +21,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block" id="tipos">
     <div class="wrap">
-      <span class="eyebrow">Antes de llegar</span>
       <h2>Qué preguntar según el tipo de albergue</h2>
       <p class="lead">Confirma la fecha de apertura, la hora límite de llegada y las condiciones para conseguir plaza. Ten localizada otra opción accesible para ti si el primero está completo.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Tipos de albergue">
@@ -40,7 +39,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Lista para una noche</span>
       <h2>Qué llevar para la ducha, la colada y el descanso</h2>
       <p class="lead">De estas {total} opciones, elige las que resuelvan algo que te falta. Si compartes dormitorio, ensaya cómo preparar la <a href="/mochila-del-camino/">mochila</a> en silencio y guarda por separado lo que llevarás a la ducha.</p>
       <Checklist checklist={albergueChecklist} />
@@ -51,7 +49,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block" id="saco-o-sabana">
     <div class="narrow prose">
-      <span class="eyebrow">Ropa de cama</span>
       <h2>Cómo decidir si llevas saco de dormir</h2>
       <p>Una sábana fina separa la piel del colchón y aporta poco abrigo. Para decidir si basta, pregunta por las mantas y la temperatura del dormitorio durante la noche.</p>
       <ul>
@@ -66,7 +63,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block" id="chinches">
     <div class="narrow prose">
-      <span class="eyebrow">Al entrar en el dormitorio</span>
       <h2>Cómo revisar la cama por si hay chinches</h2>
       <p>Antes de abrir la mochila, busca un lugar adecuado para apoyarla y echa un vistazo a la litera. Una marca en la piel por sí sola no identifica qué insecto te ha picado.</p>
       <h3>Antes de deshacer la mochila</h3>
@@ -83,13 +79,12 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
         <li>Revisa las costuras y los bolsillos de la mochila. La secadora a alta temperatura puede ayudar si la prenda lo admite. El lavado por sí solo puede ser insuficiente.</li>
         <li>Si las picaduras te preocupan o aparecen signos de infección, pide valoración sanitaria.</li>
       </ol>
-      <p class="callout">Fuentes consultadas el 15 de diciembre de 2026. La <a href="https://espanol.epa.gov/control-de-plagas/consejos-para-el-viaje">EPA explica cómo revisar el equipaje</a> y <a href="https://medlineplus.gov/spanish/bedbugs.html">MedlinePlus recoge los síntomas y cuidados</a>.</p>
+      <p class="source-note">Fuentes consultadas el 15 de diciembre de 2026. La <a href="https://espanol.epa.gov/control-de-plagas/consejos-para-el-viaje">EPA explica cómo revisar el equipaje</a> y <a href="https://medlineplus.gov/spanish/bedbugs.html">MedlinePlus recoge los síntomas y cuidados</a>.</p>
     </div>
   </section>
 
   <section class="block alt" id="normas">
     <div class="narrow prose">
-      <span class="eyebrow">Normas de la red pública de Galicia</span>
       <h2>Cuánto cuesta dormir en un albergue de la Xunta y a qué hora cierra</h2>
       <p>La <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos" rel="noopener" target="_blank">red pública de la Xunta</a> publica las condiciones siguientes. Las comprobamos el 15 de diciembre de 2026. Confirma la apertura, el precio y los horarios del centro antes de salir.</p>
       <ul>
@@ -105,7 +100,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block" id="que-no-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Ahorrar espacio</span>
       <h2>Qué puedes dejar en casa</h2>
       <p>Haz una prueba con lo que usarías entre la llegada al albergue y la salida de la mañana siguiente.</p>
       <ul>
@@ -119,7 +113,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block alt" id="llevar-o-comprar">
     <div class="wrap">
-      <span class="eyebrow">Antes del viaje</span>
       <h2>Qué conviene preparar en casa y qué puedes reponer</h2>
       <p class="lead">Si llegas tarde o en festivo, comprueba los comercios abiertos. Prepara lo que vayas a necesitar hasta el primer lugar de compra confirmado.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Qué llevar de casa"><table>
@@ -139,7 +132,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block" id="seguridad-nocturna">
     <div class="narrow prose">
-      <span class="eyebrow">Durante la noche</span>
       <h2>Dónde dejar tus cosas al dormir</h2>
       <p>Pregunta por las taquillas y el lugar habilitado para la mochila. Antes de acostarte, identifica la salida y el camino hasta el baño.</p>
       <ul>
@@ -154,7 +146,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Salida temprana</span>
       <h2>Cómo salir sin despertar al dormitorio</h2>
       <p>Deja a mano lo que vayas a usar antes de desayunar y termina de recoger fuera del dormitorio cuando sea posible.</p>
       <ol>
@@ -167,7 +158,6 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Para el día siguiente</span>
       <h2>Prepara la próxima etapa</h2>
       <GuideLinks exclude="kit-de-albergue" withMochila />
     </div>
@@ -177,12 +167,3 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
     <div class="narrow"><Faq faqs={albergueFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

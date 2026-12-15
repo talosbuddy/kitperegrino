@@ -13,7 +13,7 @@ const jsonLd = [faqPage(calzadoFaqs), itemList('Calzado y cuidado de los pies', 
 const meta = pageMeta('/calzado/');
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="¿Botas o zapatillas para el Camino de Santiago?">
-  <Hero eyebrow="Calzado" title="¿Botas o zapatillas para el Camino de Santiago?" highlight="Botas o zapatillas" updated={meta.modified}>
+  <Hero title="¿Botas o zapatillas para el Camino de Santiago?" updated={meta.modified}>
     <p>Para pistas firmes y días cálidos, prueba unas <strong>zapatillas de senderismo</strong> que ventilen bien. Si esperas barro, frío o terreno irregular, compáralas con unas <strong>botas ligeras</strong>. Si ya tienes un par cómodo con buen agarre, empieza por ese.</p>
     <p>Antes de comprar, haz la <a href="#amoldar">prueba con la mochila cargada</a>. Si el talón se levanta al subir o los dedos chocan al bajar, revisa la talla, la horma y los cordones.</p>
     <KitButton slot="side" href="#checklist" title="Lleva tus calcetines a la tienda" label="Comparar calzado y accesorios">Un calcetín grueso ocupa parte del espacio de los dedos. Prueba los dos pies y las plantillas que llevarás en ruta.</KitButton>
@@ -21,7 +21,6 @@ const meta = pageMeta('/calzado/');
 
   <section class="block">
     <div class="wrap">
-      <span class="eyebrow">Terreno y tiempo</span>
       <h2>Qué ganas y qué pierdes con cada opción</h2>
       <ul class="facts">
         <li><strong>Zapatilla de senderismo o de trail.</strong> Da libertad de movimiento y suele pesar menos. En tramos de asfalto, comprueba si te resulta cómoda una suela con tacos muy marcados.</li>
@@ -34,7 +33,6 @@ const meta = pageMeta('/calzado/');
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Prueba en tienda</span>
       <h2>Cómo saber si la talla te va bien</h2>
       <p>Pruébate el calzado por la tarde con los <a href="/calcetines-camino-de-santiago/">calcetines de ruta</a>. Ponte los dos, átalos y da unos pasos. Si un pie es más grande, empieza por el ajuste de ese pie.</p>
       <ul>
@@ -50,7 +48,6 @@ const meta = pageMeta('/calzado/');
 
   <section class="block" id="amoldar">
     <div class="narrow prose">
-      <span class="eyebrow">Antes del viaje</span>
       <h2>Cuánto caminar con el calzado nuevo</h2>
       <p>Haz varias salidas que puedas interrumpir fácilmente. El objetivo es comprobar cómo responden tus pies cuando llevas un rato caminando. Una distancia fija de entrenamiento no garantiza un buen ajuste.</p>
       <ul>
@@ -64,7 +61,6 @@ const meta = pageMeta('/calzado/');
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Antes de comprar</span>
       <h2>{total} opciones de calzado, calcetines y cuidado de los pies</h2>
       <p class="lead">Elige primero el calzado. Comprueba qué te falta al probarlo y evita añadir plantillas o accesorios que resten espacio sin resolver el roce.</p>
       <Checklist checklist={calzadoChecklist} />
@@ -77,8 +73,7 @@ const meta = pageMeta('/calzado/');
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow" id="rutina">Durante la etapa</span>
-      <h2>Qué hacer cuando empieza un roce</h2>
+      <h2 id="rutina">Qué hacer si notas un roce durante la etapa</h2>
       <ol>
         <li><strong>Antes de salir.</strong> Empieza con los pies secos y unos calcetines limpios, sin pliegues. Comprueba que no haya arena ni piedras en el calzado.</li>
         <li><strong>Al notar una molestia.</strong> Para en un lugar seguro y revisa el pie. Corrige el pliegue o cambia el par húmedo por uno seco. Si sigue doliendo, evita continuar con ese calzado.</li>
@@ -90,7 +85,6 @@ const meta = pageMeta('/calzado/');
 
   <section class="block alt">
     <div class="wrap">
-      <span class="eyebrow">Pruebas según la etapa</span>
       <h2>Qué calzado probar según el terreno y la época</h2>
       <p class="lead">Combina lo que sabes del camino con el tiempo previsto. Una pista seca y el mismo tramo embarrado pueden pedir suelas distintas.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Calzado por temporada y terreno"><table class="dt">
@@ -109,7 +103,6 @@ const meta = pageMeta('/calzado/');
 
   <section class="block" id="cuidado-calzado">
     <div class="narrow prose">
-      <span class="eyebrow">Al terminar</span>
       <h2>Cómo secar las botas o zapatillas en el albergue</h2>
       <p>Al llegar, pregunta dónde puedes dejarlas. Comprueba las instrucciones del fabricante para el tejido, la piel y la membrana de tu modelo.</p>
       <ul>
@@ -125,7 +118,6 @@ const meta = pageMeta('/calzado/');
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Siguiente paso</span>
       <h2>Prepara el resto del equipo</h2>
       <GuideLinks exclude="calzado" withMochila />
     </div>
@@ -138,7 +130,4 @@ const meta = pageMeta('/calzado/');
 
 <style>
   .tw { overflow-x: auto; }
-  .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
-  .dt th, .dt td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
-  .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
 </style>

@@ -13,7 +13,7 @@ const meta = pageMeta('/camino-en-verano/');
 const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano', veranoChecklist)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="El Camino de Santiago en verano, ¿cómo organizar las etapas?">
-  <Hero eyebrow="Camino en verano" title="El Camino de Santiago en verano, ¿cómo organizar las etapas?" highlight="en verano" updated={meta.modified}>
+  <Hero title="El Camino de Santiago en verano, ¿cómo organizar las etapas?" updated={meta.modified}>
     <p>Antes de salir, consulta los <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">avisos de AEMET en España</a> y confirma dónde podrás reponer agua potable. Planea el tramo más expuesto para las horas frescas y con luz. <strong>Si no puedes evitar el calor intenso, acorta la etapa o aplázala.</strong></p>
     <p><a href="#horarios">Elegir la hora de salida</a> · <a href="#agua">Planificar el agua</a> · <a href="#checklist">Revisar el equipo</a></p>
     <aside slot="side" class="callout">
@@ -25,7 +25,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block" id="horarios">
     <div class="wrap">
-      <span class="eyebrow">Horario de la etapa</span>
       <h2>A qué hora empezar a caminar en verano</h2>
       <p class="lead">Busca una hora de salida con visibilidad suficiente y margen para terminar antes del tramo más caluroso del día. Mira la previsión por horas también en las localidades de paso y calcula el tiempo de las paradas.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Horarios y calor">
@@ -45,7 +44,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block alt" id="mejor-epoca">
     <div class="narrow prose">
-      <span class="eyebrow">Fecha de salida</span>
       <h2>Qué cambia entre junio, julio, agosto y septiembre</h2>
       <p><a href="https://www.spain.info/es/camino-santiago/" rel="noopener" target="_blank">Turismo de España</a> destaca la primavera y los meses de septiembre y octubre. Si tienes las fechas cerradas en verano, compara el calor y la sombra de las etapas concretas.</p>
       <ul>
@@ -58,7 +56,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block" id="agua">
     <div class="narrow prose">
-      <span class="eyebrow">Entre dos puntos de agua</span>
       <h2>Cuánta agua llevar en la mochila</h2>
       <p>La cantidad depende del calor, el esfuerzo, la duración y tus necesidades. Calcula el tiempo hasta el siguiente lugar donde sepas que puedes reponer agua potable. Incluye las paradas y un posible retraso.</p>
       <ul>
@@ -72,7 +69,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block alt" id="ropa">
     <div class="narrow prose">
-      <span class="eyebrow">Sol, ropa y pies</span>
       <h2>Qué llevar para caminar con calor</h2>
       <p>Elige prendas ligeras que dejen moverte y cubran las zonas expuestas. Combina ropa, sombra, sombrero y gafas con protección solar. Consulta las <a href="https://www.aemps.gob.es/consejos-para-una-adecuada-proteccion-solar/" rel="noopener" target="_blank">recomendaciones de la AEMPS sobre protección solar</a>.</p>
       <ul>
@@ -86,7 +82,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block" id="golpe-de-calor">
     <div class="narrow prose">
-      <span class="eyebrow">Emergencias</span>
       <h2>Cómo reconocer un posible golpe de calor</h2>
       <p class="callout"><strong>Si sospechas un golpe de calor, llama al 112 de inmediato.</strong> Indica dónde estás y qué ha pasado. Sigue las instrucciones del servicio de emergencias y quédate con la persona.</p>
       <ul>
@@ -94,14 +89,13 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
         <li><strong>Mientras llega ayuda.</strong> Lleva a la persona a un lugar fresco si puedes hacerlo con seguridad. Ayuda a enfriarla con paños fríos. No le des nada de beber.</li>
         <li><strong>Si empiezas con mareo, dolor de cabeza o debilidad,</strong> deja de caminar, busca un lugar fresco y pide ayuda. Con vómitos, enfermedades crónicas o síntomas que empeoran, busca atención sanitaria inmediata. Si sospechas un golpe de calor, llama al 112.</li>
       </ul>
-      <p class="muted">Fuentes consultadas el 15 de diciembre de 2026. El <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/lesiones/temperaturasExtremas/docs/TemperaturasExtremas_ProtegetedelCalor.pdf" rel="noopener" target="_blank">Ministerio de Sanidad (PDF)</a> distingue entre agotamiento y golpe de calor. Consulta también las <a href="https://www.cdc.gov/extreme-heat/media/pdf/Heat_Related_Illness.pdf" rel="noopener" target="_blank">recomendaciones de los CDC (PDF en inglés)</a>.</p>
+      <p class="source-note">Fuentes consultadas el 15 de diciembre de 2026. El <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/lesiones/temperaturasExtremas/docs/TemperaturasExtremas_ProtegetedelCalor.pdf" rel="noopener" target="_blank">Ministerio de Sanidad (PDF)</a> distingue entre agotamiento y golpe de calor. Consulta también las <a href="https://www.cdc.gov/extreme-heat/media/pdf/Heat_Related_Illness.pdf" rel="noopener" target="_blank">recomendaciones de los CDC (PDF en inglés)</a>.</p>
       <p>Esta información es general. Si tienes una enfermedad crónica o sigues un tratamiento, consulta con tu equipo sanitario cómo preparar las etapas de calor.</p>
     </div>
   </section>
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Equipo de verano</span>
       <h2>Qué añadir a la mochila para el sol y el agua</h2>
       <p class="lead">Compara estas {total} opciones con el <a href="/mochila-del-camino/">equipo que ya tienes</a>. Si la gorra te cubre bien la nuca o ya llevas botellas accesibles, quizá puedas prescindir de algún accesorio.</p>
       <Checklist checklist={veranoChecklist} />
@@ -111,7 +105,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block" id="albergues-y-rutas">
     <div class="narrow prose">
-      <span class="eyebrow">Al terminar la etapa</span>
       <h2>Cómo organizar las noches de verano</h2>
       <p>Pregunta cuándo puedes entrar al alojamiento y si admite reservas. La <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos">red pública de la Xunta de Galicia</a> asigna las plazas al llegar, con <a href="/kit-de-albergue/#normas">prioridades y sin reserva</a>. Consulta del 15 de diciembre de 2026. Elige una alternativa antes de salir.</p>
       <ul>
@@ -125,7 +118,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block alt" id="insectos-garrapatas">
     <div class="narrow prose">
-      <span class="eyebrow">Insectos y garrapatas</span>
       <h2>Cómo revisar la piel después de caminar por hierba alta</h2>
       <p>El Ministerio de Sanidad recomienda <a href="https://www.sanidad.gob.es/areas/alertasEmergenciasSanitarias/alertasActuales/fiebreHemorragica/docs/PREVENCION-PICADURAS-GARRAPATAS_06.web.pdf" rel="noopener" target="_blank">medidas para prevenir las picaduras de garrapatas (PDF)</a>. Revisa también la etiqueta del repelente. Algunos productos están indicados solo para determinados insectos.</p>
       <ul>
@@ -140,7 +132,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">La noche anterior</span>
       <h2>Deja una alternativa preparada</h2>
       <p>Apunta estas tres cosas junto a tu itinerario para poder consultarlas aunque te quedes sin conexión.</p>
       <ol>
@@ -153,7 +144,6 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Antes del viaje</span>
       <h2>Guías para terminar de preparar tu etapa</h2>
       <GuideLinks exclude="camino-en-verano" withMochila />
     </div>
@@ -163,12 +153,3 @@ const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano',
     <div class="narrow"><Faq faqs={veranoFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

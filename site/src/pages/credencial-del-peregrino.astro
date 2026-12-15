@@ -15,7 +15,7 @@ const h1 = 'Credencial del peregrino: dónde conseguirla y cómo sellarla';
 const ext = { rel: 'noopener', target: '_blank' };
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Antes de salir" title={h1} highlight="dónde conseguirla" updated={meta.modified}>
+  <Hero title={h1} updated={meta.modified}>
     <p>Pide la credencial en una <a href="#donde-conseguirla">entidad autorizada</a> antes de empezar a caminar. Si quieres la Compostela, acostúmbrate a recoger <strong>dos sellos con fecha cada día</strong>, uno al salir y otro al llegar.</p>
     <p>La Oficina del Peregrino exige ese mínimo en los últimos <strong>100 km a pie o a caballo y 200 km en bicicleta</strong>. Si vas a repartir el viaje entre varios fines de semana, mira <a href="#sellos">cómo sellar cuando retomes la ruta</a>.</p>
     <KitButton slot="side" href="#donde-conseguirla" title="¿Llegas la víspera?" label="Buscar dónde pedirla">Confirma el horario de recogida y si tienen credenciales. Si vas a salir muy temprano, intenta conseguir la tuya en tu ciudad.</KitButton>
@@ -23,7 +23,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block" id="que-es">
     <div class="narrow prose">
-      <span class="eyebrow">El documento</span>
       <h2>¿Para qué sirve la credencial del peregrino?</h2>
       <p>La <a href={SRC.credencial} {...ext}>credencial oficial</a> te identifica como peregrino. En sus páginas se ve por dónde has pasado y en qué fecha. Te la pedirán en dos momentos.</p>
       <ul>
@@ -38,7 +37,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block alt" id="donde-conseguirla">
     <div class="narrow prose">
-      <span class="eyebrow">Puntos de entrega</span>
       <h2>Dónde conseguir la credencial en España</h2>
       <p>Empieza por la <a href={SRC.distribuidores} {...ext}>lista de asociaciones y puntos de distribución en España</a>. Busca tu provincia y pregunta por el horario, el precio y la documentación que debes llevar.</p>
       <ul>
@@ -58,7 +56,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block" id="sellos">
     <div class="narrow prose">
-      <span class="eyebrow">Durante el Camino</span>
       <h2>Dónde sellar y cuántos sellos necesitas al día</h2>
       <p>Pregunta en el albergue, en una parroquia o en un establecimiento de paso. Para que el recorrido quede claro, busca <strong>sellos de lugares distintos</strong> y revisa la fecha antes de guardar la credencial.</p>
       <ul>
@@ -79,7 +76,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block alt" id="compostela">
     <div class="wrap">
-      <span class="eyebrow">Al llegar a Santiago</span>
       <h2>Qué necesitas para pedir la Compostela</h2>
       <p class="lead">La Compostela acredita que has peregrinado a la tumba del Apóstol con sentido cristiano. Si quieres que consten también el recorrido y los kilómetros, puedes pedir el certificado de distancia.</p>
       <p>Para ir a pie o a caballo, cuenta con <strong>100 km continuos hacia Santiago por una misma ruta reconocida</strong>. En bici son 200 km con las mismas condiciones. Incluye la última etapa hasta la Catedral. Si empiezas fuera de España, al menos 70 km continuos deben transcurrir en territorio español.</p>
@@ -103,7 +99,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block" id="digital">
     <div class="narrow prose">
-      <span class="eyebrow">En el móvil</span>
       <h2>¿Puedo hacer el Camino solo con la credencial digital?</h2>
       <p>Lleva la de papel. La Catedral presentó en 2021 una <a href={SRC.digital} {...ext}>credencial digital</a> que permite recoger sellos al escanear códigos QR. No hemos podido comprobar que la aplicación siga disponible y que puedas usarla en todas tus etapas.</p>
       <p>El código QR para pedir turno en Santiago sirve para el registro de llegada. Los sellos con fecha son los que acreditan tu recorrido.</p>
@@ -112,7 +107,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block alt" id="lluvia">
     <div class="narrow prose">
-      <span class="eyebrow">En la mochila</span>
       <h2>Cómo mantener la credencial seca y legible</h2>
       <p>Sacar la credencial bajo la lluvia es más fácil si sabes dónde está. Reserva un bolsillo al que puedas acceder sin abrir el compartimento de la ropa.</p>
       <ul>
@@ -127,7 +121,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Qué puedes aprovechar</span>
       <h2>¿Te basta con una bolsa con cierre de casa?</h2>
       <p class="lead">Si la cartulina cabe sin doblarla más y la bolsa supera la prueba del agua, ya tienes lo necesario. Compara estas {total} opciones si todavía te cuesta mantenerla seca o tenerla a mano.</p>
       <Checklist checklist={credencialChecklist} />
@@ -137,7 +130,6 @@ const ext = { rel: 'noopener', target: '_blank' };
 
   <section class="block alt" id="errores">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de salir</span>
       <h2>Una última revisión de la credencial</h2>
       <ol>
         <li>¿Confirmaste dónde recogerla y a qué hora abren?</li>
@@ -147,13 +139,12 @@ const ext = { rel: 'noopener', target: '_blank' };
         <li>Si haces el Camino en varios viajes, ¿retomas la ruta donde acabaste la vez anterior?</li>
         <li>¿Tienes <a href="#checklist">una funda o un bolsillo protegido</a> del que puedas sacarla con facilidad?</li>
       </ol>
-      <p class="muted">Revisamos las condiciones y los horarios el 15 de diciembre de 2026. Si viajas más adelante, consulta la <a href={SRC.contacto} {...ext}>Oficina del Peregrino</a>. También puedes volver al <a href="/#compostela">resumen de la credencial y la Compostela</a>.</p>
+      <p class="source-note">Revisamos las condiciones y los horarios el 15 de diciembre de 2026. Si viajas más adelante, consulta la <a href={SRC.contacto} {...ext}>Oficina del Peregrino</a>. También puedes volver al <a href="/#compostela">resumen de la credencial y la Compostela</a>.</p>
     </div>
   </section>
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Planifica el viaje</span>
       <h2>Elige la ruta y prepara la mochila</h2>
       <GuideLinks exclude="credencial-del-peregrino" withMochila />
     </div>
@@ -163,12 +154,3 @@ const ext = { rel: 'noopener', target: '_blank' };
     <div class="narrow"><Faq faqs={credencialFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 22%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

@@ -155,7 +155,7 @@ function render() {
   const noWater = !result.selected.some(item => item.id === 'agua');
   const caution = !valid ? 'Revisa los campos marcados antes de usar el total.' :
     !ready ? 'La lista está vacía.' : noWater ? 'Has quitado el agua del ejemplo. Comprueba que has contado toda la que necesitas.' :
-    'Pesos de ejemplo. Comprueba la carga final con una báscula.';
+    'Sustituye los pesos de ejemplo por los de tu equipo.';
   write(field('caution'), caution);
   field('problems').hidden = valid;
   write(field('overview'), ready ? inKg(total) + ' al salir' : caution);

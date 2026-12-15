@@ -97,7 +97,7 @@ const faqs = [
 const jsonLd = [faqPage(faqs)];
 ---
 <Base title={meta.title} description={`Número de peregrinos 2026: ${n(T26)} hasta el ${CORTE_CORTO} y ${n(T25)} en 2025 (Oficina del Peregrino). Por año, camino y mes, y cómo ver el dato de hoy.`} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Estadísticas" title={h1} highlight="peregrinos por año">
+  <Hero title={h1}>
     <div class="answer" id="cuantos-peregrinos">
       <h2 class="answer-t">¿Cuántos peregrinos llegan a Santiago?</h2>
       <ul>
@@ -123,7 +123,6 @@ const jsonLd = [faqPage(faqs)];
 
   <section class="block" id="por-ano">
     <div class="narrow prose">
-      <span class="eyebrow">Serie de 2010 a 2026</span>
       <h2>Cuántos peregrinos se registran cada año</h2>
       <p>De enero a noviembre de 2026 se registraron <strong>{n(eneNov26)} llegadas</strong>. En los mismos once meses de 2025 hubo {n(eneNov25)}. El aumento fue del <strong>{varPct(eneNov26, eneNov25).slice(1)}</strong>. Consulta la <a href="#por-meses">tabla mensual</a> para ver también el dato parcial de diciembre.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Llegadas por año"><table class="dt">
@@ -136,13 +135,12 @@ const jsonLd = [faqPage(faqs)];
           })}
         </tbody>
       </table></div>
-      <p class="src">Usamos la <a href={SRC} {...ext}>serie de la Oficina del Peregrino</a> consultada el {CONSULTA} hasta 2024 y la revisión del {CONSULTA26} para 2025 y 2026. La variación de 2010 toma como base los {n(total(2009))} registros de 2009.</p>
+      <p class="source-note">Usamos la <a href={SRC} {...ext}>serie de la Oficina del Peregrino</a> consultada el {CONSULTA} hasta 2024 y la revisión del {CONSULTA26} para 2025 y 2026. La variación de 2010 toma como base los {n(total(2009))} registros de 2009.</p>
     </div>
   </section>
 
   <section class="block alt" id="por-camino">
     <div class="narrow prose">
-      <span class="eyebrow">Rutas</span>
       <h2>¿Cuántos peregrinos eligen cada Camino?</h2>
       <p>En 2025, el <strong>Francés</strong> concentró el {pct(frances25, T25)} del total. La Oficina separa el <strong>Portugués</strong> del <strong>Portugués por la Costa</strong>. Juntos sumaron {n(portugues25 + costa25)} registros, el {pct(portugues25 + costa25, T25)}.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Distribución por camino"><table class="dt">
@@ -154,7 +152,7 @@ const jsonLd = [faqPage(faqs)];
           <tr class="tot"><th scope="row">Total</th><td class="num">{n(T25)}</td><td class="num">100 %</td><td class="num">{n(T26)}</td></tr>
         </tbody>
       </table></div>
-      <p class="src">La tabla por camino del <a href={SRC} {...ext}>panel oficial</a> recoge {n(subtotalCaminos[0])} registros en 2025 y {n(subtotalCaminos[1])} en 2026. Para cuadrar con el total general, la última categoría incluye otras rutas y la diferencia de {n(T25 - subtotalCaminos[0])} y {n(T26 - subtotalCaminos[1])} registros, respectivamente.</p>
+      <p class="source-note">La tabla por camino del <a href={SRC} {...ext}>panel oficial</a> recoge {n(subtotalCaminos[0])} registros en 2025 y {n(subtotalCaminos[1])} en 2026. Para cuadrar con el total general, la última categoría incluye otras rutas y la diferencia de {n(T25 - subtotalCaminos[0])} y {n(T26 - subtotalCaminos[1])} registros, respectivamente.</p>
       <p>Para situar estas cifras sobre el mapa, compara <a href="/frances-vs-portugues/">los últimos tramos del Francés y del Portugués</a> o revisa <a href="/etapas-camino-portugues/">las etapas por el interior y por la costa</a>.</p>
     <h3 id="salidas">¿Desde dónde salen los peregrinos que llegan a Santiago?</h3>
     <p>En 2025, <strong>{n(sarria25)}</strong> registros indicaban una salida desde Sarria y <strong>{n(tui25)}</strong> desde Tui. El registro se asigna al momento de llegar a Santiago, aunque la persona haya empezado el viaje semanas antes.</p>
@@ -165,13 +163,12 @@ const jsonLd = [faqPage(faqs)];
         {salidas.map(([lugar, v25, v26]) => <tr><th scope="row">{lugar === 'S. Jean P. Port' ? 'Saint-Jean-Pied-de-Port' : lugar}</th><td class="num">{n(v25)}</td><td class="num">{n(v26)}</td></tr>)}
       </tbody>
     </table></div>
-    <p class="src">Selección de la tabla «Procedencia» del <a href={SRC} {...ext}>panel de la Oficina del Peregrino</a>. En 2026 el desglose cubre {n(subtotalSalidas[1])} registros de {n(T26)}. Conservamos «Oporto» y «Oporto Costa» por separado. Hay otros puntos de partida, incluida otra categoría para Oporto por Tui.</p>
+    <p class="source-note">Selección de la tabla «Procedencia» del <a href={SRC} {...ext}>panel de la Oficina del Peregrino</a>. En 2026 el desglose cubre {n(subtotalSalidas[1])} registros de {n(T26)}. Conservamos «Oporto» y «Oporto Costa» por separado. Hay otros puntos de partida, incluida otra categoría para Oporto por Tui.</p>
     </div>
   </section>
 
   <section class="block" id="a-pie-o-en-bici">
     <div class="narrow prose">
-      <span class="eyebrow">Medio de viaje</span>
       <h2>Cuántas personas llegan a pie, en bici o a caballo</h2>
       <p>De los registros de 2025, <strong>{n(pie25)} corresponden a peregrinos a pie</strong> y {n(bici25)} a quienes llegaron en bicicleta. En {n(dato(medios, 'Desconocido', 1))} casos se desconoce el medio.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Medio de transporte"><table class="dt">
@@ -181,7 +178,7 @@ const jsonLd = [faqPage(faqs)];
           {medios.map(([m, v25, v26]) => <tr><th scope="row">{MEDIO_LABEL[m] ?? m}</th><td class="num">{n(v25)}</td><td class="num">{pct(v25, T25)}</td><td class="num">{n(v26)}</td></tr>)}
         </tbody>
       </table></div>
-      <p class="src">Datos del <a href={SRC} {...ext}>panel oficial</a> del {CONSULTA26}. El porcentaje usa todos los registros del año, incluidos los que no indican medio.</p>
+      <p class="source-note">Datos del <a href={SRC} {...ext}>panel oficial</a> del {CONSULTA26}. El porcentaje usa todos los registros del año, incluidos los que no indican medio.</p>
       <ul>
         <li><strong>A pie,</strong> haz una salida de prueba con la <a href="/mochila-del-camino/">mochila que vas a llevar</a>.</li>
         <li><strong>En bici,</strong> revisa <a href="/bicicleta-camino-de-santiago/">cómo sujetar las alforjas</a> y si tu ruta cubre los 200 km que pide la Oficina para la Compostela.</li>
@@ -192,7 +189,6 @@ const jsonLd = [faqPage(faqs)];
 
   <section class="block alt" id="por-meses">
     <div class="narrow prose">
-      <span class="eyebrow">Calendario de llegadas</span>
       <h2>¿En qué meses llegan más peregrinos?</h2>
       <p>En 2025 el mes con más registros fue <strong>{pico25[0].toLowerCase()}</strong>, con {n(pico25[1])}. Entre enero y noviembre de 2026, el máximo también se dio en {pico26[0].toLowerCase()}, con {n(pico26[2])}.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Llegadas por mes"><table class="dt">
@@ -203,7 +199,7 @@ const jsonLd = [faqPage(faqs)];
           <tr class="tot"><th scope="row">Total</th><td class="num">{n(T24)}</td><td class="num">{n(T25)}</td><td class="num">{n(T26)}</td></tr>
         </tbody>
       </table></div>
-      <p class="src"><a href={SRC} {...ext}>Registros de la Oficina por mes</a>. La serie de 2024 procede de la consulta del {CONSULTA}. Los datos de 2025 y 2026 se revisaron el {CONSULTA26}.</p>
+      <p class="source-note"><a href={SRC} {...ext}>Registros de la Oficina por mes</a>. La serie de 2024 procede de la consulta del {CONSULTA}. Los datos de 2025 y 2026 se revisaron el {CONSULTA26}.</p>
       <ul>
         <li><strong>De mayo a octubre de 2025</strong> se concentró el {pct(mesesCentrales, T25)} de las llegadas. Si viajas en días de calor, planifica <a href="/camino-en-verano/">el horario, el agua y las paradas</a>.</li>
         <li><strong>En los meses de invierno</strong> hubo menos llegadas. Antes de decidir tu etapa, comprueba los <a href="/camino-en-invierno/">cierres, las horas de luz y los servicios que siguen abiertos</a>.</li>
@@ -213,7 +209,6 @@ const jsonLd = [faqPage(faqs)];
 
   <section class="block" id="perfil">
     <div class="narrow prose">
-      <span class="eyebrow">Perfil del peregrino</span>
       <h2>De dónde vienen los peregrinos y qué edad tienen</h2>
       <p>En 2025, el panel clasificó <strong>{n(esp25)} registros como españoles</strong> y {n(ext25)} como extranjeros. Hasta el {CORTE} figuran {n(esp26)} y {n(ext26)}, respectivamente. En el desglose por países de 2026 hay {n(paisSinDato2026)} registros con país desconocido.</p>
 
@@ -253,14 +248,13 @@ const jsonLd = [faqPage(faqs)];
           {motivos.map(([motivo, v25, v26]) => <tr><th scope="row">{MOTIVO_LABEL[motivo] ?? motivo}</th><td class="num">{n(v25)}</td><td class="num">{pct(v25, T25)}</td><td class="num">{n(v26)}</td></tr>)}
         </tbody>
       </table></div>
-      <p class="src">Las categorías proceden del <a href={SRC} {...ext}>panel de la Oficina</a> consultado el {CONSULTA26}. El país registrado no indica en qué localidad empezó el viaje. Para eso consulta los <a href="#salidas">puntos de partida</a>.</p>
+      <p class="source-note">Las categorías proceden del <a href={SRC} {...ext}>panel de la Oficina</a> consultado el {CONSULTA26}. El país registrado no indica en qué localidad empezó el viaje. Para eso consulta los <a href="#salidas">puntos de partida</a>.</p>
       <p>Si vais con menores, <a href="/camino-en-bici-y-con-ninos/">probad una etapa que podáis acortar</a> antes de fijar la distancia para toda la familia.</p>
     </div>
   </section>
 
   <section class="block alt" id="preparar">
     <div class="narrow prose">
-      <span class="eyebrow">Decide tu viaje</span>
       <h2>¿Habrá mucha gente el día que salgas?</h2>
       <ul>
         <li><strong>Distingue salida y llegada.</strong> Quien llega a Santiago en septiembre puede haber salido de Francia en agosto. Sitúa tu fecha prevista de llegada con la <a href="/calculadora-presupuesto-camino/">calculadora de días y presupuesto</a>.</li>
@@ -272,7 +266,6 @@ const jsonLd = [faqPage(faqs)];
 
   <section class="block" id="metodologia">
     <div class="narrow prose">
-      <span class="eyebrow">Origen de las cifras</span>
       <h2>Cómo leer los datos y comprobar la fuente</h2>
       <ul>
         <li><strong>Qué se cuenta.</strong> Son registros de la <a href={SRC} {...ext}>Oficina de Acogida al Peregrino</a>. Quien camina sin registrarse en Santiago queda fuera. Una misma persona puede peregrinar más de una vez.</li>
@@ -288,7 +281,6 @@ const jsonLd = [faqPage(faqs)];
 
   <section class="block" id="hoy">
     <div class="narrow prose">
-      <span class="eyebrow">Recuento diario</span>
       <h2>¿Cuántos peregrinos han llegado hoy a Santiago?</h2>
       <p>Entra en la <a href={HOME} {...ext}>portada de la Oficina del Peregrino</a> y busca <strong>«Hoy han llegado»</strong>. El contador puede cambiar mientras avanza el día. Si lo vas a compartir, apunta la hora de consulta.</p>
       <ol>
@@ -306,7 +298,6 @@ const jsonLd = [faqPage(faqs)];
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Recursos</span>
       <h2>Prepara tu Camino</h2>
       <GuideLinks withMochila />
     </div>
@@ -314,13 +305,11 @@ const jsonLd = [faqPage(faqs)];
 </Base>
 <style>
   .tw { overflow-x: auto; margin: 1.2rem 0 .6rem; }
-  .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
   .paises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem; align-items: start; }
   .paises .tw { margin: .4rem 0; }
   .paises :is(th, td) { padding: .6rem .45rem; }
   .dt caption { caption-side: top; text-align: left; font-weight: 600; color: var(--on-surface); padding: 0 0 .6rem; }
   .dt th, .dt td { overflow-wrap: normal; padding: .65rem .9rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
-  .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
   .dt tbody th { font-weight: 600; color: var(--on-surface); }
   .dt .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .dt .lim { font-size: .9rem; color: var(--on-surface-variant); }
@@ -328,15 +317,14 @@ const jsonLd = [faqPage(faqs)];
   .bar { display: inline-block; vertical-align: middle; width: 70px; height: .55rem; margin-right: .6rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--w), var(--surface-container) var(--w)); }
   @media (max-width: 560px) { .dt { font-size: .88rem; } .dt th, .dt td { padding: .55rem .25rem; } .bar { display: none; } .dt .num .corte { display: block; font-size: .8rem; } }
   @media (max-width: 359px) { .dt th, .dt td { padding-inline: .16rem; } }
-  .src { font-size: .88rem; color: var(--on-surface-variant); }
-  .updated { font-size: .85rem; color: var(--on-surface-variant); margin-top: 1rem; }
-  .keyfacts { background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
+  .updated { font-size: .84rem; color: var(--muted-ink); margin-top: 1rem; }
+  .keyfacts { border-top: 1px solid var(--primary); padding-block: 1rem; }
   .kf-t { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin: 0 0 .8rem; color: var(--on-surface); }
   .keyfacts dl { margin: 0; display: grid; gap: .7rem; }
   .keyfacts dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--outline-variant); padding-bottom: .55rem; }
   .keyfacts dt { color: var(--on-surface-variant); }
   .keyfacts dd { margin: 0; font-family: var(--serif); font-weight: 600; color: var(--primary); font-size: 1.15rem; white-space: nowrap; }
-  .answer { background: var(--surface-low); border: 1px solid var(--outline-variant); border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 1rem; }
+  .answer { padding-bottom: 1.25rem; margin: 0 0 1.6rem; border-bottom: 1px solid var(--outline-variant); }
   .answer-t { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 .6rem; color: var(--on-surface); }
   .answer ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
   .kf-s { font-size: .8rem; color: var(--on-surface-variant); margin: .9rem 0 0; }
