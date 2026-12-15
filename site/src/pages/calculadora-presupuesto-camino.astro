@@ -61,7 +61,7 @@ const rutas: Ruta[] = [
   { id: 'pr-sanxoan', label: 'Camino Primitivo desde Alto do Acevo, por San Xoán de Padrón (166,9 km)', km: 166.9, src: R.primitivo, note: 'Longitud que publica la Xunta para el Camino Primitivo por San Xoán de Padrón (tramo gallego, desde Alto do Acevo).' },
   { id: 'pr-proba', label: 'Camino Primitivo desde Alto do Acevo, por A Proba de Burón (168,1 km)', km: 168.1, src: R.primitivo, note: 'Longitud que publica la Xunta para el Camino Primitivo por A Proba de Burón (tramo gallego, desde Alto do Acevo).' },
   { id: 'in-ferrol', label: 'Camino Inglés desde Ferrol (112,4 km)', km: 112.4, src: R.ingles, note: 'Longitud que publica la Xunta para el Camino Inglés desde Ferrol.' },
-  { id: 'in-coruna', label: 'Camino Inglés desde A Coruña (72,8 km)', km: 72.8, src: R.ingles, note: 'Longitud que publica la Xunta para el Camino Inglés desde A Coruña. Este tramo por sí solo queda por debajo de la regla general de 100 km a pie. Consulta los casos específicos de A Coruña.' },
+  { id: 'in-coruna', label: 'Camino Inglés desde A Coruña (72,8 km)', km: 72.8, src: R.ingles, note: 'Longitud que publica la Xunta para el Camino Inglés desde A Coruña. Para salidas a pie, consulta los casos específicos de A Coruña.' },
   { id: 'pl-laza', label: 'Vía de la Plata desde A Canda, por Laza (222,5 km)', km: 222.5, src: R.plata, note: 'Longitud que publica la Xunta para la Vía de la Plata por Laza (tramo gallego, desde A Canda).' },
   { id: 'pl-verin', label: 'Vía de la Plata desde A Canda, por Verín (253,3 km)', km: 253.3, src: R.plata, note: 'Longitud que publica la Xunta para la Vía de la Plata por Verín (tramo gallego, desde A Canda).' },
   { id: 'pl-feces', label: 'Vía de la Plata desde Feces (196,7 km)', km: 196.7, src: R.plata, note: 'Longitud que publica la Xunta para la Vía de la Plata por Feces (tramo gallego).' },
@@ -92,24 +92,15 @@ const jsonLd = [webApp, faqPage(faqs)];
 ---
 <Base title="Calculadora de presupuesto y etapas del Camino de Santiago" description="Calcula el presupuesto del Camino de Santiago y sus etapas: elige ruta y salida o escribe los km, tu ritmo diario y tu gasto, y obtén etapas, km por etapa, total y coste por etapa." jsonLd={jsonLd} crumb="Calculadora de presupuesto y etapas" h1="Calculadora de presupuesto y etapas del Camino de Santiago">
   <Hero eyebrow="Calculadora de presupuesto y etapas" title="Calculadora de presupuesto y etapas del Camino de Santiago" highlight="presupuesto y etapas" updated={meta.modified}>
-    <p><strong>Respuesta corta:</strong> las etapas salen de dividir los kilómetros entre tu ritmo diario y redondear hacia arriba; el presupuesto, de multiplicar tu gasto diario por los días de viaje más los días extra. Elige la ruta y el punto de salida (o escribe los kilómetros), indica cuántos kilómetros quieres hacer al día o cuántos días tienes, y añade lo que piensas gastar al día. Todo se calcula en tu navegador.</p>
+    <p>Elige tu ruta y reparte los kilómetros según tu ritmo o los días que tengas. Suma el gasto diario y los importes puntuales, como el viaje de vuelta. El cálculo se hace en tu navegador.</p>
+    <p><a href="#calculadora">Calcular mis etapas y gastos</a> · <a href="#presupuesto">Qué incluir en el presupuesto</a></p>
   </Hero>
 
   <section class="block" id="calculadora">
     <div class="wrap">
       <span class="eyebrow">Calculadora</span>
       <h2>Calcula tus etapas y tu presupuesto</h2>
-      <form class="calc" id="kp-pc" onsubmit="return false" novalidate>
-        <div class="result" id="pc-result" aria-live="polite" aria-atomic="true">
-          <div class="res-grid">
-            <p><span class="k">Etapas</span><b id="pc-r-etapas">—</b></p>
-            <p><span class="k">Km medios por etapa</span><b id="pc-r-media">—</b></p>
-            <p><span class="k">Presupuesto total</span><b id="pc-r-total">—</b></p>
-            <p><span class="k">Coste por etapa</span><b id="pc-r-etapa">—</b></p>
-          </div>
-          <p class="r-status" id="pc-status">Elige la ruta y escribe tu ritmo para ver las etapas. Activa JavaScript para calcular.</p>
-        </div>
-
+      <form class="calc" id="kp-pc" novalidate>
         <div class="pc-grid">
           <fieldset>
             <legend>1. Etapas</legend>
@@ -119,8 +110,8 @@ const jsonLd = [webApp, faqPage(faqs)];
             </div>
 
             <label class="lb" for="pc-ruta">Ruta y punto de salida</label>
-            <select id="pc-ruta">
-              {rutas.map(r => <option value={r.id} data-km={r.km} selected={r.id === 'fr-sarria'}>{r.label}</option>)}
+            <select id="pc-ruta" aria-describedby="pc-ruta-note">
+              {rutas.map(r => <option value={r.id} data-km={r.km} data-note={r.note} data-source={r.src} selected={r.id === 'fr-sarria'}>{r.label}</option>)}
               <option value="manual">Otra ruta o salida: escribo los kilómetros</option>
             </select>
             <p class="help" id="pc-ruta-note">{rutas[0].note} <a href={rutas[0].src} rel="noopener" target="_blank">Fuente: web oficial del Camino (Xunta de Galicia)</a>.</p>
@@ -143,12 +134,14 @@ const jsonLd = [webApp, faqPage(faqs)];
               <label class="lb" for="pc-dias">Días de caminata (etapas)</label>
               <input id="pc-dias" type="text" inputmode="numeric" placeholder="Por ejemplo, 5" />
             </div>
+            <p class="stage-summary" id="pc-stage-status" aria-live="polite">Escribe tu ritmo o los días que tienes.</p>
+            <p class="help">Esta división es orientativa. Confirma la distancia, el terreno y dónde dormir en cada etapa.</p>
             <p class="help">Si tu ruta no acaba en Santiago (por ejemplo, haces solo un tramo), escribe los kilómetros de ese tramo en «Otra ruta o salida».</p>
           </fieldset>
 
           <fieldset>
             <legend>2. Presupuesto</legend>
-            <p class="help first">Escribe tu gasto previsto por persona y día. Solo el alojamiento trae un importe, y puedes cambiarlo.</p>
+            <p class="help first">Escribe tu gasto previsto por persona y día. Puedes cambiar el ejemplo de alojamiento. Deja en blanco lo que desconozcas o escribe 0 si no tendrás ese gasto.</p>
             <label class="lb" for="pc-aloj">Alojamiento (€ al día)</label>
             <input id="pc-aloj" type="text" inputmode="decimal" value="10" aria-describedby="pc-aloj-help" />
             <p class="help" id="pc-aloj-help">Precargado con 10 €: es lo que cuesta por persona y día dormir en un albergue público de la red de la Xunta en Galicia, según la <a href={ALBERGUES} rel="noopener" target="_blank">web oficial del Camino, «Red Pública de Albergues»</a> (consultada el {CONSULTA}). Si vas a albergues privados, pensiones u hoteles, pon tu precio.</p>
@@ -163,7 +156,8 @@ const jsonLd = [webApp, faqPage(faqs)];
 
             <label class="lb" for="pc-dviaje">Días de viaje</label>
             <input id="pc-dviaje" type="text" inputmode="numeric" placeholder="Se rellena con las etapas" aria-describedby="pc-dviaje-help" />
-            <p class="help" id="pc-dviaje-help">Se rellena solo con las etapas calculadas. Cámbialo si tus días de gasto no coinciden.</p>
+            <p class="help" id="pc-dviaje-help">Se rellena con las etapas calculadas. Si lo cambias, se usará la cifra que escribas aunque cambies de ruta.</p>
+            <button type="button" class="use-stages" id="pc-auto-days" hidden>Volver a usar las etapas calculadas</button>
 
             <label class="lb" for="pc-dextra">Días extra</label>
             <input id="pc-dextra" type="text" inputmode="numeric" placeholder="0" aria-describedby="pc-dextra-help" />
@@ -174,7 +168,16 @@ const jsonLd = [webApp, faqPage(faqs)];
             <p class="help" id="pc-puntual-help">Transporte hasta el inicio y vuelta a casa, credencial, equipo que compres antes de salir.</p>
           </fieldset>
         </div>
-        <p class="calc-note"><strong>Sin precios inventados.</strong> No precargamos gastos de comida ni de otros: dependen de la ruta, la época y tu forma de viajar. Usa lo que veas en las webs de los albergues y en tu experiencia, y deja margen.</p>
+        <div class="result" id="pc-result" tabindex="-1" aria-live="polite" aria-atomic="true">
+          <div class="res-grid">
+            <p><span class="k">Etapas</span><b id="pc-r-etapas">—</b></p>
+            <p><span class="k">Km medios por etapa</span><b id="pc-r-media">—</b></p>
+            <p><span class="k" id="pc-budget-label">Presupuesto total</span><b id="pc-r-total">—</b></p>
+            <p><span class="k">Coste por etapa</span><b id="pc-r-etapa">—</b></p>
+          </div>
+          <p class="r-status" id="pc-status">Elige la ruta y escribe tu ritmo para ver las etapas. Activa JavaScript para calcular.</p>
+        </div>
+        <p class="calc-note">La estimación multiplica cada gasto diario por todos los días de viaje y los días extra. Si pagas un número distinto de noches, deja alojamiento en 0 y suma el coste de todas las noches a los gastos puntuales. <a href="#calculadora">Volver a los datos</a></p>
         <noscript><p class="calc-note warn">Sin JavaScript la calculadora no hace las cuentas. Más abajo explicamos cómo calcular las etapas y el presupuesto a mano.</p></noscript>
       </form>
     </div>
@@ -238,7 +241,7 @@ const jsonLd = [webApp, faqPage(faqs)];
         <li><strong>Alojamiento:</strong> albergue público, parroquial o de donativo, albergue privado, pensión u hotel. Es la partida que más cambia según lo que elijas. En Galicia, los <a href={ALBERGUES} rel="noopener" target="_blank">albergues públicos de la Xunta</a> cuestan 10 € por persona y día (consultado el {CONSULTA}). Qué llevar para dormir, en el <a href="/kit-de-albergue/">kit de albergue para el Camino</a>.</li>
         <li><strong>Comida:</strong> desayuno, comida de la etapa, cena, agua y cafés. Cocinar en el albergue o comprar en el supermercado suele salir más barato que comer fuera cada día.</li>
         <li><strong>Otros gastos diarios:</strong> transporte de mochila entre etapas, lavadora y secadora, farmacia, bebidas y recuerdos.</li>
-        <li><strong>Antes y después:</strong> transporte hasta el punto de salida y vuelta desde Santiago, noches extra, credencial (dónde pedirla y su precio máximo oficial, en la guía de la <a href="/credencial-del-peregrino/">credencial del peregrino</a>) y el equipo que compres. Si aún estás preparando la mochila, revisa la <a href="/mochila-del-camino/">lista de qué llevar en la mochila del Camino</a> y comprueba el peso con la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a>.</li>
+        <li><strong>Antes y después:</strong> transporte hasta el punto de salida y vuelta desde Santiago, noches extra, credencial (dónde pedirla y cómo confirmar su precio, en la guía de la <a href="/credencial-del-peregrino/">credencial del peregrino</a>) y el equipo que compres. Si aún estás preparando la mochila, revisa la <a href="/mochila-del-camino/">lista de qué llevar en la mochila del Camino</a> y comprueba el peso con la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a>.</li>
       </ul>
 
       <h3 id="calculo">Cómo se calcula el presupuesto</h3>
@@ -286,131 +289,19 @@ const jsonLd = [webApp, faqPage(faqs)];
       <GuideLinks withMochila />
     </div>
   </section>
+  <script>
+    import '../scripts/budget.mjs';
+  </script>
 </Base>
-
-<script is:inline define:vars={{ rutas }}>
-(function () {
-  var PC = {
-    num: function (v) {
-      if (v === null || v === undefined) return null;
-      var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
-      if (s === '') return null;
-      if (!/^\d*\.?\d*$/.test(s) || s === '.') return NaN;
-      return Number(s);
-    },
-    stages: function (km, mode, kmDay, days) {
-      if (!(km > 0)) return null;
-      if (mode === 'dias') {
-        if (!(days >= 1) || Math.floor(days) !== days) return null;
-        return { etapas: days, media: km / days, ultima: null };
-      }
-      if (!(kmDay > 0)) return null;
-      var raw = km / kmDay;
-      var etapas = Math.max(1, Math.ceil(raw - 1e-9));
-      var resto = km - (etapas - 1) * kmDay;
-      return { etapas: etapas, media: km / etapas, ultima: etapas > 1 && resto < kmDay - 1e-9 ? resto : null };
-    },
-    budget: function (aloj, comida, otros, dias, extra, puntual, etapas) {
-      var vals = [aloj, comida, otros, extra, puntual].map(function (v) { return v === null ? 0 : v; });
-      for (var i = 0; i < vals.length; i++) if (!(vals[i] >= 0)) return null;
-      if (!(dias >= 0)) return null;
-      var diario = vals[0] + vals[1] + vals[2];
-      var totalDias = dias + vals[3];
-      var total = diario * totalDias + vals[4];
-      return { diario: diario, totalDias: totalDias, total: total, porEtapa: etapas > 0 ? total / etapas : null };
-    },
-    eur: function (x) { return x.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; },
-    kmf: function (x) { return x.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km'; }
-  };
-  if (typeof window !== 'undefined') window.KPPresupuesto = PC;
-  if (typeof document === 'undefined') return;
-
-  var form = document.getElementById('kp-pc');
-  if (!form) return;
-  var $ = function (id) { return document.getElementById(id); };
-  var ruta = $('pc-ruta'), kmIn = $('pc-km'), kmDia = $('pc-kmdia'), dias = $('pc-dias');
-  var aloj = $('pc-aloj'), comida = $('pc-comida'), otros = $('pc-otros');
-  var dViaje = $('pc-dviaje'), dExtra = $('pc-dextra'), puntual = $('pc-puntual');
-  var dViajeManual = false;
-  var byId = {};
-  rutas.forEach(function (r) { byId[r.id] = r; });
-
-  function radio(name) { var c = form.querySelector('input[name=' + name + ']:checked'); return c ? c.value : null; }
-  function bad(v) { return typeof v === 'number' && isNaN(v); }
-
-  function update() {
-    var manual = ruta.value === 'manual';
-    $('pc-km-wrap').hidden = !manual;
-    var rmode = radio('pc-ritmo');
-    $('pc-kmdia-wrap').hidden = rmode !== 'km';
-    $('pc-dias-wrap').hidden = rmode !== 'dias';
-    var bici = radio('pc-modo') === 'bici';
-
-    var note = $('pc-ruta-note');
-    if (!manual && byId[ruta.value]) {
-      note.textContent = byId[ruta.value].note + ' ';
-      var a = document.createElement('a');
-      a.href = byId[ruta.value].src; a.rel = 'noopener'; a.target = '_blank';
-      a.textContent = 'Fuente: web oficial del Camino (Xunta de Galicia)';
-      note.appendChild(a); note.appendChild(document.createTextNode('.'));
-      note.hidden = false;
-    } else note.hidden = true;
-
-    var km = manual ? PC.num(kmIn.value) : (byId[ruta.value] ? byId[ruta.value].km : null);
-    var st = null, msg = [];
-    if (bad(km) || bad(PC.num(kmDia.value)) || bad(PC.num(dias.value))) msg.push('Revisa los números: usa solo cifras, por ejemplo 22 o 22,5.');
-    else if (!(km > 0)) msg.push(manual ? 'Escribe los kilómetros de tu recorrido.' : 'Elige una ruta.');
-    else {
-      st = PC.stages(km, rmode, PC.num(kmDia.value), PC.num(dias.value));
-      if (!st) msg.push(rmode === 'dias' ? 'Escribe cuántos días tienes (un número entero).' : 'Escribe cuántos kilómetros quieres hacer por etapa.');
-    }
-
-    $('pc-r-etapas').textContent = st ? String(st.etapas) : '—';
-    $('pc-r-media').textContent = st ? PC.kmf(st.media) : '—';
-    if (st) {
-      var t = (bici ? 'En bici: ' : '') + PC.kmf(km) + ' en ' + st.etapas + (st.etapas === 1 ? ' etapa' : ' etapas') + ', ' + PC.kmf(st.media) + ' de media.';
-      if (st.ultima !== null) t += ' Si haces ' + PC.kmf(PC.num(kmDia.value)) + ' al día, la última etapa sería de ' + PC.kmf(st.ultima) + '.';
-      var min = bici ? 200 : 100;
-      if (km < min) {
-        t += ' Este recorrido queda por debajo del mínimo general de ' + min + ' km continuos ' + (bici ? 'en bicicleta' : 'a pie') + '.';
-        if (!bici && !manual && ruta.value === 'in-coruna') t += ' Confirma con la Oficina del Peregrino si cumples las condiciones especiales de A Coruña.';
-      }
-      msg.unshift(t);
-    }
-
-    if (!dViajeManual) dViaje.value = st ? String(st.etapas) : '';
-    var vals = [aloj, comida, otros, dViaje, dExtra, puntual].map(function (i) { return PC.num(i.value); });
-    var b = null;
-    if (vals.some(bad)) msg.push('Revisa los importes y los días del presupuesto.');
-    else if (vals[3] === null) { /* sin días */ }
-    else {
-      b = PC.budget(vals[0], vals[1], vals[2], vals[3], vals[4], vals[5], st ? st.etapas : null);
-      if (!b) msg.push('Los importes y los días no pueden ser negativos.');
-    }
-    $('pc-r-total').textContent = b ? PC.eur(b.total) : '—';
-    $('pc-r-etapa').textContent = b && b.porEtapa !== null ? PC.eur(b.porEtapa) : '—';
-    if (b) {
-      var bt = 'Presupuesto: ' + PC.eur(b.diario) + ' al día × ' + b.totalDias + (b.totalDias === 1 ? ' día' : ' días');
-      if (vals[5]) bt += ' + ' + PC.eur(vals[5]) + ' de gastos puntuales';
-      bt += ' = ' + PC.eur(b.total) + '.';
-      if (b.porEtapa !== null) bt += ' Por etapa: ' + PC.eur(b.porEtapa) + '.';
-      if (vals[1] === null && vals[2] === null) bt += ' Aún no has puesto comida ni otros gastos.';
-      msg.push(bt);
-    }
-    $('pc-status').textContent = msg.join(' ');
-  }
-
-  dViaje.addEventListener('input', function () { dViajeManual = dViaje.value.trim() !== ''; });
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
-  update();
-})();
-</script>
 
 <style is:global>
   .calc { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 2rem); }
-  .calc .result { background: var(--surface-low); border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-bottom: 1.4rem; }
-  .calc .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem 1rem; }
+  .calc .result { background: var(--surface-low); border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-top: 1.4rem; overflow-wrap: anywhere; }
+  .calc .pc-error { color: #962e1c; font-weight: 600; margin: .4rem 0 0; font-size: .92rem; }
+  .calc input[aria-invalid=true] { border-color: #962e1c; }
+  .calc .stage-summary { padding: .8rem 1rem; border-left: 3px solid var(--primary); background: var(--surface-low); }
+  .calc .use-stages { min-height: 44px; margin-top: .5rem; border: 1px solid var(--primary); font: inherit; padding: .5rem .75rem; background: var(--surface); color: var(--primary); border-radius: var(--radius-md); cursor: pointer; }
+  .calc .res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem 1rem; }
   .calc .res-grid p { margin: 0; }
   .calc .res-grid .k { display: block; font-size: .82rem; color: var(--on-surface-variant); }
   .calc .res-grid b { font-family: var(--mono); font-weight: 500; font-size: 1.45rem; color: var(--on-surface); }
@@ -440,11 +331,16 @@ const jsonLd = [webApp, faqPage(faqs)];
   .src { font-size: .88rem; color: var(--on-surface-variant); }
   @media (max-width: 860px) { .calc .pc-grid, .two { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
-    .calc .result { position: sticky; top: 65px; z-index: 10; padding: .55rem .8rem; box-shadow: 0 8px 16px -10px rgba(27,28,25,.35); }
-    .calc .res-grid { grid-template-columns: repeat(2, 1fr); gap: .3rem .8rem; }
+    .calc .result { padding: .8rem; }
+    .calc .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem .8rem; }
     .calc .res-grid b { font-size: 1.1rem; }
     .calc .res-grid .k { font-size: .75rem; }
-    .calc .r-status { margin-top: .35rem; font-size: .8rem; line-height: 1.3; }
+    .calc .r-status { margin-top: .7rem; font-size: .94rem; line-height: 1.5; }
+  }
+  @media (max-width: 420px) {
+    .calc { padding: .65rem; }
+    .calc fieldset { padding: .5rem .75rem 1rem; }
+    .calc .seg label { border-radius: var(--radius-md); }
   }
   @media (max-width: 560px) { .dt { font-size: .88rem; } .dt th, .dt td { padding: .5rem .45rem; } }
 </style>
