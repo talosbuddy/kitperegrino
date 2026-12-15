@@ -3,25 +3,27 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ProseArticle from '../components/ProseArticle.astro';
 import { PHOTOS } from '../data/photos';
+import { PAGES } from '../data/site';
+const label = (path: string) => path === '/' ? 'Portada' : PAGES.find(page => page.path === path)?.name ?? path;
 const real = Object.entries(PHOTOS).filter(([, p]) => p.credit);
 const ai = Object.entries(PHOTOS).filter(([, p]) => !p.credit);
 ---
-<Base title="Créditos de las fotos | KitPeregrino" description="Autores, fuentes y licencias de las fotos de KitPeregrino, y qué imágenes son ilustraciones generadas con IA." noindex>
-  <Hero eyebrow="Créditos" title="Créditos de las fotos" crumbs={false}>
-    <p>Las fotos reales del Camino son de sus autores y se usan con licencias libres. Las imágenes ilustrativas están generadas con IA y se indican como tales.</p>
+<Base title="Fotos e ilustraciones de KitPeregrino" description="Consulta el origen, la autoría y las licencias de las fotografías del Camino y qué ilustraciones se generaron con inteligencia artificial." noindex>
+  <Hero eyebrow="Créditos" title="Fotos e ilustraciones de las guías" crumbs={false}>
+    <p>Consulta la imagen original y su licencia junto al nombre de cada autor. Al final encontrarás las ilustraciones generadas con inteligencia artificial.</p>
   </Hero>
   <section class="block">
     <ProseArticle>
-      <h2>Fotos reales</h2>
+      <h2>Fotografías del Camino</h2>
       <ul>
         {real.map(([path, p]) => p.credit!.map(c => (
-          <li>{p.what}: <a href={c.source} rel="noopener">foto</a> de {c.author}, <a href={c.licenseUrl} rel="noopener">{c.license}</a>. Se ha recortado y ajustado el color. Aparece en <a href={path}>{path === '/' ? 'la portada' : path}</a>.</li>
+          <li><a href={c.source} rel="noopener">{p.what}</a> · {c.author} · <a href={c.licenseUrl} rel="noopener">{c.license}</a>. Recorte y ajuste de color para <a href={path}>{label(path)}</a>.</li>
         )))}
       </ul>
       <h2>Ilustraciones generadas con IA</h2>
-      <p>Estas imágenes no son fotos de lugares ni de productos reales: son ilustraciones generadas con inteligencia artificial para acompañar la guía.</p>
+      <p>Estas ilustraciones ayudan a reconocer el tipo de equipo. Los detalles del material pueden diferir de los modelos que encuentres en una tienda.</p>
       <ul>
-        {ai.map(([path, p]) => <li>{p.what} en <a href={path}>{path}</a>.</li>)}
+        {ai.map(([path, p]) => <li>{p.what} · <a href={path}>{label(path)}</a>.</li>)}
       </ul>
     </ProseArticle>
   </section>

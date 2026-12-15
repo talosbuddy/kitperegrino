@@ -196,7 +196,7 @@ const jsonLd = [webApp, faqPage(faqs)];
 
       <h3 id="distancias">Distancias oficiales que usa la calculadora</h3>
       <p>Las distancias precargadas salen de la web oficial del Camino de la Xunta de Galicia, que publica la longitud de cada ruta en su tramo gallego. Las consultamos el {CONSULTA}.</p>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Distancias de referencia"><table class="dt">
         <thead><tr><th scope="col">Ruta y salida</th><th scope="col">Km hasta Santiago</th><th scope="col">Fuente</th></tr></thead>
         <tbody>
           {rutas.map(r => <tr><th scope="row">{r.label.replace(/ \([^)]*\)$/, '')}</th><td class="num">{nf1(r.km)}</td><td><a href={r.src} rel="noopener" target="_blank">Xunta de Galicia</a>{r.id === 'fr-sarria' ? ' (suma de etapas)' : ''}</td></tr>)}
@@ -207,7 +207,7 @@ const jsonLd = [webApp, faqPage(faqs)];
 
       <h3 id="etapas-galicia">Etapas oficiales en Galicia: Francés desde O Cebreiro y Portugués desde Tui</h3>
       <div class="two">
-        <div class="tw"><table class="dt">
+        <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Etapas del Camino Francés"><table class="dt">
           <caption>Camino Francés en Galicia (<a href={R.frances} rel="noopener" target="_blank">Xunta</a>)</caption>
           <thead><tr><th scope="col">Etapa</th><th scope="col">Km</th></tr></thead>
           <tbody>
@@ -215,7 +215,7 @@ const jsonLd = [webApp, faqPage(faqs)];
             <tr class="tot"><th scope="row">Desde Sarria</th><td class="num">{nf1(sarriaKm)}</td></tr>
           </tbody>
         </table></div>
-        <div class="tw"><table class="dt">
+        <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Etapas del Camino Portugués"><table class="dt">
           <caption>Camino Portugués en Galicia (<a href={R.portugues} rel="noopener" target="_blank">Xunta</a>)</caption>
           <thead><tr><th scope="col">Etapa</th><th scope="col">Km</th></tr></thead>
           <tbody>

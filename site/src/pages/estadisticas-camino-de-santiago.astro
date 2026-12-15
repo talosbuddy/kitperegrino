@@ -95,7 +95,7 @@ const jsonLd = [faqPage(faqs)];
       <span class="eyebrow">Por año</span>
       <h2>Cuántos peregrinos hacen el Camino de Santiago cada año</h2>
       <p>El número de peregrinos registrados en la Oficina del Peregrino ha pasado de <a href={SRC} rel="noopener" target="_blank">{n(total(2010))} en 2010</a> a <a href={SRC} rel="noopener" target="_blank">{n(T25)} en 2025</a>. Desde 2022 cada año completo ha superado al anterior: {n(total(2022))} en 2022, {n(total(2023))} en 2023, {n(T24)} en 2024 y {n(T25)} en 2025. Los años más bajos de la tabla son 2020 (<a href={SRC} rel="noopener" target="_blank">{n(total(2020))}</a>) y 2021 ({n(total(2021))}).</p>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Llegadas por año"><table class="dt">
         <caption>Peregrinos registrados en la Oficina del Peregrino por año (2010-2026)</caption>
         <thead><tr><th scope="col">Año</th><th scope="col">Peregrinos</th><th scope="col">Variación frente al año anterior</th></tr></thead>
         <tbody>
@@ -114,7 +114,7 @@ const jsonLd = [faqPage(faqs)];
       <span class="eyebrow">Por camino</span>
       <h2>Peregrinos por camino: Francés, Portugués, Norte, Primitivo…</h2>
       <p>El <strong>Camino Francés</strong> sigue siendo la ruta con más llegadas: <a href={SRC} rel="noopener" target="_blank">{n(francés)} peregrinos en 2025</a>, el {pct(francés, T25)}. El panel separa el <strong>Camino Portugués</strong> ({n(portCentral)}) del <strong>Portugués por la Costa</strong> ({n(portCosta)}); juntos suman {n(portCentral + portCosta)}, el {pct(portCentral + portCosta, T25)}. Si dudas entre los dos grandes, compara distancia, etapas y ambiente en <a href="/frances-vs-portugues/">Camino Francés o Portugués: cuál elegir</a>.</p>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Distribución por camino"><table class="dt">
         <caption>Peregrinos por camino en 2025 y 2024</caption>
         <thead><tr><th scope="col">Camino</th><th scope="col">2025</th><th scope="col">% de 2025</th><th scope="col">2024</th></tr></thead>
         <tbody>
@@ -133,7 +133,7 @@ const jsonLd = [faqPage(faqs)];
       <span class="eyebrow">A pie o en bici</span>
       <h2>A pie, en bici, a caballo: cómo llegan los peregrinos</h2>
       <p>Casi todos llegan andando: <a href={SRC} rel="noopener" target="_blank">{n(pie25)} peregrinos a pie en 2025</a>, el {pct(pie25, T25)}. En bicicleta fueron <a href={SRC} rel="noopener" target="_blank">{n(bici25)}</a> ({pct(bici25, T25)}), frente a {n(bici24)} en 2024.</p>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Medio de transporte"><table class="dt">
         <caption>Peregrinos según el medio en 2025 y 2024</caption>
         <thead><tr><th scope="col">Medio</th><th scope="col">2025</th><th scope="col">% de 2025</th><th scope="col">2024</th></tr></thead>
         <tbody>
@@ -154,7 +154,7 @@ const jsonLd = [faqPage(faqs)];
       <span class="eyebrow">Por meses</span>
       <h2>Meses con más peregrinos en el Camino de Santiago</h2>
       <p>En 2025 el mes con más llegadas fue <strong>{mesesOrden[0].mes.toLowerCase()}</strong> (<a href={SRC} rel="noopener" target="_blank">{n(mesesOrden[0].v)}</a>), seguido de {mesesOrden[1].mes.toLowerCase()} ({n(mesesOrden[1].v)}) y {mesesOrden[2].mes.toLowerCase()} ({n(mesesOrden[2].v)}). En 2026 {MESES[maxMes26.i].toLowerCase()} ha marcado <a href={SRC} rel="noopener" target="_blank">{n(maxMes26.v)}</a>. En el otro extremo, enero, febrero y diciembre de 2025 sumaron juntos <a href={SRC} rel="noopener" target="_blank">{n(invierno25)}</a>, frente a {n(verano25)} de junio a agosto.</p>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Llegadas por mes"><table class="dt">
         <caption>Peregrinos por mes en 2024, 2025 y 2026</caption>
         <thead><tr><th scope="col">Mes</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
         <tbody>
@@ -177,7 +177,7 @@ const jsonLd = [faqPage(faqs)];
       <p>En 2025, <a href={SRC} rel="noopener" target="_blank">{n(ext25)} peregrinos ({pct(ext25, T25)}) llegaron de fuera de España</a> y {n(esp25)} de España; en 2024 los de fuera fueron {n(val(nac2024, 'Extranjero'))}. Hubo <a href={SRC} rel="noopener" target="_blank">{n(mujer25)} mujeres</a> ({pct(mujer25, T25)}) y {n(val(sexo2025, 'Hombre'))} hombres.</p>
 
       <h3>Países con más peregrinos (sin contar España), 2025</h3>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Países de origen"><table class="dt">
         <caption>Diez países con más peregrinos en 2025, sin contar España</caption>
         <thead><tr><th scope="col">País</th><th scope="col">Peregrinos</th><th scope="col">% del total</th></tr></thead>
         <tbody>
@@ -186,7 +186,7 @@ const jsonLd = [faqPage(faqs)];
       </table></div>
 
       <h3>Edad, 2025</h3>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Edad de los peregrinos"><table class="dt">
         <caption>Peregrinos por tramo de edad en 2025</caption>
         <thead><tr><th scope="col">Edad</th><th scope="col">Peregrinos</th><th scope="col">%</th></tr></thead>
         <tbody>
@@ -195,7 +195,7 @@ const jsonLd = [faqPage(faqs)];
       </table></div>
 
       <h3>Motivo, 2025</h3>
-      <div class="tw"><table class="dt">
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Motivos de la peregrinación"><table class="dt">
         <caption>Peregrinos según el motivo declarado en 2025</caption>
         <thead><tr><th scope="col">Motivo (categorías del panel)</th><th scope="col">Peregrinos</th><th scope="col">%</th></tr></thead>
         <tbody>

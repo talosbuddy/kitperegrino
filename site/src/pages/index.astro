@@ -7,108 +7,108 @@ import Faq from '../components/Faq.astro';
 import { website, faqPage } from '../data/schema';
 const site = 'https://kitperegrino.com';
 const glosario = [
-  ['Credencial', 'El «pasaporte» del peregrino. Se sella en albergues, iglesias, bares y oficinas de turismo, y es lo que presentas para pedir la Compostela.'],
-  ['Compostela', 'Certificado gratuito, en latín, que expide la Oficina del Peregrino de la Catedral de Santiago a quien acredita la peregrinación con sentido cristiano y cumple los requisitos.'],
-  ['Sello', 'La marca con fecha que te ponen en la credencial. Demuestra por dónde has pasado.'],
-  ['Albergue', 'Alojamiento compartido para peregrinos con credencial. Puede ser público, parroquial o privado.'],
-  ['Etapa', 'El tramo que se camina en un día, normalmente entre dos poblaciones con albergue.'],
-  ['Flecha amarilla', 'La señal pintada que marca el Camino, junto a la concha de vieira de los mojones.'],
-  ['Mojón', 'Hito de piedra con la concha y, en Galicia, los kilómetros que faltan hasta Santiago.'],
-  ['Hospitalero', 'La persona, a menudo voluntaria, que atiende el albergue.'],
-  ['Meseta', 'El tramo llano de Castilla y León en el Camino Francés, aproximadamente entre Burgos y León: mucho sol y poca sombra.'],
-  ['Sarria', 'El punto de salida más habitual del Francés para hacer los últimos 100 km a pie.'],
-  ['Año Santo (Xacobeo)', 'El año en que el 25 de julio, día de Santiago, cae en domingo. Se abre la Puerta Santa de la Catedral y suele haber más peregrinos.'],
-  ['Concha de vieira', 'El símbolo del peregrino. Muchos la cuelgan de la mochila y aparece en los mojones que marcan el Camino.'],
-  ['Bordón', 'El bastón tradicional del peregrino. Hoy casi todos usan bastones de trekking.'],
-  ['Albergue de donativo', 'Albergue sin precio fijo: cada peregrino deja lo que puede para que siga abierto.'],
-  ['Transporte de mochilas', 'Servicio que lleva tu mochila de un alojamiento al siguiente para que camines solo con lo del día.'],
-  ['Fisterra (Finisterre)', 'El cabo de la costa gallega al que muchos peregrinos siguen caminando después de llegar a Santiago.'],
-  ['Peregrino', 'Quien recorre el Camino a pie, en bici o a caballo hacia Santiago, con credencial.'],
+  ['Credencial', 'El documento donde guardas los sellos de cada etapa. Te identifica como peregrino y permite acreditar tu recorrido.'],
+  ['Compostela', 'Certificado gratuito que expide la Catedral de Santiago a quienes peregrinan con sentido cristiano y cumplen los requisitos del recorrido.'],
+  ['Sello', 'Marca con fecha que acredita tu paso por un lugar. Puedes pedirla, por ejemplo, en albergues, parroquias u oficinas de turismo.'],
+  ['Albergue', 'Alojamiento para peregrinos, habitualmente con dormitorios compartidos. Pregunta si necesitas credencial y si admite reservas.'],
+  ['Etapa', 'Tramo que recorres en un día. Al planificarlo, comprueba dónde podrás parar y dormir.'],
+  ['Flecha amarilla', 'Señal que indica por dónde continúa el Camino. También verás conchas de vieira en los hitos de la ruta.'],
+  ['Mojón', 'Hito que marca el recorrido. Algunos indican la distancia que falta hasta Santiago.'],
+  ['Hospitalero', 'Quien recibe y atiende a los peregrinos en un albergue.'],
+  ['Meseta', 'En el Camino Francés, nombre habitual del tramo castellano entre Burgos y León. Hay largas zonas expuestas al sol.'],
+  ['Sarria', 'Localidad de Lugo desde donde muchos peregrinos empiezan el tramo final del Camino Francés a pie.'],
+  ['Año Santo (Xacobeo)', 'Se celebra cuando el 25 de julio, festividad de Santiago, cae en domingo. 2027 es Año Santo.'],
+  ['Concha de vieira', 'Símbolo del Camino que verás en las señales y colgado de muchas mochilas.'],
+  ['Bordón', 'Bastón tradicional de madera que sirve de apoyo al caminar.'],
+  ['Albergue de donativo', 'Alojamiento que se sostiene con las aportaciones voluntarias de los peregrinos.'],
+  ['Transporte de mochilas', 'Servicio que lleva el equipaje entre dos puntos acordados. Confirma la recogida y la entrega con ambos alojamientos.'],
+  ['Fisterra (Finisterre)', 'Localidad de la costa gallega a la que puedes continuar a pie desde Santiago.'],
+  ['Peregrino', 'Quien se dirige a un lugar de peregrinación, en este caso Santiago de Compostela.'],
 ];
 const homeFaqs = [
-  { q: '¿Cuántos kilómetros hay que hacer para conseguir la Compostela?', a: 'La regla general pide 100 km continuos a pie o a caballo, o 200 km en bicicleta, por una misma ruta reconocida hacia Santiago. Comprueba también el tramo final, los sellos, la finalidad de la peregrinación y las condiciones para salidas del extranjero.' },
-  { q: '¿Cuánto cuesta la Compostela?', a: 'Nada: la Oficina del Peregrino la entrega gratis. Se recoge en persona en el Centro Internacional de Acogida al Peregrino, Rúa Carretas 33, en Santiago.' },
-  { q: '¿Se puede hacer el Camino por partes en distintos años?', a: 'Sí, si las etapas van en orden geográfico y cronológico. Si solo haces la distancia mínima, sella al principio y al final de cada etapa, con fecha.' },
-  { q: '¿Puedo mezclar dos Caminos distintos?', a: 'No para la Compostela: la Oficina del Peregrino pide recorrer una misma ruta sin alternar ni mezclar caminos.' },
+  { q: '¿Cuánto equipo necesito si es mi primer Camino?', a: 'Empieza por la ropa que ya has usado para caminar, el calzado y la mochila. Añade lo necesario para la lluvia y para dormir según el alojamiento. Sal a caminar con la carga completa antes de decidir qué te falta.' },
+  { q: '¿Cuánto cuesta la Compostela?', a: 'La Compostela es gratuita. Se recoge en persona en la Oficina del Peregrino en Santiago. El certificado de distancia es un documento distinto.' },
+  { q: '¿Puedo hacer el Camino por partes en distintos años?', a: 'Sí. Si quieres solicitar la Compostela, retoma la ruta donde la dejaste y conserva el orden de las etapas y las fechas de los sellos. Si haces solo la distancia mínima, sella al iniciar y terminar cada etapa.' },
+  { q: '¿Puedo combinar dos Caminos para obtener la Compostela?', a: 'La Oficina del Peregrino pide un recorrido continuo por una misma ruta reconocida. Si vas a cambiar de Camino, consulta tu itinerario con la Oficina antes de contar los kilómetros.' },
 ];
 const all = [{ slug: 'mochila-del-camino', title: 'Mochila del Camino' }, ...guides];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Guías de KitPeregrino para el Camino de Santiago', itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${site}/${g.slug}/` })) };
 const ld = [jsonLd, website(), faqPage(homeFaqs)];
 const paths = [
-  { q: 'Es mi primer Camino', a: 'Empieza por la mochila y el calzado: son lo que más se nota en el cuerpo.', links: [['/mochila-del-camino/', 'Mochila'], ['/calculadora-peso-mochila/', 'Calculadora del peso de la mochila'], ['/ajustar-mochila-camino/', 'Ajustar la mochila'], ['/calzado/', 'Calzado'], ['/bastones-camino-de-santiago/', 'Bastones']] },
-  { q: 'Aún no sé qué ruta hacer', a: 'Compara distancia, etapas y ambiente antes de comprar nada.', links: [['/frances-vs-portugues/', 'Francés vs Portugués'], ['/etapas-camino-portugues/', 'Etapas del Camino Portugués'], ['/estadisticas-camino-de-santiago/', 'Estadísticas del Camino'], ['/calculadora-presupuesto-camino/', 'Calculadora de presupuesto y etapas']] },
-  { q: 'Ya tengo fecha', a: 'La estación cambia la ropa, el agua y dónde dormir.', links: [['/camino-en-verano/', 'Verano'], ['/camino-en-invierno/', 'Invierno'], ['/ropa-del-camino/', 'Ropa'], ['/poncho-o-chubasquero-camino/', 'Poncho o chubasquero']] },
-  { q: 'Dormiré en albergues', a: 'Saco sábana, tapones y precauciones ante las chinches.', links: [['/kit-de-albergue/', 'Kit de albergue'], ['/saco-sabana-camino-de-santiago/', 'Saco sábana o saco']] },
-  { q: 'Me preocupan las ampollas', a: 'Prevención, botiquín y cómo curarlas en ruta.', links: [['/botiquin-y-ampollas/', 'Botiquín'], ['/calcetines-camino-de-santiago/', 'Calcetines'], ['/calzado/#rutina', 'Rutina de pies']] },
-  { q: 'Voy en bici o con niños', a: 'Qué bicicleta llevar, los 200 km de la Compostela y cómo adaptar el Camino a una familia.', links: [['/bicicleta-camino-de-santiago/', 'Bicicleta para el Camino'], ['/camino-en-bici-y-con-ninos/', 'Con niños']] },
+  { q: 'Es mi primer Camino', a: 'Prueba el calzado y sal a caminar con lo que piensas llevar.', links: [['/mochila-del-camino/', 'Ver la lista de equipo'], ['/calzado/', 'Comprobar el calzado']] },
+  { q: 'Tengo pocos días', a: 'Compara Sarria y Tui y calcula cuántas noches pagarás.', links: [['/frances-vs-portugues/', 'Comparar las rutas'], ['/calculadora-presupuesto-camino/', 'Calcular etapas y gastos']] },
+  { q: 'Ya tengo fecha', a: 'Comprueba la temperatura, la lluvia y las horas de luz de cada etapa.', links: [['/camino-en-verano/', 'Preparar el verano'], ['/camino-en-invierno/', 'Preparar el invierno']] },
+  { q: 'Dormiré en albergues', a: 'Pregunta si hay sábanas, mantas y sitio para tender.', links: [['/kit-de-albergue/', 'Preparar la primera noche'], ['/saco-sabana-camino-de-santiago/', 'Elegir el saco']] },
+  { q: 'Me rozan las zapatillas', a: 'Revisa el ajuste, las costuras y qué hacer si aparece una ampolla.', links: [['/calcetines-camino-de-santiago/', 'Elegir calcetines'], ['/botiquin-y-ampollas/', 'Cuidar una ampolla']] },
+  { q: 'Voy en bici o en familia', a: 'Ajusta el recorrido a quien necesite más paradas y reparte la carga.', links: [['/bicicleta-camino-de-santiago/', 'Preparar la bicicleta'], ['/camino-en-bici-y-con-ninos/', 'Organizar etapas con niños']] },
 ];
 ---
-<Base title="Kit del peregrino: lista de qué llevar al Camino de Santiago" description="Qué llevar al Camino de Santiago según tu ruta, la época y dónde duermas. Revisa la lista de equipo, calcula el peso y prepara tu presupuesto." jsonLd={ld}>
-  <Hero eyebrow="Kit del peregrino" title="Kit del peregrino: prepara tu Camino de Santiago con lo justo" highlight="con lo justo" crumbs={false}>
-    <p>¿Qué merece un sitio en tu mochila? Decide según <strong>cuándo caminas y dónde duermes</strong>. Compara el equipo que ya tienes con lo que necesitas para tu ruta.</p>
-    <p class="hero-ctas"><a class="cta-main" href="/mochila-del-camino/">Ver la lista de la mochila <span class="arr" aria-hidden="true">→</span></a> <a class="cta-ghost" href="/calculadora-peso-mochila/">Calcular el peso</a></p>
+<Base title="Kit del peregrino | Qué llevar al Camino de Santiago" description="Prepara la mochila según la época y dónde duermas. Elige la ropa, calcula el peso con agua y comida y estima cuánto te costará el Camino de Santiago." jsonLd={ld}>
+  <Hero eyebrow="Kit del peregrino" title="Qué llevar al Camino de Santiago" highlight="Camino de Santiago" crumbs={false}>
+    <p>Si lavas cada tarde y la ropa se seca por la noche, puedes caminar una semana con <strong>dos camisetas</strong>, una puesta y otra limpia. Ajusta el resto de la mochila a tu ruta y a dónde vayas a dormir.</p>
+    <p class="hero-ctas"><a class="cta-main" href="/mochila-del-camino/#checklist">Ver la lista de equipo <span class="arr" aria-hidden="true">→</span></a> <a class="cta-ghost" href="/calculadora-peso-mochila/">Calcular el peso</a></p>
     <ul slot="side" class="steps">
-      <li><b>1</b><span><strong>Elige las capas.</strong> Ten en cuenta la lluvia y los días entre coladas.</span></li>
-      <li><b>2</b><span><strong>Pregunta al alojamiento.</strong> Confirma si hay ropa de cama antes de elegir saco.</span></li>
-      <li><b>3</b><span><strong>Haz una prueba.</strong> Pesa la mochila con el agua y la comida de la primera etapa.</span></li>
+      <li><b>1</b><span><strong>Revisa la ropa.</strong> Prueba a lavar una camiseta a mano y comprueba si amanece seca.</span></li>
+      <li><b>2</b><span><strong>Pregunta por la cama.</strong> Saber si hay sábanas y mantas te ayudará a elegir saco.</span></li>
+      <li><b>3</b><span><strong>Pesa la mochila.</strong> Cuenta el agua y la comida de la primera etapa.</span></li>
     </ul>
   </Hero>
-  <section class="block" id="guias">
-    <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Guías por tema</h2>
-      <GuideLinks withMochila />
-    </div>
-  </section>
   <section class="block" id="empieza">
     <div class="wrap">
-      <span class="eyebrow">Por dónde empiezo</span>
-      <h2>Elige según tu situación</h2>
+      <span class="eyebrow">Por dónde empezar</span>
+      <h2>¿Qué tienes que decidir hoy?</h2>
       <ul class="paths">
         {paths.map(p => (
-          <li><strong>{p.q}</strong><span>{p.a}</span><span class="pl">{p.links.map(([h, t]) => <a href={h}>{t} →</a>)}</span></li>
+          <li><strong>{p.q}</strong><span>{p.a}</span><span class="pl">{p.links.map(([h, t]) => <a href={h}>{t} <span aria-hidden="true">→</span></a>)}</span></li>
         ))}
       </ul>
     </div>
   </section>
+  <section class="block" id="guias">
+    <div class="wrap">
+      <span class="eyebrow">Guías prácticas</span>
+      <h2>Qué preparar antes de salir</h2>
+      <GuideLinks withMochila />
+    </div>
+  </section>
   <section class="block" id="epoca">
     <div class="wrap">
-      <span class="eyebrow">Mejor época</span>
-      <h2>Cuándo hacer el Camino de Santiago: época por época</h2>
-      <p class="lead">Primavera y otoño son las épocas más cómodas para la mayoría; el verano trae calor y más gente, y el invierno frío, lluvia y menos albergues abiertos.</p>
-      <div class="tw"><table class="dt">
-        <thead><tr><th>Época</th><th>Cómo es</th><th>Qué cambia en la mochila</th><th>Guía</th></tr></thead>
+      <span class="eyebrow">Fechas y equipo</span>
+      <h2>Cuándo hacer el Camino de Santiago</h2>
+      <p class="lead">El mismo mes puede traer viento en la costa y calor en el interior. Usa esta tabla para preparar el equipo y confirma la previsión de cada tramo antes de salir.</p>
+      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Cuándo hacer el Camino"><table class="dt">
+        <thead><tr><th scope="col">Época</th><th scope="col">Qué comprobar</th><th scope="col">Qué probar en casa</th><th scope="col">Guía</th></tr></thead>
         <tbody>
-          <tr><td>Primavera (abril-junio)</td><td>Temperaturas suaves, lluvia posible y más peregrinos según se acerca el verano.</td><td>Chubasquero o poncho y una capa media.</td><td><a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero</a></td></tr>
-          <tr><td>Verano (julio-septiembre)</td><td>Calor en la Meseta y el interior, mucha gente en los últimos 100 km.</td><td>Más agua, gorra, protector solar, saco sábana.</td><td><a href="/camino-en-verano/">Verano</a></td></tr>
-          <tr><td>Otoño (octubre-noviembre)</td><td>Menos gente, días más cortos y lluvia frecuente en Galicia.</td><td>Calzado que seque, frontal y chubasquero.</td><td><a href="/calzado/">Calzado</a> · <a href="/poncho-o-chubasquero-camino/">Lluvia</a></td></tr>
-          <tr><td>Invierno (diciembre-marzo)</td><td>Frío, nieve posible en montaña y muchos albergues cerrados.</td><td>Capas térmicas, saco ligero, guantes.</td><td><a href="/camino-en-invierno/">Invierno</a></td></tr>
+          <tr><th scope="row">Primavera</th><td>Temperatura a primera hora y previsión de lluvia.</td><td>Prueba el impermeable con una capa de abrigo debajo.</td><td><a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero</a></td></tr>
+          <tr><th scope="row">Verano</th><td>Horas de calor, sombra y puntos de agua disponibles.</td><td>Comprueba si puedes beber y sacar la gorra sin vaciar la mochila.</td><td><a href="/camino-en-verano/">Caminar con calor</a></td></tr>
+          <tr><th scope="row">Otoño</th><td>Hora de puesta de sol y previsión de lluvia.</td><td>Mira cuánto tarda en secar tu calzado después de una caminata con lluvia.</td><td><a href="/calzado/">Elegir el calzado</a></td></tr>
+          <tr><th scope="row">Invierno</th><td>Tramos cerrados, horas de luz y alojamientos abiertos.</td><td>Comprueba si puedes abrir la mochila con guantes y guardar el recambio seco.</td><td><a href="/camino-en-invierno/">Preparar una etapa de invierno</a></td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:1rem">¿Cuándo hay más gente? Mes a mes, en las <a href="/estadisticas-camino-de-santiago/#por-meses">estadísticas de peregrinos del Camino de Santiago por meses</a>, con datos de la Oficina del Peregrino.</p>
+      <p style="margin-top:1rem">Si prefieres fechas con menos afluencia, compara las <a href="/estadisticas-camino-de-santiago/#por-meses">llegadas a Santiago por mes</a>. Las cifras de la Oficina del Peregrino no miden la ocupación de un albergue concreto.</p>
     </div>
   </section>
   <section class="block alt" id="compostela">
     <div class="narrow prose">
-      <span class="eyebrow">Credencial y Compostela</span>
-      <h2>Credencial y Compostela: requisitos</h2>
-      <p>La Catedral otorga la Compostela por la peregrinación con sentido cristiano. Acredita con la credencial sellada un recorrido continuo por un mismo camino reconocido, en dirección a Santiago e incluyendo la etapa inmediatamente anterior a la llegada a la Catedral.</p>
+      <span class="eyebrow">Documentación</span>
+      <h2>Qué necesitas para pedir la Compostela</h2>
+      <p>La <strong>credencial</strong> es el documento que sellas durante el Camino. La <strong>Compostela</strong> es el certificado que la Catedral entrega al llegar si peregrinas con sentido cristiano y cumples los requisitos del recorrido.</p>
       <ul>
-        <li><strong>Distancia.</strong> Como regla general, 100 km continuos a pie o a caballo y 200 km en bici. Si empiezas fuera de España, al menos 70 km continuos en territorio español.</li>
+        <li><strong>Distancia.</strong> La regla general pide 100 km continuos a pie o a caballo, o 200 km en bicicleta. Si empiezas en el extranjero, al menos 70 km continuos del recorrido deben transcurrir en España.</li>
         <li><strong>Sellos.</strong> Pide <a href="https://oficinadelperegrino.com/ufaqs/donde-consigo-la-credencial-del-peregrino/">al menos dos sellos con fecha cada día</a> en los últimos 100 km a pie o a caballo o 200 km en bici. Si haces solo la distancia mínima, sella al empezar y terminar cada etapa.</li>
-        <li><strong>Una sola ruta:</strong> no se pueden alternar ni mezclar caminos.</li>
-        <li><strong>En persona y gratis:</strong> se recoge en el Centro Internacional de Acogida al Peregrino (Rúa Carretas, 33), tras registrarte con un código QR.</li>
-        <li><strong>Niños:</strong> la Oficina tiene en cuenta si comprenden el sentido religioso o espiritual de la peregrinación. Para los más pequeños hay un certificado especial.</li>
+        <li><strong>Una misma ruta.</strong> Sigue un camino reconocido en dirección a Santiago e incluye la etapa inmediatamente anterior a la llegada a la Catedral.</li>
+        <li><strong>Recogida.</strong> La Compostela es gratuita y se entrega en persona en la Oficina del Peregrino de Santiago.</li>
+        <li><strong>Si viajas con niños,</strong> consulta las condiciones para menores. La Oficina tiene en cuenta si entienden el sentido religioso o espiritual de la peregrinación.</li>
       </ul>
-      <p>Dónde pedirla en España, cómo comprobar el precio, cuántos sellos al día hacen falta y cómo protegerla de la lluvia, en la guía <a href="/credencial-del-peregrino/">credencial del peregrino: dónde conseguirla y cómo sellarla</a>.</p>
-      <p class="muted">Fuente: <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener">Oficina del Peregrino, «La Compostela»</a>. Revisado el 15 de diciembre de 2026. Pide la credencial en una entidad autorizada antes de empezar.</p>
+      <p>Antes de salir, comprueba <a href="/credencial-del-peregrino/">dónde conseguir la credencial y cómo sellarla</a>. Si empiezas en A Coruña, revisa las condiciones específicas de ese itinerario.</p>
+      <p class="muted">Requisitos contrastados con la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener">Oficina del Peregrino</a> el 15 de diciembre de 2026.</p>
     </div>
   </section>
   <section class="block" id="glosario">
     <div class="narrow">
-      <span class="eyebrow">Glosario</span>
+      <span class="eyebrow">Para tu primer Camino</span>
       <h2>Glosario del peregrino</h2>
-      <p class="lead">Las palabras del Camino que verás en todas nuestras guías.</p>
+      <p class="lead">¿Qué es un hospitalero? ¿Y un albergue de donativo? Estas son algunas palabras que encontrarás al organizar la ruta.</p>
       <dl class="glos">{glosario.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>
     </div>
   </section>
@@ -126,12 +126,12 @@ const paths = [
   .steps li { display: flex; gap: 1rem; align-items: flex-start; color: var(--on-surface-variant); }
   .steps b { flex: none; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-family: var(--mono); font-weight: 500; font-size: 1rem; }
   .steps strong { display: block; color: var(--on-surface); font-family: var(--serif); font-weight: 600; font-size: 1.1rem; }
-  .paths { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .paths { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
   .paths li { display: flex; flex-direction: column; gap: .35rem; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
   .paths strong { font-family: var(--serif); font-weight: 600; color: var(--on-surface); font-size: 1.15rem; }
   .paths span { color: var(--on-surface-variant); font-size: .95rem; }
   .paths .pl { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 0; }
-  .paths a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--primary); font-size: .95rem; }
+  .paths a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-weight: 600; color: var(--primary); font-size: .95rem; }
   .glos { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.2rem; margin: 0; }
   .glos dt { font-weight: 600; color: var(--on-surface); }
   .glos dd { margin: 0; }

@@ -36,7 +36,7 @@ const rows: [string, string, string][] = [
       <span class="eyebrow">Tabla comparativa</span>
       <h2>Camino Francés vs Portugués: tabla comparativa</h2>
       <p class="lead">La diferencia principal entre el Camino Francés y el Portugués es la distancia y el ambiente: el Francés suma unos 770 km desde Saint-Jean y es el más concurrido; el Portugués suma unos 240 km desde Oporto y es más tranquilo.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Camino Francés y Camino Portugués">
         <table>
           <thead><tr><th scope="col">Criterio</th><th scope="col">Camino Francés</th><th scope="col">Camino Portugués</th></tr></thead>
           <tbody>{rows.map(([c, f, p]) => <tr><th scope="row">{c}</th><td>{f}</td><td>{p}</td></tr>)}</tbody>

@@ -1,7 +1,7 @@
 {
   "name": "KitPeregrino",
   "short_name": "KitPeregrino",
-  "description": "Checklists razonadas para el Camino de Santiago.",
+  "description": "Listas, guías y calculadoras para preparar el Camino de Santiago.",
   "lang": "es",
   "start_url": "/",
   "display": "browser",

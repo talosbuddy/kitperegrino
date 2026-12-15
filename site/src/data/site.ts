@@ -12,20 +12,20 @@ export const hasAffiliateProgram = activeStore(store);
 export const reviewedProduct = (asin: string) => productLink(store, asin);
 
 export const guides = [
-  { slug: 'calzado', title: 'Calzado para el Camino de Santiago', desc: '¿Botas o zapatillas? Cómo acertar con la talla.' },
-  { slug: 'calcetines-camino-de-santiago', title: 'Calcetines para el Camino', desc: 'Merino o sintético, de dedos o doble calcetín y cuántos pares llevar.' },
-  { slug: 'ropa-del-camino', title: 'Ropa para el Camino', desc: 'Sistema de 3 capas, cuántas mudas y merino o sintético.' },
-  { slug: 'bastones-camino-de-santiago', title: 'Bastones para el Camino', desc: 'Si llevarlos, plegables o telescópicos, altura y cómo volar con ellos.' },
-  { slug: 'saco-sabana-camino-de-santiago', title: 'Saco sábana o saco de dormir', desc: 'Qué llevar para dormir según la época y qué dan los albergues.' },
-  { slug: 'botiquin-y-ampollas', title: 'Botiquín y ampollas', desc: 'Cómo proteger una ampolla y cuándo pedir ayuda.' },
-  { slug: 'kit-de-albergue', title: 'Kit de albergue', desc: 'Dormir bien en albergues públicos.' },
-  { slug: 'camino-en-verano', title: 'Camino en verano', desc: 'Calor, agua y salir de madrugada.' },
-  { slug: 'camino-en-invierno', title: 'Camino en invierno', desc: 'Capas, luz y albergues abiertos de noviembre a marzo.' },
-  { slug: 'frances-vs-portugues', title: 'Camino Francés vs Portugués', desc: 'Qué cambia en la mochila según la ruta.' },
-  { slug: 'bicicleta-camino-de-santiago', title: 'Bicicleta para el Camino', desc: 'Qué tipo de bici llevar, alforjas y 200 km para la Compostela.' },
-  { slug: 'camino-en-bici-y-con-ninos', title: 'Camino en bici y con niños', desc: 'Etapas cortas, equipo infantil y cómo ir en familia.' },
-  { slug: 'credencial-del-peregrino', title: 'Credencial del peregrino', desc: 'Dónde conseguirla, cuántos sellos pide la Compostela y cómo llevarla seca.' },
-  { slug: 'etapas-camino-portugues', title: 'Etapas del Camino Portugués', desc: 'Etapas y km desde Tui, Oporto y por la Costa, con fuentes oficiales.' },
+  { slug: 'calzado', title: 'Calzado para el Camino', desc: 'Prueba botas o zapatillas con la mochila cargada y comprueba la talla al bajar una cuesta.' },
+  { slug: 'calcetines-camino-de-santiago', title: 'Calcetines de senderismo', desc: 'Compara el grosor, las costuras y el tiempo de secado para decidir cuántos pares llevar.' },
+  { slug: 'ropa-del-camino', title: 'Ropa y colada', desc: 'Calcula cuántas mudas necesitas entre lavados y combina las capas para el frío o la lluvia.' },
+  { slug: 'bastones-camino-de-santiago', title: 'Bastones para caminar', desc: 'Compara plegables y telescópicos, ajusta la altura y revisa cómo llevarlos en avión.' },
+  { slug: 'saco-sabana-camino-de-santiago', title: 'Saco sábana o saco de dormir', desc: 'Elige según la temperatura del dormitorio y la ropa de cama que te ofrezcan.' },
+  { slug: 'botiquin-y-ampollas', title: 'Botiquín y ampollas', desc: 'Prepara el material de cura y aprende cuándo conviene parar y pedir ayuda.' },
+  { slug: 'kit-de-albergue', title: 'Dormir en albergues', desc: 'Qué preguntar antes de llegar y qué llevar para la ducha, la colada y el descanso.' },
+  { slug: 'camino-en-verano', title: 'El Camino en verano', desc: 'Organiza los horarios y las paradas para reponer agua. Reconoce las señales de alarma por calor.' },
+  { slug: 'camino-en-invierno', title: 'El Camino en invierno', desc: 'Calcula las horas de luz, comprueba los tramos abiertos y elige las capas de abrigo.' },
+  { slug: 'frances-vs-portugues', title: 'Camino Francés o Portugués', desc: 'Compara los tramos desde Sarria y Tui y cómo cambia el equipo según la ruta.' },
+  { slug: 'bicicleta-camino-de-santiago', title: 'El Camino en bicicleta', desc: 'Compara gravel, bicicleta de montaña y trekking. Revisa las alforjas y el transporte.' },
+  { slug: 'camino-en-bici-y-con-ninos', title: 'El Camino con niños', desc: 'Adapta las etapas al ritmo de los niños y prepara el equipo para ir a pie o en bici.' },
+  { slug: 'credencial-del-peregrino', title: 'Credencial del peregrino', desc: 'Dónde conseguirla, cuándo sellarla y cómo protegerla de la lluvia.' },
+  { slug: 'etapas-camino-portugues', title: 'Etapas del Camino Portugués', desc: 'Compara las distancias desde Tui, A Guarda y Oporto y elige dónde empezar.' },
 ] as const;
 export const PUBLISHED = new Set<string>(['calzado', 'botiquin-y-ampollas', 'camino-en-invierno', 'kit-de-albergue', 'camino-en-verano', 'frances-vs-portugues', 'bicicleta-camino-de-santiago', 'camino-en-bici-y-con-ninos', 'ropa-del-camino', 'bastones-camino-de-santiago', 'saco-sabana-camino-de-santiago', 'calcetines-camino-de-santiago', 'credencial-del-peregrino', 'etapas-camino-portugues']);
 export const PAGES = [

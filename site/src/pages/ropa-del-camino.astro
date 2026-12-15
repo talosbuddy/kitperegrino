@@ -10,86 +10,96 @@ import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = ropaChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/ropa-del-camino/');
-const jsonLd = [faqPage(ropaFaqs), itemList('Checklist: ropa para el Camino de Santiago', ropaChecklist)];
+const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino', ropaChecklist)];
 ---
-<Base title="Qué ropa llevar al Camino de Santiago: capas y mudas (2026)" description={meta.summary} jsonLd={jsonLd} crumb="Ropa del Camino">
-  <Hero eyebrow="Ropa del Camino" title="Ropa para el Camino de Santiago: qué llevar, por capas y cuántas mudas" highlight="por capas y cuántas mudas" updated={meta.modified}>
-    <p>La ropa para el Camino de Santiago se resume en <strong>tres capas técnicas (base, abrigo e impermeable), tres mudas como máximo y nada de algodón</strong>: lavas a mano cada tarde y la ropa tiene que estar seca a la mañana siguiente.</p>
-    <p>Aquí tienes el sistema de capas, cuántas prendas llevar, merino o sintético, <a href="#pantalones">qué pantalones llevar</a>, <a href="#mujer-verano">ropa de mujer para el verano</a>, qué cambia en verano e invierno, los errores más comunes y una checklist ({total} artículos) con el porqué de cada prenda.</p>
+<Base title="Qué ropa llevar al Camino de Santiago según la época" description={meta.summary} jsonLd={jsonLd} crumb="Ropa y colada" h1="Qué ropa llevar al Camino de Santiago">
+  <Hero eyebrow="Ropa y colada" title="Qué ropa llevar al Camino de Santiago" highlight="Qué ropa llevar" updated={meta.modified}>
+    <p>Para una semana con lavado diario y secado rápido, empieza con <strong>dos camisetas, dos mudas de ropa interior y dos pares de calcetines</strong>. Cuenta lo que llevas puesto. Si la ropa tarda más de una noche en secarse, añade un cambio.</p>
+    <p>Completa la lista con pantalón, abrigo y protección para la lluvia. Consulta <a href="#cantidades">cuántas mudas llevar</a>, <a href="#estaciones">qué cambia con la época</a>, <a href="#pantalones">cómo elegir pantalón</a> y <a href="#mujer-verano">qué probar en verano</a>.</p>
     <KitButton slot="side" href="#checklist" title="¿Se seca de una noche a otra?" label="Ver prendas y alternativas">Lava a mano una camiseta y tiéndela en casa al final de la tarde. Si sigue húmeda al levantarte, ya sabes qué prenda revisar primero.</KitButton>
   </Hero>
 
-  <section class="block" id="capas">
-    <div class="wrap">
-      <span class="eyebrow">Sistema de 3 capas</span>
-      <h2>El sistema de tres capas para el Camino</h2>
-      <p class="lead">Vestirse por capas permite quitar y poner ropa según el esfuerzo y el tiempo: sales de madrugada con frío, sudas en la primera subida y te mojas en Galicia, todo en la misma etapa.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Capa</th><th scope="col">Qué es</th><th scope="col">Para qué sirve</th><th scope="col">Evita</th></tr></thead>
+  <section class="block" id="cantidades">
+    <div class="narrow prose">
+      <span class="eyebrow">Ejemplos de equipaje</span>
+      <h2>¿Cuántas mudas llevo para una semana?</h2>
+      <p>Cuenta una camiseta, una muda de ropa interior y un par de calcetines por día entre lavados. Reserva un juego limpio para cambiarte al llegar. Si la ropa necesita otro día de secado, añade un recambio solo de las prendas que sigan húmedas.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Mudas entre coladas">
+        <table class="wash">
+          <thead><tr><th scope="col">Si lavas…</th><th scope="col">Juegos en total</th><th scope="col">En la mochila al salir</th></tr></thead>
           <tbody>
-            <tr><th scope="row">1. Base</th><td>Camiseta técnica o de merino, pegada al cuerpo; manga larga en épocas frías</td><td>Saca el sudor de la piel para que no te enfríes al parar.</td><td>Algodón: se empapa y tarda en secar.</td></tr>
-            <tr><th scope="row">2. Media (abrigo)</th><td>Forro polar ligero o chaqueta fina de fibra</td><td>Guarda el calor por la mañana y en las paradas; va en la mochila el resto del día.</td><td>Un abrigo grueso que no puedes regular.</td></tr>
-            <tr><th scope="row">3. Exterior</th><td>Chaqueta impermeable y transpirable con capucha, o poncho</td><td>Corta lluvia y viento, clave en Galicia y en los puertos.</td><td>Ir sin protección de lluvia «porque es verano».</td></tr>
+            <tr><th scope="row">Cada tarde y se seca en una noche</th><td>2</td><td>1</td></tr>
+            <tr><th scope="row">Cada tarde y tarda dos noches</th><td>3</td><td>2</td></tr>
+            <tr><th scope="row">Cada dos días y se seca en una noche</th><td>3</td><td>2</td></tr>
+            <tr><th scope="row">Cada dos días y tarda dos noches</th><td>4</td><td>3</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Las tres capas se combinan: con frío seco, base y polar; con lluvia templada, base e impermeable; con frío y lluvia, las tres. Así no necesitas un abrigo para cada situación.</p>
+      <p>En los cuatro ejemplos llevas un juego puesto. La última columna cuenta los que van dentro, incluido el recambio. Si duermes con la camiseta limpia de mañana y te va bien, evita sumar otra para la noche.</p>
+      <h3>El resto de la ropa</h3>
+      <ul>
+        <li><strong>Pantalón.</strong> Prueba uno de senderismo y decide si te merece la pena llevar otro para cambiarte o para esperar a que se seque.</li>
+        <li><strong>Abrigo.</strong> Incluye una capa que puedas ponerte al parar. Elige el grosor según la previsión y la altitud.</li>
+        <li><strong>Impermeable.</strong> Comprueba la cobertura con la mochila puesta. Compara <a href="/poncho-o-chubasquero-camino/">poncho y chubasquero</a>.</li>
+        <li><strong>Cabeza y manos.</strong> Para el sol, lleva gorra o sombrero. Si hace frío, añade gorro y guantes.</li>
+        <li><strong>Albergue.</strong> Deja a mano la muda seca y el calzado de ducha. Revisa <a href="/kit-de-albergue/">qué incluye el alojamiento</a>.</li>
+      </ul>
+      <p>Para calcular la carga, suma solo las prendas que irán en la <a href="/mochila-del-camino/">mochila</a>. Si vas a pedalear, consulta cómo distribuir el equipo en las <a href="/bicicleta-camino-de-santiago/">alforjas de la bici</a>.</p>
     </div>
   </section>
 
-  <section class="block alt" id="cantidades">
-    <div class="narrow prose">
-      <span class="eyebrow">Cuántas prendas</span>
-      <h2>Cuánta ropa llevar al Camino: la lista con cantidades</h2>
-      <p>Con tres mudas como máximo tienes una puesta, otra secándose y otra de reserva; para una semana bastan dos. Esta es la lista orientativa para primavera u otoño:</p>
-      <ul>
-        <li><strong>Camisetas:</strong> 2 o 3 técnicas o de merino (una de manga larga si hace fresco).</li>
-        <li><strong>Ropa interior:</strong> 2 o 3 mudas de secado rápido; sujetador deportivo sin costuras que rocen, si lo usas.</li>
-        <li><strong>Calcetines:</strong> 2 o 3 pares técnicos o de merino. Grosor según la época, de dedos o doble calcetín, en la <a href="/calcetines-camino-de-santiago/">guía de calcetines para el Camino</a>.</li>
-        <li><strong>Pantalón:</strong> 1 convertible o de trekking, y opcionalmente 1 corto o una malla.</li>
-        <li><strong>Abrigo:</strong> 1 forro polar ligero.</li>
-        <li><strong>Lluvia:</strong> 1 chaqueta impermeable con capucha o 1 poncho que cubra la mochila. Comparativa en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</li>
-        <li><strong>Cabeza y cuello:</strong> gorra o sombrero y 1 braga de cuello.</li>
-        <li><strong>Tarde y noche:</strong> 1 muda ligera para el albergue, que también sirve de pijama, y chanclas. Ver el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
-      </ul>
-      <p>Toda la ropa tiene que caber en la mochila sin pasar del 10 % de tu peso corporal: compruébalo con la <a href="/mochila-del-camino/">checklist de la mochila</a>. Si vas en bicicleta, la ropa viaja en las alforjas: el volumen y el peso se explican en la guía de <a href="/bicicleta-camino-de-santiago/">bicicleta para el Camino de Santiago y alforjas</a>.</p>
+  <section class="block alt" id="capas">
+    <div class="wrap">
+      <span class="eyebrow">Frío, viento y lluvia</span>
+      <h2>Cómo combinar las tres capas</h2>
+      <p class="lead">Puedes salir con frío y entrar en calor en la primera subida. Lleva el abrigo y el impermeable donde puedas sacarlos sin deshacer la mochila.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Capas de ropa">
+        <table>
+          <thead><tr><th scope="col">Capa</th><th scope="col">Prenda</th><th scope="col">Cuándo usarla</th><th scope="col">Qué probar</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Base</th><td>Camiseta técnica o de merino.</td><td>En contacto con la piel para gestionar el sudor.</td><td>Camina con ella bajo los tirantes y comprueba las costuras.</td></tr>
+            <tr><th scope="row">2. Abrigo</th><td>Forro polar o chaqueta aislante.</td><td>Al salir con frío o al parar, cuando baja el esfuerzo.</td><td>Cruza los brazos y levántalos para comprobar la movilidad.</td></tr>
+            <tr><th scope="row">3. Exterior</th><td>Chaqueta impermeable con capucha o poncho.</td><td>Cuando llueve. Para el viento, comprueba el ajuste de los puños y la capucha.</td><td>Gira la cabeza a ambos lados. Asegúrate de que ves bien el camino.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Si hace fresco y está seco, prueba la camiseta con el polar. Si llueve y hace calor, guarda el polar en una bolsa seca y usa la capa impermeable. El <a href="https://www.aytosesma.es/noticia.php?id=289">Ayuntamiento de Sesma</a> explica la función de cada capa al hacer senderismo.</p>
     </div>
   </section>
 
   <section class="block" id="tejidos">
     <div class="wrap">
       <span class="eyebrow">Tejidos</span>
-      <h2>Merino o sintético: qué tejido elegir (y por qué no algodón)</h2>
-      <p class="lead">Para el Camino sirven la lana merino y el tejido sintético técnico; el algodón es lo único que conviene dejar en casa.</p>
-      <div class="table-wrap">
+      <h2>¿Merino, tejido sintético o algodón?</h2>
+      <p class="lead">Si tienes poco tiempo para lavar y secar, prueba primero una camiseta sintética fina. Si prefieres el tacto del merino, fíjate en el grosor y la mezcla. El algodón húmedo suele tardar más en secar.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Tejidos de las prendas">
         <table>
-          <thead><tr><th scope="col">Criterio</th><th scope="col">Lana merino</th><th scope="col">Sintético técnico</th><th scope="col">Algodón</th></tr></thead>
+          <thead><tr><th scope="col">Qué comparar</th><th scope="col">Lana merina</th><th scope="col">Tejido sintético</th><th scope="col">Algodón</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Olor</th><td>Retiene poco olor; aguanta más de un día</td><td>Coge olor antes; mejor lavarlo cada día</td><td>Coge olor y humedad</td></tr>
-            <tr><th scope="row">Secado</th><td>Seca algo más despacio</td><td>Seca muy rápido</td><td>Seca muy despacio</td></tr>
-            <tr><th scope="row">Mojado</th><td>Sigue abrigando</td><td>Abriga poco, pero seca enseguida</td><td>Enfría y roza</td></tr>
-            <tr><th scope="row">Resistencia</th><td>Más delicada (roces de la mochila)</td><td>Muy resistente</td><td>Resistente, pero pesa mojado</td></tr>
-            <tr><th scope="row">Cuidado</th><td>Agua fría y jabón suave</td><td>Cualquier jabón</td><td>—</td></tr>
+            <tr><th scope="row">Secado</th><td>Depende del grosor y de la mezcla.</td><td>Suele secar rápido, especialmente en prendas finas.</td><td>Retiene más humedad y puede amanecer mojado.</td></tr>
+            <tr><th scope="row">Uso durante la marcha</th><td>Suele retener menos olor.</td><td>Algunos tejidos conservan el olor tras una jornada de calor.</td><td>Una camiseta empapada resulta incómoda cuando se enfría.</td></tr>
+            <tr><th scope="row">Qué comprobar</th><td>Que el cuello y las costuras te resulten cómodos.</td><td>Que el tejido respire bien bajo la mochila.</td><td>Si tienes otra prenda seca para salir al día siguiente.</td></tr>
+            <tr><th scope="row">Lavado</th><td>Revisa la etiqueta antes de usar la secadora.</td><td>Comprueba las indicaciones del fabricante sobre lavado y calor.</td><td>Prevé tiempo de secado y espacio para tender.</td></tr>
+            <tr><th scope="row">Cuándo elegirlo</th><td>Si te resulta cómodo y tienes margen para el secado.</td><td>Si repites camiseta cada dos días y lavas a mano.</td><td>Como ropa de descanso si ya la tienes y puedes mantenerla seca.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Si dudas entre dos camisetas, compara la composición de la etiqueta, el tacto con la mochila puesta y cuánto tardan en secarse después de un lavado a mano.</p>
+      <p>El grosor cambia el resultado. Lava dos camisetas a la vez, tiéndelas en el mismo sitio y comprueba cuál usarías al despertar. En cuanto al olor después de hacer ejercicio, una <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10391722/">revisión de estudios sobre ropa deportiva (en inglés)</a> recoge ensayos en los que fue más intenso en poliéster que en lana. La mezcla de fibras y el uso de cada prenda también influyen.</p>
     </div>
   </section>
 
   <section class="block alt" id="estaciones">
     <div class="wrap">
-      <span class="eyebrow">Por estación</span>
-      <h2>Ropa para el Camino según la época del año</h2>
-      <p class="lead">La base es la misma todo el año; lo que cambia es el grosor de la capa media, la protección contra el sol o el frío y cuánta ropa de lluvia llevas.</p>
-      <div class="table-wrap">
+      <span class="eyebrow">Por temporada</span>
+      <h2>Qué cambia con la época del año</h2>
+      <p class="lead">Mira la temperatura a la hora de salida, la prevista al mediodía y la exposición al viento. Ajusta también el equipo a las paradas.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Ropa según la época">
         <table>
           <thead><tr><th scope="col">Época</th><th scope="col">Qué cambia</th><th scope="col">Guía</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Primavera y otoño</th><td>Lista base: polar ligero, impermeable, pantalón convertible y una manga larga para las mañanas.</td><td><a href="/mochila-del-camino/">Mochila del Camino</a></td></tr>
-            <tr><th scope="row">Verano</th><td>Camisetas claras y ligeras, pantalón corto, gorra con protección de nuca y manga larga fina si te quemas fácil. Lleva igualmente una capa ligera y algo de lluvia para Galicia.</td><td><a href="/camino-en-verano/">Camino en verano</a></td></tr>
-            <tr><th scope="row">Invierno</th><td>Las tres capas completas, base térmica de manga larga, malla bajo el pantalón, guantes, gorro y calcetines de merino de repuesto.</td><td><a href="/camino-en-invierno/">Camino en invierno</a></td></tr>
+            <tr><th scope="row">Primavera y otoño</th><td>Una manga larga y una capa de abrigo fácil de guardar para los cambios de temperatura. Comprueba el impermeable.</td><td><a href="/mochila-del-camino/">Lista de la mochila</a></td></tr>
+            <tr><th scope="row">Verano</th><td>Prendas ligeras, gorra y una manga larga fina para cubrir la piel. Revisa si refresca al amanecer y si prevén lluvia.</td><td><a href="/camino-en-verano/">Etapas con calor</a></td></tr>
+            <tr><th scope="row">Invierno</th><td>Capa base térmica, abrigo y protección para viento y lluvia. Prueba las mallas bajo el pantalón, añade gorro y guantes y protege el recambio.</td><td><a href="/camino-en-invierno/">Etapas con frío</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -98,46 +108,44 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Checklist: ropa para el Camino de S
 
   <section class="block" id="pantalones">
     <div class="wrap">
-      <span class="eyebrow">Pantalones</span>
-      <h2>Pantalones para el Camino de Santiago: convertibles, mallas o cortos</h2>
-      <p class="lead">Con un pantalón para caminar y otro de reserva tienes de sobra. Lo que importa es que sea de tejido técnico, que seque rápido y que no roce en la entrepierna ni bajo el cinturón de la mochila.</p>
-      <div class="table-wrap">
+      <span class="eyebrow">Ajuste y movimiento</span>
+      <h2>¿Pantalón largo, corto, convertible o mallas?</h2>
+      <p class="lead">Ponte la mochila cargada y sube un escalón alto. Si el pantalón tira de la entrepierna o el cinturón aprieta sobre un botón, pruébate otro corte.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Tipos de pantalón">
         <table>
-          <thead><tr><th scope="col">Pantalón</th><th scope="col">Ventajas</th><th scope="col">Inconvenientes</th><th scope="col">Cuándo</th></tr></thead>
+          <thead><tr><th scope="col">Opción</th><th scope="col">Ventaja</th><th scope="col">Inconveniente</th><th scope="col">Prueba en casa</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Convertible (largo que se hace corto)</th><td>Uno solo sirve para la mañana fresca y el mediodía con calor; bolsillos para el móvil y la credencial.</td><td>Las cremalleras de las perneras pueden rozar si el corte no te queda bien.</td><td>Primavera y otoño; la opción más versátil todo el año.</td></tr>
-            <tr><th scope="row">Malla o leggings técnicos</th><td>Sin costuras que rocen, se mueven contigo y secan rápido. Muchas peregrinas las prefieren.</td><td>Menos bolsillos; con mucho sol o mucha maleza protegen menos que un pantalón de trekking.</td><td>Todo el año; en invierno, malla térmica debajo del pantalón largo.</td></tr>
-            <tr><th scope="row">Corto de trekking</th><td>El más fresco y ligero.</td><td>Piernas al sol y a la maleza: usa protector solar.</td><td>Verano, como segundo pantalón.</td></tr>
-            <tr><th scope="row">Vaqueros o chándal de algodón</th><td>—</td><td>Pesan, no secan y rozan al mojarse.</td><td>Nunca para caminar.</td></tr>
+            <tr><th scope="row">Largo o convertible</th><td>Cubre las piernas. El convertible permite quitar la parte inferior si hace calor.</td><td>Las cremalleras pueden rozar al doblar la rodilla.</td><td>Si vas a quitar las perneras a mitad de etapa, mira si pasan sobre el calzado.</td></tr>
+            <tr><th scope="row">Mallas deportivas</th><td>Acompañan el movimiento y ocupan poco espacio.</td><td>La cintura puede enrollarse bajo el cinturón de la mochila.</td><td>Agáchate y camina con los bolsillos cargados. Prueba las térmicas bajo el pantalón si va a hacer frío.</td></tr>
+            <tr><th scope="row">Pantalón corto</th><td>Facilita la ventilación y suele secarse pronto.</td><td>Deja la piel expuesta al sol y a la vegetación.</td><td>Comprueba si roza la cara interna del muslo después de caminar.</td></tr>
+            <tr><th scope="row">Vaqueros o chándal grueso</th><td>Puedes usar los que tienes al terminar la etapa.</td><td>Si se mojan, suman peso y pueden tardar en secar.</td><td>Pésalos y compáralos con la prenda ligera que ya uses para descansar.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Pruébalo con la mochila puesta: el cinturón lumbar apoya sobre la cintura del pantalón, y una costura o un botón gruesos ahí acaban rozando. Con lluvia, el pantalón técnico seca en poco tiempo; un cubrepantalón solo compensa en invierno. Compara la protección de lluvia en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero para el Camino</a>.</p>
+      <p>La etiqueta de «trekking» aporta poca información sobre el ajuste. Si el pantalón que ya usas te resulta cómodo, haz la prueba de lavado antes de sustituirlo.</p>
     </div>
   </section>
 
   <section class="block alt" id="mujer-verano">
     <div class="narrow prose">
-      <span class="eyebrow">Mujer y verano</span>
-      <h2>Ropa para el Camino de Santiago para mujer en verano</h2>
-      <p>La lista es la misma que para cualquier peregrino, con algunos detalles que marcan la diferencia en julio y agosto:</p>
+      <span class="eyebrow">Verano</span>
+      <h2>Ropa de mujer para el Camino en verano</h2>
+      <p>La cantidad de mudas depende de la colada. Al probar el conjunto con la mochila puesta, presta especial atención a los tirantes, la cintura y el roce en los muslos.</p>
       <ul>
-        <li><strong>2 o 3 camisetas técnicas</strong> ligeras y de color claro; una de manga larga fina si te quemas fácil.</li>
-        <li><strong>Mallas cortas o pantalón corto de trekking</strong> y un pantalón largo o convertible para las madrugadas y las zonas con maleza. Las mallas evitan el roce entre los muslos.</li>
-        <li><strong>2 o 3 sujetadores deportivos sin costuras ni cierres</strong> donde apoyan las hombreras de la mochila, y ropa interior técnica de secado rápido.</li>
-        <li><strong>Gorra o sombrero con protección de nuca</strong> y braga de cuello para el sol.</li>
-        <li><strong>Una capa ligera</strong> (polar fino o manga larga) para las salidas de madrugada, y <strong>poncho o chubasquero</strong> para Galicia, donde también llueve en verano: <a href="/poncho-o-chubasquero-camino/">cuál elegir</a>.</li>
-        <li><strong>Calcetines finos de merino o técnicos</strong>, nunca de algodón: el pie suda más con calor. Lo explicamos en <a href="/calcetines-camino-de-santiago/">calcetines para el Camino</a>.</li>
-        <li><strong>Muda de tarde</strong> cómoda (vestido ligero o pantalón fino) que también sirva de pijama en el albergue.</li>
+        <li><strong>Sujetador deportivo.</strong> Revisa si el cierre, las costuras o los reguladores coinciden con los tirantes de la mochila. Comprueba cuánto tarda en secar la banda inferior.</li>
+        <li><strong>Mallas o pantalón corto.</strong> Elige una longitud que te permita caminar sin que se suba la tela. Si prefieres cubrir las piernas, prueba un pantalón largo y ligero.</li>
+        <li><strong>Camiseta y gorra.</strong> Comprueba que el cuello no te roza bajo la mochila. Una manga larga fina permite cubrir los brazos si vas a caminar al sol.</li>
+        <li><strong>Calcetines.</strong> Con calor puede irte bien un par más fino. Comprueba que sigues teniendo buen ajuste en el talón al <a href="/calcetines-camino-de-santiago/">cambiar el grosor del calcetín</a>.</li>
+        <li><strong>Por la tarde.</strong> Una muda cómoda para dormir te permite lavar la del día. Si vas a compartir dormitorio, piensa también en qué te pondrás para salir al baño.</li>
       </ul>
-      <p>Horarios, agua y calor, en el <a href="/camino-en-verano/">Camino en verano</a>. Y no hace falta más ropa que la de esta lista: se lava cada tarde y seca en pocas horas.</p>
+      <p>Antes de salir, revisa <a href="/camino-en-verano/">los horarios y las precauciones frente al calor</a> y dónde podrás reponer agua.</p>
     </div>
   </section>
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Checklist de ropa para el Camino ({total} artículos)</h2>
+      <span class="eyebrow">Antes de comprar</span>
+      <h2>Prendas y accesorios para el Camino</h2>
       <p class="lead">Estas {total} opciones cubren las capas de ropa, el pantalón y la colada. Prueba las prendas juntas para comprobar si te dejan mover los brazos y si te rozan las costuras bajo los tirantes.</p>
       <Checklist checklist={ropaChecklist} />
       <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/" title="Pesa solo la ropa que irá dentro" label="Calcular el peso">Deja aparte la ropa que llevas puesta. Suma el recambio, el abrigo y el impermeable que viajarán en la mochila.</KitButton></div>
@@ -146,49 +154,46 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Checklist: ropa para el Camino de S
 
   <section class="block alt" id="colada">
     <div class="narrow prose">
-      <span class="eyebrow">Colada</span>
-      <h2>Cómo lavar y secar la ropa en el Camino</h2>
-      <p>En el Camino se lava a mano cada tarde: así puedes ir con tres mudas en lugar de diez.</p>
+      <span class="eyebrow">Al llegar al albergue</span>
+      <h2>Cómo lavar y secar la ropa entre etapas</h2>
+      <p>Pregunta dónde se permite lavar y tender. Si llegas tarde y no hay secadora, empieza por las prendas que necesitarás al día siguiente.</p>
       <ol>
-        <li><strong>Lava al llegar,</strong> no por la noche: la ropa necesita toda la tarde para secarse.</li>
-        <li><strong>Jabón en pastilla en la pila</strong> del albergue; frota axilas, cuello y planta de los calcetines.</li>
-        <li><strong>Escurre enrollando la prenda en la toalla</strong> de microfibra y retorciendo: seca mucho antes.</li>
-        <li><strong>Tiende al sol o al aire</strong> y recoge antes de la noche si hay humedad.</li>
-        <li><strong>Si sigue húmeda por la mañana,</strong> sujétala con imperdibles por fuera de la mochila.</li>
+        <li>Separa la ropa limpia para después de la ducha. Revisa los bolsillos antes de mojar el pantalón.</li>
+        <li>Usa la pila que indique el alojamiento y respeta las instrucciones de cada etiqueta. Aclara bien el jabón.</li>
+        <li>Para quitar agua, enrolla la prenda en una toalla seca y presiona suavemente. Evita retorcer tejidos delicados.</li>
+        <li>Deja espacio entre prendas al tender. Comprueba puños, costuras y cinturillas antes de recoger.</li>
+        <li>Si alguna prenda sigue húmeda al salir, sepárala del recambio seco y vuelve a tenderla en la siguiente parada.</li>
       </ol>
-      <p>Algunos albergues tienen lavadora y secadora de pago: compartir una carga con otros peregrinos es habitual. Toalla, cuerda y neceser están en el <a href="/kit-de-albergue/">kit de albergue</a>.</p>
+      <p>Si hay lavadora de pago, pregunta si incluye detergente y si puedes compartir la carga. Antes de usar la secadora, comprueba los símbolos de la etiqueta. Consulta <a href="/kit-de-albergue/">qué llevar al albergue</a>.</p>
     </div>
   </section>
 
   <section class="block" id="vestimenta-tradicional">
     <div class="narrow prose">
-      <span class="eyebrow">Tradición</span>
-      <h2>La vestimenta tradicional y el atuendo del peregrino</h2>
-      <p>El atuendo tradicional del peregrino a Santiago era la esclavina (una capa corta), el sombrero de ala ancha, el bordón o bastón, la calabaza para el agua y el zurrón, con la concha de vieira como símbolo.</p>
-      <p>Hoy de aquel atuendo queda sobre todo la concha, colgada de la mochila, y el bastón, convertido en bastones de trekking: cómo elegirlos, en la <a href="/bastones-camino-de-santiago/">guía de bastones</a>. Lo demás lo ha sustituido la ropa técnica, que pesa menos y seca antes.</p>
+      <span class="eyebrow">Historia del Camino</span>
+      <h2>Cómo vestía el peregrino tradicional</h2>
+      <p>En las representaciones históricas reconocerás el sombrero de ala ancha, la esclavina que cubría los hombros y el bordón para caminar. El zurrón permitía llevar las pertenencias y la vieira identificaba al peregrino jacobeo.</p>
+      <p>El <a href="https://museoperegrinacions.xunta.gal/sites/default/files/inline-files/textos-sala_completo-cast_0.pdf#page=12">Museo de las Peregrinaciones y de Santiago (PDF)</a> explica cómo fue cambiando la indumentaria. Si vas a caminar con apoyo, consulta <a href="/bastones-camino-de-santiago/">cómo elegir los bastones actuales</a>.</p>
     </div>
   </section>
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes con la ropa del Camino y cómo evitarlos</h2>
-      <p>Estos son los fallos que más se repiten al preparar la ropa, y cómo evitarlos antes de salir.</p>
+      <span class="eyebrow">Prueba antes de salir</span>
+      <h2>Un ensayo con la mochila cargada</h2>
+      <p>Reserva una tarde para caminar con la ropa de la primera etapa. Al volver, comprueba tres cosas.</p>
       <ol>
-        <li><strong>Llevar algodón.</strong> Vaqueros, sudaderas y camisetas de algodón pesan, no secan y rozan. Elige tejido técnico o merino.</li>
-        <li><strong>Demasiadas mudas.</strong> Con tres basta; el resto es peso que cargas cada día.</li>
-        <li><strong>Estrenar ropa en el Camino.</strong> Camina con ella antes: las costuras que rozan se descubren en el primer entrenamiento largo.</li>
-        <li><strong>No llevar abrigo en verano.</strong> Las madrugadas y los altos pueden ser frescos; un polar ligero o una manga larga ocupan poco.</li>
-        <li><strong>Confiar en un impermeable sin probar.</strong> Pruébalo con la mochila puesta para ver que cubre y que la capucha no te tapa la vista.</li>
-        <li><strong>Olvidar la ropa de tarde.</strong> Una muda seca y cómoda para el albergue te deja descansar y lavar lo del día. Más en <a href="/kit-de-albergue/">el kit de albergue</a>.</li>
+        <li><strong>Dónde te roza.</strong> Pasa la mano por la cintura del pantalón, las costuras de los hombros y el interior de los calcetines. Ajusta una cosa cada vez para saber qué mejora.</li>
+        <li><strong>Si te puedes mover.</strong> Ponte el impermeable con la mochila cargada, levanta los brazos y mira a ambos lados con la capucha puesta.</li>
+        <li><strong>Qué sigue húmedo al levantarte.</strong> Lava lo que has usado. Si solo tardan en secarse los calcetines, añade ese par de reserva y ahórrate una muda completa.</li>
       </ol>
     </div>
   </section>
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Equipo y ruta</span>
+      <h2>Otras decisiones antes de salir</h2>
       <GuideLinks exclude="ropa-del-camino" withMochila />
     </div>
   </section>
@@ -200,6 +205,10 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Checklist: ropa para el Camino de S
 <style>
   .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
+  .wash { min-width: 0; font-size: clamp(.9rem, 3.8vw, 1rem); }
+  .wash th, .wash td { padding: .65rem .5rem; overflow-wrap: anywhere; }
+  .wash th:first-child { width: 46%; }
+  .wash td { text-align: center; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
   thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
   tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }

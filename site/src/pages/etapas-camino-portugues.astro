@@ -46,7 +46,7 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
       <span class="eyebrow">Desde Tui</span>
       <h2>Etapas del Camino Portugués desde Tui: 6 etapas y {nf(XUNTA_CENTRAL_KM)} km</h2>
       <p class="lead">Distancia, dificultad y duración son las que publica la Xunta de Galicia para cada etapa. Cada nombre enlaza a la ficha oficial.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Desde Tui">
         <table>
           <caption>Camino Portugués central en Galicia (<a href={SRC.xuntaCentral} {...ext}>Xunta de Galicia</a>)</caption>
           <thead><tr><th scope="col" class="hide-sm">Etapa</th><th scope="col">Inicio – final</th><th scope="col" class="num">Km</th><th scope="col" class="hide-sm">Dificultad</th><th scope="col">Duración estimada</th></tr></thead>
@@ -78,7 +78,7 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
       <span class="eyebrow">Desde Oporto</span>
       <h2>Camino Portugués desde Oporto: tramos hasta Valença</h2>
       <p class="lead">Turismo do Porto e Norte, entidad gestora del itinerario certificado (<a href={SRC.portaria} {...ext}>Portaria n.º 445/2023</a>, 177,8 km desde Oliveira de Azeméis), divide el Camino central en tramos de referencia entre municipios. No son jornadas cerradas: puedes juntar los cortos o partir los largos.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="De Oporto a Valença">
         <table>
           <caption>Camino Portugués central de Oporto a Valença (<a href={SRC.ptCentral} {...ext}>Turismo do Porto e Norte</a>)</caption>
           <thead><tr><th scope="col">Tramo de referencia</th><th scope="col" class="num">Km</th></tr></thead>
@@ -104,7 +104,7 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
       <h2>Etapas del Camino Portugués por la Costa</h2>
       <p class="lead">En Portugal, la Costa va de Oporto a Valença por Vila do Conde, Esposende, Viana do Castelo y Caminha. En Caminha puedes cruzar el Miño hasta A Guarda y seguir por la costa gallega hasta Redondela, donde se une al Camino central.</p>
       <div class="grid2">
-        <div class="table-wrap">
+        <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Costa en Portugal">
           <table>
             <caption>Costa en Portugal, por municipios (<a href={SRC.ptCosta} {...ext}>Turismo do Porto e Norte</a>)</caption>
             <thead><tr><th scope="col">Municipio</th><th scope="col" class="num">Km</th><th scope="col">Tiempo</th></tr></thead>
@@ -114,7 +114,7 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
             </tbody>
           </table>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Desde A Guarda">
           <table>
             <caption>Costa en Galicia desde A Guarda (<a href={SRC.xuntaCosta} {...ext}>Xunta de Galicia</a>)</caption>
             <thead><tr><th scope="col">Etapa</th><th scope="col" class="num">Km</th><th scope="col">Duración</th></tr></thead>
