@@ -52,12 +52,27 @@ test('un presupuesto parcial nunca se muestra como un total confirmado', () => {
 
 test('suma días extra y gastos puntuales y opera en céntimos', () => {
   assert.deepEqual(budget(10, 15.1, 0.2, 4, 1, 9.91, 4), {
-    diario: 25.3, totalDias: 5, total: 136.41, porEtapa: 34.1025, partial: false
+    porNoche: 10, porDiaSinAlojamiento: 15.3, totalNoches: 5, totalDias: 5,
+    total: 136.41, porEtapa: 34.1025, partial: false
   });
   assert.equal(budget(0.1, 0.2, 0, 3, 0, 0.1, 2).total, 1);
   assert.match(eur(2.5), /2,50 €/);
   assert.match(kmf(18.2), /18,2 km/);
   assert.match(kmf(0.001), /menos de/);
+});
+
+test('separa noches de pago de días de viaje y conserva el cálculo automático', () => {
+  const camino = n => budget(10, 20, 5, 6, 0, 40, 6, n);
+  assert.equal(camino(null).total, 250);
+  assert.equal(camino(5).total, 240);
+  assert.equal(camino(5).porEtapa, 40);
+  assert.equal(camino(7).total, 260);
+  assert.equal(camino(0).total, 190);
+  assert.equal(budget(10, 20, 5, 6, 1, 40, 6, 5).total, 265);
+  assert.equal(budget(null, 20, 5, 6, 0, 0, 6, 0).partial, false);
+  assert.equal(budget(null, 20, 5, 6, 0, 0, 6, 5).partial, true);
+  assert.equal(budget(12.45, 0.1, 0.2, 3, 0, 0.1, 2, 2).total, 25.9);
+  for (const n of [NaN, Infinity, -1, 1.1, 1_000_000]) assert.equal(camino(n), null);
 });
 
 test('evita presupuestos con cifras inválidas y días fraccionarios o vacíos', () => {

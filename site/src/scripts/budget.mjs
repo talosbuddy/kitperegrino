@@ -30,15 +30,18 @@ function mark(input, error) {
 function read(key, type = 'money') {
   const input = field(key);
   const number = num(input.value);
-  const day = type === 'days' || type === 'extra';
+  const day = type === 'days' || type === 'extra' || type === 'nights';
   let error = '';
   if (number !== null) {
-    if (day && (!Number.isInteger(number) || (type === 'days' && !number))) {
-      error = type === 'days' ? 'Indica al menos un día completo, sin decimales.' : 'Usa días completos o 0 si no añades ninguno.';
+    if (day && (!/^\d{1,6}$/.test(input.value.trim()) || (type === 'days' && !number))) {
+      error = type === 'days' ? 'Escribe al menos 1 día, sin decimales y con un máximo de 6 cifras.'
+        : type === 'nights' ? 'Escribe las noches completas, sin decimales, o 0 si no pagas alojamiento. Usa hasta 6 cifras.'
+        : 'Usa días completos, hasta 6 cifras, o 0 si no necesitas días extra.';
     } else if (!Number.isFinite(number)) {
-      error = 'Revisa el importe o la distancia. Usa hasta seis cifras y dos decimales, sin signo ni separador de miles.';
+      error = type === 'distance' ? 'Escribe la distancia en km, por ejemplo 18,5. Usa hasta 6 cifras y 2 decimales.'
+        : 'Escribe el importe en euros, por ejemplo 12,50. Usa hasta 6 cifras y 2 decimales, sin signo ni separador de miles.';
     } else if (type === 'distance' && number === 0) {
-      error = 'La distancia debe ser mayor que cero.';
+      error = 'Escribe una distancia mayor que 0 km.';
     }
   }
   mark(input, error);
@@ -53,7 +56,7 @@ function routeNote(route) {
   link.href = route.dataset.source;
   link.rel = 'noopener';
   link.target = '_blank';
-  link.textContent = 'Fuente de la Xunta de Galicia';
+  link.textContent = 'Ver la ruta en la web de la Xunta';
   note.replaceChildren(route.dataset.note + ' ', link, '.');
 }
 
@@ -76,6 +79,7 @@ function setup() {
     const perDay = pace === 'km' ? read('kmdia', 'distance') : null;
     const days = pace === 'dias' ? read('dias', 'days') : null;
     const st = stages(km, pace, perDay, days);
+    const invalidStage = [km, perDay, days].some(Number.isNaN) || (!st && !!km && !!(perDay || days));
     show('r-etapas', st ? String(st.etapas) : '—');
     show('r-media', st ? kmf(st.media) : '—');
     let routeText;
@@ -84,10 +88,10 @@ function setup() {
         (st.etapas === 1 ? ' etapa' : ' etapas') + ', ' + kmf(st.media) + ' de media.';
       if (st.ultima !== null) routeText += ' A ' + kmf(perDay) + ' al día, quedarían ' + kmf(st.ultima) + ' para la última etapa.';
       routeText += distanceNotice(km, bicycle, route.value === 'in-coruna');
-    } else if ([km, perDay, days].some(Number.isNaN)) routeText = 'Corrige los campos marcados en Etapas.';
-    else if (!km) routeText = 'Indica la distancia del recorrido.';
-    else if (perDay || days) routeText = 'Revisa la distancia y el ritmo. El número de etapas es demasiado alto.';
-    else routeText = pace === 'dias' ? 'Indica los días de marcha.' : 'Indica los kilómetros por etapa.';
+    } else if ([km, perDay, days].some(Number.isNaN)) routeText = 'Corrige los campos marcados en el paso 1.';
+    else if (!km) routeText = 'Escribe los kilómetros de tu recorrido.';
+    else if (perDay || days) routeText = 'Este reparto supera las 999.999 etapas. Revisa las distancias.';
+    else routeText = pace === 'dias' ? 'Indica cuántos días vas a ' + (bicycle ? 'pedalear.' : 'caminar.') : 'Escribe cuántos kilómetros harás por etapa.';
     show('stage-status', routeText);
 
     if (event?.target === tripDays) manualDays = true;
@@ -97,24 +101,29 @@ function setup() {
     const journey = read('dviaje', 'days');
     const extra = read('dextra', 'extra');
     const once = read('puntual');
-    const estimate = budget(...charges, journey, extra, once, st?.etapas);
-    const missing = ['alojamiento', 'comida', 'otros gastos'].filter((_, i) => charges[i] === null);
+    const nights = read('noches', 'nights');
+    const estimate = invalidStage ? null : budget(...charges, journey, extra, once, st?.etapas, nights);
+    field('noches').placeholder = journey && !Number.isNaN(extra) ? String(journey + (extra ?? 0)) : 'Como los días';
+    const missing = ['alojamiento', 'comida', 'otros gastos'].filter((_, i) => charges[i] === null && (i !== 0 || nights !== 0));
     show('budget-label', estimate?.partial ? 'Subtotal' : 'Presupuesto total');
     show('r-total', estimate ? eur(estimate.total) : '—');
-    show('r-etapa', estimate?.porEtapa != null ? eur(estimate.porEtapa) : '—');
+    show('r-etapa', estimate?.porEtapa != null && !estimate.partial ? eur(estimate.porEtapa) : '—');
     let summary;
     if (estimate) {
-      summary = eur(estimate.diario) + ' al día × ' + estimate.totalDias + (estimate.totalDias === 1 ? ' día' : ' días');
+      summary = eur(estimate.porNoche) + ' × ' + estimate.totalNoches + (estimate.totalNoches === 1 ? ' noche' : ' noches') +
+        ' + ' + eur(estimate.porDiaSinAlojamiento) + ' × ' + estimate.totalDias + (estimate.totalDias === 1 ? ' día' : ' días');
       if (once) summary += ' + ' + eur(once) + ' de gastos puntuales';
       summary += ' = ' + eur(estimate.total) + '.';
-      if (manualDays && st && journey !== st.etapas) summary += ' Has indicado días de gasto distintos de las etapas.';
+      if (manualDays && st && journey !== st.etapas) summary += ' El presupuesto usa los días que has escrito a mano. Puedes volver a usar las etapas calculadas.';
+      if (nights !== null) summary += ' Has fijado el número de noches. Borra esa cifra si quieres que cambie con los días.';
       if (missing.length) {
         const list = missing.length === 1 ? missing[0] : missing.slice(0, -1).join(', ') + ' y ' + missing.at(-1);
-        summary += ' Queda por indicar ' + list + '. Usa 0 si no tendrás ese gasto.';
+        summary += ' Falta completar ' + list + '. Escribe 0 si no tendrás ese gasto.';
       }
-    } else if ([...charges, journey, extra, once].some(Number.isNaN)) summary = 'Corrige los campos marcados en Presupuesto.';
-    else if (!journey) summary = 'Indica el ritmo o los días de viaje para calcular el presupuesto.';
-    else summary = 'Introduce algún gasto para obtener un presupuesto.';
+    } else if (invalidStage) summary = 'Revisa el paso 1 antes de calcular el presupuesto.';
+    else if ([...charges, journey, extra, once, nights].some(Number.isNaN)) summary = 'Corrige los campos marcados en el paso 2.';
+    else if (!journey) summary = manualDays ? 'Escribe los días de viaje o vuelve a usar las etapas calculadas.' : 'Rellena el paso 1 o escribe los días de viaje en el paso 2.';
+    else summary = 'Escribe al menos un importe para calcular el presupuesto.';
     show('status', summary);
   }
 

@@ -25,7 +25,7 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
   <Hero eyebrow="Distancias y tiempos" title={h1} highlight="desde Tui" updated={meta.modified}>
     <p>Desde Tui tienes <strong>seis etapas hasta Santiago</strong> en la propuesta de la Xunta. La última, de Padrón a Santiago, es la más larga. Son {nf(larga.km)} km que conviene tener en cuenta antes de comprar el billete de vuelta.</p>
-    <p>Si sales de <a href="#desde-oporto">Oporto</a>, elige por dónde entrar en Galicia. Por el interior llegarás a Tui. Si quieres continuar junto al mar desde A Guarda, <a href="#cruzar-mino">comprueba antes cómo cruzar el Miño</a>.</p>
+    <p>Si sales de <a href="#desde-oporto">Oporto</a>, elige por dónde entrar en Galicia. Por el interior llegarás a Tui. Si quieres continuar junto al mar desde A Guarda, comprueba cómo hacer el <a href="#cruzar-mino" class="cruce">cruce del Miño</a>.</p>
     <KitButton slot="side" href="#desde-tui" title="¿Tienes una semana?" label="Ver las seis etapas">Mira los kilómetros y el tiempo de cada jornada desde Tui. Cuenta aparte el viaje hasta la salida y el regreso desde Santiago.</KitButton>
   </Hero>
 
@@ -210,6 +210,7 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 </Base>
 <style>
   .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
+  .cruce { display: inline-block; }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
   caption { caption-side: top; text-align: left; padding: .85rem 1rem; font-weight: 600; font-size: .9rem; color: var(--on-surface-variant); }
   th, td { text-align: left; vertical-align: top; padding: .75rem 1rem; border-bottom: 1px solid var(--outline-variant); }
