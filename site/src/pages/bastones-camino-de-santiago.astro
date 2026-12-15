@@ -11,45 +11,45 @@ import { faqPage } from '../data/schema';
 const total = bastonesChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/bastones-camino-de-santiago/');
 const jsonLd = [faqPage(bastonesFaqs)];
-const h1 = 'Bastones para el Camino de Santiago: si llevarlos, cuáles elegir y cómo usarlos';
+const h1 = 'Bastones para el Camino de Santiago, ¿merece la pena llevarlos?';
 const AENA = 'https://www.aena.es/es/pasajeros/equipajes-controles/equipaje-mano.html';
 const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-permitidos-como-equipaje-de-mano';
 ---
-<Base title="Bastones para el Camino de Santiago: cuáles llevar (2026)" description="Bastones para el Camino de Santiago: si llevarlos, trekking o nórdicos, plegables o telescópicos, aluminio o carbono, altura, tacos de goma y cómo llevarlos en avión." jsonLd={jsonLd} crumb="Bastones para el Camino" h1={h1}>
-  <Hero eyebrow="Bastones para el Camino" title={h1} highlight="cuáles elegir y cómo usarlos" updated={meta.modified}>
-    <p>Para el Camino de Santiago lo más práctico es <strong>un par de bastones de trekking regulables, plegables si vas a volar, con tacos de goma para el asfalto</strong>. No son obligatorios, pero ayudan sobre todo en las bajadas largas y en el barro.</p>
-    <p>Compara bastones de trekking y de marcha nórdica, revisa la altura y descubre <a href="#avion">qué consultar si vuelas</a>. Si los vas a guardar durante parte de la etapa, suma su peso a la <a href="/mochila-del-camino/">mochila</a>.</p>
-    <KitButton slot="side" href="#checklist" title="¿Caben en tu mochila?" label="Comparar tipos de bastón">Mide el hueco disponible y compáralo con la longitud del bastón plegado. Si viajas en avión, consulta antes las condiciones de la compañía.</KitButton>
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
+  <Hero eyebrow="Bastones para el Camino" title={h1} highlight="¿merece la pena llevarlos?" updated={meta.modified}>
+    <p>Prueba <strong>dos bastones regulables</strong> si te cuesta mantener el equilibrio con la mochila al bajar. Si caminas a gusto sin ellos y en la prueba acabas guardándolos casi todo el tiempo, puedes dejarlos en casa.</p>
+    <p>Compara <a href="#plegables-o-telescopicos">plegables y telescópicos</a>, prueba <a href="#altura">la altura</a> y, si vas a volar, consulta <a href="#avion">qué bastones admite tu compañía</a>.</p>
+    <KitButton slot="side" href="#checklist" title="Mide antes de elegir" label="Comparar bastones y accesorios">Compara la longitud del bastón recogido con el hueco de tu mochila. Un modelo que cabe en la maleta puede requerir facturación.</KitButton>
   </Hero>
 
   <section class="block" id="si-o-no">
     <div class="narrow prose">
-      <span class="eyebrow">¿Llevarlos o no?</span>
-      <h2>¿Merece la pena llevar bastones al Camino de Santiago?</h2>
-      <p>Para la mayoría de peregrinos, sí. Los bastones reparten parte del esfuerzo entre brazos y piernas, te dan dos apoyos más cuando el suelo resbala y ayudan a frenar en las bajadas, que es donde más sufren las rodillas: el Alto del Perdón, la bajada de la Cruz de Ferro a Molinaseca o la de O Cebreiro a Triacastela, en el Camino Francés.</p>
+      <span class="eyebrow">Prueba con la mochila</span>
+      <h2>Cuándo te pueden ayudar</h2>
+      <p>Busca una cuesta suave y conocida. Recorre el mismo tramo con bastones y sin ellos, con el <a href="/calzado/">calzado</a> y la <a href="/mochila-del-camino/">carga de la primera etapa</a>. Si puedes pedirlos prestados para esta prueba, sabrás mejor qué necesitas.</p>
       <ul>
-        <li><strong>Llévalos</strong> si tienes rodillas o tobillos delicados, si caminas en otoño o invierno (barro, hojas mojadas, hielo en los puertos: mira el <a href="/camino-en-invierno/">Camino en invierno</a>), si cargas con la mochila todo el día o si haces una ruta con mucho desnivel.</li>
-        <li><strong>Puedes prescindir</strong> si haces solo los últimos 100 km por pista y asfalto, envías la mochila entre etapas y nunca has caminado con ellos: aprender en ruta cansa más de lo que ayuda.</li>
-        <li><strong>Pruébalos antes:</strong> sal un par de veces con la mochila cargada y el mismo calzado del Camino (lo explicamos en la <a href="/calzado/">guía de calzado</a>). Si al tercer día siguen estorbando, déjalos en casa.</li>
+        <li><strong>Plantéate llevarlos</strong> si mejoras el equilibrio y mantienes un paso cómodo al bajar con carga.</li>
+        <li><strong>Revisa el ajuste</strong> si elevas los hombros, tienes que estirar mucho los brazos o las puntas se cruzan delante de tus pies.</li>
+        <li><strong>Guárdalos</strong> si necesitas las manos libres. Practica cómo sujetarlos sin que sobresalgan ni golpeen a quien camina detrás.</li>
       </ul>
-      <p>Lleva <strong>dos bastones, no uno</strong>: con uno solo el apoyo es asimétrico y no frenas igual. El bordón de madera es el bastón tradicional del peregrino, pero para varias semanas funcionan mejor dos de trekking ligeros y regulables.</p>
+      <p>La <a href="https://www.theuiaa.org/documents/mountainmedicine/English_UIAA_MedCom_RecNo11_Hikingsticks2021_V1-1.pdf" rel="noopener" target="_blank">Comisión Médica de la UIAA (PDF en inglés)</a> señala que dos bastones pueden mejorar el equilibrio con carga y recomienda valorar su uso en cada caso. Si prevés hielo o nieve, revisa las <a href="/camino-en-invierno/">condiciones de la ruta</a> antes de plantearte la etapa.</p>
     </div>
   </section>
 
   <section class="block alt" id="trekking-o-nordicos">
     <div class="wrap">
-      <span class="eyebrow">Tipos</span>
-      <h2>Bastones de trekking o de marcha nórdica</h2>
-      <p class="lead">Se parecen, pero no hacen lo mismo. Para el Camino, con mochila y bajadas, los de trekking son los más versátiles.</p>
+      <span class="eyebrow">Qué técnica utilizas</span>
+      <h2>Bastones de senderismo o de marcha nórdica</h2>
+      <p>Si quieres un apoyo adicional con la mochila, prueba bastones de senderismo regulables. Si ya practicas marcha nórdica, ensaya tu técnica con la carga que pretendes llevar.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Trekking o marcha nórdica">
         <table>
-          <thead><tr><th scope="col">Criterio</th><th scope="col">Trekking</th><th scope="col">Marcha nórdica</th></tr></thead>
+          <thead><tr><th scope="col">Qué comparar</th><th scope="col">Senderismo o trekking</th><th scope="col">Marcha nórdica</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Para qué están pensados</th><td>Apoyo y freno en terreno irregular, subidas y bajadas</td><td>Técnica de empuje hacia atrás en llano, como ejercicio</td></tr>
-            <tr><th scope="row">Longitud</th><td>Regulable (telescópicos o plegables)</td><td>Muchos son de longitud fija o con poco rango</td></tr>
-            <tr><th scope="row">Dragonera</th><td>Correa de muñeca que se suelta fácil</td><td>Tipo guante, que va enganchada a la mano</td></tr>
-            <tr><th scope="row">Punta</th><td>Metálica con taco de goma y roseta intercambiables</td><td>Taco de goma inclinado, tipo «zapatilla», para asfalto</td></tr>
-            <tr><th scope="row">En el Camino</th><td>La opción más práctica</td><td>Solo si ya practicas marcha nórdica y la ruta es llana</td></tr>
+            <tr><th scope="row">Uso</th><td>Añadir puntos de apoyo en distintos terrenos.</td><td>Impulsar la marcha con una técnica de brazos y manos específica.</td></tr>
+            <tr><th scope="row">Longitud</th><td>Hay modelos regulables y de longitud fija.</td><td>Comprueba el largo para tu técnica de impulso y si el modelo permite regularlo.</td></tr>
+            <tr><th scope="row">Sujeción</th><td>Suele llevar una correa de muñeca, también llamada dragonera.</td><td>Es frecuente un guantelete que permite soltar y recuperar el agarre.</td></tr>
+            <tr><th scope="row">Contacto con el suelo</th><td>Comprueba las puntas y los tacos compatibles con el firme.</td><td>Prueba el apoyo del taco durante la fase de impulso.</td></tr>
+            <tr><th scope="row">Prueba útil</th><td>Sube y baja con la mochila y comprueba el ajuste.</td><td>Comprueba que puedes extender el brazo sin que la mochila limite el gesto.</td></tr>
           </tbody>
         </table>
       </div>
@@ -58,137 +58,134 @@ const VUELING = 'https://help.vueling.com/hc/es/articles/20955280277521-Objetos-
 
   <section class="block" id="plegables-o-telescopicos">
     <div class="wrap">
-      <span class="eyebrow">Plegables o telescópicos</span>
-      <h2>Bastones plegables o telescópicos: cuál elegir</h2>
-      <p class="lead">La diferencia está en cómo se recogen: los plegables se desmontan en tramos unidos por un cable interior, como una vara de tienda de campaña; los telescópicos meten un tramo dentro de otro.</p>
+      <span class="eyebrow">Espacio en el equipaje</span>
+      <h2>Plegables o telescópicos</h2>
+      <p>Los plegables se separan en tramos unidos entre sí. En los telescópicos, unos tubos se recogen dentro de otros. Hay modelos que combinan ambos sistemas.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Bastones plegables y telescópicos">
         <table>
-          <thead><tr><th scope="col">Criterio</th><th scope="col">Plegables</th><th scope="col">Telescópicos</th></tr></thead>
+          <thead><tr><th scope="col">Qué mirar</th><th scope="col">Plegables</th><th scope="col">Telescópicos</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Recogidos</th><td>Unos 35-40 cm: caben dentro de la mochila</td><td>Unos 60-65 cm: van por fuera de la mochila</td></tr>
-            <tr><th scope="row">Avión</th><td>Consulta si tu compañía admite el modelo plegado y sus dimensiones</td><td>Vueling pide facturar los telescópicos</td></tr>
-            <tr><th scope="row">Ajuste de altura</th><td>Puede ser fijo o regulable en el tramo superior</td><td>Varias secciones permiten ajustar la longitud dentro del rango marcado</td></tr>
-            <tr><th scope="row">Qué comprobar</th><td>Que las uniones encajen sin holgura</td><td>Que el cierre bloquee cada tramo al apoyar peso</td></tr>
-            <tr><th scope="row">Mejor para</th><td>Quien necesita guardarlos en poco espacio</td><td>Quien da prioridad al ajuste de la longitud</td></tr>
+            <tr><th scope="row">Largo recogido</th><td>Mide el conjunto plegado, incluidas las empuñaduras.</td><td>Mide desde la punta protegida hasta el extremo de la empuñadura.</td></tr>
+            <tr><th scope="row">Viaje en avión</th><td>Consulta si tu compañía admite el tipo de plegado en cabina.</td><td>Comprueba si te exige facturarlos y qué embalaje admite.</td></tr>
+            <tr><th scope="row">Ajuste de altura</th><td>Algunos tienen un tramo de ajuste y otros son fijos.</td><td>Comprueba el rango y las marcas de extensión máxima.</td></tr>
+            <tr><th scope="row">Montaje</th><td>Asegúrate de que las uniones encajan y el seguro queda cerrado.</td><td>Comprueba el bloqueo de cada tramo siguiendo las instrucciones.</td></tr>
+            <tr><th scope="row">Cuándo elegirlos</th><td>Cuando el largo recogido sea decisivo para guardarlos dentro de la mochila.</td><td>Cuando te resulte cómodo regularlos a menudo y tengas dónde sujetarlos.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Prueba el cierre con las manos húmedas o con guantes. Comprueba en la ficha del fabricante la longitud plegada y compara las <a href="#checklist">opciones para tu viaje</a>.</p>
+      <p>Prueba los cierres con los guantes que lleves en ruta. Antes de decidir, comprueba los accesorios incluidos en cada <a href="#checklist">opción de equipo</a>.</p>
     </div>
   </section>
 
   <section class="block alt" id="aluminio-o-carbono">
     <div class="wrap">
-      <span class="eyebrow">Material</span>
-      <h2>Aluminio o carbono: qué material elegir</h2>
-      <p class="lead">Los dos sirven. El carbono gana en peso; el aluminio, en resistencia a los golpes y en precio.</p>
+      <span class="eyebrow">Peso y comodidad</span>
+      <h2>Cómo comparar aluminio y carbono</h2>
+      <p>Pon lado a lado dos pares de la longitud que necesitas. Comprueba si el peso anunciado corresponde a una unidad o al par y si incluye los tacos.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Aluminio y carbono">
         <table>
-          <thead><tr><th scope="col">Criterio</th><th scope="col">Aluminio (7075 o similar)</th><th scope="col">Fibra de carbono</th></tr></thead>
+          <thead><tr><th scope="col">Criterio</th><th scope="col">Aluminio</th><th scope="col">Fibra de carbono</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Peso</th><td>Compara modelos de la misma longitud</td><td>Puede ahorrar gramos. Comprueba si el dato de la ficha es del par o de una unidad</td></tr>
-            <tr><th scope="row">Ante un golpe fuerte</th><td>Suele doblarse; a veces se puede enderezar y seguir</td><td>Puede partirse, sobre todo con golpes laterales</td></tr>
-            <tr><th scope="row">Vibración</th><td>Transmite algo más en asfalto</td><td>Amortigua mejor la vibración</td></tr>
-            <tr><th scope="row">Para quién</th><td>Primer Camino, terreno pedregoso, quien los trata sin miramientos</td><td>Quien cuida cada gramo y ya sabe usarlos</td></tr>
+            <tr><th scope="row">Peso completo</th><td>Anota los gramos del par con empuñaduras y accesorios.</td><td>Comprueba el ahorro real frente al otro par de tu talla.</td></tr>
+            <tr><th scope="row">Tras un golpe</th><td>Comprueba si hay tubos deformados, holguras o cierres que se deslicen.</td><td>Busca grietas o daños en el tubo y las uniones. Si sospechas daños, deja de usarlo y consulta al fabricante.</td></tr>
+            <tr><th scope="row">Repuestos</th><td>Averigua si hay tramos, tacos y cierres para tu referencia.</td><td>Confirma si se vende por separado el tramo que necesitarías sustituir.</td></tr>
+            <tr><th scope="row">Decisión</th><td>Si el peso te resulta cómodo, compara el precio final con accesorios.</td><td>Valora si aprecias la diferencia de peso al mover los brazos durante el paseo.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">El <strong>mango</strong> importa tanto como el tubo: el corcho y la espuma EVA absorben el sudor y agarran mejor que el plástico duro en una etapa de calor, como las de la Meseta en el <a href="/camino-en-verano/">Camino en verano</a>.</p>
+      <p>Si te sudan las manos en <a href="/camino-en-verano/">verano</a>, comprueba el tacto del mango y si tienes que apretar demasiado para sujetarlo. Si hay piezas dañadas, aparta el bastón hasta que puedan revisarlo.</p>
     </div>
   </section>
 
   <section class="block" id="altura">
     <div class="narrow prose">
-      <span class="eyebrow">Altura y ajuste</span>
-      <h2>Cómo ajustar la altura de los bastones</h2>
-      <p>La regla práctica: <strong>con la punta en el suelo junto al pie y el brazo pegado al cuerpo, el codo debe quedar en ángulo recto (90°)</strong>. Ajusta los dos bastones a la misma medida usando las marcas del tubo.</p>
+      <span class="eyebrow">Primer ajuste</span>
+      <h2>A qué altura poner los bastones</h2>
+      <p>En llano, deja los hombros relajados y coloca la punta junto al pie. Como prueba inicial, regula la longitud hasta que el codo forme <strong>un ángulo cercano a 90°</strong>. Elige una posición cómoda dentro de las marcas de ajuste.</p>
       <ul>
-        <li><strong>En subidas largas,</strong> acórtalos unos centímetros para no levantar los hombros.</li>
-        <li><strong>En bajadas,</strong> alárgalos unos centímetros para llegar antes al suelo y no inclinarte hacia delante.</li>
-        <li><strong>En llano,</strong> vuelve a la medida base. Con telescópicos, el cambio se hace en segundos; con plegables, el rango es más corto.</li>
-        <li><strong>Dragonera:</strong> mete la mano por debajo de la correa y agarra el mango con correa incluida, para que la muñeca cargue parte del apoyo sin apretar el puño.</li>
-        <li><strong>Comprueba el rango antes de comprar:</strong> si mides más de 1,85 m o menos de 1,55 m, mira que la longitud máxima y mínima de la ficha te encaja.</li>
+        <li><strong>En subida,</strong> prueba a acortarlos un poco si se te elevan los hombros al apoyar.</li>
+        <li><strong>En bajada,</strong> prueba a alargarlos ligeramente si necesitas encorvarte para llegar al suelo.</li>
+        <li><strong>Al volver al llano,</strong> recupera la posición inicial. Anota la medida que mejor te funciona.</li>
+        <li><strong>Con la dragonera,</strong> comprueba cómo se regula y cómo soltarla según el manual de tu modelo. Practica en terreno sencillo.</li>
+        <li><strong>Antes de cargar peso,</strong> revisa los cierres. Si un tramo se desliza o se suelta, deja de usar el bastón.</li>
       </ul>
-      <p>Si la mochila tira de los hombros al apoyarte, el problema suele ser el ajuste de la mochila más que el bastón: revisa <a href="/ajustar-mochila-camino/">cómo ajustar la mochila</a>.</p>
+      <p class="callout">Si la mochila te tira de los hombros, revisa también <a href="/ajustar-mochila-camino/">el cinturón y los tirantes</a>. Puedes estar corrigiendo con los brazos un problema de reparto de la carga.</p>
     </div>
   </section>
 
   <section class="block alt" id="tacos">
     <div class="narrow prose">
-      <span class="eyebrow">Tacos de goma</span>
-      <h2>Tacos de goma: cuándo ponerlos y cuándo quitarlos</h2>
-      <p>Buena parte del Camino es asfalto, adoquín y piedra lisa, sobre todo al cruzar pueblos y en el Camino Portugués (compáralo en <a href="/frances-vs-portugues/">Francés vs Portugués</a>). Ahí la punta metálica resbala y hace ruido.</p>
+      <span class="eyebrow">Según el firme</span>
+      <h2>Cuándo usar los tacos de goma</h2>
+      <p>En los tramos urbanos del <a href="/frances-vs-portugues/">Francés o el Portugués</a>, unos tacos bien ajustados amortiguan el ruido de la punta sobre el pavimento. El agarre depende del material y del estado del suelo.</p>
       <ul>
-        <li><strong>Con taco:</strong> asfalto, adoquín, losas, aceras y el interior de los pueblos a primera hora. Agarra más, protege la punta y evita el «clac-clac» que despierta a medio albergue cuando sales de madrugada.</li>
-        <li><strong>Sin taco:</strong> barro, hierba, nieve o piedra suelta. La punta metálica clava mejor; guarda el taco en el bolsillo del cinturón.</li>
-        <li><strong>Revisa los tacos de goma.</strong> Mide el diámetro y comprueba la compatibilidad con la punta. Si un taco se sale al tirar suavemente de él, podrías perderlo en el barro.</li>
-        <li><strong>Rosetas:</strong> la pequeña de verano sirve casi siempre; la de nieve solo si cruzas puertos nevados en invierno.</li>
+        <li><strong>En suelo duro,</strong> comprueba que el taco sea compatible y no resbale. Ten especial cuidado sobre losas pulidas o mojadas.</li>
+        <li><strong>En tierra,</strong> sigue las indicaciones del modelo para la punta y respeta las normas del camino. Si no consigues un apoyo firme, evita cargar peso en el bastón.</li>
+        <li><strong>Antes del viaje,</strong> revisa el desgaste y comprueba que la goma quede bien sujeta.</li>
+        <li><strong>Para la roseta,</strong> el pequeño disco sobre la punta, consulta la función y la compatibilidad con tu bastón.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="avion">
     <div class="narrow prose">
-      <span class="eyebrow">Avión</span>
-      <h2>Cómo llevar los bastones en avión</h2>
-      <p>Depende del tipo de bastón y de la compañía aérea. Esto es lo que dicen las fuentes oficiales, consultadas el 16 de noviembre de 2026:</p>
+      <span class="eyebrow">Equipaje de mano</span>
+      <h2>¿Se pueden llevar bastones en el avión?</h2>
+      <p>Consulta el tipo exacto de bastón, las condiciones de la aerolínea y los aeropuertos de ida y vuelta. Comprobamos estas indicaciones el 15 de diciembre de 2026.</p>
       <ul>
-        <li><strong>Aena</strong> incluye los bastones de senderismo plegables en su lista orientativa de <a href={AENA} rel="noopener" target="_blank">equipaje de mano</a>. Consulta también las reglas del aeropuerto desde el que regresas.</li>
-        <li><strong>Vueling</strong> permite en cabina los de trekking plegables y pide facturar los telescópicos. Consulta su página de <a href={VUELING} rel="noopener" target="_blank">objetos permitidos</a>.</li>
-        <li><strong>Otras aerolíneas:</strong> cada una fija sus propias normas de equipaje. Consulta la tuya antes de comprar el billete, sobre todo si vuelas solo con equipaje de mano.</li>
-        <li><strong>El control de seguridad decide:</strong> AENA recuerda que su lista es orientativa y que el personal de seguridad puede denegar el acceso con un objeto que le suscite recelo. Si no quieres arriesgarte, factúralos.</li>
+        <li><strong>Aena</strong> incluye los bastones de senderismo plegables en su lista orientativa de <a href={AENA} rel="noopener" target="_blank">equipaje de mano</a>. La admisión en cabina no está garantizada.</li>
+        <li><strong>Vueling</strong> admite en cabina los de trekking plegables y pide facturar los telescópicos. Comprueba su <a href={VUELING} rel="noopener" target="_blank">lista de objetos permitidos</a> antes del viaje.</li>
+        <li><strong>Con otra compañía,</strong> confirma si admite tu modelo, qué medidas acepta y si debes facturarlo. Si combina tramos plegables y telescópicos, describe ambos sistemas al consultar.</li>
       </ul>
-      <p>Información revisada el 15 de diciembre de 2026. Si necesitas facturarlos, pregunta a la aerolínea por el embalaje, el coste y las dimensiones admitidas antes de comprar el billete.</p>
+      <p class="callout">Si te piden facturarlos, compara el coste de ida y vuelta con el de conseguir un par en destino. Verifica antes que puedas conseguirlo en la talla y la fecha que necesitas.</p>
     </div>
   </section>
 
   <section class="block alt" id="bajadas">
     <div class="narrow prose">
-      <span class="eyebrow">Técnica</span>
-      <h2>Cómo usar los bastones en las bajadas (y en las subidas)</h2>
-      <p>Las bajadas son donde más rinden los bastones y donde más se nota usarlos mal.</p>
+      <span class="eyebrow">En movimiento</span>
+      <h2>Cómo usarlos al subir y al bajar</h2>
+      <p>Ensaya en un tramo sencillo y despejado. Guarda distancia con otras personas y deja espacio al pasar. Si los bastones entorpecen el paso, para y recógelos.</p>
       <ol>
-        <li><strong>Alárgalos</strong> unos centímetros antes de empezar a bajar.</li>
-        <li><strong>Planta los bastones por delante</strong> y un poco a los lados, y apoya después el pie: así frenan el cuerpo en lugar de empujarlo.</li>
-        <li><strong>Pasos cortos y rodillas ligeramente flexionadas;</strong> no bloquees las piernas.</li>
-        <li><strong>En tramos de piedra suelta o muy técnicos, saca la mano de la dragonera:</strong> si tropiezas, el bastón se suelta y la muñeca no se lleva el golpe.</li>
-        <li><strong>En las subidas,</strong> acórtalos y apóyalos a la altura del pie, sin estirar el brazo hacia delante.</li>
-        <li><strong>En llano,</strong> mueve brazo y pierna contrarios, como al caminar, con un apoyo suave.</li>
+        <li>En llano, prueba a adelantar cada brazo con la pierna contraria, sin forzar la zancada.</li>
+        <li>Coloca las puntas cerca del cuerpo y a los lados, fuera del recorrido de los pies.</li>
+        <li>Antes de bajar, detente en un lugar estable y ajusta la longitud si lo necesitas.</li>
+        <li>Reduce la zancada en el descenso. Apoya con suavidad, sin estirar los brazos para alcanzar un punto lejano.</li>
+        <li>Si la punta se mueve o resbala, evita apoyarte en ella. Si el tramo supera tus capacidades, reconsidera el itinerario.</li>
+        <li>Al subir, comprueba que los hombros se mantengan relajados y ajusta el largo si hace falta.</li>
       </ol>
-      <p>Los bastones descargan las rodillas, pero no hacen milagros con los pies: si en las bajadas te tocan los dedos la puntera, revisa la talla en la <a href="/calzado/">guía de calzado</a> y protege las zonas rojas con lo que llevas en el <a href="/botiquin-y-ampollas/">botiquín y ampollas</a>.</p>
+      <p>Si te roza el pie al bajar, revisa <a href="/calzado/">la sujeción del talón y la puntera</a> y <a href="/botiquin-y-ampollas/">cómo cuidar la zona de roce</a>.</p>
     </div>
   </section>
 
   <section class="block" id="checklist">
     <div class="wrap">
       <span class="eyebrow">Antes de comprar</span>
-      <h2>Qué bastones comprar y qué accesorios puedes evitar</h2>
-      <p class="lead">Estas {total} opciones incluyen modelos alternativos y accesorios. Escoge un solo par que puedas ajustar y guardar. Comprueba qué incluye antes de pedir repuestos.</p>
+      <h2>Qué bastones y repuestos necesitas</h2>
+      <p class="lead">Estas {total} opciones incluyen pares alternativos y accesorios. Comprueba qué viene con el modelo que elijas antes de añadir tacos o funda.</p>
       <Checklist checklist={bastonesChecklist} />
-      <div style="margin-top:2rem"><KitButton variant="band" href="/ajustar-mochila-camino/" title="¿Puedes guardarlos sin que se muevan?" label="Ajustar la mochila">Prueba los anclajes con la mochila llena y ajusta las correas antes de salir.</KitButton></div>
+      <div style="margin-top:2rem"><KitButton variant="band" href="/ajustar-mochila-camino/" title="¿Puedes guardarlos sin que se muevan?" label="Revisar el ajuste de la mochila">Coloca los bastones en sus anclajes con la mochila llena y prueba a caminar, girar y agacharte.</KitButton></div>
     </div>
   </section>
 
   <section class="block alt" id="errores">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes con los bastones en el Camino</h2>
+      <span class="eyebrow">Al guardarlos</span>
+      <h2>Cómo transportar los bastones sin que estorben</h2>
       <ol>
-        <li><strong>Estrenarlos en la primera etapa.</strong> Practica antes con la mochila cargada.</li>
-        <li><strong>Llevarlos demasiado largos.</strong> Si los hombros se suben, acórtalos hasta el codo a 90°.</li>
-        <li><strong>No cambiar la altura en las bajadas.</strong> Alargarlos un poco es lo que de verdad alivia las rodillas.</li>
-        <li><strong>Ir con la punta metálica por el asfalto.</strong> Resbala y hace ruido: pon los tacos.</li>
-        <li><strong>Comprar telescópicos y volar solo con equipaje de mano.</strong> Comprueba antes la norma de tu aerolínea o elige plegables.</li>
-        <li><strong>Atarlos sueltos por fuera de la mochila en el albergue o el autobús.</strong> Guárdalos plegados con la mochila; en el albergue, déjalos donde indique el hospitalero. Más sobre la noche en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
+        <li>Recógelos según las instrucciones. Comprueba que las puntas queden protegidas.</li>
+        <li>Usa los anclajes de la mochila o una funda adecuada. Ajusta las cintas para que los tramos no se balanceen.</li>
+        <li>Prueba a cruzar una puerta y a ponerte la mochila. Si sobresalen por los lados, cambia la posición.</li>
+        <li>Al llegar al <a href="/kit-de-albergue/">albergue</a>, pregunta dónde dejarlos y comprueba que puedas distinguir los tuyos de otros parecidos.</li>
       </ol>
-      <p>Con lluvia, un poncho puede engancharse con los bastones: compara en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>. Para el resto del equipo de caminar, mira la <a href="/ropa-del-camino/">ropa del Camino</a>.</p>
+      <p>Prueba la <a href="/ropa-del-camino/">ropa de ruta</a> con los bastones en las manos y guardados en la mochila. Si dudas entre <a href="/poncho-o-chubasquero-camino/">poncho y chubasquero</a>, comprueba si el borde se engancha o levanta al mover los brazos.</p>
     </div>
   </section>
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Completa la prueba</span>
+      <h2>Calzado, ropa y mochila para caminar</h2>
       <GuideLinks exclude="bastones-camino-de-santiago" withMochila />
     </div>
   </section>

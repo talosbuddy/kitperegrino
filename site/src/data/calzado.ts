@@ -1,7 +1,7 @@
 import type { Group } from './checklist';
 
 export const calzadoChecklist: Group[] = [
-  { title: 'Zapatillas o botas (elige una opción)', items: [
+  { title: 'Zapatillas para comparar', items: [
     { what: 'Zapatilla de senderismo impermeable de mujer', name: 'Merrell Moab 3 GTX', asin: 'B09XR6MX8Z',
       why: 'esperas lluvia y la horma te sujeta el talón sin apretar los dedos.',
       drawback: 'Si entra agua por arriba puede tardar en secar. La etiqueta de mujer no garantiza la anchura que necesitas.',
@@ -9,13 +9,13 @@ export const calzadoChecklist: Group[] = [
     { what: 'Zapatilla de senderismo impermeable de hombre', name: 'Columbia Woodburn II Waterproof', asin: 'B0CN3V77D6',
       why: 'buscas protección frente a lluvia y barro sin llevar una bota de caña alta.',
       drawback: 'La membrana puede resultar calurosa. Comprueba que tienes espacio delante de los dedos al bajar una pendiente.',
-      alternative: 'Prueba el calzado de senderismo que ya usas con la mochila cargada y un par de recambio seco.' },
+      alternative: 'Prueba el calzado de senderismo que ya usas con la mochila cargada y un par de calcetines secos.' },
     { what: 'Zapatilla ligera de montaña', name: 'adidas Terrex Anylander Rain.Rdy', asin: 'B0DHVX2WM7',
       why: 'ya caminas con calzado flexible y quieres probar una opción ligera para terreno mixto.',
       drawback: 'Una suela con tacos muy marcados puede resultar incómoda sobre asfalto. Pruébala en ambos firmes.',
       alternative: 'Mantén tu zapatilla habitual si conserva el agarre y te resulta cómoda después de varias horas.' },
   ]},
-  { title: 'Calcetines: la mitad de la batalla contra las ampollas', items: [
+  { title: 'Calcetines según el espacio del calzado', items: [
     { what: 'Calcetines con dedos separados', name: 'Injinji Trail Midweight Crew', asin: 'B07ZTY44WQ',
       why: 'notas roce entre los dedos y tienes espacio en la puntera para el tejido adicional.',
       drawback: 'Si la horma es estrecha pueden apretar más. Haz una salida de prueba antes de llevar varios pares.',
@@ -37,7 +37,7 @@ export const calzadoChecklist: Group[] = [
     { what: 'Apósitos para zonas de roce', name: 'Compeed Ampollas Extreme', asin: 'B00TTX0KV8',
       why: 'necesitas proteger un punto concreto y el apósito encaja sin arrugas en la zona.',
       drawback: 'Si se desplaza puede aumentar la fricción. Detente y revisa el pie si notas dolor.',
-      alternative: 'Pide en farmacia el tamaño adecuado antes de comprar un surtido que no te encaje.', link: { pre: 'Cómo tratarlas en ruta:', href: '/botiquin-y-ampollas/', text: 'Botiquín y ampollas' } },
+      alternative: 'Pide en farmacia el tamaño adecuado antes de comprar un surtido que no te encaje.', link: { pre: 'Consulta', href: '/botiquin-y-ampollas/', text: 'cómo cuidar una ampolla' } },
     { what: 'Esparadrapo de tela', name: 'Salvelox Esparadrapo Textile', asin: 'B00TPLYV2S',
       why: 'necesitas sujetar un apósito y toleras el adhesivo sobre la piel sana.',
       drawback: 'Un adhesivo fuerte puede irritar al retirarlo. Consulta si tienes la piel sensible.',
@@ -68,16 +68,16 @@ export const calzadoChecklist: Group[] = [
 ];
 
 export const calzadoFaqs = [
-  { q: '¿Botas o zapatillas para el Camino de Santiago?', a: 'Para la mayoría de los peregrinos, entre abril y octubre, unas zapatillas de senderismo o de trail. Pesan menos y transpiran mejor. Las botas de caña media tienen sentido en invierno, con barro o si tienes los tobillos débiles.' },
-  { q: '¿Qué talla de calzado debo comprar para el Camino?', a: 'Media talla o una talla más de la habitual: los pies se hinchan al caminar muchos días seguidos. Pruébatelas por la tarde y con el calcetín que vayas a usar.' },
-  { q: '¿Puedo estrenar calzado en el Camino?', a: 'No. Camina con él al menos 50-100 km en las semanas anteriores, con la mochila cargada, para detectar dónde te roza.' },
-  { q: '¿Calzado impermeable o transpirable?', a: 'En primavera, otoño o invierno, o si vas por Galicia, merece la pena la membrana impermeable. En pleno verano por la Meseta, una zapatilla transpirable se seca antes y da menos calor.' },
-  { q: '¿Cuántos pares de calcetines llevo?', a: 'Entre 2 y 3 pares de merino o técnicos. Si tienes tendencia a las ampollas entre los dedos, añade unos de dedos.' },
-  { q: '¿Llevo un segundo calzado?', a: 'Sí, unas chanclas o sandalias ligeras para la ducha y el albergue. Las recomendamos en la lista de la mochila.' },
-  { q: '¿Qué hago si me duelen los pies a mitad de etapa?', a: 'Para, descálzate, airea los pies y revisa si hay zonas rojas. Protégelas con esparadrapo antes de que salga la ampolla y cambia de calcetín si está húmedo.' },
-  { q: '¿Plantillas de serie o personalizadas?', a: 'Si ya usas plantillas a medida en tu día a día, llévalas. Si no, no estrenes unas en el Camino: cualquier cambio en el pie hay que probarlo antes.' },
-  { q: '¿Cada cuánto hay que cambiar las zapatillas?', a: 'Revisa la suela y la amortiguación antes de salir. Si ya están muy gastadas, cámbialas con tiempo para poder hacer kilómetros con las nuevas.' },
-  { q: '¿Debo subir siempre una talla para el Camino?', a: 'No siempre, pero conviene probar media talla o una talla más de la habitual, porque el pie se hincha al encadenar etapas. La talla de la caja es un punto de partida: pruébate el par por la tarde, con el calcetín del Camino, y quédate con el que deje mover los dedos sin que el talón baile.' },
-  { q: '¿Cuánto hay que usar el calzado antes del Camino?', a: 'Lo bastante como para detectar roces con el calcetín y la mochila que vas a llevar. Una pauta práctica es acumular varias caminatas en las semanas previas, en terreno variado y con la mochila cargada; 50-100 km dan margen para cambiar de talla o de modelo si algo no encaja. No hay un kilometraje que lo garantice.' },
-  { q: '¿Valen las zapatillas de running de asfalto para el Camino?', a: 'Las de correr por ciudad suelen proteger poco el pie en pistas, barro o losa mojada, y la suela se gasta antes. Para la mayoría encaja mejor una zapatilla de senderismo o de trail, ya amoldada. Si vas en bicicleta, el calzado de pedaleo es otra cosa: lo vemos en la guía de bicicleta.' },
+  { q: '¿Botas o zapatillas para el Camino de Santiago?', a: 'Empieza por unas zapatillas de senderismo si vas a caminar con calor y por pistas firmes. Para barro y frío, prueba también una bota. Elige el par que te sujete el talón, deje espacio a los dedos y tenga una suela adecuada para tus tramos.' },
+  { q: '¿Qué talla de calzado debo comprar para el Camino?', a: 'Pruébate los dos pies por la tarde con tus calcetines y plantillas. Busca alrededor de un centímetro delante del dedo más largo, comprueba la anchura y baja una rampa. Si el talón se levanta o chocas con la punta, compara otra horma o talla.' },
+  { q: '¿Puedo estrenar calzado en el Camino?', a: 'Reserva tiempo para paseos breves antes de salir. Si el calzado aprieta desde el primer momento, busca otro ajuste sin confiar en que terminará cediendo.' },
+  { q: '¿Calzado impermeable o transpirable?', a: 'La membrana ayuda con la lluvia, pero puede retener calor y tardar en secarse si se empapa por dentro. Para calor y terreno seco, prueba una zapatilla ventilada. Para varios días húmedos, valora la protección exterior y la posibilidad de secarla por la noche.' },
+  { q: '¿Cuántos pares de calcetines llevo?', a: 'Para una rotación con lavado y secado cada noche, cuenta un par puesto y otro de repuesto. Si prevés cambiarte a mitad de etapa, lavar con menos frecuencia o secar con dificultad, añade pares limpios según tu consumo.' },
+  { q: '¿Llevo un segundo calzado?', a: 'Para la ducha y el descanso pueden servir unas chanclas. Considera un segundo par para caminar si ya alternas calzado o necesitas un ajuste específico. Pésalo antes de decidir.' },
+  { q: '¿Qué hago si me duelen los pies a mitad de etapa?', a: 'Para en un lugar seguro y revisa la piel, los calcetines y el calzado. Si el dolor no cede, te impide apoyar o hay signos de infección, busca asistencia sanitaria. Evita caminar con el par que te ha causado una ampolla hasta que cicatrice.' },
+  { q: '¿Plantillas de serie o personalizadas?', a: 'Si ya tienes plantillas indicadas por un profesional, llévalas al probarte el calzado y sigue sus indicaciones. Una plantilla extra ocupa espacio y puede cambiar cómo te ajusta el talón.' },
+  { q: '¿Cada cuánto hay que cambiar las zapatillas?', a: 'Revisa el dibujo de la suela, los pegados, las costuras y cómo se comportan en una bajada. El desgaste depende del uso y del terreno. Si han perdido agarre o se despega la suela, resuélvelo antes del viaje.' },
+  { q: '¿Debo subir siempre una talla para el Camino?', a: 'Subir una talla puede dejarte el talón suelto. Si ya hay espacio delante y el zapato te aprieta a los lados, busca una horma más ancha con un largo parecido.' },
+  { q: '¿Cuánto hay que usar el calzado antes del Camino?', a: 'Prueba primero salidas cortas y amplíalas si estás cómodo. Incluye la carga y los calcetines del viaje y camina por una cuesta parecida a las de tu itinerario. Un número de kilómetros por sí solo dice poco sobre el ajuste.' },
+  { q: '¿Valen las zapatillas de running de asfalto para el Camino?', a: 'Pueden servir en tramos firmes si ya te van bien y la suela conserva agarre. Si prevés piedra suelta o barro, compara el dibujo y la estabilidad con una zapatilla de senderismo. Prueba ambos pares fuera del asfalto antes de decidir.' },
 ];

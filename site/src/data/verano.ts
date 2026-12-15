@@ -27,7 +27,7 @@ export const veranoChecklist: Group[] = [
     { what: 'Depósito de hidratación', name: 'deuter Streamer 2.0', asin: 'B08JR1PPQH',
       why: 'quieres beber sin quitarte la mochila y esta admite un depósito.',
       drawback: 'Cuesta ver lo que queda y el tubo necesita limpieza. Comprueba que no hay fugas y controla el agua disponible durante la etapa.',
-      alternative: 'Usa botellas accesibles que te permitan ver cuánto queda hasta el siguiente punto de agua potable confirmado.', link: { pre: 'Comprueba tu mochila en', href: '/mochila-del-camino/', text: 'Mochila del Camino' } },
+      alternative: 'Usa botellas accesibles que te permitan ver cuánto queda hasta el siguiente punto de agua potable confirmado.', link: { pre: 'Revisa', href: '/mochila-del-camino/', text: 'el contenido de tu mochila' } },
     { what: 'Toalla ligera para refrescarte', name: 'Sukeen toallas refrescantes (4 uds.)', asin: 'B096MCG795',
       why: 'te resulta agradable humedecer una tela durante una pausa a la sombra.',
       drawback: 'No compensa una exposición peligrosa al calor. Si sospechas un golpe de calor, llama al 112 de inmediato.',

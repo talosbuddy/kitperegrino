@@ -9,7 +9,7 @@ export const botiquinChecklist: Group[] = [
     { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción', asin: 'B07T2724KV',
       why: 'conoces tus zonas de roce y el producto te ha funcionado en piel sana durante los entrenamientos.',
       drawback: 'Puede irritar la piel y no corrige un calzado que aprieta. Evita estrenarla en plena etapa.',
-      alternative: 'Para al notar el primer roce, revisa los pliegues del calcetín y ajusta el calzado.', link: { pre: 'Más prevención en', href: '/calzado/', text: 'Calzado para el Camino' } },
+      alternative: 'Para al notar el primer roce, revisa los pliegues del calcetín y ajusta el calzado.', link: { pre: 'Comprueba', href: '/calzado/', text: 'el ajuste del calzado' } },
     { what: 'Esparadrapo de tela', name: 'Salvelox Esparadrapo Textile', asin: 'B00TPLYV2S',
       why: 'necesitas sujetar un apósito y toleras el adhesivo sobre la piel sana.',
       drawback: 'Un adhesivo fuerte puede irritar al retirarlo. Consulta si tienes la piel sensible.',
@@ -29,7 +29,7 @@ export const botiquinChecklist: Group[] = [
     { what: 'Pinzas de precisión', name: 'Beter pinzas punta cangrejo', asin: 'B00U8QYLTC',
       why: 'quieres completar un botiquín que no trae pinzas y sabes cuándo utilizarlas.',
       drawback: 'No intentes extraer un objeto profundo o difícil de retirar. Pide valoración sanitaria.',
-      alternative: 'Comprueba primero si las pinzas del botiquín están limpias, cierran bien y tienen funda.', link: { pre: 'Ver', href: '/camino-en-verano/#insectos-garrapatas', text: 'cómo actuar ante una picadura' } },
+      alternative: 'Comprueba primero si las pinzas del botiquín están limpias, cierran bien y tienen funda.', link: { pre: 'Consulta', href: '/camino-en-verano/#insectos-garrapatas', text: 'cómo actuar ante una picadura' } },
   ]},
   { title: 'Sujeción de apósitos', items: [
     { what: 'Venda cohesiva', name: 'Venda cohesiva (blanco)', asin: 'B09KS31HTX',

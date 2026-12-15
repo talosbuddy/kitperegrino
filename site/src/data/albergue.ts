@@ -5,7 +5,7 @@ export const albergueChecklist: Group[] = [
     { what: 'Saco sábana de microfibra', name: 'MIQIO saco sábana 2 en 1 ultraligero', asin: 'B0744L2QJZ',
       why: 'el dormitorio será templado y el alojamiento te pide llevar una sábana o una funda para dormir.',
       drawback: 'Abriga poco. Mide el ancho a la altura de los hombros y comprueba el espacio para mover las piernas.',
-      alternative: 'Si te proporcionan sábanas y el alojamiento lo permite, ahorra esa pieza. Con frío, valora un saco adecuado.', link: { pre: 'Si vas de noviembre a marzo, lee', href: '/camino-en-invierno/', text: 'Camino en invierno' } },
+      alternative: 'Si te proporcionan sábanas y el alojamiento lo permite, ahorra esa pieza. Con frío, valora un saco adecuado.', link: { pre: 'Prepara', href: '/camino-en-invierno/', text: 'las noches de invierno' } },
     { what: 'Tapones para los oídos', name: 'Moldex Spark Plugs, 25 pares (SNR 35 dB)', asin: 'B00AQTSIZ4',
       why: 'el ruido de una habitación compartida te impide conciliar el sueño.',
       drawback: 'Las formas y tallas se toleran de modo distinto. Prueba en casa si te molestan y si puedes oír una alarma.',
