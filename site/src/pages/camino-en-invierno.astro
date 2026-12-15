@@ -15,11 +15,15 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Checklist: Camino de Santiago e
 const label = 'Añadir el kit de invierno al carrito de Amazon';
 const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda de mochila se eligen por talla o color y quedan fuera.`;
 ---
-<Base title="Camino de Santiago en invierno: qué llevar y qué ruta elegir" description="¿Vas a hacer el Camino de Santiago en invierno? Qué ropa y saco llevar, horas de luz, albergues abiertos y la ruta más fácil de noviembre a marzo. Checklist y kit en un clic." jsonLd={jsonLd} crumb="Camino en invierno">
+<Base title="Camino de Santiago en invierno: qué llevar y qué ruta elegir" description="Cómo elegir ruta, calcular las horas de marcha y confirmar albergue en invierno. Ropa por capas, lluvia y cierre de la ruta de Napoleón." jsonLd={jsonLd} crumb="Camino en invierno">
   <Hero eyebrow="Camino en invierno" title="Camino de Santiago en invierno: qué llevar, dónde dormir y qué ruta elegir" highlight="qué llevar, dónde dormir y qué ruta elegir" updated={meta.modified}>
-    <p>Hacer el Camino de Santiago en invierno, de noviembre a marzo, es posible y muy tranquilo si te preparas para <strong>tres cosas: frío y lluvia, pocas horas de luz y menos albergues abiertos</strong>.</p>
-    <p>Aquí tienes la ropa por capas, la checklist de invierno ({total} artículos), cómo planificar etapas y albergues, qué rutas convienen y un kit para añadir al carrito en un clic.</p>
-    <KitButton slot="side" url={CART_URL_INVIERNO} label={label} title="Kit de invierno del peregrino" note={note} />
+    <p><strong>Antes de fijar la distancia, confirma dónde dormir y cuánta luz tendrás.</strong> Deja una alternativa más corta por si cambia el tiempo. Para caminar, combina una capa que seque rápido, otra de abrigo y una exterior contra la lluvia y el viento.</p>
+    <p><a href="#capas">Ropa por capas</a> · <a href="#luz-y-etapas">Calcula el tiempo de marcha</a> · <a href="#albergues">Dónde dormir</a> · <a href="#rutas">Qué ruta elegir</a></p>
+    <aside slot="side" class="callout">
+      <strong>Si sales de Saint-Jean-Pied-de-Port</strong>
+      <p>La ruta de Napoleón por Lepoeder está cerrada del 1 de noviembre de 2026 al 31 de marzo de 2027. La variante indicada pasa por Luzaide/Valcarlos e Ibañeta. Revisa las condiciones antes de salir.</p>
+      <a href="https://www.navarra.es/es/-/nota-prensa/el-cierre-invernal-del-camino-de-santiago-por-lepoeder-se-activara-el-proximo-1-de-noviembre">Aviso del Gobierno de Navarra</a>
+    </aside>
   </Hero>
 
   <section class="block" id="capas">
@@ -39,7 +43,7 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">La ropa térmica se compra por talla y no la incluimos en el carrito; cuántas prendas llevar y merino o sintético, en la <a href="/ropa-del-camino/">guía de ropa para el Camino</a>. El volumen sube en invierno: elige bien los litros en la <a href="/mochila-del-camino/">mochila del Camino</a>. Para el calzado impermeable y los calcetines, consulta la <a href="/calzado/">guía de calzado para el Camino</a>.</p>
+      <p style="margin-top:1.2rem">Consulta la <a href="/ropa-del-camino/">guía de ropa para el Camino</a> para calcular cuántas prendas de recambio llevar. El volumen sube en invierno: elige bien los litros en la <a href="/mochila-del-camino/">mochila del Camino</a>. Para el calzado impermeable y los calcetines, consulta la <a href="/calzado/">guía de calzado para el Camino</a>.</p>
     </div>
   </section>
 
@@ -47,7 +51,7 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
     <div class="wrap">
       <span class="eyebrow">Checklist curada</span>
       <h2>Qué llevar al Camino en invierno: checklist ({total} artículos)</h2>
-      <p class="lead">Al equipo básico de la <a href="/mochila-del-camino/">mochila del Camino</a> añade en invierno luz, calor y protección contra la lluvia; estos {total} artículos cubren lo que cambia respecto al verano.</p>
+      <p class="lead">Al equipo básico de la <a href="/mochila-del-camino/">mochila del Camino</a> añade en invierno luz, calor y protección contra la lluvia; elige entre estos {total} ejemplos según lo que ya tienes y la previsión de tu etapa.</p>
       <Checklist checklist={inviernoChecklist} cartUrl={CART_URL_INVIERNO} />
       <div style="margin-top:2rem"><KitButton url={CART_URL_INVIERNO} label={label} variant="band" title="El kit de invierno, en un clic" note={note} /></div>
     </div>
@@ -60,9 +64,9 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
       <h2>Qué tiempo hace en el Camino en invierno</h2>
       <p>El invierno no es igual en toda la ruta: en Galicia es suave y muy húmedo; en la Meseta, más frío y con heladas. Los datos siguientes son valores normales de <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?k=gal&amp;l=1428" rel="noopener" target="_blank">AEMET</a> para el periodo 1981-2010.</p>
       <ul>
-        <li><strong>Santiago (aeropuerto):</strong> en enero la temperatura media es de 7,7 °C (máxima media 11,2 °C, mínima media 4,1 °C). En diciembre caen 261 mm de lluvia, con 15,9 días de precipitación; en enero, 210 mm y 15,2 días. El problema habitual no es el hielo, sino caminar horas mojado.</li>
-        <li><strong>Burgos (aeropuerto), en la Meseta:</strong> en enero la media es de 3,1 °C y la mínima media, de -0,8 °C, con 18 días de helada y casi 5 de nieve. Consulta la ficha de <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?k=coo&amp;l=2331" rel="noopener" target="_blank">Burgos en AEMET</a> y la previsión de cada etapa.</li>
-        <li><strong>Diciembre y enero</strong> tienen menos luz y más lluvia en Galicia que febrero o marzo. El Camino no cierra ningún mes, pero pide más planificación.</li>
+        <li><strong>Santiago (aeropuerto):</strong> en enero la temperatura media es de 7,7 °C (máxima media 11,2 °C, mínima media 4,1 °C). En diciembre caen 261 mm de lluvia, con 15,9 días de precipitación; en enero, 210 mm y 15,2 días. En los tramos altos puedes encontrar condiciones muy distintas.</li>
+        <li><strong>Burgos (aeropuerto), en la Meseta:</strong> en enero la media es de 3,1 °C y la mínima media, de -0,8 °C, con 18 días de helada y casi 5 de nieve. Consulta la ficha de <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2331" rel="noopener" target="_blank">Burgos en AEMET</a> y la previsión de cada etapa.</li>
+        <li><strong>La víspera y antes de salir</strong>, revisa los <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">avisos de AEMET</a> para las zonas que cruzarás. Las medias históricas de un aeropuerto sirven de contexto. La previsión local y los avisos de la etapa mandan.</li>
       </ul>
     </div>
   </section>
@@ -71,11 +75,12 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
     <div class="narrow prose">
       <span class="eyebrow">Planificación</span>
       <h2>Horas de luz y etapas: cómo planificar en invierno</h2>
-      <p>En invierno hay que planificar las etapas según las horas de luz: en diciembre, en Galicia amanece hacia las nueve de la mañana y anochece antes de las seis de la tarde, así que las etapas largas de verano no caben.</p>
+      <p>Consulta la salida y la puesta de sol del día en la zona de la etapa. Resta las paradas y un margen para imprevistos al intervalo con luz. Ten en cuenta las pendientes, el estado del camino y la hora límite de entrada en tu alojamiento.</p>
+      <p class="callout"><strong>Ejemplo de cálculo.</strong> Si tienes 9 horas de luz, reservas 1 para parar y dejas 2 de margen, dispones de 6 horas para caminar. A un ritmo efectivo de 3 km/h salen 18 km. Si el barro te frena a 2 km/h, son 12 km. Son supuestos para hacer la cuenta. Verifica dónde puedes terminar antes de salir.</p>
       <ul>
         <li><strong>Etapas más cortas</strong>: calcula llegar con luz según tu ritmo real, no según la guía.</li>
         <li><strong>Sal con la primera luz</strong> y lleva la frontal por si se alarga la etapa.</li>
-        <li><strong>Consulta la previsión</strong> cada noche, sobre todo antes de los puertos (O Cebreiro, Foncebadón, el Perdón).</li>
+        <li><strong>Respeta los cierres y los avisos locales.</strong> Aplaza la etapa si las condiciones te impiden avanzar con seguridad. Evita improvisar desvíos por carretera.</li>
         <li><strong>Avisa</strong> a alguien de tu etapa si caminas solo; en invierno hay tramos con muy pocos peregrinos.</li>
       </ul>
     </div>
@@ -85,18 +90,19 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
     <div class="wrap">
       <span class="eyebrow">Dónde dormir</span>
       <h2>Albergues abiertos en invierno</h2>
-      <p class="lead">En invierno hay albergues abiertos en las rutas principales, pero muchos privados cierran entre noviembre y marzo. La <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos" rel="noopener" target="_blank">red pública de la Xunta</a>, en Galicia, funciona todo el año salvo cierres puntuales anunciados en la ficha de cada albergue: 10 €, sin reserva, de 13:00 a 22:00. Confirma siempre la noche siguiente.</p>
+      <p class="lead">Confirma tres cosas con cada alojamiento antes de caminar. ¿Abre el día que llegas? ¿Hasta qué hora puedes entrar? ¿Qué necesitas llevar para la cama? Apunta una segunda opción que puedas alcanzar con luz.</p>
+      <p>La <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos">red pública de la Xunta de Galicia</a> indica 10 € por persona y día, acceso sin reserva y apertura de puertas de 13:00 a 22:00. Normas consultadas el 15 de diciembre de 2026. La apertura de cada establecimiento y las plazas libres pueden cambiar.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Tipo</th><th scope="col">En invierno</th><th scope="col">Qué hacer</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Albergues públicos (municipales y de la Xunta)</th><td>Suelen abrir todo el año en las rutas principales.</td><td>Llega con luz: no se reservan y la calefacción puede ser limitada.</td></tr>
-            <tr><th scope="row">Albergues privados</th><td>Bastantes cierran por temporada.</td><td>Llama antes; si abren, reserva.</td></tr>
-            <tr><th scope="row">Pensiones y hoteles rurales</th><td>Abren más, pero no todos.</td><td>Buen plan B en etapas sin albergue abierto.</td></tr>
+            <tr><th scope="row">Albergue de la Xunta</th><td>Plazas sin reserva si está abierto.</td><td>Revisa la ficha y confirma el estado del albergue. Los municipales pueden tener otras normas.</td></tr>
+            <tr><th scope="row">Albergue privado o municipal</th><td>Puede cerrar por temporada.</td><td>Pregunta por fechas y política de reserva.</td></tr>
+            <tr><th scope="row">Pensión u hotel</th><td>Alternativa si falta albergue.</td><td>Confirma precio, disponibilidad y distancia desde el itinerario.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Lleva un saco de dormir más abrigado que en verano (confort de 0-5 °C; cómo elegirlo en <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir</a>). Qué llevar para dormir y ducharte lo tienes en el <a href="/kit-de-albergue/">kit de albergue</a>.</p>
+      <p style="margin-top:1.2rem">Si necesitas saco, elige la temperatura de confort según las condiciones que te confirmen. Compara <a href="/saco-sabana-camino-de-santiago/">saco sábana y saco de dormir</a>. Qué llevar para dormir y ducharte lo tienes en el <a href="/kit-de-albergue/">kit de albergue</a>.</p>
     </div>
   </section>
 
@@ -104,12 +110,12 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
     <div class="narrow prose">
       <span class="eyebrow">Rutas</span>
       <h2>Qué ruta del Camino elegir en invierno</h2>
-      <p>La ruta más sencilla para hacer el Camino en invierno es el Francés desde Sarria o León, porque mantiene más albergues y servicios abiertos todo el año.</p>
+      <p>Para un primer Camino de invierno, mira el <a href="https://www.caminodesantiago.gal/es/planifica/las-rutas/camino-frances">Francés desde Sarria</a> si quieres evitar el paso por O Cebreiro. Compara las etapas según la previsión y los alojamientos que hayas podido confirmar.</p>
       <ul>
-        <li><strong>Francés desde Sarria o León</strong>: más servicios y compañía; vigila la nieve en O Cebreiro.</li>
-        <li><strong>Portugués por la costa</strong>: clima más suave y llano, con lluvia frecuente.</li>
-        <li><strong>Saint-Jean-Pied-de-Port</strong>: la variante Este por el collado de Lepoeder (ruta de Napoleón) se cierra cada invierno, del 1 de noviembre al 31 de marzo, por seguridad. En esas fechas se usa la variante Oeste, por Luzaide/Valcarlos. El <a href="https://www.caminodesantiagoennavarra.es/vwp/restriccion-de-paso-por-la-varianteeste-del-camino-de-santiago-frances/" rel="noopener" target="_blank">Gobierno de Navarra</a> publica las fechas de cada temporada.</li>
-        <li><strong>Primitivo y Norte</strong>: más exigentes y con menos servicios en invierno; solo con experiencia.</li>
+        <li><strong>Francés desde Sarria.</strong> O Cebreiro queda atrás en dirección a Santiago. Si sales de León y sigues el trazado principal, sí pasarás por él. Comprueba las condiciones de montaña.</li>
+        <li><strong>Portugués por la Costa.</strong> Si prefieres el litoral, revisa los avisos de viento, lluvia y fenómenos costeros de cada etapa.</li>
+        <li><strong>Desde Saint-Jean-Pied-de-Port a Roncesvalles.</strong> El <a href="https://www.navarra.es/es/-/nota-prensa/el-cierre-invernal-del-camino-de-santiago-por-lepoeder-se-activara-el-proximo-1-de-noviembre">cierre anunciado para 2026-2027</a> afecta a la variante este por Lepoeder. En las fechas de cierre indicadas al inicio, la alternativa oficial va por Luzaide/Valcarlos y el puerto de Ibañeta. Consulta la situación de la etapa el día de salida. Aviso verificado el 15 de diciembre de 2026.</li>
+        <li><strong>Primitivo o Norte.</strong> Revisa el desnivel y localiza dónde parar antes de comprometerte con un tramo largo.</li>
       </ul>
       <p>Para comparar rutas, consulta <a href="/frances-vs-portugues/">Francés vs Portugués</a>. Si vas en bicicleta, el frío, la lluvia y la falta de luz pedirán luces buenas y etapas más cortas: mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>. Si vas con niños, el <a href="/camino-en-bici-y-con-ninos/">Camino con niños</a>. En la temporada de calor, lee el <a href="/camino-en-verano/">Camino en verano</a>.</p>
     </div>
@@ -119,9 +125,9 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
     <div class="narrow prose">
       <span class="eyebrow">Salud</span>
       <h2>Frío, humedad y pies: cuidados en invierno</h2>
-      <p>En invierno el mayor riesgo para el peregrino es pasar horas mojado y con frío, así que cámbiate de calcetines y capa base en cuanto llegues y no te quedes parado con ropa húmeda.</p>
+      <p>Evita pasar horas con ropa húmeda. Cámbiate de calcetines y capa base en cuanto llegues y no te quedes parado con ropa húmeda.</p>
       <ul>
-        <li>Pies secos: calcetines de repuesto en bolsa estanca y vaselina en farmacia o supermercado.</li>
+        <li>Guarda los calcetines de repuesto en una bolsa estanca.</li>
         <li>Hidrátate aunque no tengas sed: con frío se bebe menos.</li>
         <li>Lleva una manta térmica y el móvil cargado; en emergencias, llama al <strong>112</strong>.</li>
       </ul>
@@ -134,7 +140,7 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
     <div class="narrow prose">
       <span class="eyebrow">Lluvia</span>
       <h2>Lluvia en Galicia: cómo caminar mojado sin pasarlo mal</h2>
-      <p>En Galicia la lluvia es habitual buena parte del año, y en invierno es casi segura: la clave es que la mochila y los pies sigan secos aunque tú te mojes.</p>
+      <p>En Galicia prepara la mochila para poder cambiarte de ropa después de caminar bajo la lluvia.</p>
       <ul>
         <li><strong>Mochila por dentro:</strong> mete la ropa y el saco en bolsas estancas o de cierre; la funda de lluvia sola no basta.</li>
         <li><strong>Pies:</strong> calzado con membrana o, si usas zapatilla transpirable, calcetines de merino de repuesto y antifricción. Ver <a href="/calzado/">Calzado</a>.</li>
@@ -149,13 +155,13 @@ const note = `Añade ${inKit} artículos de talla única. Guantes, gorro y funda
     <div class="narrow prose">
       <span class="eyebrow">Errores comunes</span>
       <h2>Errores comunes en el Camino en invierno y cómo evitarlos</h2>
-      <p>Estos son los fallos que más se repiten en esta parte de la preparación, y cómo evitarlos antes de salir.</p>
+      <p>Repasa estas decisiones antes de salir.</p>
       <ol>
         <li><strong>Salir sin comprobar qué albergues abren.</strong> En invierno muchos cierran; confirma cada etapa antes de salir. Más en <a href="/kit-de-albergue/">la guía de albergues</a>.</li>
         <li><strong>Llevar algodón.</strong> El algodón mojado enfría; usa capas técnicas o de merino.</li>
         <li><strong>Planificar etapas largas.</strong> Hay menos horas de luz: acorta etapas y lleva frontal.</li>
         <li><strong>Calzado sin membrana en Galicia.</strong> Con lluvia y barro, un calzado impermeable mantiene los pies secos más tiempo. Más en <a href="/calzado/">la guía de calzado</a>.</li>
-        <li><strong>No llevar saco.</strong> No todos los albergues tienen mantas; un saco ligero evita pasar frío. Más en <a href="/mochila-del-camino/">la mochila del Camino</a>.</li>
+        <li><strong>Dar por hecha la ropa de cama.</strong> Pregunta por las mantas y la calefacción antes de elegir saco. Más en <a href="/mochila-del-camino/">la mochila del Camino</a>.</li>
       </ol>
     </div>
   </section>

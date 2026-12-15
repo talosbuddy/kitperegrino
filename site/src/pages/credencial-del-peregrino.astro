@@ -17,10 +17,10 @@ const label = 'Añadir el kit para proteger la credencial al carrito de Amazon';
 const note = `Añade ${inKit} productos: una funda estanca, una bolsa plana con cremallera y una riñonera fina para llevar la credencial seca y a mano.`;
 const ext = { rel: 'noopener', target: '_blank' };
 ---
-<Base title="Credencial del peregrino: dónde conseguirla y cómo sellarla" description="Credencial del peregrino: qué es, dónde conseguirla en España (Oficina del Peregrino, parroquias, asociaciones), precio oficial, cuántos sellos pide la Compostela y cómo protegerla de la lluvia." jsonLd={jsonLd} crumb="Credencial del peregrino" h1={h1}>
+<Base title="Credencial del peregrino: dónde conseguirla y cómo sellarla" description="Credencial del peregrino: qué es, dónde conseguirla en España (Oficina del Peregrino, parroquias, asociaciones), edición 2027, sellos y requisitos de la Compostela." jsonLd={jsonLd} crumb="Credencial del peregrino" h1={h1}>
   <Hero eyebrow="Credencial del peregrino" title={h1} highlight="dónde conseguirla" updated={meta.modified}>
-    <p>La credencial del peregrino es el documento que te identifica como peregrino, te da acceso a los albergues de peregrinos y, sellada, sirve para pedir la Compostela. <strong>Se consigue en persona en la Oficina del Peregrino de Santiago o en parroquias, cofradías, asociaciones de amigos del Camino y albergues autorizados por la Catedral</strong>, y para la Compostela necesitas al menos dos sellos al día en los últimos 100 km a pie o 200 km en bici.</p>
-    <p>Aquí tienes dónde pedirla en España, el precio que fija la Catedral, cómo sellarla, la diferencia entre la Compostela y el certificado de distancia, qué pasa con la credencial digital y cómo llevarla seca, con {total} productos comprobados en Amazon.es. Cada dato enlaza a su fuente oficial.</p>
+    <p>La credencial del peregrino es el documento que te identifica como peregrino. Pueden pedírtela en los albergues y, una vez sellada, sirve para solicitar la Compostela. <strong>Se consigue en persona en la Oficina del Peregrino de Santiago o en parroquias, cofradías, asociaciones de amigos del Camino y albergues autorizados por la Catedral</strong>, y para la Compostela necesitas al menos dos sellos al día en los últimos 100 km a pie o 200 km en bici.</p>
+    <p>Aquí tienes dónde pedirla en España, cómo confirmar el precio, cómo sellarla, la diferencia entre la Compostela y el certificado de distancia, qué pasa con la credencial digital y cómo llevarla seca, con {total} productos comprobados en Amazon.es. Cada dato enlaza a su fuente oficial.</p>
     <KitButton slot="side" url={CART_URL_CREDENCIAL} label={label} title="Kit para llevar la credencial seca" note={note} />
   </Hero>
 
@@ -45,14 +45,16 @@ const ext = { rel: 'noopener', target: '_blank' };
       <h2>Dónde conseguir la credencial del peregrino en España</h2>
       <p>La Oficina del Peregrino explica que la credencial se consigue <strong>pidiéndola en persona</strong> en la propia Oficina o en las instituciones autorizadas por la Catedral para distribuirla:</p>
       <ul>
-        <li><strong>En Santiago:</strong> Oficina de Acogida al Peregrino, Rúa Carretas, 33. Abre todos los días de 10:00 a 18:00 y cierra el 25 de diciembre y el 1 de enero. Útil si empiezas en Santiago (por ejemplo, hacia Fisterra) o si te faltara al llegar.</li>
+        <li><strong>En Santiago:</strong> Oficina de Acogida al Peregrino, Rúa Carretas, 33. Abre todos los días de 10:00 a 18:00 y cierra el 25 de diciembre y el 1 de enero. Comprueba el horario en la <a href={SRC.planificacion} {...ext}>Oficina</a> antes de ir. Para acreditar el trayecto, lleva la credencial desde la salida.</li>
         <li><strong>En tu ciudad o en el punto de salida:</strong> parroquias, obispados, cofradías del Apóstol Santiago, asociaciones de amigos del Camino de Santiago y albergues de peregrinos. La Oficina publica la <a href={SRC.distribuidores} {...ext}>lista de distribuidoras de credenciales en España</a>, ordenada por provincias, y un mapa.</li>
         <li><strong>Lleva el DNI:</strong> la <a href={SRC.xunta} {...ext}>Xunta</a> indica que hay que presentar un documento de identificación para obtenerla.</li>
       </ul>
       <h3>¿Se puede pedir la credencial online?</h3>
       <p>Las páginas de la Oficina del Peregrino hablan de pedirla en persona en la Oficina o en las entidades autorizadas, y no ofrecen una venta online propia. Si una web te la vende, comprueba antes que sea la credencial oficial de la Catedral o que la entregue una entidad de la <a href={SRC.distribuidores} {...ext}>lista oficial</a>; si vives fuera de España, la Oficina tiene también una lista de entidades autorizadas en otros países.</p>
-      <h3>Precio oficial</h3>
-      <p>En una <a href={SRC.notaPrecio} {...ext}>nota de diciembre de 2015</a>, el Cabildo de la Catedral estableció que el precio de su credencial para el peregrino <strong>no podrá sobrepasar los 2 euros</strong>, y que su gestión no puede tener ánimo de lucro. La Compostela, en cambio, es <a href={SRC.compostela} {...ext}>gratuita</a>.</p>
+      <h3>Credencial para el Año Santo 2027</h3>
+      <p>La Catedral <a href="https://catedraldesantiago.es/ya-esta-disponible-la-credencial-del-peregrino-del-ano-santo-compostelano-2027/" {...ext}>presentó el 20 de noviembre de 2026 una edición especial</a> para el Año Santo. Pídela a una entidad autorizada antes de viajar y pregunta por la disponibilidad. Lo importante es que te dé tiempo a sellar desde el inicio.</p>
+      <h3>Cuánto cuesta la credencial</h3>
+      <p>En una <a href={SRC.notaPrecio} {...ext}>nota de diciembre de 2015</a>, el Cabildo fijó un máximo de 2 € para su credencial. Es una referencia de 2015. Confirma el importe actual con quien te la entregue. La Compostela, en cambio, es <a href={SRC.compostela} {...ext}>gratuita</a>.</p>
       <p>Al presupuesto del viaje súmale la credencial con los demás gastos puntuales en la <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto y etapas del Camino</a>.</p>
     </div>
   </section>
@@ -83,13 +85,14 @@ const ext = { rel: 'noopener', target: '_blank' };
     <div class="wrap">
       <span class="eyebrow">Compostela y certificado</span>
       <h2>Compostela o certificado de distancia: qué te dan al llegar</h2>
+      <p>La distancia es solo uno de los requisitos. Si sales a pie de A Coruña, consulta los <a href="https://www.coruna.gal/tourism/en/what-to-do-in-a-coruna/the-english-way/credential?argIdioma=es" {...ext}>casos específicos que describe el Ayuntamiento</a> para residentes y peregrinos que acreditan parte del trayecto en origen. Confirma tu caso con la <a href={SRC.compostela} {...ext}>Oficina del Peregrino</a> antes de organizar el viaje.</p>
       <p class="lead">Con la credencial sellada puedes pedir dos documentos distintos en la Oficina del Peregrino. Comparten requisitos, pero no acreditan lo mismo.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Criterio</th><th scope="col">Compostela</th><th scope="col">Certificado de distancia</th></tr></thead>
           <tbody>
             <tr><th scope="row">Qué acredita</th><td>Que has peregrinado hasta la tumba del Apóstol con sentido cristiano. Está escrita en latín.</td><td>Los kilómetros recorridos, el día y el punto de inicio, el día de llegada y la ruta.</td></tr>
-            <tr><th scope="row">Requisitos</th><td>100 km continuos a pie o a caballo, o 200 km en bici, por un mismo camino reconocido y hacia Santiago. Si empiezas fuera de España, al menos 70 km continuos en España.</td><td>Las mismas condiciones que la Compostela, por una ruta oficial.</td></tr>
+            <tr><th scope="row">Requisitos</th><td>100 km continuos a pie o a caballo, o 200 km en bici, por un mismo camino reconocido y hacia Santiago. Incluye la etapa inmediatamente anterior a la llegada a la Catedral. Si sales del extranjero, al menos 70 km continuos deben transcurrir por España.</td><td>Las mismas condiciones que la Compostela, por una ruta oficial.</td></tr>
             <tr><th scope="row">Cómo se pide</th><td>En persona e individualmente en la Oficina, tras registrarte con un código QR. No se tramita por teléfono ni por internet.</td><td>En la Oficina. De noviembre a marzo también se puede pedir por correo electrónico, y sirve para peregrinaciones anteriores.</td></tr>
             <tr><th scope="row">Formato y precio</th><td>Gratuita.</td><td>Algo más grande que la Compostela, en papel pergamino, con una frase en latín y una miniatura del Códice Calixtino.</td></tr>
             <tr><th scope="row">Fuente</th><td><a href={SRC.compostela} {...ext}>Oficina del Peregrino, «La Compostela»</a></td><td><a href={SRC.distancia} {...ext}>Oficina del Peregrino, «Certificado de distancia»</a></td></tr>
@@ -104,8 +107,8 @@ const ext = { rel: 'noopener', target: '_blank' };
     <div class="narrow prose">
       <span class="eyebrow">Credencial digital</span>
       <h2>¿Existe la credencial digital del peregrino?</h2>
-      <p>Sí, pero no sustituye a la de papel. En mayo de 2021 la <a href={SRC.digital} {...ext}>Catedral de Santiago presentó la Credencial Digital del Peregrino</a>, una app para Android e iOS en la que los sellos se añaden escaneando códigos QR en los puntos de sellado. La propia Catedral dejó claro que la app <strong>no sustituye a la credencial tradicional, sino que la complementa</strong>.</p>
-      <p>Nuestra recomendación: lleva siempre la credencial de cartulina. Es la que describe la Oficina en sus requisitos y en la que pone el sello final de la Catedral al llegar. Si usas la app, que sea un extra.</p>
+      <p>Lleva la de papel. En mayo de 2021 la <a href={SRC.digital} {...ext}>Catedral de Santiago presentó la Credencial Digital del Peregrino</a>, una app para Android e iOS en la que los sellos se añaden escaneando códigos QR en los puntos de sellado. La propia Catedral dejó claro que la app <strong>no sustituye a la credencial tradicional, sino que la complementa</strong>.</p>
+      <p>Si te interesa la aplicación, comprueba su disponibilidad actual y los puntos de sellado digital con la Oficina del Peregrino antes de salir.</p>
     </div>
   </section>
 
@@ -146,7 +149,7 @@ const ext = { rel: 'noopener', target: '_blank' };
         <li><strong>Mezclar caminos.</strong> La Compostela exige una sola ruta; no se pueden alternar ni mezclar caminos.</li>
         <li><strong>Llevarla suelta en la mochila.</strong> Con lluvia acaba hecha papilla; ve a la <a href="#checklist">selección de fundas</a>.</li>
       </ol>
-      <p class="muted">Requisitos comprobados en las webs de la Oficina del Peregrino, la Catedral de Santiago y la Xunta el 13 de diciembre de 2026. Pueden cambiar: contrástalos antes de salir. Más contexto en <a href="/#compostela">Credencial y Compostela</a>.</p>
+      <p class="muted">Condiciones de la Compostela y edición del Año Santo revisadas con la Oficina del Peregrino y la Catedral de Santiago el 15 de diciembre de 2026. Comprueba los requisitos antes de salir. Más contexto en <a href="/#compostela">Credencial y Compostela</a>.</p>
     </div>
   </section>
 

@@ -8,7 +8,7 @@ import { website, faqPage } from '../data/schema';
 const site = 'https://kitperegrino.com';
 const glosario = [
   ['Credencial', 'El «pasaporte» del peregrino. Se sella en albergues, iglesias, bares y oficinas de turismo, y es lo que presentas para pedir la Compostela.'],
-  ['Compostela', 'Certificado gratuito, en latín, que expide la Oficina del Peregrino de la Catedral de Santiago a quien cumple la distancia mínima.'],
+  ['Compostela', 'Certificado gratuito, en latín, que expide la Oficina del Peregrino de la Catedral de Santiago a quien acredita la peregrinación con sentido cristiano y cumple los requisitos.'],
   ['Sello', 'La marca con fecha que te ponen en la credencial. Demuestra por dónde has pasado.'],
   ['Albergue', 'Alojamiento compartido para peregrinos con credencial. Puede ser público, parroquial o privado.'],
   ['Etapa', 'El tramo que se camina en un día, normalmente entre dos poblaciones con albergue.'],
@@ -26,7 +26,7 @@ const glosario = [
   ['Peregrino', 'Quien recorre el Camino a pie, en bici o a caballo hacia Santiago, con credencial.'],
 ];
 const homeFaqs = [
-  { q: '¿Cuántos kilómetros hay que hacer para conseguir la Compostela?', a: 'Al menos los últimos 100 km continuos a pie o a caballo, o 200 km en bicicleta, por un mismo camino reconocido y en dirección a Santiago, según la Oficina del Peregrino.' },
+  { q: '¿Cuántos kilómetros hay que hacer para conseguir la Compostela?', a: 'La regla general pide 100 km continuos a pie o a caballo, o 200 km en bicicleta, por una misma ruta reconocida hacia Santiago. Comprueba también el tramo final, los sellos, la finalidad de la peregrinación y las condiciones para salidas del extranjero.' },
   { q: '¿Cuánto cuesta la Compostela?', a: 'Nada: la Oficina del Peregrino la entrega gratis. Se recoge en persona en el Centro Internacional de Acogida al Peregrino, Rúa Carretas 33, en Santiago.' },
   { q: '¿Se puede hacer el Camino por partes en distintos años?', a: 'Sí, si las etapas van en orden geográfico y cronológico. Si solo haces la distancia mínima, sella al principio y al final de cada etapa, con fecha.' },
   { q: '¿Puedo mezclar dos Caminos distintos?', a: 'No para la Compostela: la Oficina del Peregrino pide recorrer una misma ruta sin alternar ni mezclar caminos.' },
@@ -92,16 +92,16 @@ const paths = [
     <div class="narrow prose">
       <span class="eyebrow">Credencial y Compostela</span>
       <h2>Credencial y Compostela: requisitos</h2>
-      <p>Para recibir la Compostela hay que recorrer al menos los últimos 100 km a pie o a caballo, o 200 km en bicicleta, por un mismo camino reconocido y en dirección a Santiago, con la credencial sellada.</p>
+      <p>La Catedral otorga la Compostela por la peregrinación con sentido cristiano. Acredita con la credencial sellada un recorrido continuo por un mismo camino reconocido, en dirección a Santiago e incluyendo la etapa inmediatamente anterior a la llegada a la Catedral.</p>
       <ul>
-        <li><strong>Distancia:</strong> 100 km continuos a pie o a caballo; 200 km en bici. Si empiezas fuera de España, al menos 70 km continuos en territorio español.</li>
-        <li><strong>Sellos:</strong> si solo haces la distancia mínima o vas por partes, sella al principio y al final de cada etapa, con fecha.</li>
+        <li><strong>Distancia.</strong> Como regla general, 100 km continuos a pie o a caballo y 200 km en bici. Si empiezas fuera de España, al menos 70 km continuos en territorio español.</li>
+        <li><strong>Sellos.</strong> Pide <a href="https://oficinadelperegrino.com/ufaqs/donde-consigo-la-credencial-del-peregrino/">al menos dos sellos con fecha cada día</a> en los últimos 100 km a pie o a caballo o 200 km en bici. Si haces solo la distancia mínima, sella al empezar y terminar cada etapa.</li>
         <li><strong>Una sola ruta:</strong> no se pueden alternar ni mezclar caminos.</li>
         <li><strong>En persona y gratis:</strong> se recoge en el Centro Internacional de Acogida al Peregrino (Rúa Carretas, 33), tras registrarte con un código QR.</li>
-        <li><strong>Niños:</strong> pueden recibir la Compostela o un certificado especial según su edad.</li>
+        <li><strong>Niños:</strong> la Oficina tiene en cuenta si comprenden el sentido religioso o espiritual de la peregrinación. Para los más pequeños hay un certificado especial.</li>
       </ul>
-      <p>Dónde pedirla en España, el precio oficial, cuántos sellos al día hacen falta y cómo protegerla de la lluvia, en la guía <a href="/credencial-del-peregrino/">credencial del peregrino: dónde conseguirla y cómo sellarla</a>.</p>
-      <p class="muted">Fuente: <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener">Oficina del Peregrino, «La Compostela»</a>. La credencial no se vende en Amazon: consíguela en asociaciones de amigos del Camino, parroquias, albergues de salida o la propia Oficina.</p>
+      <p>Dónde pedirla en España, cómo comprobar el precio, cuántos sellos al día hacen falta y cómo protegerla de la lluvia, en la guía <a href="/credencial-del-peregrino/">credencial del peregrino: dónde conseguirla y cómo sellarla</a>.</p>
+      <p class="muted">Fuente: <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener">Oficina del Peregrino, «La Compostela»</a>. Revisado el 15 de diciembre de 2026. Pide la credencial en una entidad autorizada antes de empezar.</p>
     </div>
   </section>
   <section class="block" id="glosario">
