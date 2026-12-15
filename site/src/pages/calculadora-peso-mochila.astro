@@ -77,7 +77,7 @@ const jsonLd = [webApp, faqPage(faqs)];
 ---
 <Base title="Calculadora del peso de la mochila del Camino de Santiago" description="Calcula cuánto debe pesar tu mochila del Camino de Santiago: mete tu peso, marca lo que llevas y comprueba en vivo si pasas del 10 %. Gratis y sin registro." jsonLd={jsonLd} crumb="Calculadora del peso de la mochila" h1="Calculadora del peso de la mochila del Camino de Santiago">
   <Hero eyebrow="Calculadora de peso" title="Calculadora del peso de la mochila del Camino de Santiago" highlight="peso de la mochila" updated={meta.modified}>
-    <p><strong>Respuesta corta:</strong> la mochila cargada, con agua y comida, no debería pasar del <strong>10 % de tu peso corporal</strong>. Con 60 kg son 6 kg; con 80 kg, 8 kg. Mete tu peso, marca lo que vas a llevar y cambia los gramos por los de tu equipo: la calculadora suma en vivo y te avisa si te pasas.</p>
+    <p><strong>Respuesta corta:</strong> la mochila cargada, con agua y comida, no debería pasar del <strong>10 % de tu peso corporal</strong>. Con 60 kg son 6 kg y con 80 kg, 8 kg. Mete tu peso, marca lo que vas a llevar y cambia los gramos por los de tu equipo: la calculadora suma en vivo y te avisa si te pasas.</p>
   </Hero>
 
   <section class="block" id="calculadora">
@@ -161,7 +161,7 @@ const jsonLd = [webApp, faqPage(faqs)];
       <p>Por eso la calculadora nunca recomienda más de 10 kg, aunque el 10 % de tu peso salga más alto.</p>
 
       <h2 id="agua-comida">El agua y la comida también cuentan</h2>
-      <p>Es lo que más se olvida al hacer la cuenta en casa. Un litro de agua pesa un kilo: con un objetivo de 7 kg, litro y medio de agua es más de una quinta parte. En la Meseta o en verano puede que necesites más entre fuentes. Lo explicamos en la <a href="/camino-en-verano/">guía para hacer el Camino en verano</a>. Suma también la comida de la etapa y pesa la mochila con todo, como la llevarás el primer día.</p>
+      <p>Es lo que más se olvida al hacer la cuenta en casa. Un litro de agua pesa un kilo: con un objetivo de 7 kg, litro y medio de agua es más de una quinta parte. Comprueba que los puntos de agua potable estén operativos y prevé un margen para imprevistos. Lo explicamos en la <a href="/camino-en-verano/">guía para hacer el Camino en verano</a>. Suma también la comida de la etapa y pesa la mochila con todo, como la llevarás el primer día.</p>
 
       <h2 id="reducir-peso">Cómo reducir el peso de la mochila</h2>
       <ul>
@@ -169,7 +169,7 @@ const jsonLd = [webApp, faqPage(faqs)];
         <li><strong>Calzado:</strong> el segundo par de zapatillas pesa mucho. Las chanclas suelen bastar para el albergue. Si dudas, lee <a href="/calzado/">cómo elegir el calzado para el Camino</a>.</li>
         <li><strong>Dormir:</strong> en muchas épocas un saco sábana es suficiente y pesa una fracción del saco de dormir. Compáralos en <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir para el Camino</a> y revisa qué más hace falta en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
         <li><strong>Botiquín y neceser:</strong> envases pequeños y solo lo que vas a usar. Qué es imprescindible, en <a href="/botiquin-y-ampollas/">botiquín para el Camino y cómo curar ampollas</a>.</li>
-        <li><strong>Duplicados y «por si acaso»:</strong> si al tercer día no has usado algo, envíalo a casa o a Santiago por correo.</li>
+        <li><strong>Duplicados y «por si acaso»:</strong> revisa los objetos de ocio y los artículos duplicados. Conserva el agua necesaria, la comida, la medicación, la documentación y el equipo que te protege.</li>
       </ul>
       <p>Pesar poco no sirve si la carga va mal colocada. Después de cuadrar los números, aprende a <a href="/ajustar-mochila-camino/">ajustar la mochila y distribuir el peso</a> antes de salir.</p>
     </div>
@@ -214,7 +214,7 @@ const jsonLd = [webApp, faqPage(faqs)];
     },
     kg: function (g) { return (g / 1000).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' kg'; },
     heaviest: function (items, n) {
-      return items.filter(function (it) { return it.on && Number(it.g) > 0 && it.id !== 'mochila'; })
+      return items.filter(function (it) { return it.on && Number(it.g) > 0 && ['libro','zapatillas','neceser'].includes(it.id); })
         .sort(function (a, b) { return Number(b.g) - Number(a.g); }).slice(0, n);
     }
   };
@@ -236,11 +236,7 @@ const jsonLd = [webApp, faqPage(faqs)];
   var TIPS = {
     zapatillas: 'Un segundo par de zapatillas pesa mucho: las chanclas suelen bastar para el albergue.',
     libro: 'Lleva la guía o el libro en el móvil en lugar de en papel.',
-    agua: 'Carga el agua justa hasta la siguiente fuente; consulta el perfil de la etapa.',
-    abrigo: 'Elige una sola capa de abrigo ligera y combínala con el chubasquero.',
-    neceser: 'Pasa el neceser a envases pequeños y compártelo si vas acompañado.',
-    saco: 'Si llevas saco de dormir y la época lo permite, un saco sábana pesa mucho menos.',
-    bateria: 'Si duermes en albergues con enchufes, quizá no necesites batería externa.'
+    neceser: 'Revisa los envases de higiene duplicados. Conserva la medicación y los productos que necesites.'
   };
 
   function rows() { return Array.prototype.slice.call(form.querySelectorAll('li.row')); }
@@ -305,13 +301,10 @@ const jsonLd = [webApp, faqPage(faqs)];
       tips.appendChild(el('h3', {}, 'Qué podrías quitar o cambiar'));
       var ul = el('ul');
       Calc.heaviest(items, 3).forEach(function (it) {
-        ul.appendChild(el('li', {}, it.name + ': ' + Calc.kg(Number(it.g)) + '. ' + (TIPS[it.id] || '¿De verdad lo necesitas todos los días?')));
+        ul.appendChild(el('li', {}, it.name + ': ' + Calc.kg(Number(it.g)) + '. ' + (TIPS[it.id] || 'Comprueba si lo llevas por duplicado.')));
       });
-      ['zapatillas', 'libro', 'bateria'].forEach(function (id) {
-        var it = items.filter(function (x) { return x.id === id && x.on; })[0];
-        if (it && Calc.heaviest(items, 3).indexOf(it) === -1) ul.appendChild(el('li', {}, TIPS[id]));
-      });
-      tips.appendChild(ul);
+      if (ul.children.length) tips.appendChild(ul);
+      tips.appendChild(el('p', {}, 'Revisa duplicados y prueba la mochila cargada. Conserva el agua y la comida necesarias, tu medicación y la protección frente al frío, al sol y a la lluvia.'));
     }
     save(items);
   }
