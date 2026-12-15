@@ -1,6 +1,6 @@
 import type { Group } from './checklist';
 
-/** Fuentes oficiales consultadas el 13 de diciembre de 2026. */
+/** Fuentes oficiales consultadas el 15 de diciembre de 2026. */
 export const SRC = {
   credencial: 'https://oficinadelperegrino.com/peregrinacion/la-credencial/',
   faqCredencial: 'https://oficinadelperegrino.com/ufaqs/donde-consigo-la-credencial-del-peregrino/',
@@ -8,7 +8,7 @@ export const SRC = {
   planificacion: 'https://oficinadelperegrino.com/preparacion/planificacion/',
   compostela: 'https://oficinadelperegrino.com/peregrinacion/la-compostela/',
   distancia: 'https://oficinadelperegrino.com/peregrinacion/certificado-de-distancia/',
-  xunta: 'https://www.caminodesantiago.gal/es/durante-el-camino/informacion-practica/la-credencial-del-peregrino',
+  contacto: 'https://oficinadelperegrino.com/contacto/',
   notaPrecio: 'https://catedraldesantiago.es/nota-del-cabildo-de-la-catedral-de-santiago-a-las-asociaciones-y-otras-instituciones-que-emiten-credenciales-para-los-peregrinos-que-realizan-el-camino-de-santiago/',
   digital: 'https://catedraldesantiago.es/15907/',
 } as const;
@@ -33,10 +33,10 @@ export const credencialChecklist: Group[] = [
 ];
 
 export const credencialFaqs = [
-  { q: '¿Dónde se consigue la credencial del peregrino?', a: 'En persona en la Oficina de Acogida al Peregrino de Santiago (Rúa Carretas, 33) o en las entidades autorizadas por la Catedral: parroquias, obispados, cofradías, asociaciones de amigos del Camino y albergues. La Oficina del Peregrino publica la lista de distribuidores en España y un mapa. Solo se aceptan la credencial oficial de la Catedral o las autorizadas por ella.' },
-  { q: '¿Cuánto cuesta la credencial del peregrino?', a: 'El Cabildo fijó en 2015 un máximo de 2 € para su credencial. Confirma el importe actual con la entidad autorizada. La Compostela, en cambio, es gratuita.' },
-  { q: '¿Cuántos sellos necesito para la Compostela?', a: 'Al menos dos sellos por día en los últimos 100 km si vas a pie o a caballo, y en los últimos 200 km si vas en bicicleta. Si solo haces la distancia mínima o vas por etapas, sella al inicio y al final de cada etapa, con la fecha.' },
-  { q: '¿Dónde se sella la credencial?', a: 'Sobre todo en los albergues donde duermes, pero también en parroquias, monasterios, catedrales, hostales, ayuntamientos y otros lugares del Camino. La Oficina del Peregrino recuerda que se puede sellar en muchos lugares de la ruta, sobre todo en los últimos 100 km.' },
-  { q: '¿La credencial tiene fecha de caducidad?', a: 'No. La Oficina del Peregrino indica que la credencial no caduca: si terminas el Camino y no pudiste recoger la Compostela, puedes recibirla más tarde, siempre en persona y de forma individual, en el Centro Internacional de Acogida al Peregrino.' },
-  { q: '¿Existe una credencial digital del peregrino?', a: 'La Catedral de Santiago presentó en 2021 una app de credencial digital con sellos por código QR, pero dejó claro que no sustituye a la credencial tradicional, sino que la complementa. Lleva la de papel y consulta la disponibilidad actual de la app con la Oficina del Peregrino.' },
+  { q: '¿Puedo conseguir la credencial antes de viajar?', a: 'Sí. Busca una asociación jacobea autorizada en tu provincia y confirma cuándo puedes recogerla. Si prefieres pedirla en el albergue de salida, comprueba antes que la distribuye y que abre a tiempo.' },
+  { q: '¿Cuánto cuesta la credencial ahora?', a: 'Consulta el importe con la entidad que te la entrega. El límite de 2 € procede de una nota de 2015. Si la recibes en casa, pregunta también por el envío.' },
+  { q: '¿Necesito sellar dos veces aunque camine pocos kilómetros ese día?', a: 'Sí. El mínimo diario se aplica incluso a las etapas cortas de los últimos 100 km a pie o a caballo y de los últimos 200 km en bici. Pide un sello al salir y otro al llegar, ambos con fecha.' },
+  { q: '¿Puedo sellar si duermo en una pensión?', a: 'Pregunta en tu alojamiento. También puedes buscar una parroquia o un establecimiento en el recorrido. Antes de irte, comprueba que junto al sello figura la fecha.' },
+  { q: '¿Me sirve la credencial del año pasado?', a: 'Sí, la credencial oficial no caduca. Si continúas una peregrinación, vuelve al punto en el que paraste y pide un nuevo sello fechado antes de seguir.' },
+  { q: '¿El registro por QR de Santiago sustituye a la credencial?', a: 'El registro sirve para pedir turno. Para acreditar el trayecto necesitas la credencial y sus sellos. Lleva la de papel si no tienes confirmada la opción digital en todas las etapas.' },
 ];
