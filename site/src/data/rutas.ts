@@ -1,30 +1,42 @@
 import type { Group } from './checklist';
 
 export const rutasChecklist: Group[] = [
-  { title: 'Portugués: asfalto, adoquín y lluvia atlántica', items: [
-    { what: 'Apósitos hidrocoloides para ampollas', name: 'Compeed Ampollas Surtido', asin: 'B076C1QQCQ', why: 'el Portugués tiene más tramos de asfalto y adoquín que el Francés, y el pie sufre más por el impacto y el calor del suelo. Lleva apósitos desde el primer día.', link: { pre: 'Más en', href: '/botiquin-y-ampollas/', text: 'Botiquín y ampollas' } },
-    { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción', asin: 'B07T2724KV', why: 'en el adoquín el pie se mueve más dentro de la zapatilla. Una pasada cada mañana en talones y dedos reduce las rozaduras.' },
-    { what: 'Bolsas estancas', name: 'Shappy set de 6 bolsas secas', asin: 'B09C5FKFVD', why: 'por la costa y en Galicia llueve en cualquier época. Las bolsas estancas dentro de la mochila mantienen seca la ropa y el saco.' },
+  { title: 'Para el asfalto, el adoquín y la lluvia', items: [
+    { what: 'Apósitos hidrocoloides para ampollas', name: 'Compeed Ampollas Surtido', asin: 'B076C1QQCQ',
+      why: 'una ampolla por roce necesita protección y en farmacia te confirman que el apósito es adecuado.',
+      drawback: 'No los uses para aplazar una consulta si hay pus, fiebre, dolor intenso o enrojecimiento que se extiende.',
+      alternative: 'Pregunta por un apósito acolchado que se adapte al tamaño y a la zona de roce.', link: { pre: 'Revisa', href: '/botiquin-y-ampollas/', text: 'qué llevar para los pies' } },
+    { what: 'Barra antifricción', name: 'Compeed Stick Anti-fricción', asin: 'B07T2724KV',
+      why: 'conoces tus zonas de roce y el producto te ha funcionado en piel sana durante los entrenamientos.',
+      drawback: 'Puede irritar la piel y no corrige un calzado que aprieta. Evita estrenarla en plena etapa.',
+      alternative: 'Para al notar el primer roce, revisa los pliegues del calcetín y ajusta el calzado.' },
+    { what: 'Bolsas estancas para ropa y saco', name: 'Shappy set de 6 bolsas secas', asin: 'B09C5FKFVD',
+      why: 'quieres conservar una muda y el equipo de descanso secos aunque se moje la mochila.',
+      drawback: 'Un cierre mal enrollado o una pequeña rotura dejan pasar agua. Prueba las bolsas con papel antes de confiarles el saco.',
+      alternative: 'Reutiliza una bolsa interior resistente con cierre que hayas comprobado en casa.' },
   ]},
-  { title: 'Francés: Meseta, sol y altura', items: [
-    { what: 'Protector solar FPS 50 formato viaje', name: 'Ecran Sunnique FPS 50, 100 ml', asin: 'B0BYSRLWPD', why: 'la Meseta tiene muchos kilómetros sin sombra entre Burgos y León. El protector se usa todos los días, también en primavera y otoño.', link: { pre: 'Más en', href: '/camino-en-verano/', text: 'Camino en verano' } },
-    { what: 'Cubrenuca para la gorra', name: 'CoolNES patente cubre cuello', asin: 'B071HLFHX8', why: 'en la Meseta caminas horas con el sol en la nuca. El cubrenuca convierte cualquier gorra en protección para nuca y orejas.' },
+  { title: 'Para etapas con pocas zonas de sombra', items: [
+    { what: 'Fotoprotector de alta protección', name: 'Ecran Sunnique FPS 50, 100 ml', asin: 'B0BYSRLWPD',
+      why: 'vas a pasar horas al aire libre y necesitas proteger la piel descubierta de la radiación UVA y UVB.',
+      drawback: 'Un envase de viaje puede quedarse corto al reaplicar. Revisa las indicaciones y no alargues la exposición por llevar crema.',
+      alternative: 'Si tu producto habitual es adecuado y está en buen estado, calcula cuánto llevar. Compleméntalo con ropa y sombra.', link: { pre: 'Comprueba', href: '/camino-en-verano/', text: 'la protección frente al calor' } },
+    { what: 'Cubrenuca para la gorra', name: 'CoolNES patente cubre cuello', asin: 'B071HLFHX8',
+      why: 'tu gorra deja el cuello al descubierto en tramos sin sombra.',
+      drawback: 'Al girar la cabeza puede limitar la visión lateral o desprenderse con el viento. Prueba el ajuste antes del viaje.',
+      alternative: 'Un sombrero de ala ancha o una prenda ligera que cubra el cuello pueden cumplir esa función.' },
   ]},
 ];
 
 export const rutasFaqs = [
-  { q: '¿Qué es mejor, el Camino Francés o el Portugués?', a: 'Ninguno es mejor en general: el Camino Francés es más largo, con más ambiente, servicios y paisajes variados, y el Portugués es más corto, más tranquilo y con tramos de costa. Elige el Francés si buscas la experiencia clásica y el Portugués si tienes menos días o prefieres menos gente.' },
-  { q: '¿Cuántos kilómetros tiene el Camino Portugués?', a: 'El Camino Portugués tiene unos 620 km desde Lisboa, unos 240 km desde Oporto por la ruta central y 118,8 km desde Tui según la Xunta, el punto más usado para conseguir la Compostela. Las distancias exactas cambian según la variante (central o de la costa) y la guía que uses.' },
-  { q: '¿Cuántos kilómetros tiene el Camino Francés?', a: 'El Camino Francés tiene unos 770 km desde Saint-Jean-Pied-de-Port, en Francia, hasta Santiago, que suelen recorrerse en algo más de un mes. Desde Sarria, el inicio más popular para conseguir la Compostela, son unos 115 km, que se hacen en cinco o seis etapas.' },
-  { q: '¿Qué Camino es más fácil, el Francés o el Portugués?', a: 'El Camino Portugués desde Tui u Oporto suele ser más fácil que el Francés completo porque es más corto y tiene menos desnivel. El Francés tiene pasos de montaña como los Pirineos u O Cebreiro. Desde Sarria y desde Tui, la dificultad de los últimos 100 km es parecida.' },
-  { q: '¿Qué Camino tiene más albergues?', a: 'El Camino Francés tiene más albergues y servicios que el Portugués, porque es la ruta con más peregrinos según la Oficina del Peregrino de Santiago. El Portugués tiene una red creciente de albergues públicos y privados, pero en algunos tramos hay menos opciones y conviene planificar mejor.' },
-  { q: '¿Cuál es más bonito, el Francés o el Portugués?', a: 'Depende de lo que busques: el Francés cruza paisajes muy variados, de los Pirineos y viñedos de La Rioja a la Meseta y los montes de Galicia, y el Portugués combina ríos, pueblos, viñedos y, en su variante de la costa, el océano Atlántico. Ambos terminan en la verde Galicia.' },
-  { q: '¿Desde dónde empezar el Portugués para obtener la Compostela?', a: 'Para obtener la Compostela por el Camino Portugués, el inicio más habitual es Tui, a 118,8 km de Santiago según la Xunta, porque cumple el mínimo de 100 km a pie. Si dispones de más días, salir desde Oporto o Valença añade tramos portugueses con mucho encanto.' },
-  { q: '¿Cambia el equipo entre el Francés y el Portugués?', a: 'El equipo básico es el mismo, pero cambian los detalles: en el Portugués hay más asfalto y adoquín, así que cuida más los pies y usa calzado amortiguado; en el Francés, la Meseta pide más protección solar y agua. En ambos, prepárate para la lluvia en Galicia.' },
-  { q: '¿Se puede hacer el Portugués por la costa?', a: 'Sí: existe la variante de la Costa, además del Central y la Espiritual. Para la Compostela hay que seguir una misma ruta.' },
-  { q: '¿Qué Camino es mejor para un primer Camino?', a: 'El Francés tiene más servicios y ambiente; el Portugués desde Tui es más corto. Ambos son buenas opciones.' },
-  { q: '¿Sarria o Tui para hacer los últimos 100 km?', a: 'Las dos salidas sirven para la Compostela a pie, porque ambas quedan a entre 115 y 119 km de Santiago. Elige Sarria si quieres más ambiente, más albergues y la experiencia clásica del Francés; elige Tui si prefieres menos gente y un perfil algo más suave. En bicicleta ninguna de las dos llega a los 200 km exigidos.' },
-  { q: '¿Cuántas etapas hay desde Sarria y desde Tui?', a: 'Desde Sarria y desde Tui el tramo se suele hacer en cinco o seis etapas de unos 20 a 30 km, que es el ritmo habitual del Camino. Si solo haces esta distancia mínima, la Oficina del Peregrino pide sellar al inicio y al final de cada etapa, con la fecha.' },
-  { q: '¿Puedo conseguir la Compostela en bici desde Sarria o Tui?', a: 'No: en bicicleta hacen falta 200 km continuos por el mismo camino, y desde Sarria o Tui hay entre 115 y 119 km. Tienes que salir de un punto más lejano; el detalle está en la guía de qué bicicleta llevar al Camino.' },
-  { q: '¿Qué ruta está más llena en verano?', a: 'El Francés, sobre todo desde Sarria, es el tramo más concurrido de mayo a octubre. El Portugués también se llena en julio y agosto, pero suele haber menos gente que en el Francés. Si buscas más calma en verano, el Portugués por la costa suele ser más llevadero que la Meseta.' },
+  { q: '¿Cuál elijo si viajo por primera vez y voy a pie?', a: 'Si quieres empezar con menos de 19 km por día durante tres jornadas, fíjate en Tui. Si necesitas acortar la última jornada y estás acostumbrado a hacer más de 20 km, mira Sarria. Comprueba también cuál te deja llegar a tiempo el primer día.' },
+  { q: '¿Cuántos kilómetros tiene el Camino Portugués?', a: 'Desde Lisboa, unos 600 km según Correos. Desde Oporto por el interior, unos 243 km como referencia. La Xunta publica 118,8 km para el tramo desde Tui y 163,1 km para la Costa desde A Guarda.' },
+  { q: '¿Cuántos kilómetros tiene el Francés desde Saint-Jean-Pied-de-Port?', a: 'La propuesta de Correos suma 773 km y reparte la ruta en 31 jornadas. Las alternativas y los desvíos hasta el alojamiento cambian el recorrido.' },
+  { q: '¿Qué Camino tiene menos etapas de más de 20 km desde Galicia?', a: 'En esta comparación, el Portugués desde Tui tiene dos etapas de más de 20 km. El Francés desde Sarria tiene tres. En ambos hay una jornada de unos 25 km.' },
+  { q: '¿Puedo reservar una cama en un albergue público de la Xunta?', a: 'Esa red asigna las plazas al llegar según sus prioridades. Si necesitas garantizar la noche, busca un alojamiento que confirme la reserva y comprueba la hora límite de entrada.' },
+  { q: '¿Qué ruta permite caminar junto al mar?', a: 'Si quieres caminar junto al Atlántico antes de llegar a Santiago, mira el Portugués de la Costa desde A Guarda. Si quieres llegar al mar después de Santiago, puedes organizar la continuación hacia Fisterra o Muxía.' },
+  { q: '¿Necesito cambiar el equipo si cambio de ruta?', a: 'Revisa primero el terreno, el tiempo previsto y dónde vas a dormir. Puedes aprovechar el calzado y la mochila que ya te funcionan si los has probado con una carga y una distancia parecidas.' },
+  { q: '¿Sirven Sarria y Tui para hacer los últimos 100 km a pie?', a: 'Sí. En las dos opciones hay distancia suficiente. Si vas a pedir la Compostela, asegúrate también de completar el trayecto exigido por una misma ruta, llevar los sellos y cumplir las demás condiciones de la Oficina del Peregrino.' },
+  { q: '¿Puedo caminar de Sarria a Santiago en cinco días?', a: 'Sí, si adaptas las jornadas a tu capacidad y tienes dónde dormir. Al juntar las dos etapas más cortas de la tabla, por ejemplo, caminarías 29 km entre Palas de Rei y Arzúa en un día.' },
+  { q: '¿Puedo obtener la Compostela en bici si salgo desde Sarria o Tui?', a: 'Con esas salidas no llegas al mínimo de 200 km en bicicleta. Elige un punto anterior en la misma ruta y comprueba las condiciones con la Oficina del Peregrino.' },
+  { q: '¿Hay menos gente si salgo de Tui en agosto?', a: 'Las cifras anuales por ruta no permiten saber cuántas personas saldrán de Tui en tu fecha. Comprueba las plazas donde quieras dormir y prepara una segunda opción.' },
 ];

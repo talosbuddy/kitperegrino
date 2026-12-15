@@ -6,243 +6,191 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { biciChecklist, biciFaqs } from '../data/bicicleta';
-import { CART_URL_BICI, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = biciChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_BICI).length;
 const meta = pageMeta('/bicicleta-camino-de-santiago/');
-const jsonLd = [faqPage(biciFaqs), itemList('Checklist: bicicleta para el Camino de Santiago', biciChecklist)];
-const label = 'Añadir el kit de bici al carrito de Amazon';
-const note = `Añade ${inKit} artículos de talla única (alforjas, reparación, luces y candado). El casco, la cámara de recambio y la ropa de ciclismo se eligen por talla o medida y quedan fuera.`;
+const h1 = 'Qué bicicleta elegir para el Camino de Santiago';
+const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', biciChecklist)];
 ---
-<Base title="Bicicleta para el Camino de Santiago: ¿gravel, MTB o trekking?" h1="Bicicleta para el Camino de Santiago: cuál elegir, requisitos y kit" description="¿Qué bicicleta llevar al Camino de Santiago? Gravel, MTB o trekking según la ruta, cubiertas y desarrollos con alforjas, 200 km para la Compostela y el kit." jsonLd={jsonLd} crumb="Bicicleta para el Camino">
-  <Hero eyebrow="Bicicleta para el Camino" title="Bicicleta para el Camino de Santiago: cuál elegir, requisitos y kit" highlight="cuál elegir, requisitos y kit" updated={meta.modified}>
-    <p><strong>Respuesta corta:</strong> la bicicleta más versátil para el Camino de Santiago es una <strong>de montaña rígida o una gravel con cubiertas anchas y anclajes para portabultos</strong>. El trazado alterna pistas de tierra, piedra suelta, barro y asfalto, con subidas largas como O Cebreiro en el Francés. Si vas a ir sobre todo por asfalto y pistas fáciles, como en buena parte del Portugués, basta una de trekking.</p>
-    <p>Para la Compostela en bici necesitas <a href="#compostela-bici">200 km continuos y dos sellos al día</a>. Aquí tienes la <a href="#tipo-de-bici">comparativa gravel, MTB, trekking y eléctrica</a>, qué bici elegir <a href="#segun-ruta">según la ruta</a>, si <a href="#gravel-alforjas">una gravel aguanta las alforjas</a>, alquiler o <a href="#transporte-bici">tu bici en tren</a>, y una checklist del bici peregrino ({total} artículos) con kit en un clic. Si vais en familia, sigue en el <a href="/camino-en-bici-y-con-ninos/">Camino en bici y con niños</a>.</p>
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
+  <Hero eyebrow="Camino en bici" title={h1} highlight="Qué bicicleta elegir" updated={meta.modified}>
+    <p>Para asfalto y pistas firmes, prueba primero la <strong>gravel o la bici de trekking</strong> que ya usas. Si vas a encontrar mucha piedra suelta y surcos, una <strong>bici de montaña</strong> con suspensión delantera puede darte más control.</p>
+    <p>La prueba que más te dirá es subir, girar y frenar con las alforjas llenas. Antes de decidir, <a href="#tipo-de-bici">compara las bicis</a> y comprueba <a href="#transporte-bici">cómo llevar la tuya en tren</a>.</p>
+  <KitButton slot="side" href="#gravel-alforjas" title="¿Te rozan los talones al pedalear?" label="Comprobar mi gravel">Monta las bolsas con el calzado del viaje. Comprueba el espacio, los anclajes y el peso que admite la bici.</KitButton>
   </Hero>
 
-  <section class="block alt" id="bicigrino">
+  <section class="block alt" id="gravel-alforjas">
     <div class="narrow prose">
-      <span class="eyebrow">Bici peregrino</span>
-      <h2>Bici peregrino: cómo es hacer el Camino de Santiago en bicicleta</h2>
-      <p>Al peregrino que hace el Camino en bicicleta se le suele llamar <strong>bicigrino</strong>, <strong>biciperegrino</strong> o, sin más, bici peregrino. Recorre el mismo Camino, con la misma credencial y los mismos albergues, pero con otro ritmo y otras normas:</p>
-      <ul>
-        <li><strong>Etapas más largas:</strong> la distancia cambia, el desnivel pesa más con alforjas y las bajadas de piedra suelta piden ir despacio.</li>
-        <li><strong>Prioridad en el albergue:</strong> en la red pública de la Xunta, quien va a pie tiene preferencia sobre la bici; si llegas pronto en bicicleta, puede tocarte esperar. Lo resumimos en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
-        <li><strong>Convivencia con quien camina:</strong> timbre con tiempo, adelantar despacio y, en tramos estrechos o de mucha gente, bajarse de la bici.</li>
-        <li><strong>Compostela:</strong> pide 200 km en bici en lugar de 100 a pie (abajo, <a href="#compostela-bici">cómo cumplirlos</a>).</li>
-        <li><strong>Pocos en bici:</strong> en 2025 llegaron en bicicleta 21.042 peregrinos, el 4,0 % de los registrados en la <a href="https://oficinadelperegrino.com/estadisticas-nueva/" rel="noopener" target="_blank">Oficina del Peregrino</a>. Más cifras en las <a href="/estadisticas-camino-de-santiago/#a-pie-o-en-bici">estadísticas del Camino de Santiago a pie y en bici</a>.</li>
-        <li><strong>Equipo:</strong> todo va en la bici, así que el reparto de peso en las alforjas sustituye al ajuste de la mochila.</li>
-      </ul>
-      <p>Si en lugar de llevar tu bici prefieres alquilar una en Santiago o en el punto de salida, compara servicios y mira que incluyan alforjas, kit de reparación y recogida al final; lo vemos en <a href="#alquilar-o-llevar">alquilar o llevar la tuya</a>.</p>
+      <span class="eyebrow">Viajar con equipaje</span>
+      <h2>¿Qué gravel elegir para hacer el Camino con alforjas?</h2>
+      <p class="lead">Busca una que admita portabultos, tenga una marcha corta que puedas mover en cuesta y deje espacio para las cubiertas que exige tu recorrido. Antes de comprar, pide la ficha de tu talla y revisa cuatro puntos.</p>
+      <ol>
+        <li><strong>¿Dónde se fija el portabultos?</strong> Confirma el sistema que admite el fabricante del cuadro. Comprueba también el diámetro del tubo del portabultos y <a href="https://es.ortlieb.com/pages/mounting-quick-lock" rel="noopener" target="_blank">el tipo de gancho de la alforja</a>.</li>
+        <li><strong>¿Cuánto puedes cargar?</strong> Comprueba los límites de la bici, el portabultos y cada bolsa. <a href="#alforjas">Haz la cuenta con el peso del agua y de las propias alforjas</a>.</li>
+        <li><strong>¿Puedes dar una vuelta completa a los pedales?</strong> Con las bolsas montadas, comprueba que los talones pasan libres y que las correas quedan lejos de los radios. Revisa la holgura de la cubierta con el guardabarros puesto.</li>
+        <li><strong>¿Qué tal subes con el equipaje?</strong> Haz una prueba en una cuesta conocida. Si vas al límite desde el principio, <a href="#gravel-mtb-trekking">compara la marcha más corta</a> con la de una bici que ya te vaya bien.</li>
+      </ol>
+      <p>Si el cuadro carece de anclajes, consulta qué alternativas autoriza el fabricante. Quizá te baste con bolsas de cuadro y de sillín. Para una sola semana, también merece la pena <a href="#alquilar-o-llevar">calcular el coste de alquilar</a>.</p>
     </div>
   </section>
 
   <section class="block" id="tipo-de-bici">
     <div class="wrap">
-      <span class="eyebrow">Tipo de bicicleta</span>
-      <h2>¿Qué bicicleta elegir para el Camino: gravel, MTB o trekking?</h2>
-      <p class="lead">No hace falta una bici nueva ni de gama alta. Hace falta una que <strong>admita carga</strong>, tenga <strong>cubiertas a la altura del firme</strong> y <strong>desarrollos cortos</strong> para subir con alforjas. Con esos tres requisitos, el tipo de bici depende sobre todo de la ruta y de cuánto quieras seguir el trazado de tierra o tirar de variantes por carretera. Abajo tienes también la eléctrica y la de carretera, y una <a href="#gravel-mtb-trekking">ficha de gravel, MTB y trekking con cubiertas y desarrollos</a>.</p>
-      <div class="table-wrap">
+      <span class="eyebrow">Comparativa</span>
+      <h2>Gravel, bici de montaña o trekking según el terreno</h2>
+      <p class="lead">Mira primero el tramo más difícil que piensas hacer montado. Localiza los pasos donde tendrás que bajarte y comprueba si hay una variante señalizada para bicicletas.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Comparativa de bicicletas por terreno y equipaje">
         <table>
-          <thead><tr><th scope="col">Tipo de bici</th><th scope="col">Dónde rinde</th><th scope="col">Con alforjas</th><th scope="col">A tener en cuenta</th></tr></thead>
+          <thead><tr><th scope="col">Bicicleta</th><th scope="col">Cuándo encaja</th><th scope="col">Qué probar con el equipaje</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Gravel</th><td>Pistas de tierra compacta y asfalto, a buen ritmo</td><td>Sí, si el cuadro y la horquilla tienen anclajes</td><td>Con cubiertas anchas rinde en casi todo. En senderos muy rotos o con mucho barro, toma la variante por carretera.</td></tr>
-            <tr><th scope="row">Montaña rígida (MTB sin suspensión trasera)</th><td>El trazado original, con pistas, piedra y barro</td><td>Sí, muchas tienen anclajes traseros; compruébalo</td><td>La opción más segura si quieres seguir las flechas en el Francés o en rutas de montaña. Más lenta en asfalto.</td></tr>
-            <tr><th scope="row">Montaña de doble suspensión</th><td>Tramos técnicos y bajadas con piedra</td><td>Difícil: muchas no admiten portabultos</td><td>Pesa más y obliga a ir con bolsas de bikepacking (sillín, cuadro y manillar).</td></tr>
-            <tr><th scope="row">Trekking o híbrida</th><td>Asfalto y pistas fáciles</td><td>Sí, casi siempre trae anclajes y a menudo portabultos de serie</td><td>Cómoda y pensada para cargar. En piedra suelta y barro va peor que una de montaña.</td></tr>
-            <tr><th scope="row">Eléctrica (de montaña o trekking)</th><td>Subidas largas con carga</td><td>Sí, según el modelo</td><td>Planifica dónde cargar la batería cada noche y pregunta en el alojamiento. Pesa mucho si se agota. Si quieres la Compostela, consulta antes en la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener" target="_blank">Oficina del Peregrino</a>: su página habla de bicicleta sin detallar el caso de las eléctricas.</td></tr>
-            <tr><th scope="row">Carretera</th><td>Solo asfalto</td><td>Muy limitada</td><td>No sirve para el trazado de tierra: tendrás que ir por carreteras paralelas.</td></tr>
+            <tr><th scope="row">Gravel</th><td>Alternas asfalto y pistas compactas.</td><td>Que la marcha más corta te sirva en las rampas y que el cuadro acepte el sistema de carga.</td></tr>
+            <tr><th scope="row">Montaña rígida (MTB)</th><td>Hay caminos pedregosos o irregulares y prefieres suspensión delantera.</td><td>Que tengas hueco para las bolsas y acceso al agua. En pistas lisas, comprueba si te compensa el peso.</td></tr>
+            <tr><th scope="row">Montaña de doble suspensión</th><td>Ya la manejas con soltura en terreno difícil.</td><td>Que la suspensión pueda hacer todo su recorrido sin tocar las bolsas. Pide que revisen el montaje.</td></tr>
+            <tr><th scope="row">Trekking o híbrida</th><td>Predomina el firme regular y prefieres una postura más erguida.</td><td>Que controles la bici en las bajadas y puedas empujarla cargada. Revisa la capacidad del portabultos.</td></tr>
+            <tr><th scope="row">Eléctrica de pedaleo asistido</th><td>Has identificado puntos de recarga y puedes moverla sin asistencia.</td><td>Prueba una cuesta con la carga prevista. Confirma la recarga con cada alojamiento y el transporte de la batería.</td></tr>
+            <tr><th scope="row">Carretera</th><td>Has trazado un recorrido asfaltado apto para bicicletas.</td><td>Que las bolsas sean compatibles y que puedas evitar caminos de tierra, barro y escalones.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 id="segun-ruta" style="margin-top:1.6rem">Qué bicicleta elegir según la ruta</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Ruta</th><th scope="col">Bici recomendada</th><th scope="col">Por qué</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Camino Francés</th><td>Montaña rígida o gravel con cubiertas anchas</td><td>Pistas de piedra suelta, barro en Galicia y subidas largas como O Cebreiro. Con trekking también se hace, tomando las variantes por carretera en los tramos rotos.</td></tr>
-            <tr><th scope="row">Camino Portugués</th><td>Trekking o gravel</td><td>Menos desnivel que el Francés, más asfalto y adoquín. La de montaña sirve, pero rinde menos en asfalto.</td></tr>
-            <tr><th scope="row">Camino del Norte</th><td>Gravel o trekking con desarrollos cortos</td><td>Sube y baja continuamente junto a la costa y tiene muchos tramos asfaltados. Pesa más el desnivel que el firme, así que importan los desarrollos y llevar poco peso.</td></tr>
-            <tr><th scope="row">Rutas de montaña (como el Primitivo)</th><td>Montaña rígida con desarrollos muy cortos</td><td>Mucho desnivel y sendas; con alforjas, las bajadas de piedra piden ir despacio.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top:1rem">La eléctrica vale en cualquier ruta si es de montaña o trekking y planificas dónde cargar la batería. Distancias y ambiente de cada ruta, en la <a href="/frances-vs-portugues/">comparativa Camino Francés o Portugués</a>; los puntos de inicio para sumar 200 km, más abajo en <a href="#rutas">rutas del Camino en bicicleta</a>.</p>
-
-      <h3 id="gravel-mtb-trekking" style="margin-top:1.6rem">Gravel, MTB o trekking: ruta, alforjas, cubiertas y desarrollos</h3>
-      <p>Si dudas entre las tres bicis que más se ven en el Camino, esta ficha resume en qué ruta encaja cada una y qué tiene que llevar montado para ir con alforjas. Las anchuras de cubierta son orientativas: manda el paso de rueda que admitan tu cuadro, tu horquilla y tu llanta.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Aspecto</th><th scope="col">Gravel</th><th scope="col">MTB rígida</th><th scope="col">Trekking o híbrida</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Camino Francés</th><td>Buena opción con cubiertas anchas; en los tramos de piedra suelta y barro, variante por carretera o ir despacio</td><td>La más segura para seguir las flechas por el trazado de tierra</td><td>Se hace, tomando las variantes asfaltadas en los tramos rotos</td></tr>
-            <tr><th scope="row">Camino Portugués</th><td>Muy adecuada: mucho asfalto, adoquín y pistas fáciles</td><td>Sirve, pero rinde menos en asfalto</td><td>Muy adecuada, sobre todo si ya trae portabultos</td></tr>
-            <tr><th scope="row">Camino del Norte</th><td>Adecuada si los desarrollos son cortos: el sube y baja de la costa pesa más que el firme</td><td>Sirve; más lenta en los tramos asfaltados</td><td>Adecuada con desarrollos cortos y poca carga</td></tr>
-            <tr><th scope="row">Terreno donde rinde</th><td>Asfalto y pistas de tierra compacta</td><td>Piedra suelta, barro y sendas</td><td>Asfalto y pistas fáciles</td></tr>
-            <tr><th scope="row">Alforjas y portabultos</th><td>Solo si el cuadro (y la horquilla, para delanteras) tiene anclajes; si no, bolsas de bikepacking</td><td>Muchas tienen anclajes traseros; compruébalo antes</td><td>Casi siempre con anclajes y, a menudo, portabultos de serie</td></tr>
-            <tr><th scope="row">Cubiertas (anchura orientativa)</th><td>Mixtas de unos 40 a 45 mm; más anchas si el cuadro lo admite y vas cargado</td><td>Con algo de taco, desde unos 54 mm (2,1&Prime;)</td><td>De la parte ancha de lo habitual (37 a 52 mm), mejor con protección antipinchazos</td></tr>
-            <tr><th scope="row">Desarrollos</th><td>Revisa la marcha más corta: muchas gravel de carácter rápido traen relaciones largas para subir con carga</td><td>Suelen traer relaciones cortas, buenas para subir cargado</td><td>Varían mucho según el modelo: comprueba la marcha más corta</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top:1rem"><strong>Regla práctica para los desarrollos:</strong> con alforjas, busca que en la marcha más corta el plato tenga los mismos dientes que el piñón más grande o menos (relación 1:1 o más corta). Si tu bici no llega, un taller puede valorar cambiar el plato o el cassette. Sobre cubiertas: en la guía de cubiertas gravel de la revista <a href="https://www.tour-magazin.de/en/tyres/gravel-tyres-the-big-tour-buying-guide/" rel="noopener" target="_blank">TOUR</a>, el responsable de producto de Schwalbe sitúa los 40 mm como el mejor compromiso en gravel, y la guía de anchuras de <a href="https://www.bike-mailorder.com/en/blogs/magazin/find-the-right-tire-width-for-your-bike" rel="noopener" target="_blank">Bike-Mailorder</a> da 37 a 52 mm como habitual en trekking y unos 54 mm en MTB de XC o maratón.</p>
-
-      <h3 id="gravel-alforjas" style="margin-top:1.6rem">¿Qué bicicleta gravel es recomendable para hacer el Camino con alforjas?</h3>
-      <p>Una gravel es buena opción para el Camino con alforjas si cumple estas condiciones. Más que la marca o el modelo, importa cómo está construida:</p>
-      <ul>
-        <li><strong>Anclajes para portabultos</strong> en las vainas traseras (y, si quieres alforjas delanteras, en la horquilla). Sin ellos, ve con bolsas de bikepacking o elige otra bici; no fuerces soportes de abrazadera con mucho peso.</li>
-        <li><strong>Paso de rueda amplio</strong> para montar cubiertas anchas y mixtas, y guardabarros si vas en época de lluvias. Cuanto más ancha la cubierta que admita, mejor agarre y comodidad en la grava.</li>
-        <li><strong>Desarrollos cortos:</strong> una gravel pensada para correr suele traer relaciones largas. Con carga necesitas un piñón grande atrás y un plato pequeño para las rampas.</li>
-        <li><strong>Frenos de disco</strong>, que frenan mejor con lluvia y barro, algo habitual en Galicia.</li>
-        <li><strong>Carga contenida:</strong> respeta el peso máximo del portabultos y del cuadro que indique el fabricante. Si cargas mucho, reparte entre alforjas traseras y bolsa de manillar.</li>
-      </ul>
-      <p>Si tu gravel no cumple alguno de estos puntos, tienes dos salidas: ir más ligero con bolsas de bikepacking o usar una de trekking o montaña rígida, que suelen traer anclajes de serie.</p>
-
-      <h3 style="margin-top:1.6rem">Qué comprobar en la bici antes de salir</h3>
-      <ul>
-        <li><strong>Cubiertas anchas y en buen estado</strong>, con algo de taco o mixtas: son las que más sufren en la grava.</li>
-        <li><strong>Transmisión y desarrollos:</strong> cadena, piñones y platos sin desgaste excesivo, y relaciones cortas para subir cargado.</li>
-        <li><strong>Frenos revisados</strong> y pastillas con margen para todo el viaje.</li>
-        <li><strong>Anclajes para portabultos y guardabarros,</strong> o bolsas de bikepacking si tu cuadro no los tiene.</li>
-        <li><strong>Revisión en un taller</strong> unas semanas antes y unos kilómetros de prueba con la bici ya cargada.</li>
-      </ul>
+      <div class="prose" style="margin-top:1.6rem">
+      <h3 id="gravel-mtb-trekking">Cómo comparar la marcha más corta de dos bicis</h3>
+      <p>En una transmisión convencional, divide los dientes del plato pequeño entre los del piñón grande. Con la misma rueda, cuanto menor sea el resultado, menos avanzas con cada vuelta de pedal y más fácil resulta mover la bici en una cuesta.</p>
+      <p><strong>Ejemplo.</strong> Un plato de 30 dientes con un piñón de 36 da 0,83. Un 34 con un 34 da 1. Con ruedas iguales, la primera combinación avanza cerca de un 17 % menos por vuelta. Si cambia el tamaño de rueda, compara <a href="https://www.zona-dos.com/desarrollos-bicicleta/" rel="noopener" target="_blank">los metros por pedalada</a>.</p>
+      <h3 id="segun-ruta">Qué comprobar en tu ruta</h3>
+      <p>Si sales de Ponferrada por el <a href="https://www.caminodesantiago.gal/es/planifica/las-rutas/camino-frances" rel="noopener" target="_blank">Camino Francés</a>, prepara la subida hacia O Cebreiro. Si partes de Oporto por el <a href="/etapas-camino-portugues/#desde-oporto">Portugués Central</a>, revisa el paso de la Serra da Labruja. Comprueba en cada caso el itinerario ciclista y sus avisos. Una descripción para caminantes puede incluir senderos que no admitan bicicletas.</p>
+      <p>Si buscas la Compostela, <a href="#rutas">elige una salida que cubra la distancia exigida en bici</a>. Si vas a pedalear con menores, revisa antes <a href="/camino-en-bici-y-con-ninos/">cómo adaptar la jornada y llevar a un niño de pasajero</a>.</p>
+    </div>
     </div>
   </section>
 
   <section class="block alt" id="alquilar-o-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Alquilar o llevar la tuya</span>
-      <h2>¿Alquilar la bicicleta o llevar la tuya al Camino?</h2>
-      <p>Las dos opciones son válidas; la mejor es la que te deja salir con una bici de tu talla, revisada y lista para llevar carga.</p>
+      <span class="eyebrow">Ida y vuelta</span>
+      <h2>¿Cuánto te cuesta llevar tu bici o alquilar una?</h2>
+      <p>Compara los dos importes para toda la ruta, incluido el regreso. Si llegas a Santiago en bici y vuelves en tren, cuenta dónde vas a conseguir la funda y cómo llevarás el resto del equipaje.</p>
       <ul>
-        <li><strong>Llevar la tuya</strong> tiene sentido si ya la conoces, está a punto y admite portabultos. El inconveniente es el traslado hasta el punto de inicio: algunos trenes y autobuses admiten bicis con reserva o en funda; en avión suele ir facturada en una caja rígida. Pregunta las condiciones antes de comprar el billete.</li>
-        <li><strong>Alquilar</strong> te evitas el transporte y, en muchos casos, incluye alforjas, candado y la recogida en Santiago. El día de la entrega, comprueba la talla, el ajuste del sillín, los frenos, las cubiertas, los desarrollos y qué cubre el seguro (robo, avería, asistencia). Pide por escrito qué incluye y dónde se devuelve.</li>
+        <li><strong>Con tu bici</strong> ya conoces la postura y las marchas. Suma el transporte de ida y vuelta, el embalaje y la puesta a punto. Si vas en grupo, revisad que haya espacio para todas las bicis.</li>
+        <li><strong>Si alquilas,</strong> pide por escrito la talla, el equipo incluido, el precio de la entrega en destino y qué ocurre si la bici se avería. Pregunta por la fianza y las condiciones para recuperarla.</li>
       </ul>
-      <p>Tanto si es tuya como de alquiler, no estrenes la posición el primer día del Camino: haz al menos un par de salidas con la carga real.</p>
-      <h3 id="transporte-bici">Cómo llevar tu bici en tren hasta el inicio del Camino</h3>
-      <p>Si vas en tren con Renfe, las condiciones dependen del tipo de tren y de cómo viaje la bici, según su página de <a href="https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patinetes" rel="noopener" target="_blank">bicicletas y patinetes</a>:</p>
+      <p>Puedes añadir la opción elegida a tu <a href="/calculadora-presupuesto-camino/#bici">presupuesto del Camino en bici</a>. Si la fianza se devuelve, cuenta con ese dinero para el viaje y déjalo fuera del coste final.</p>
+      <h3 id="transporte-bici">Cómo llevar la bicicleta en Renfe</h3>
+      <p>Mira cada tramo del billete. Que puedas subir la bici montada en un Regional no significa que puedas seguir con ella así al cambiar a un AVE.</p>
       <ul>
-        <li><strong>Desmontada</strong> (al menos una rueda fuera, manillar paralelo al cuadro y dentro de una funda de hasta 140 × 90 × 40 cm): la admiten todos sus trenes. En AVE, Intercity y AVE Euromed hay que añadir el complemento gratuito de bicicleta al comprar el billete; en Avlo, el de equipaje adicional.</li>
-        <li><strong>Completa, sin desmontar</strong> (hasta 200 cm de largo): solo en Cercanías y Regionales; en Regionales con reserva y en Avant, con el extra de bicicleta en el billete. En AVE, Avlo, AVE Euromed e Intercity no se admite.</li>
-        <li><strong>Plegable:</strong> viaja como equipaje de mano si no supera 180 cm sumando largo, ancho y alto.</li>
-        <li><strong>Plazas limitadas:</strong> con el tren lleno puede no quedar sitio para bicis, así que compra con antelación y llega con tiempo para desmontarla.</li>
+        <li><strong>Entera, hasta 2 m de largo.</strong> En Cercanías y Regional sin reserva de plaza, depende del espacio libre. En Avant y Regional con reserva, busca una plaza disponible y añade el complemento Tren+bici. En AVE, AVE Francia, AVE Euromed, Intercity y Avlo tendrás que plegarla o desmontarla.</li>
+        <li><strong>Desmontada.</strong> Quita al menos una rueda, coloca el manillar paralelo al cuadro y usa una funda de hasta 140 × 90 × 40 cm. En AVE, AVE Francia, AVE Euromed e Intercity añade el complemento gratuito de bicicleta. En Avlo necesitas el de equipaje adicional. En Avant, Regional y Cercanías no hace falta complemento.</li>
+        <li><strong>Plegable.</strong> Ya plegada, la suma de largo, ancho y alto no debe superar 180 cm. La funda es opcional. En Avlo añade el extra de equipaje adicional.</li>
       </ul>
-      <p>En autobús o en avión, cada compañía fija sus propias condiciones (caja, funda, suplemento o reserva): consúltalas antes de comprar el billete. Si no quieres desmontarla, la alternativa es alquilarla en el punto de inicio.</p>
+      <p class="muted">Consulta del 15 de diciembre de 2026. Revisa <a href="https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patinetes" rel="noopener" target="_blank">las condiciones de Renfe para tu tren</a> antes de pagar. Si enlazas con otra compañía, confirma también sus medidas y reservas.</p>
     </div>
   </section>
 
   <section class="block" id="compostela-bici">
     <div class="narrow prose">
-      <span class="eyebrow">Credencial y Compostela</span>
-      <h2>Requisitos de la Compostela en bicicleta: 200 km y dos sellos al día</h2>
-      <p>Según la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener" target="_blank">Oficina del Peregrino</a>, la peregrinación en bicicleta exige haber recorrido <strong>200 km en las mismas condiciones que a pie</strong>: kilómetros continuos, en dirección a Santiago y por un mismo camino de los identificados por el Centro Internacional de Acogida al Peregrino.</p>
+      <span class="eyebrow">Credencial</span>
+      <h2>Cómo acreditar los últimos 200 km en bicicleta</h2>
+      <p>Para obtener la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener" target="_blank">Compostela</a>, la Oficina del Peregrino pide una peregrinación con sentido cristiano y, en bicicleta, <strong>al menos 200 km continuos por una misma ruta reconocida hacia Santiago</strong>. Debes completar la etapa que llega a la Catedral.</p>
       <ul>
-        <li><strong>Dos sellos al día:</strong> las <a href="https://oficinadelperegrino.com/preguntas-frecuentes/" rel="noopener" target="_blank">preguntas frecuentes de la Oficina</a> piden al menos 2 sellos por día en los últimos 200 km en bicicleta. Sella en albergues, iglesias, bares u oficinas de turismo del recorrido.</li>
-        <li><strong>Por etapas, sellando inicio y final:</strong> si solo haces la distancia mínima, sella al inicio y al final de cada etapa, con la fecha, para que se vea que retomas el Camino donde lo dejaste.</li>
-        <li><strong>No basta con Sarria ni con Tui:</strong> esos inicios cubren los últimos 100 km a pie. En el Francés, la <a href="https://www.caminodesantiago.gal/es/durante-el-camino/informacion-practica/la-credencial-del-peregrino" rel="noopener" target="_blank">web oficial de Turismo de Galicia</a> indica Ponferrada como inicio para quien va en bicicleta. En el Portugués, un punto habitual es Oporto, que en nuestra <a href="/frances-vs-portugues/">comparativa de rutas</a> queda en torno a 240 km.</li>
-        <li><strong>Una sola ruta</strong> y siempre hacia Santiago: no se pueden alternar ni mezclar caminos.</li>
-        <li><strong>En persona y gratis:</strong> se recoge en el Centro Internacional de Acogida al Peregrino (Rúa Carretas, 33), tras registrarte con un código QR. La credencial no se vende en Amazon: consíguela en asociaciones de amigos del Camino, parroquias, albergues de salida o la propia Oficina.</li>
+        <li><strong>Si sales de otro país,</strong> recorre al menos 70 km continuos en España dentro de ese itinerario. Si tienes dudas sobre una variante o una bicicleta eléctrica, consulta tu caso con la Oficina antes de elegir la salida.</li>
+        <li><strong>Sella dos veces al día</strong> como mínimo durante los últimos 200 km. Pide la fecha en cada sello. Las <a href="https://oficinadelperegrino.com/preguntas-frecuentes/" rel="noopener" target="_blank">preguntas frecuentes de la Oficina</a> citan albergues, iglesias, hostales y ayuntamientos.</li>
+        <li><strong>Si haces justo el mínimo,</strong> sella al principio y al final de cada etapa. Si interrumpes el viaje, vuelve al mismo punto y sella allí con la nueva fecha antes de continuar.</li>
       </ul>
-      <p class="muted">Requisitos comprobados en la web de la Oficina del Peregrino el 8 de diciembre de 2026. Pueden actualizarse: contrástalos antes de salir. El resto de normas generales está en <a href="/#compostela">Credencial y Compostela</a>.</p>
+      <p class="muted">Requisitos revisados el 15 de diciembre de 2026. Consulta <a href="/credencial-del-peregrino/">cómo obtener la credencial y recoger la Compostela en Santiago</a>.</p>
     </div>
   </section>
 
   <section class="block alt" id="alforjas">
     <div class="narrow prose">
-      <span class="eyebrow">Alforjas y peso</span>
-      <h2>Alforjas y peso: cómo cargar la bici del Camino</h2>
-      <p>En bicicleta el equipaje va en la bici, no a la espalda. Un par de alforjas traseras de unos 30 litros, con funda de lluvia, suele bastar si vas ligero; el saco, la ropa de más y el abrigo de invierno son lo que más sube el volumen, igual que en la <a href="/mochila-del-camino/">mochila del Camino</a>.</p>
-      <ul>
-        <li><strong>Reparte el peso</strong> entre las dos alforjas y coloca lo más pesado abajo, cerca del eje, para no desestabilizar la bici en las bajadas.</li>
-        <li><strong>No superes la carga máxima</strong> que indique el fabricante del portaequipajes ni el de las alforjas. Si tu cuadro no admite portabultos, usa bolsas de bikepacking, no improvises un soporte.</li>
-        <li><strong>Un botiquín pequeño</strong> con apósitos, antiséptico y crema antirrozaduras para la zona del sillín. Toma como base el de la <a href="/botiquin-y-ampollas/">guía de botiquín</a>: las ampollas también salen en los tramos que acabes empujando la bici o caminando al final de la etapa.</li>
-        <li><strong>Lo imprescindible va a mano:</strong> documentación, credencial, dinero, móvil, un cortavientos y el kit de reparación, no enterrados en el fondo.</li>
-        <li><strong>La ropa</strong> sigue el sistema de capas de la <a href="/ropa-del-camino/">guía de ropa</a>, con culote o malla con badana para pedalar. En Galicia, un impermeable o poncho sigue siendo necesario: compáralos en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</li>
-      </ul>
+      <span class="eyebrow">Ejemplo de carga</span>
+      <h2>¿Cuánto peso puedes llevar en las alforjas?</h2>
+      <p>Empieza por leer qué incluye el límite de tu bicicleta. Algunos fabricantes, como explica el <a href="https://media.trekbikes.com/image/upload/v1692651979/TK_OwnersManual_ES-ES_June2023_WEB.pdf" rel="noopener" target="_blank">manual de Trek (PDF)</a>, cuentan el conjunto de ciclista, bici y equipaje. El portabultos tiene su propio límite.</p>
+      <ol>
+        <li><strong>Suma el peso de partida.</strong> En este ejemplo ficticio, una persona de 78 kg con casco y ropa lleva una bici de 14 kg con portabultos. Suman 92 kg.</li>
+        <li><strong>Resta esa suma al máximo del conjunto.</strong> Si la ficha admite 120 kg en total, quedan 28 kg para todo lo demás. Cuenta el agua y lo que lleves en el cuadro.</li>
+        <li><strong>Comprueba el portabultos.</strong> Si admite 15 kg y las dos alforjas vacías pesan 2 kg, en ellas cabrían <strong>como máximo 13 kg de contenido entre las dos</strong>, aunque la cuenta anterior dé 28.</li>
+        <li><strong>Revisa cada bolsa.</strong> Si una alforja admite menos peso del que vas a meter en ella, reduce la carga. Respeta también las restricciones de los anclajes y del cuadro.</li>
+      </ol>
+    <p class="callout">Son límites de ejemplo. Pesa cada bolsa, reparte la carga y prueba cómo frenas y giras en un lugar tranquilo. En España, <a href="#normas-dgt">la circulación con carga en vías interurbanas</a> tiene restricciones de luz y visibilidad.</p>
     </div>
   </section>
 
   <section class="block" id="herramientas">
     <div class="narrow prose">
-      <span class="eyebrow">Herramientas y repuestos</span>
-      <h2>Qué herramientas y repuestos llevar</h2>
-      <p>Un pinchazo o un tornillo suelto lejos de un taller te puede costar la etapa. Lleva un kit mínimo y sabe usarlo antes de salir.</p>
+      <span class="eyebrow">Pinchazos y ajustes</span>
+      <h2>Qué repuestos te sirven en tu bicicleta</h2>
+      <p>Antes de llenar una bolsa de herramientas, haz una prueba en casa. Identifica qué ruedas llevas y comprueba si puedes inflarlas y montar el recambio sin ayuda.</p>
       <ul>
-        <li><strong>Parches y desmontables</strong> para cámaras, más una cámara de recambio de tu medida y de tu válvula (Presta o Schrader). Si ruedas tubeless, añade un kit de mechas; no sustituye al de parches si la bici de alquiler lleva cámara.</li>
-        <li><strong>Minibomba</strong> compatible con las dos válvulas.</li>
-        <li><strong>Multiherramienta</strong> con llaves Allen, destornilladores y, si cabe, tronzacadenas.</li>
-        <li><strong>Lubricante de cadena,</strong> mejor de condiciones húmedas si vas a cruzar Galicia. Aplícalo en seco, no a última hora bajo la lluvia. No incluimos uno en el kit: las fichas de lubricante «húmedo» que revisamos tenían poco stock o no encajaban.</li>
-        <li><strong>Bridas o un trozo de cinta</strong> para un apaño de un guardabarros o un portabultos hasta el siguiente taller.</li>
+        <li><strong>Si usas cámara,</strong> lee la medida en el lateral de la cubierta y comprueba el tipo y la longitud de válvula. Prueba la bomba en las dos ruedas. Prepara una cámara compatible, parches y desmontables.</li>
+        <li><strong>Si usas cubiertas sin cámara,</strong> pregunta en el taller cómo actuar si el líquido no sella el pinchazo y qué repuesto funciona con tus llantas.</li>
+        <li><strong>Si viajas con otra persona,</strong> comprobad si la misma bomba y las mismas llaves sirven para las dos bicis. Si vais a separaros durante la etapa, cada cual necesitará poder resolver una avería.</li>
+        <li><strong>Si fallan los frenos o la dirección,</strong> deja de pedalear y busca asistencia. Guarda de antemano el contacto del alquiler o de un taller cercano a la ruta.</li>
       </ul>
     </div>
   </section>
 
   <section class="block alt" id="rutas">
     <div class="wrap">
-      <span class="eyebrow">Rutas</span>
-      <h2>Rutas del Camino en bicicleta</h2>
-      <p class="lead">El Francés y el Portugués son las dos opciones con más servicios para ir en bici; en ambos hay tramos de senda estrecha donde conviene tomar la variante por carretera y ceder el paso a quien va a pie.</p>
-      <div class="table-wrap">
+      <span class="eyebrow">Punto de partida</span>
+      <h2>Desde dónde empezar el Camino en bicicleta</h2>
+      <p class="lead">Si solo tienes unos días para pedalear, puedes salir de Sarria o Tui. Para pedir la Compostela en bici tendrás que empezar antes. Estas dos salidas te permiten planear un recorrido más largo.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Puntos de salida para el Camino en bicicleta">
         <table>
-          <thead><tr><th scope="col">Ruta</th><th scope="col">Inicio habitual para la Compostela en bici</th><th scope="col">Qué te encuentras</th></tr></thead>
+          <thead><tr><th scope="col">Camino</th><th scope="col">Salida que puedes estudiar</th><th scope="col">Qué debes comprobar</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Camino Francés</th><td>Ponferrada (no Sarria)</td><td>Subida a O Cebreiro y, ya en Galicia, pistas y tramos de asfalto. Es la red de albergues más densa.</td></tr>
-            <tr><th scope="row">Camino Portugués</th><td>Oporto u otro punto que sume al menos 200 km (no Tui)</td><td>Menos desnivel que el Francés, más asfalto y adoquín, y buena red de servicios a partir de Tui.</td></tr>
+            <tr><th scope="row">Francés</th><td>Ponferrada</td><td>La <a href="https://www.caminodesantiago.gal/es/durante-el-camino/informacion-practica/la-credencial-del-peregrino" rel="noopener" target="_blank">Xunta la cita como referencia para ciclistas</a>. Revisa la subida a Galicia y las variantes permitidas para bicicletas.</td></tr>
+            <tr><th scope="row">Portugués Central</th><td>Oporto</td><td>Consulta las <a href="/etapas-camino-portugues/">distancias desde Oporto y desde Tui</a>. Confirma tu trazado ciclista, también en el tramo español.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1.2rem">Compara distancia, etapas y ambiente en <a href="/frances-vs-portugues/">Francés vs Portugués</a>. Si viajas en julio o agosto, lee el <a href="/camino-en-verano/">Camino en verano</a>; entre noviembre y marzo, el <a href="/camino-en-invierno/">Camino en invierno</a> (menos albergues abiertos y más lluvia o hielo). Para repartir los kilómetros en etapas y estimar el gasto, también si buscas el <a href="/calculadora-presupuesto-camino/#bici">presupuesto del Camino de Santiago en bici</a>, usa la <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto y etapas del Camino</a>. El casco, las luces y una prenda reflectante importan más cuando hay poca luz o nieve en los puertos.</p>
+      <p style="margin-top:1.2rem">Lee <a href="#compostela-bici">las condiciones de distancia y sellado</a> antes de fijar la salida. Si viajas en invierno, revisa <a href="/camino-en-invierno/">las horas de luz, los avisos y los alojamientos abiertos</a>.</p>
     </div>
   </section>
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Qué llevar en la bici del Camino: checklist ({total} artículos)</h2>
-      <p class="lead">Estos {total} artículos cubren la carga, la reparación y la visibilidad. El botón añade los {inKit} de talla única. La ropa, el saco y el aseo siguen estando en la <a href="/mochila-del-camino/">mochila del Camino</a> y en el <a href="/kit-de-albergue/">kit de albergue</a>; aquí el peso viaja en las alforjas.</p>
-      <Checklist checklist={biciChecklist} cartUrl={CART_URL_BICI} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_BICI} label={label} variant="band" title="El kit de bicicleta, en un clic" note={note} /></div>
+      <span class="eyebrow">Antes de salir</span>
+      <h2>{total} cosas que revisar antes de llenar las alforjas</h2>
+      <p class="lead">Anota qué piezas tienes en casa y cuáles vienen con la bici de alquiler. Después añade <a href="/ropa-del-camino/">los recambios según cuándo puedas lavar</a>, la <a href="/poncho-o-chubasquero-camino/">protección para la lluvia</a> adecuada para pedalear y tu <a href="/botiquin-y-ampollas/">botiquín</a>.</p>
+      <Checklist checklist={biciChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-presupuesto-camino/#bici" title="¿Cuánto te costará llevar la bici?" label="Ver gastos de la bici">Anota el alquiler, el equipaje especial y el viaje de vuelta. Añádelos al coste de las noches y la comida.</KitButton></div>
     </div>
   </section>
 
   <section class="block alt" id="normas-dgt">
     <div class="narrow prose">
-      <span class="eyebrow">Normas de tráfico</span>
-      <h2>Normas de la DGT para ir en bici por el Camino</h2>
-      <p>Desde el 1 de octubre de 2026, el casco es obligatorio para todos los ciclistas en vías interurbanas, sin las excepciones que existían antes, según la reforma del Reglamento General de Circulación (Real Decreto 518/2026). Elígelo por talla; por eso no está en el kit.</p>
+      <span class="eyebrow">Circular en España</span>
+      <h2>Casco, luces y transporte de equipaje por carretera</h2>
+      <p>Si llevas alforjas, calcula a qué hora tendrás que terminar la etapa. Desde el 1 de octubre de 2026, el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514" rel="noopener" target="_blank">Reglamento General de Circulación</a> establece estas condiciones para quienes viajan en bicicleta por ocio en España.</p>
       <ul>
-        <li><strong>Casco:</strong> obligatorio en carreteras fuera de poblado; los menores de 16 años también deben llevarlo en ciudad. Fuera de esos casos, la DGT lo recomienda siempre.</li>
-        <li><strong>Luces:</strong> luz blanca delante y luz roja con catadióptrico rojo no triangular detrás.</li>
-        <li><strong>Prenda reflectante:</strong> obligatoria en vías interurbanas cuando hay que usar alumbrado (de noche, en túneles o con poca visibilidad).</li>
-        <li><strong>Por dónde circular:</strong> por la vía ciclista si existe; si no, por el arcén derecho si es transitable.</li>
-        <li><strong>Convivencia:</strong> avisa con el timbre y cede el paso a los peregrinos a pie en las sendas.</li>
+        <li><strong>Equipaje y pasajeros.</strong> Para transportar carga o pasajeros debes ser mayor de edad. En vías interurbanas hazlo <strong>solo de día y con buena visibilidad</strong>. Sujeta la carga de forma que no se desplace peligrosamente, caiga, arrastre, desequilibre la bici ni tape las luces o señales.</li>
+        <li><strong>Casco.</strong> En vías interurbanas, quien conduce y quien va de pasajero deben llevarlo abrochado y homologado o certificado. Para menores de 16 años es obligatorio en todo tipo de vía. Úsalo durante todo el recorrido.</li>
+        <li><strong>Luces.</strong> Comprueba la luz blanca delantera y la luz roja trasera, además del catadióptrico rojo no triangular de atrás. Revísalos con las bolsas en su sitio.</li>
+        <li><strong>Visibilidad.</strong> En vías interurbanas, desde que se pone el sol hasta que vuelve a salir o si disminuye mucho la visibilidad, el ciclista debe usar un elemento luminoso o reflectante que cumpla la normativa de protección individual y sea visible al menos a 150 m. Este requisito no permite seguir con carga en esas condiciones.</li>
+        <li><strong>Senderos.</strong> Comprueba que se pueda circular en bici. Reduce la velocidad al acercarte a otras personas y deja espacio al pasar. Si el sendero es estrecho, baja y camina.</li>
       </ul>
-      <p class="muted">Fuentes: <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener">DGT, entrada en vigor de la reforma (30/09/2026)</a> y <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-bicicleta" rel="noopener">DGT, «En bicicleta»</a>. En una emergencia, el 112.</p>
+      <p class="muted">Revisión del 15 de diciembre de 2026. Consulta los <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889" rel="noopener" target="_blank">artículos 118 y 154 de la reforma</a>, su <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener" target="_blank">entrada en vigor</a> y el <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-bicicleta" rel="noopener" target="_blank">alumbrado que detalla la DGT</a>. Fuera de España, revisa la normativa del país que recorres.</p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="bicigrino">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes al preparar la bici del Camino</h2>
-      <p>Estos son los fallos que más se repiten al salir en bicicleta, y cómo evitarlos antes del primer día.</p>
-      <ol>
-        <li><strong>Empezar en Sarria o en Tui pensando en la Compostela.</strong> Esos puntos cubren los 100 km a pie, no los 200 km en bici.</li>
-        <li><strong>No revisar la bici ni probarla cargada.</strong> Frenos, cubiertas, desarrollos y portabultos se comprueban en casa o el día de la entrega del alquiler.</li>
-        <li><strong>Ir sin kit de pinchazos ni bomba.</strong> Un pinchazo lejos de un pueblo, sin herramientas, te para el día.</li>
-        <li><strong>Cargar las alforjas de más o desequilibradas.</strong> El peso extra se nota en cada repecho y en las bajadas.</li>
-        <li><strong>Olvidar casco, luces o una prenda visible.</strong> En tramos de carretera no es un accesorio: es la norma y tu margen de seguridad.</li>
-        <li><strong>No reservar donde guardar la bici.</strong> En albergues públicos a veces hay prioridad para quien va a pie. Más sobre la noche en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
-      </ol>
+      <span class="eyebrow">Al final de la etapa</span>
+      <h2>Dónde dormir y guardar la bici</h2>
+      <p>En la <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos" rel="noopener" target="_blank">red pública de albergues de Galicia</a> las plazas se asignan al llegar, sin reserva. Si vas en bici, tienen prioridad las personas con limitaciones físicas y quienes llegan a pie o a caballo. Ten localizado un segundo alojamiento accesible de día.</p>
+      <ul>
+        <li><strong>Antes de salir,</strong> pregunta si hay un espacio cerrado, a qué hora puedes recoger la bici y si necesitas llevar tu propio candado.</li>
+        <li><strong>Si viajas con una eléctrica,</strong> confirma si permiten guardar la batería y dónde está autorizado cargarla. Prepara una alternativa por si no puedes hacerlo.</li>
+        <li><strong>Si tienes que compartir habitación,</strong> deja a mano lo que usarás al llegar y al levantarte. Puedes prepararlo siguiendo la <a href="/kit-de-albergue/">lista para dormir en albergue</a>.</li>
+      </ul>
+    <p class="muted">Condiciones de la red pública consultadas el 15 de diciembre de 2026. Otros alojamientos fijan sus propias reglas.</p>
     </div>
   </section>
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Planifica el resto del Camino</span>
+      <h2>Ropa, alojamiento y credencial</h2>
       <GuideLinks exclude="bicicleta-camino-de-santiago" withMochila />
     </div>
   </section>

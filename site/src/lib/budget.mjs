@@ -1,0 +1,63 @@
+// Distances in hundredths of a kilometre and costs in cents keep integer
+// boundaries stable. Blank, malformed and explicit zero have different meanings.
+const hundredths = value => Math.round(value * 100);
+const nonNegative = n => Number.isFinite(n) && n >= 0 && n < 1_000_000;
+const dayCount = n => nonNegative(n) && Number.isInteger(n);
+
+export function num(value) {
+  const text = String(value ?? '').trim();
+  if (!text) return null;
+  if (!/^(?:\d{1,6}(?:[.,]\d{1,2})?|[.,]\d{1,2})$/.test(text)) return NaN;
+  return Number(text.replace(',', '.'));
+}
+
+export function stages(km, mode, kmDay, days) {
+  if (!nonNegative(km) || hundredths(km) === 0) return null;
+  if (mode === 'dias') {
+    if (!dayCount(days) || days === 0) return null;
+    return { etapas: days, media: km / days, ultima: null };
+  }
+  if (mode !== 'km' || !nonNegative(kmDay) || hundredths(kmDay) === 0) return null;
+  const distance = hundredths(km);
+  const pace = hundredths(kmDay);
+  const etapas = Math.ceil(distance / pace);
+  if (!dayCount(etapas)) return null;
+  const rest = distance % pace;
+  return { etapas, media: km / etapas, ultima: etapas > 1 && rest ? rest / 100 : null };
+}
+
+export function budget(lodging, food, other, days, extra, once, stagesCount, nights = null) {
+  if (!dayCount(days) || days === 0 || !dayCount(extra ?? 0)) return null;
+  if (stagesCount != null && (!dayCount(stagesCount) || stagesCount === 0)) return null;
+  if (nights != null && !dayCount(nights)) return null;
+  if ([lodging, food, other, once].every(n => n == null)) return null;
+  const costs = [lodging, food, other, once].map(n => n ?? 0);
+  if (!costs.every(nonNegative)) return null;
+  const [bed, meals, rest, fixed] = costs.map(hundredths);
+  const dailyCents = meals + rest;
+  const totalDias = days + (extra ?? 0);
+  const totalNoches = nights ?? totalDias;
+  const totalCents = bed * totalNoches + dailyCents * totalDias + fixed;
+  if (!Number.isSafeInteger(totalCents)) return null;
+  return {
+    porNoche: bed / 100,
+    porDiaSinAlojamiento: dailyCents / 100,
+    totalNoches,
+    totalDias,
+    total: totalCents / 100,
+    porEtapa: stagesCount ? totalCents / 100 / stagesCount : null,
+    partial: (lodging == null && totalNoches > 0) || food == null || other == null
+  };
+}
+
+export function distanceNotice(km, bicycle, fromCoruna) {
+  const min = bicycle ? 200 : 100;
+  if (km >= min) return '';
+  let text = ' Para la Compostela, esta distancia queda por debajo del mínimo general de ' + min + ' km continuos ' + (bicycle ? 'en bicicleta' : 'a pie') + '.';
+  if (!bicycle && fromCoruna) text += ' Confirma con la Oficina del Peregrino si cumples las condiciones especiales de A Coruña.';
+  return text;
+}
+
+export const eur = n => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+export const kmf = n => n > 0 && n < 0.01 ? 'menos de 0,01 km'
+  : n.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' km';

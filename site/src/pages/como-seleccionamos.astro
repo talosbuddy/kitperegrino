@@ -5,36 +5,30 @@ import ProseArticle from '../components/ProseArticle.astro';
 import { pageMeta } from '../data/site';
 const meta = pageMeta('/como-seleccionamos/');
 ---
-<Base title="Cómo seleccionamos el equipo | KitPeregrino" description="Criterio editorial de KitPeregrino: qué necesidad cubre cada recomendación, limitaciones, alternativas y cómo comprobamos las fichas de Amazon.es." crumb="Cómo seleccionamos">
+<Base title={meta.title} description={meta.summary} crumb={meta.name}>
   <Hero eyebrow="Metodología" title="Cómo seleccionamos el equipo" updated={meta.modified}>
-    <p>KitPeregrino ayuda a decidir qué llevar al Camino sin añadir equipo por inercia. Esta página resume el criterio editorial que aplicamos a las recomendaciones.</p>
+    <p>Si tu mochila ya trae una funda para la lluvia, puedes tacharla de la lista de compras. En cada guía explicamos cuándo te sirve una pieza, qué inconveniente tiene y cómo aprovechar lo que ya tienes.</p>
   </Hero>
 
   <section class="block">
     <ProseArticle>
-      <p>Cada recomendación debe explicar qué necesidad cubre, en qué situación tiene sentido y qué inconvenientes presenta.</p>
-      <p>Antes de recomendar una compra, consideramos si puedes resolver esa necesidad con algo que ya tienes. Una lista breve no sirve si deja fuera lo necesario para tu ruta o tu estación.</p>
-      <p>Cuando citamos características de un producto, indicamos la fuente que permite comprobarlas. Consultar una ficha no equivale a probar el producto. No presentamos una recomendación documental como experiencia personal ni llamamos «probado» a un equipo sin una prueba real documentada.</p>
-      <p>Las comparaciones deben explicar limitaciones y alternativas. Si un dato relevante no está confirmado, lo señalamos o lo retiramos. No inventamos valoraciones, ventas, prestaciones ni testimonios.</p>
-      <p>Las fechas de actualización corresponden a cambios revisados. Las condiciones de una ruta pueden cambiar y una guía de equipo no sustituye la previsión meteorológica ni los avisos oficiales.</p>
+      <h2>Tres preguntas antes de comprar</h2>
+      <ol>
+        <li><strong>¿Qué problema resuelve?</strong> Una camiseta de recambio importa si la primera sigue húmeda al salir. Prueba en casa el tiempo de secado de la que ya tienes.</li>
+        <li><strong>¿Qué inconveniente añade?</strong> Además del precio, valora el peso, el volumen y la compatibilidad con el resto del equipo.</li>
+        <li><strong>¿Hay otra forma de resolverlo?</strong> Si tu alojamiento proporciona ropa de cama, pregunta qué incluye antes de decidir si vas a comprar un saco.</li>
+      </ol>
+      <p>Cuando dos piezas cumplen la misma función, prueba cada una por separado. Por ejemplo, <a href="/poncho-o-chubasquero-camino/">compara un poncho y un chubasquero</a> con la mochila puesta y comprueba qué partes quedan al descubierto.</p>
 
-      <h2>Cómo comprobamos los productos</h2>
-      <ul>
-        <li>Cada producto se verifica en su ficha de Amazon.es antes de publicarlo.</li>
-        <li>No mostramos precios: los fija Amazon y cambian.</li>
-        <li>No copiamos estrellas, reseñas ni cifras de ventas de Amazon.</li>
-        <li>Los enlaces comerciales son de afiliado y llevan la etiqueta «enlace de afiliado» o un aviso junto a la recomendación.</li>
-        <li>Conservamos el identificador provisional <code>XXXX-21</code> hasta disponer del identificador real de la cuenta.</li>
-      </ul>
+      <h2>Cómo comprobar una recomendación</h2>
+      <p>Consultamos fuentes oficiales para los requisitos de viaje y fichas técnicas para contrastar medidas y materiales. Cuando usamos pesos o costes de ejemplo, lo indicamos para que puedas cambiarlos por los tuyos. La comodidad se comprueba al probar el equipo con la carga que llevarás.</p>
+      <p>La fecha de una guía indica cuándo se revisó su contenido. Las condiciones de la ruta, la apertura de los albergues y las normas de transporte pueden cambiar. Confirma los datos con el organismo o el proveedor antes de salir.</p>
 
-      <h2>Qué no prometemos</h2>
-      <ul>
-        <li>No prometemos ingresos, tráfico ni que un producto sea el «mejor» en absoluto.</li>
-        <li>No organizamos compras de favor para cumplir umbrales del programa de afiliados.</li>
-        <li>Una guía de equipo no sustituye el criterio médico ni los avisos oficiales de la ruta.</li>
-      </ul>
+      <p>En <a href="/sobre-kitperegrino/">Sobre KitPeregrino</a> explicamos cómo trabajamos con las fuentes y dónde usamos inteligencia artificial.</p>
 
-      <p class="callout">Si detectas un error en una ficha o en una recomendación, revisa también la página <a href="/sobre-kitperegrino/">Quiénes somos</a>. Cuando haya un canal de contacto público, lo indicaremos allí.</p>
+      <h2>Enlaces y compras</h2>
+      <p>Si una recomendación incluye un enlace de afiliado, lo identificamos junto al enlace. Una compra que cumpla las condiciones del comercio puede generar una comisión. No hace falta comprar para usar las guías o las calculadoras.</p>
+      <p>Las listas no garantizan existencias, tallas ni precios. Revisa las condiciones de entrega y devolución antes de decidir. Para comparar alternativas, prueba la <a href="/calculadora-peso-mochila/">calculadora de peso</a> y añade solo las compras pendientes a tu <a href="/calculadora-presupuesto-camino/">presupuesto del viaje</a>.</p>
     </ProseArticle>
   </section>
 </Base>

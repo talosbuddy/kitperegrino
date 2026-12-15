@@ -6,147 +6,145 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { biciNinosChecklist, biciNinosFaqs } from '../data/bicininos';
-import { CART_URL_BICI_NINOS, cartAsins, pageMeta } from '../data/site';
+import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = biciNinosChecklist.reduce((s, g) => s + g.items.length, 0);
-const inKit = cartAsins(CART_URL_BICI_NINOS).length;
 const meta = pageMeta('/camino-en-bici-y-con-ninos/');
-const jsonLd = [faqPage(biciNinosFaqs), itemList('Checklist: Camino de Santiago en bici y con niños', biciNinosChecklist)];
-const label = 'Añadir el kit de bici y niños al carrito de Amazon';
-const note = `Añade ${inKit} artículos. Quita los de bici si vas a pie con niños, o los de niños si vas solo en bici. La mochila infantil se elige por color y queda fuera.`;
+const h1 = 'Camino de Santiago con niños: cómo elegir las etapas';
+const jsonLd = [faqPage(biciNinosFaqs), itemList('Equipo para hacer el Camino en familia, a pie o en bici', biciNinosChecklist)];
 ---
-<Base title="Camino de Santiago con niños: etapas, equipo y en bici" description="Cómo hacer el Camino de Santiago con niños: etapas cortas, alojamiento, equipo infantil y, si vais en bicicleta, la guía para elegir bici. Kit en un clic." jsonLd={jsonLd} crumb="Camino en bici y con niños">
-  <Hero eyebrow="Camino con niños" title="Camino de Santiago con niños: etapas, equipo y cómo ir en familia" highlight="etapas, equipo y cómo ir en familia" updated={meta.modified}>
-    <p>El Camino de Santiago se puede hacer <strong>con niños</strong> si adaptas las etapas a su ritmo, reservas el alojamiento y llevas menos peso para poder cargar con lo suyo si se cansa. También se puede hacer <strong>en familia y en bicicleta</strong>: el tipo de bici, las alforjas y los 200 km de la Compostela están en la guía de <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>.</p>
-    <p>Aquí te centras en cómo ir con niños: edades, etapas, equipo infantil y una checklist ({total} artículos) con kit en un clic, que también incluye lo básico si parte del grupo va en bici.</p>
-    <KitButton slot="side" url={CART_URL_BICI_NINOS} label={label} title="Kit de bici y familia" note={note} />
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
+  <Hero eyebrow="Camino en familia" title={h1} highlight="con niños" updated={meta.modified}>
+    <p>Para elegir la primera etapa, pensad en <strong>una salida que hayáis disfrutado juntos y que os apetecería repetir al día siguiente</strong>. Buscad un tramo parecido, con tiempo para parar y un lugar donde podáis terminar antes.</p>
+    <p>Antes de reservar, comprobad que el alojamiento admite menores y cómo llegaríais si alguien se cansa a mitad de camino. Si vais a pedalear, revisad también las <a href="#normas-dgt">normas para viajar en bici</a>.</p>
+    <KitButton slot="side" href="#ninos" title="¿Cuánto podéis caminar?" label="Preparar la primera etapa">Haced una salida de prueba con la ropa y la carga del viaje. Anotad cuánto duran las paradas y cómo os encontráis después.</KitButton>
   </Hero>
 
-  <section class="block" id="bici-vs-a-pie">
+  <section class="block" id="ninos">
     <div class="wrap">
-      <span class="eyebrow">Comparativa</span>
-      <h2>Camino en bici vs a pie: diferencias</h2>
-      <p class="lead">La diferencia principal entre hacer el Camino en bici y a pie es la distancia mínima para la Compostela: 200 km en bici frente a 100 km a pie, con etapas más largas y otro equipo. Cómo elegir la bici y cumplir esos 200 km, en <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar</a>.</p>
-      <div class="table-wrap">
+      <span class="eyebrow">Primera etapa</span>
+      <h2>Cuántos kilómetros hacer con niños</h2>
+      <p class="lead">La edad por sí sola dice poco. Empezad por la distancia y el desnivel que ya conocéis. <a href="https://montanasegura.com/la-montana-con-ninos/" rel="noopener" target="_blank">Montaña Segura</a> recomienda adaptar la excursión a la experiencia y las ganas de los niños y reservar tiempo para descansar.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Etapas con niños">
         <table>
-          <thead><tr><th scope="col">Criterio</th><th scope="col">En bici</th><th scope="col">A pie</th></tr></thead>
+          <thead><tr><th scope="col">En la prueba</th><th scope="col">Qué mirar en la ruta</th><th scope="col">Qué decidir</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Mínimo para la Compostela</th><td>Últimos 200 km</td><td>Últimos 100 km</td></tr>
-            <tr><th scope="row">Inicio habitual (Francés)</th><td>Ponferrada o antes</td><td>Sarria</td></tr>
-            <tr><th scope="row">Carga</th><td>Alforjas en el portabultos</td><td>Mochila a la espalda</td></tr>
-            <tr><th scope="row">Albergues públicos</th><td>Prioridad para los que van a pie; mejor reservar privados con garaje</td><td>Por orden de llegada</td></tr>
-            <tr><th scope="row">Equipo clave</th><td>Kit de pinchazos, bomba, herramienta, luces, candado, casco</td><td>Calzado probado, botiquín de pies</td></tr>
-            <tr><th scope="row">Terreno</th><td>Variantes por carretera en tramos de senda estrecha</td><td>Todo el trazado</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top:1.2rem;font-size:.92rem">Consulta los requisitos actualizados de la Compostela en la <a href="https://oficinadelperegrino.com/" rel="noopener" target="_blank">Oficina del Peregrino</a>.</p>
-    </div>
-  </section>
-
-
-  <section class="block" id="bici">
-    <div class="narrow prose">
-      <span class="eyebrow">Si vais en bici</span>
-      <h2>El Camino en familia y en bicicleta</h2>
-      <p>Si parte de la familia va en bici, el tipo de bicicleta, el alquiler, las alforjas, las herramientas y los 200 km para la Compostela están en la guía de <a href="/bicicleta-camino-de-santiago/">bicicleta para el Camino de Santiago: cuál elegir y requisitos</a>.</p>
-      <ul>
-        <li><strong>Etapas:</strong> con niños, acórtalas más que un adulto solo en bici y deja margen para averías y paradas.</li>
-        <li><strong>Casco:</strong> obligatorio en vías interurbanas desde el 1 de octubre de 2026; los menores de 16 años también en ciudad. Elígelo por talla. Ver <a href="#normas-dgt">normas de la DGT</a>.</li>
-        <li><strong>Ropa y ruta:</strong> el sistema de capas está en la <a href="/ropa-del-camino/">guía de ropa</a>; Francés y Portugués se comparan en <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block alt" id="ninos">
-    <div class="wrap">
-      <span class="eyebrow">Con niños</span>
-      <h2>Cómo hacer el Camino con niños</h2>
-      <p class="lead">Para hacer el Camino con niños, adapta las etapas a su ritmo, reserva el alojamiento y lleva menos peso tú para poder cargar con lo suyo si se cansa.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Edad</th><th scope="col">Cómo suele ir</th><th scope="col">Consejo</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Bebés y hasta 3-4 años</th><td>En portabebés o carrito de montaña</td><td>Tramos llanos y cortos; el adulto carga todo.</td></tr>
-            <tr><th scope="row">Infantil y primaria</th><td>Caminan parte de la etapa</td><td>Etapas cortas, muchas paradas y un plan B de transporte.</td></tr>
-            <tr><th scope="row">Preadolescentes y adolescentes</th><td>Pueden hacer etapas casi de adulto</td><td>Su propia mochila ligera y calzado ya usado.</td></tr>
+            <tr><th scope="row">Pide parar a menudo</th><td>Tiempo hasta el siguiente descanso y lugares donde hay sombra.</td><td>Acortad el recorrido aunque quede tiempo de sobra en el horario de los adultos.</td></tr>
+            <tr><th scope="row">Termina bien, pero al día siguiente está cansado</th><td>Cómo volver al alojamiento sin completar toda la siguiente etapa.</td><td>Dejad margen para descansar o pasar otra noche en un alojamiento que lo permita.</td></tr>
+            <tr><th scope="row">El ritmo cambia mucho con las cuestas</th><td>Desnivel, escalones y pasos estrechos.</td><td>Comparad tramos parecidos al de la prueba, aunque el total de kilómetros sea menor.</td></tr>
           </tbody>
         </table>
       </div>
       <ul style="margin-top:1.2rem">
-        <li>Rutas cómodas para familias: el Francés desde Sarria o el Portugués desde Tui.</li>
-        <li>Evita las horas de calor: lee el <a href="/camino-en-verano/">Camino en verano</a>. Si vas en vacaciones de invierno, el <a href="/camino-en-invierno/">Camino en invierno</a>.</li>
-        <li>Reserva habitaciones familiares o albergues privados: guía de <a href="/kit-de-albergue/">kit de albergue</a>.</li>
-        <li>Calzado ya usado también para ellos: <a href="/calzado/">guía de calzado</a>.</li>
-        <li>Botiquín con tiritas y apósitos de ampollas: <a href="/botiquin-y-ampollas/">botiquín del Camino</a>.</li>
+        <li><strong>Haced las cuentas con las paradas.</strong> Por ejemplo, dos horas en movimiento y tres pausas de 20 minutos son tres horas en ruta. Añadid margen para volver o cambiar el plan.</li>
+        <li><strong>Dividid las etapas largas.</strong> Las <a href="/frances-vs-portugues/#sarria-o-tui">etapas desde Sarria y Tui</a> son referencias. Buscad paradas intermedias que os encajen y confirmad dónde dormir.</li>
+        <li><strong>Preguntad al alojamiento.</strong> Indicad cuántos sois, las edades y si necesitáis una habitación familiar. Preguntad por las <a href="/kit-de-albergue/">sábanas, mantas y servicios del albergue</a>.</li>
+        <li><strong>Probad lo que vais a llevar.</strong> Revisad el ajuste del <a href="/calzado/">calzado</a> y preparad la <a href="/ropa-del-camino/">ropa por capas</a>. Evitad estrenar material el día de la salida.</li>
+        <li><strong>Revisad el tiempo cada mañana.</strong> Si cambia la previsión, ajustad la jornada. Consultad los consejos para viajar <a href="/camino-en-verano/">en verano</a> y <a href="/camino-en-invierno/">en invierno</a>.</li>
       </ul>
+    <h3>¿Y si viajáis con un bebé?</h3>
+    <p>Comprobad el firme y los obstáculos de cada tramo. Antes de decidir si llevar carrito o portabebés, consultad las indicaciones del fabricante y las necesidades del bebé con vuestro equipo de pediatría. Si no podéis confirmar que un tramo es adecuado, elegid otro.</p>
     </div>
   </section>
 
-  <section class="block" id="checklist">
+  <section class="block alt" id="bici-vs-a-pie">
     <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Qué llevar al Camino en bici y con niños: checklist ({total} artículos)</h2>
-      <p class="lead">Estos {total} artículos se suman a la checklist de la <a href="/mochila-del-camino/">mochila del Camino</a>: reparación y carga para la bici y seguridad y sol para los niños.</p>
-      <Checklist checklist={biciNinosChecklist} cartUrl={CART_URL_BICI_NINOS} />
-      <div style="margin-top:2rem"><KitButton url={CART_URL_BICI_NINOS} label={label} variant="band" title="El kit de bici y familia, en un clic" note={note} /></div>
+      <span class="eyebrow">A pie o en bici</span>
+      <h2>¿Qué cambia si vais pedaleando?</h2>
+      <p class="lead">Si el niño va a pedalear, elegid la etapa según su manejo de la bici y del tráfico. Si viaja como pasajero, revisad antes el sistema de transporte, las condiciones del trayecto y la normativa.</p>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Caminar o pedalear">
+        <table>
+          <thead><tr><th scope="col">Antes de salir</th><th scope="col">En bicicleta</th><th scope="col">A pie</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Recorrido</th><td>Comprobad los cruces, el tráfico y si se permite circular en bici por cada tramo.</td><td>Revisad el desnivel, los pasos junto a carreteras y los lugares donde podéis parar.</td></tr>
+            <tr><th scope="row">Prueba en casa</th><td>Ensayad el arranque, las curvas y la frenada con la carga prevista en un lugar sin tráfico.</td><td>Caminad con el calzado de la ruta dos días seguidos si tenéis ocasión.</td></tr>
+            <tr><th scope="row">Carga</th><td>Que los adultos lleven el equipaje bien sujeto y sin tapar las luces.</td><td>Repartid el peso entre los adultos y dejad espacio para recoger lo que lleven los niños.</td></tr>
+            <tr><th scope="row">Alojamiento</th><td>Confirmad la edad mínima, las plazas para todos y dónde guardaréis las bicicletas.</td><td>Preguntad si podéis dormir juntos y a qué hora hay que dejar la habitación.</td></tr>
+            <tr><th scope="row">Si alguien se cansa</th><td>Comprobad si la alternativa de regreso admite también las bicis.</td><td>Acordad antes un punto en el que podáis terminar la caminata.</td></tr>
+            <tr><th scope="row">Compostela</th><td>El mínimo general en bici es de 200 km. Consultad el caso del pasajero con la Oficina del Peregrino.</td><td>El mínimo general a pie es de 100 km. Se aplican también las condiciones específicas para menores.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem">En la <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos" rel="noopener" target="_blank">red pública de albergues de la Xunta</a> no se reserva. Al llegar tienen prioridad las personas con limitaciones físicas, seguidas de quienes van a pie, a caballo, en bici y en coche de apoyo. Si necesitáis plazas juntas, comprobad otra opción que acepte reserva.</p>
     </div>
   </section>
 
-  <section class="block alt" id="seguridad">
+  <section class="block" id="bici">
     <div class="narrow prose">
-      <span class="eyebrow">Seguridad</span>
-      <h2>Seguridad en bici y con niños</h2>
-      <p>La seguridad en el Camino en bici y con niños depende de ser visible, llevar el teléfono cargado y saber a quién llamar: en una emergencia, el número es el 112.</p>
+      <span class="eyebrow">Prueba con la bicicleta</span>
+      <h2>Si el niño pedalea, ¿cómo elegís el tramo?</h2>
+      <p>Empezad por un trayecto que conozcáis, separado del tráfico, y comprobad si puede frenar, girar y detenerse a una señal. Mirad los cruces y el firme de la ruta antes de decidir los kilómetros.</p>
       <ul>
-        <li>Luces y ropa visible en carretera, también de día.</li>
-        <li>Pulsera con tu teléfono en la muñeca de los niños pequeños.</li>
-        <li>Batería externa y la ubicación compartida con alguien de casa.</li>
+        <li><strong>Antes de salir.</strong> Revisad las tallas, los cascos y el estado de cada bici. Preparad <a href="/bicicleta-camino-de-santiago/">las bolsas, las luces y el material de reparación</a> según las bicicletas que llevéis.</li>
+        <li><strong>En cada cruce.</strong> Mantened al grupo junto. Si el tramo os plantea dudas, buscad una alternativa permitida que conozcáis antes de seguir.</li>
+        <li><strong>Si hay una avería.</strong> Averiguad cómo salir de la etapa con el menor, el equipaje y la bici. No contéis con que cualquier vehículo pueda recogerlo todo.</li>
       </ul>
-      <p class="callout"><strong>Aviso:</strong> información práctica para peregrinos; no sustituye el consejo sanitario ni las normas de tráfico. Ante dudas de salud, pregunta en tu farmacia o pediatra.</p>
     </div>
   </section>
 
-  <section class="block" id="normas-dgt">
-    <div class="narrow prose">
-      <span class="eyebrow">Normas de tráfico</span>
-      <h2>Normas de la DGT para ir en bici por el Camino</h2>
-      <p>El detalle del equipo y de la Compostela en bici está en <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>. Desde el 1 de octubre de 2026, el casco es obligatorio para todos los ciclistas en vías interurbanas, sin las excepciones que existían antes, según la reforma del Reglamento General de Circulación (Real Decreto 518/2026).</p>
-      <ul>
-        <li><strong>Casco:</strong> obligatorio en carreteras fuera de poblado; los menores de 16 años también deben llevarlo en ciudad. Fuera de esos casos, la DGT lo recomienda siempre.</li>
-        <li><strong>Luces:</strong> luz blanca delante y luz roja con catadióptrico rojo no triangular detrás.</li>
-        <li><strong>Prenda reflectante:</strong> obligatoria en vías interurbanas cuando hay que usar alumbrado (de noche, en túneles o con poca visibilidad).</li>
-        <li><strong>Por dónde circular:</strong> por la vía ciclista si existe; si no, por el arcén derecho si es transitable.</li>
-        <li><strong>Adelantamientos:</strong> los coches deben dejarte al menos 1,5 metros y, en vías interurbanas, reducir su velocidad.</li>
-      </ul>
-      <p class="muted">Fuentes: <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener">DGT, entrada en vigor de la reforma (30/09/2026)</a> y <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-bicicleta" rel="noopener">DGT, «En bicicleta»</a>.</p>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes en el Camino en bici y con niños y cómo evitarlos</h2>
-      <p>Estos son los fallos que más se repiten en esta parte de la preparación, y cómo evitarlos antes de salir.</p>
-      <ol>
-        <li><strong>No revisar la bici antes de salir.</strong> Frenos, cubiertas y transmisión deben estar a punto.</li>
-        <li><strong>Ir en bici sin luces ni kit de reparación.</strong> Un pinchazo lejos de un pueblo sin herramientas te para el día.</li>
-        <li><strong>Etapas de adulto con niños.</strong> Planifica etapas cortas y con paradas.</li>
-        <li><strong>Olvidar la credencial de los niños.</strong> Los niños también pueden sellar y recibir la Compostela o un certificado. Más en <a href="/#compostela">los requisitos de la Compostela</a>.</li>
-        <li><strong>No reservar con niños.</strong> Con niños conviene tener cama asegurada. Más en <a href="/kit-de-albergue/">el kit de albergue</a>.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block" id="guias">
+  <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Equipo familiar</span>
+      <h2>Qué llevar con niños y qué podéis compartir</h2>
+      <p class="lead">Las tres primeras fichas sirven tanto para caminar como para pedalear. El resto trata de la bicicleta. Revisad estas {total} opciones junto a la <a href="/mochila-del-camino/">lista de la mochila</a> y evitad duplicar el material que podéis compartir.</p>
+      <Checklist checklist={biciNinosChecklist} />
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-presupuesto-camino/" title="¿Cuánto costará el viaje en familia?" label="Calcular el coste por persona">Si compartís habitación, repartid el importe entre quienes la ocupáis. Para un niño con una tarifa distinta, repetid el cálculo con su precio.</KitButton></div>
+    </div>
+  </section>
+
+  <section class="block" id="seguridad">
+    <div class="narrow prose">
+      <span class="eyebrow">Durante la jornada</span>
+      <h2>Qué hacer si alguien se cansa o cambia el tiempo</h2>
+      <p>Parad juntos en un lugar seguro. Preguntad cómo se encuentra cada uno y decidid si conviene seguir, acortar o terminar. Dejad las decisiones de distancia y seguridad en manos de los adultos.</p>
+      <ul>
+        <li><strong>Sol y calor.</strong> Buscad sombra, evitad las horas centrales del día y llevad agua. La <a href="https://www.aemps.gob.es/informa/consejos-para-una-adecuada-proteccion-solar-en-ninos/" rel="noopener" target="_blank">AEMPS</a> recomienda proteger la piel infantil con ropa, sombrero y un fotoprotector adecuado. Evitad la exposición directa y prolongada de los menores de tres años.</li>
+        <li><strong>Si os separáis.</strong> Acordad un punto de encuentro y cómo avisar a un adulto responsable. Evitad dejar a la vista el nombre del menor, su dirección o todo el itinerario.</li>
+        <li><strong>Si necesitáis ayuda.</strong> Llevad el teléfono cargado y el <a href="/botiquin-y-ampollas/">botiquín</a> a mano. Ante una emergencia, llamad al <a href="https://digital-strategy.ec.europa.eu/es/policies/112" rel="noopener" target="_blank">112</a> e indicad dónde estáis y qué ha ocurrido.</li>
+      </ul>
+      <p class="callout">Si tenéis dudas sobre la salud de un niño o su capacidad para hacer varias jornadas, consultad con su equipo de pediatría antes del viaje.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="normas-dgt">
+    <div class="narrow prose">
+      <span class="eyebrow">En bicicleta por España</span>
+      <h2>Casco, visibilidad y asiento infantil</h2>
+      <p>Para llevar a un menor de pasajero hay que ser mayor de edad. El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514" rel="noopener" target="_blank">Reglamento General de Circulación</a> también fija condiciones para la carga y los asientos. Revisad los artículos 118 y 154 antes de salir.</p>
+      <ul>
+        <li><strong>Casco.</strong> Los menores de 16 años deben llevarlo en cualquier vía. En vías interurbanas se exige a quien conduce y a quien viaja como pasajero. Usad un casco homologado o certificado, de la talla adecuada y bien abrochado.</li>
+        <li><strong>Luces.</strong> La <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-bicicleta" rel="noopener" target="_blank">guía de alumbrado de la DGT</a> indica luz blanca delante y, detrás, luz roja y un reflector rojo que no sea triangular. Revisad que el equipaje no los tape.</li>
+        <li><strong>Visibilidad.</strong> En vías interurbanas, de noche o cuando la visibilidad disminuya considerablemente, quien conduce debe usar un elemento luminoso o reflectante que cumpla la normativa de protección individual y sea visible al menos a 150 m.</li>
+        <li><strong>Asiento en una bici de una plaza.</strong> El menor debe poder sentarse solo y pesar como máximo 22 kg. Comprobad que el asiento está homologado, es compatible con la bicicleta y admite el peso del niño. Si el fabricante marca un límite inferior, respetadlo.</li>
+        <li><strong>Pasajeros, remolques y carga.</strong> En vías interurbanas, el transporte previsto en el artículo 154 se limita al día y a condiciones de buena visibilidad. Sujetad la carga sin comprometer el equilibrio. Para el remolque, revisad también las especificaciones técnicas y las posibles restricciones municipales en tramos urbanos.</li>
+      </ul>
+      <p class="muted">Comprobado el 15 de diciembre de 2026 con el <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889" rel="noopener" target="_blank">Real Decreto 518/2026</a>, incluida su disposición transitoria segunda, y el <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/index.html" rel="noopener" target="_blank">resumen de la reforma de la DGT</a>. La reforma entró en vigor el 1 de octubre de 2026. Si vais a cruzar a otro país, consultad allí la normativa.</p>
+    </div>
+  </section>
+
+  <section class="block" id="compostela-ninos">
+    <div class="narrow prose">
+      <span class="eyebrow">Credencial y Compostela</span>
+      <h2>¿Reciben los niños la Compostela?</h2>
+      <p>La <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener" target="_blank">Oficina del Peregrino</a> distingue varias situaciones cuando los niños peregrinan con sus padres o en grupo. Revisad con ella los requisitos de vuestro caso, sobre todo si un menor va de pasajero.</p>
+      <ul>
+        <li><strong>Si han hecho la comunión o comprenden el sentido espiritual del Camino.</strong> Pueden recibir la Compostela si cumplen los requisitos del recorrido y de la peregrinación.</li>
+        <li><strong>Si por su edad todavía no lo comprenden.</strong> La Oficina prevé un certificado especial con sus nombres.</li>
+        <li><strong>Para bebés y niños muy pequeños.</strong> Sus nombres pueden figurar en la Compostela de los padres o del adulto que los acompaña.</li>
+      </ul>
+      <p>Consultad cómo <a href="/credencial-del-peregrino/">pedir y sellar la credencial</a> y organizad el recorrido de forma que podáis terminar antes si lo necesitáis.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="guias">
+    <div class="wrap">
+      <span class="eyebrow">Prepara el viaje</span>
+      <h2>Rutas, ropa y material para cada etapa</h2>
       <GuideLinks exclude="camino-en-bici-y-con-ninos" withMochila />
     </div>
   </section>
 
-  <section class="block alt">
+  <section class="block">
     <div class="narrow"><Faq faqs={biciNinosFaqs} /></div>
   </section>
 </Base>

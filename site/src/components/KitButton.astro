@@ -1,57 +1,24 @@
 ---
-import { CART_URL, cartAsins } from '../data/site';
-import AffiliateNotice from './AffiliateNotice.astro';
-interface Props { url?: string; label?: string; title?: string; note?: string; variant?: 'card' | 'band' }
-const { url = CART_URL, label = 'Añadir el kit básico al carrito de Amazon', title = 'Kit básico listo', note, variant = 'card' } = Astro.props;
-const count = cartAsins(url).length;
+interface Props { href: string; label: string; title: string; variant?: 'card' | 'band' }
+const { href, label, title, variant = 'card' } = Astro.props;
 ---
-<aside class:list={['kit', variant]} aria-label="Kit completo en Amazon">
-  <div class="kit-head">
-    <span class="count"><b>{count}</b> artículos</span>
-    <h2 class="kit-title">{title}</h2>
-    <p class="kit-sub">Un clic y los añades todos a tu carrito de Amazon.es. Revisa antes de pagar y quita lo que ya tengas.</p>
+<aside class:list={['kit', variant]} aria-label={title}>
+  <div>
+    <h2>{title}</h2>
+    <p><slot /></p>
   </div>
-  <a class="btn" href={url} rel="sponsored nofollow noopener" target="_blank"><svg class="cart" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11.5l2-8H6.2"/></svg>{label} <span class="arr" aria-hidden="true">↗</span></a>
-  <AffiliateNotice compact />
-  {note && <p class="kit-note">{note}</p>}
-  <ul class="trust">
-    <li>Productos comprobados uno a uno</li>
-    <li>Sin precios: los fija Amazon</li>
-    <li>Enlace de afiliado</li>
-  </ul>
+  <a class="btn" href={href}>{label} <span aria-hidden="true">{href.startsWith('#') ? '↓' : '→'}</span></a>
 </aside>
 <style>
-.kit { background: var(--surface-lowest); color: var(--on-surface); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.6rem; position: relative; }
-  .band { margin: 0 auto; max-width: 980px; display: grid; grid-template-columns: 1fr auto; gap: .6rem 2.5rem; align-items: center; background: var(--primary); border-color: var(--primary); color: var(--on-primary-container); padding: clamp(1.6rem, 4vw, 2.4rem); }
-  .band .kit-title { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); }
-  .band .kit-sub, .band .kit-note, .band .trust { color: var(--inverse-primary); }
-  .band .count { background: var(--primary-container); color: #fff; }
-  .band .kit-head { grid-column: 1; grid-row: 1 / span 2; }
-  .band .btn { grid-column: 2; grid-row: 1; align-self: end; }
-  .band :global(.aff-notice) { grid-column: 2; grid-row: 2; align-self: start; margin-top: .2rem; max-width: 34rem; }
-  .band .kit-note, .band .trust { grid-column: 1 / -1; }
-  .band :global(.aff-notice) { color: var(--inverse-primary); }
-  .band :global(.aff-notice a) { color: #fff; }
-  .band :global(.aff-notice a:hover) { color: #fff; }
+  .kit { display: grid; gap: 1.15rem; align-items: center; padding: clamp(1.1rem, 3vw, 1.75rem); background: var(--surface-lowest); color: var(--on-surface); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow-wrap: anywhere; }
+  h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .45rem; max-width: none; }
+  p { margin: 0; color: var(--on-surface-variant); font-size: 1rem; }
+  .btn { display: flex; justify-content: center; align-items: center; gap: .6rem; text-align: center; background: var(--primary); color: var(--on-primary); font-weight: 600; padding: .85rem 1.2rem; border-radius: var(--pill); text-decoration: none; transition: background var(--t-state); }
+  .btn:hover { background: var(--primary-container); }
+  .band { margin: 0 auto; max-width: 980px; background: var(--primary); border-color: var(--primary); }
+  .band h2, .band p { color: #fff; }
   .band .btn { background: var(--surface); color: var(--primary); }
-  .band .btn:hover { background: var(--surface-container); color: var(--primary); }
-  .band .btn:focus-visible, .band a:focus-visible { outline-color: #fff; }
-  .count { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--mono); font-weight: 500; font-size: .8rem; color: var(--primary); background: var(--surface-container); border-radius: var(--pill); padding: .3rem .8rem; }
-  .count b { font-weight: 500; font-size: .95rem; }
-  .kit-title { font-size: 1.5rem; line-height: 1.25; margin: .7rem 0 .35rem; max-width: none; }
-  .kit-sub { margin: 0 0 1.2rem; color: var(--on-surface-variant); font-size: .95rem; }
-  .btn { display: flex; justify-content: center; align-items: center; gap: .6rem; text-align: center; background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 1.02rem; padding: 1rem 1.5rem; border-radius: var(--pill); text-decoration: none; transition: background var(--t-state), transform var(--t-state); }
-  .btn:hover { background: var(--primary-container); color: var(--on-primary); }
-  .btn:active { transform: scale(.98); }
-  .btn .cart { flex: none; }
-  .btn .arr { transition: transform 260ms var(--ease); }
-  .btn:hover .arr { transform: translate(3px, -3px); }
-  @media (max-width: 480px) { .kit { padding: 1.3rem; } .kit-title { font-size: 1.35rem; } .btn { font-size: 1rem; padding: .95rem 1rem; } }
-  .kit-note { font-size: .88rem; color: var(--on-surface-variant); margin: .9rem 0 0; }
-  .trust { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; font-size: .82rem; color: var(--on-surface-variant); }
-  .trust li { background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: var(--pill); padding: .2rem .7rem; }
-  .band .trust li { background: var(--primary-container); border-color: transparent; }
-  .trust li::before { content: "✓ "; color: var(--primary); font-weight: 600; }
-  .band .trust li::before { color: var(--secondary-container); }
-  @media (max-width: 700px) { .band { grid-template-columns: 1fr; } .band .kit-head, .band .btn, .band :global(.aff-notice) { grid-column: 1; grid-row: auto; } }
+  .band .btn:hover { background: var(--surface-container); }
+  .band .btn:focus-visible { outline-color: #fff; }
+  @media (min-width: 761px) { .band { grid-template-columns: minmax(0, 1fr) minmax(12rem, auto); gap: 2rem; } }
 </style>

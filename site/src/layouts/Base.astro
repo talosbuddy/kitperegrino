@@ -1,7 +1,6 @@
 ---
-import { guides } from '../data/site';
+import { PAGES, guides, hasAffiliateProgram } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
-import { PAGES } from '../data/site';
 import { getImage } from 'astro:assets';
 import { PHOTOS } from '../data/photos';
 import Logo from '../components/Logo.astro';
@@ -11,11 +10,33 @@ const meta = PAGES.find(p => p.path === Astro.url.pathname);
 const ld: object[] = [...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 if (crumb && !noindex) ld.push(breadcrumbs(Astro.url.pathname, crumb));
 const kind = meta && 'kind' in meta ? (meta as { kind?: string }).kind : undefined;
-const photo = PHOTOS[Astro.url.pathname];
-const ldImage = photo ? new URL((await getImage({ src: photo.src, width: 1200, format: 'jpg', quality: 80 })).src, Astro.site).href : undefined;
-if (meta && kind !== 'legal') ld.push(article({ path: meta.path, headline: h1 ?? title, description, datePublished: meta.published, dateModified: meta.modified, image: ldImage }));
-const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const isArticle = meta && !noindex && (!kind || kind === 'article');
+const photo = PHOTOS[path];
+// Las redes no siempre muestran los créditos. Usa una ilustración del proyecto
+// cuando la foto exige atribución o la guía carece de foto.
+const relatedPhoto: Record<string, string> = {
+  '/calzado/': '/calcetines-camino-de-santiago/',
+  '/frances-vs-portugues/': '/bastones-camino-de-santiago/',
+  '/etapas-camino-portugues/': '/bastones-camino-de-santiago/',
+  '/estadisticas-camino-de-santiago/': '/bastones-camino-de-santiago/',
+  '/calculadora-presupuesto-camino/': '/kit-de-albergue/',
+};
+const share = photo && !photo.credit?.some(c => c.license !== 'CC0 1.0')
+  ? photo : PHOTOS[relatedPhoto[path] ?? '/ajustar-mochila-camino/'];
+const prepare = (p: typeof share) => getImage({ src: p.src, width: 1200, format: 'jpg', quality: 80 });
+const card = await prepare(share);
+const cardUrl = new URL(card.src, Astro.site).href;
+const cardAlt = share.credit ? share.alt : 'Ilustración de KitPeregrino. ' + share.alt + '.';
+if (meta && isArticle) {
+  const img = photo && photo !== share ? await prepare(photo) : photo ? card : undefined;
+  ld.push(article({
+    path, headline: h1 ?? title, description,
+    datePublished: meta.published, dateModified: meta.modified,
+    image: img ? new URL(img.src, Astro.site).href : undefined,
+  }));
+}
 const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo' : '#checklist') : null;
 ---
 <!doctype html>
@@ -28,18 +49,21 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   {!noindex && <link rel="canonical" href={canonical} />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content={meta ? 'article' : 'website'} />
+  <meta property="og:type" content={isArticle ? 'article' : 'website'} />
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content="KitPeregrino" />
-  <meta property="og:image" content={new URL('/og.png', Astro.site)} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="KitPeregrino: checklists para el Camino de Santiago" />
+  <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content={String(card.attributes.width)} />
+  <meta property="og:image:height" content={String(card.attributes.height)} />
+  <meta property="og:image:alt" content={cardAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={new URL('/og.png', Astro.site)} />
-  {meta && <meta property="article:modified_time" content={meta.modified} />}
+  <meta name="twitter:image" content={cardUrl} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+  {meta && isArticle && <meta property="article:published_time" content={meta.published} />}
+    {meta && isArticle && <meta property="article:modified_time" content={meta.modified} />}
   <meta property="og:locale" content="es_ES" />
   <meta name="theme-color" content="#FBF9F4" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -52,9 +76,9 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   <link rel="preload" href="/fonts/proza-libre-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/proza-libre-600.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
-  {ld.map(o => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  {ld.map(o => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
 </head>
-<body class:list={[{ 'has-sticky': kitAnchor }]}>
+<body>
   <a class="skip" href="#main">Saltar al contenido</a>
   <header class="site">
     <div class="wrap hdr">
@@ -67,62 +91,80 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
         <a href="/calzado/" aria-current={path === '/calzado/' ? 'page' : undefined}>Calzado</a>
         <a href="/botiquin-y-ampollas/" aria-current={path === '/botiquin-y-ampollas/' ? 'page' : undefined}>Botiquín</a>
         <a href="/kit-de-albergue/" aria-current={path === '/kit-de-albergue/' ? 'page' : undefined}>Albergue</a>
+        <a href="/calculadora-peso-mochila/" aria-current={path === '/calculadora-peso-mochila/' ? 'page' : undefined}>Calcular peso</a>
+        <a href="/calculadora-presupuesto-camino/" aria-current={path === '/calculadora-presupuesto-camino/' ? 'page' : undefined}>Presupuesto</a>
         <a href="/#guias">Todas las guías</a>
       </nav>
-      <a class="hdr-cta" href="/mochila-del-camino/#checklist">Ver el kit <span class="arr" aria-hidden="true">→</span></a>
-      <button class="menu-btn" type="button" popovertarget="mainnav" aria-label="Menú de navegación">
+      <a class="hdr-cta" href={kitAnchor ?? (kind === 'tool' ? '#calculadora' : '/calculadora-peso-mochila/')}>
+        {kitAnchor ? 'Ver lista' : kind === 'tool' ? 'Calcular' : 'Mi mochila'} <span class="arr" aria-hidden="true">{kitAnchor || kind === 'tool' ? '↓' : '→'}</span>
+      </a>
+      <a class="nav-fallback" href="/#guias">Guías</a>
+      <button class="menu-btn" type="button" popovertarget="mainnav" aria-label="Menú de guías y calculadoras">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </header>
   <main id="main"><slot /></main>
-  {kitAnchor && <a class="sticky-kit" href={kitAnchor}>Ver la checklist y el kit <span aria-hidden="true">↓</span></a>}
   <footer class="site">
     <div class="wrap foot-top">
-      <p class="foot-claim">Lleva lo justo.<br /><span>Camina más ligero.</span></p>
-      <a class="foot-cta" href="/mochila-del-camino/#checklist">Empezar por la mochila <span class="arr" aria-hidden="true">→</span></a>
+      <p class="foot-claim">Antes de cerrar la mochila,<br /><span>prueba a caminar con ella.</span></p>
+      <a class="foot-cta" href="/mochila-del-camino/#checklist">Revisar el equipo <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="wrap foot">
       <div class="foot-brand">
         <a href="/" class="brand light"><span class="logo" aria-hidden="true"><Logo size={36} dark /></span><span>Kit<b>Peregrino</b></span></a>
-        <p>Checklists razonadas para caminar a Santiago con lo justo. Cada producto se comprueba en su ficha de Amazon.es antes de recomendarlo.</p>
+        <p>Guías y calculadoras gratuitas para preparar las etapas, el equipaje y el presupuesto del Camino de Santiago.</p>
       </div>
-      <nav aria-label="Guías del Camino">
-        <h2>Guías</h2>
+      <nav aria-label="Equipo y descanso">
+        <h2>Equipo y descanso</h2>
         <a href="/mochila-del-camino/">Mochila del Camino</a>
-        {guides.slice(0, 4).map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
-      </nav>
-      <nav aria-label="Más guías">
-        <h2>Rutas y casos</h2>
-        {guides.slice(4).filter(g => g.slug !== 'credencial-del-peregrino').map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
-      </nav>
-      <nav aria-label="Preparación">
-        <h2>Antes de salir</h2>
-        <a href="/credencial-del-peregrino/">Credencial del peregrino</a>
-        <a href="/#compostela">Requisitos de la Compostela</a>
-        <a href="/#epoca">Mejor época</a>
-        <a href="/#glosario">Glosario del peregrino</a>
-        <a href="/calculadora-peso-mochila/">Calculadora del peso de la mochila</a>
-        <a href="/calculadora-presupuesto-camino/">Calculadora de presupuesto y etapas</a>
-        <a href="/estadisticas-camino-de-santiago/">Estadísticas del Camino</a>
-        <a href="/ajustar-mochila-camino/">Ajustar la mochila</a>
+        {guides.slice(0, 7).map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
+        <a href="/ajustar-mochila-camino/">Cómo ajustar la mochila</a>
         <a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero</a>
-        <a href="/botiquin-y-ampollas/#emergencias">Emergencias: 112</a>
-        <a href="/como-seleccionamos/">Cómo seleccionamos</a>
+      </nav>
+      <nav aria-label="Preparar la ruta">
+        <h2>Preparar la ruta</h2>
+        {guides.slice(7).map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
+      </nav>
+      <nav aria-label="Calculadoras y consultas">
+        <h2>Calculadoras y consultas</h2>
+        <a href="/calculadora-peso-mochila/">Calcular el peso de la mochila</a>
+        <a href="/calculadora-presupuesto-camino/">Estimar el coste y las etapas</a>
+        <a href="/#compostela">Requisitos de la Compostela</a>
+        <a href="/#epoca">Cuándo hacer el Camino</a>
+        <a href="/#glosario">Glosario del peregrino</a>
+        <a href="/estadisticas-camino-de-santiago/">Estadísticas del Camino</a>
+        <a href="/botiquin-y-ampollas/#emergencias">Cuándo llamar al 112</a>
       </nav>
     </div>
     <div class="wrap foot-legal">
       <nav aria-label="Sobre KitPeregrino">
-        <a href="/sobre-kitperegrino/">Quiénes somos</a>
-        <a href="/como-seleccionamos/">Metodología</a>
-        <a href="/creditos-fotos/">Créditos de las fotos</a>
+        <a href="/sobre-kitperegrino/">Sobre KitPeregrino</a>
+        <a href="/como-seleccionamos/">Cómo elegimos el equipo</a>
+        <a href="/creditos-fotos/">Fotos e ilustraciones</a>
       </nav>
     </div>
     <div class="wrap foot-bottom">
-      <p class="disclosure">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
-      <p>Sin precios: los fija Amazon. © KitPeregrino</p>
+      {hasAffiliateProgram && <p class="disclosure">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>}
+      <p>© KitPeregrino</p>
     </div>
   </footer>
+  <script>
+    // Las tablas sin espacio lateral se pueden recorrer también con el teclado.
+    const areas = document.querySelectorAll<HTMLElement>('[data-scroll-table]');
+    if (areas.length && 'ResizeObserver' in window) {
+      const resize = new ResizeObserver(entries => {
+        for (const { target } of entries) {
+          const area = target as HTMLElement;
+          const scrollable = area.scrollWidth > area.clientWidth + 1;
+          if (scrollable) area.tabIndex = 0;
+          else area.removeAttribute('tabindex');
+          area.toggleAttribute('data-wide', scrollable);
+        }
+      });
+      areas.forEach(area => resize.observe(area));
+    }
+  </script>
 </body>
 </html>
 <style is:global>
@@ -156,12 +198,14 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; font-optical-sizing: auto; color: var(--on-surface); }
   h2 { font-size: clamp(1.75rem, 3.2vw, 2rem); line-height: 1.2; letter-spacing: -.25px; margin: 0 0 1.1rem; max-width: 26ch; text-wrap: balance; }
   h3 { font-size: 1.5rem; line-height: 1.25; letter-spacing: 0; }
+  [data-scroll-table] { max-width: 100%; }
+  [data-scroll-table][data-wide]::before { content: "Desliza la tabla o usa las flechas ← →"; position: sticky; left: 0; display: block; padding: .5rem .75rem; background: var(--surface-low); color: var(--on-surface-variant); font-size: .85rem; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
   .narrow { max-width: 740px; margin: 0 auto; padding: 0 1.5rem; }
   @media (max-width: 640px) { .wrap { padding: 0 1rem; } .narrow { padding: 0 1rem; } }
   /* cabecera */
   header.site { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--outline-variant); }
-  .hdr { display: flex; align-items: center; gap: 2rem; height: 72px; }
+  .hdr { display: flex; align-items: center; gap: 1.15rem; min-height: 72px; }
   .brand { display: inline-flex; align-items: center; gap: .65rem; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; text-decoration: none; color: var(--on-surface); border-radius: var(--radius-md); }
   .brand b { font-weight: 600; color: var(--primary); }
   .brand.light, .brand.light b { color: #fff; }
@@ -170,21 +214,48 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   .mainnav[popover] { position: static; inset: auto; width: auto; height: auto; padding: 0; border: 0; background: none; overflow: visible; color: inherit; }
   .menu-btn { display: none; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--outline-variant); border-radius: var(--pill); background: var(--surface-lowest); color: var(--on-surface); cursor: pointer; transition: background var(--t-state); }
   .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--surface-container); }
-  .mainnav a { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--on-surface-variant); padding: .45rem .85rem; border-radius: var(--pill); transition: color var(--t-state), background var(--t-state); }
+  .mainnav a { white-space: nowrap; text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--on-surface-variant); padding: .45rem .85rem; border-radius: var(--pill); transition: color var(--t-state), background var(--t-state); }
   .mainnav a:hover { color: var(--on-surface); background: var(--surface-container); }
   .mainnav a[aria-current="page"] { color: var(--on-primary); background: var(--primary); }
   .hdr-cta, .foot-cta { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; padding: .6rem 1.25rem; border-radius: var(--pill); font-size: .9rem; white-space: nowrap; transition: background var(--t-state); }
   .hdr-cta:hover { background: var(--primary-container); color: var(--on-primary); }
   .arr { display: inline-block; transition: transform 260ms var(--ease); }
   a:hover > .arr { transform: translateX(3px); }
-  @media (max-width: 760px) { .mainnav { display: none; } .hdr-cta { margin-left: auto; } .hdr { height: 64px; gap: .6rem; } body { font-size: 16.5px; } }
-  @media (max-width: 760px) {
+  .nav-fallback { display: none; }
+  @media (max-width: 760px) { body { font-size: 16.5px; } }
+  @media (max-width: 78rem) {
+    .mainnav a { padding-inline: .5rem; }
+    .hdr { gap: .75rem; }
+  }
+  @media (max-width: 70rem) {
+    .mainnav { display: none; }
+    .hdr-cta { margin-left: auto; }
+    .hdr { min-height: 64px; gap: .6rem; }
+    @supports not selector(:popover-open) {
+      .nav-fallback { display: inline-flex; align-items: center; min-height: 44px; }
+    }
     @supports selector(:popover-open) {
       .menu-btn { display: inline-flex; }
-      .mainnav[popover]:popover-open { display: flex; flex-direction: column; gap: 0; position: fixed; inset: 68px .75rem auto auto; margin: 0; width: min(18rem, calc(100vw - 1.5rem)); padding: .4rem; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); box-shadow: 0 12px 32px -12px rgba(27,28,25,.35); }
+      .mainnav[popover]:popover-open { display: flex; flex-direction: column; gap: 0; position: fixed; inset: 68px .75rem auto auto; margin: 0; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; width: min(18rem, calc(100vw - 1.5rem)); padding: .4rem; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); box-shadow: 0 12px 32px -12px rgba(27,28,25,.35); }
       .mainnav[popover]:popover-open a { display: flex; align-items: center; min-height: 48px; padding: .5rem 1rem; font-size: 1rem; border-radius: var(--radius-md); }
     }
   }
+  @media (max-width: 27rem) {
+    .hdr { gap: .4rem; padding: 0 .75rem; }
+    .hdr .brand { gap: .4rem; font-size: 1.05rem; }
+    .hdr .logo svg { width: 34px; height: 34px; }
+    .hdr-cta { padding: .5rem .75rem; }
+    .hdr-cta .arr { display: none; }
+  }
+  @media (max-width: 22.5rem) {
+    .hdr { gap: .25rem; padding: 0 .5rem; }
+    .hdr .brand { font-size: 1rem; gap: .25rem; }
+    .hdr-cta { padding: .45rem .6rem; font-size: .86rem; }
+    .hdr .logo svg { width: 30px; height: 30px; }
+  }
+  @media (max-width: 19.5rem) { .hdr .brand > span:not(.logo) { display: none; } }
+  @media (max-height: 26rem) { header.site { position: relative; } }
+  .prose { overflow-wrap: anywhere; }
   /* secciones */
   section.block { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
   section.alt { background: var(--surface-low); }
@@ -197,7 +268,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   .muted { color: var(--on-surface-variant); }
   .prose ul, .prose ol { padding-left: 1.2rem; }
   .prose li { margin: .55rem 0; }
-  .prose li::marker { color: var(--accent); font-weight: 600; }
+  .prose li::marker { color: var(--secondary); font-weight: 600; }
   .prose h3 { margin: 2rem 0 .5rem; font-size: 1.5rem; }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 0; list-style: none; }
   .facts li { padding: 1.4rem; margin: 0; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); color: var(--on-surface-variant); font-size: .95rem; }
@@ -224,14 +295,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; border-top: 1px solid rgba(255,255,255,.16); padding-top: 1.2rem; font-size: .85rem; color: var(--inverse-primary); }
   .foot-bottom p { margin: 0; }
   .disclosure { color: #fff; }
-  @media (max-width: 860px) { .foot { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } .foot nav a { padding: .65rem 0; } }
+  @media (max-width: 860px) { .foot { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); } .foot-brand { grid-column: 1 / -1; } .foot nav a { padding: .65rem 0; } }
   .skip { position: absolute; left: -999px; top: 0; background: var(--primary); color: var(--on-primary); padding: .6rem 1rem; z-index: 50; font-weight: 600; border-radius: 0 0 var(--radius-md) 0; }
   .skip:focus { left: 0; top: 0; }
-  .sticky-kit { display: none; }
-  @media (max-width: 640px) {
-    .sticky-kit { display: flex; justify-content: center; gap: .4rem; position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 30; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; padding: .85rem 1rem; border-radius: var(--pill); box-shadow: 0 8px 24px -8px rgba(27,28,25,.4); }
-    .sticky-kit:hover { color: var(--on-primary); }
-    .sticky-kit:focus-visible { outline-color: var(--secondary-container); }
-    body.has-sticky { padding-bottom: 4.5rem; }
-  }
 </style>
