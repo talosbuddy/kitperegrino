@@ -7,10 +7,10 @@ import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { calcetinesChecklist, calcetinesFaqs } from '../data/calcetines';
 import { pageMeta } from '../data/site';
-import { faqPage } from '../data/schema';
+import { faqPage, itemList } from '../data/schema';
 const total = calcetinesChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/calcetines-camino-de-santiago/');
-const jsonLd = [faqPage(calcetinesFaqs)];
+const jsonLd = [faqPage(calcetinesFaqs), itemList('Calcetines y recambios para el Camino', calcetinesChecklist)];
 const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>

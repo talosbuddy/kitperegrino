@@ -1,7 +1,6 @@
 ---
-import { guides, hasAffiliateProgram } from '../data/site';
+import { PAGES, guides, hasAffiliateProgram } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
-import { PAGES } from '../data/site';
 import { getImage } from 'astro:assets';
 import { PHOTOS } from '../data/photos';
 import Logo from '../components/Logo.astro';
@@ -11,11 +10,33 @@ const meta = PAGES.find(p => p.path === Astro.url.pathname);
 const ld: object[] = [...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 if (crumb && !noindex) ld.push(breadcrumbs(Astro.url.pathname, crumb));
 const kind = meta && 'kind' in meta ? (meta as { kind?: string }).kind : undefined;
-const photo = PHOTOS[Astro.url.pathname];
-const ldImage = photo ? new URL((await getImage({ src: photo.src, width: 1200, format: 'jpg', quality: 80 })).src, Astro.site).href : undefined;
-if (meta && kind !== 'legal') ld.push(article({ path: meta.path, headline: h1 ?? title, description, datePublished: meta.published, dateModified: meta.modified, image: ldImage }));
-const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const isArticle = meta && !noindex && (!kind || kind === 'article');
+const photo = PHOTOS[path];
+// Las redes no siempre muestran los créditos. Usa una ilustración del proyecto
+// cuando la foto exige atribución o la guía carece de foto.
+const relatedPhoto: Record<string, string> = {
+  '/calzado/': '/calcetines-camino-de-santiago/',
+  '/frances-vs-portugues/': '/bastones-camino-de-santiago/',
+  '/etapas-camino-portugues/': '/bastones-camino-de-santiago/',
+  '/estadisticas-camino-de-santiago/': '/bastones-camino-de-santiago/',
+  '/calculadora-presupuesto-camino/': '/kit-de-albergue/',
+};
+const share = photo && !photo.credit?.some(c => c.license !== 'CC0 1.0')
+  ? photo : PHOTOS[relatedPhoto[path] ?? '/ajustar-mochila-camino/'];
+const prepare = (p: typeof share) => getImage({ src: p.src, width: 1200, format: 'jpg', quality: 80 });
+const card = await prepare(share);
+const cardUrl = new URL(card.src, Astro.site).href;
+const cardAlt = share.credit ? share.alt : 'Ilustración de KitPeregrino. ' + share.alt + '.';
+if (meta && isArticle) {
+  const img = photo && photo !== share ? await prepare(photo) : photo ? card : undefined;
+  ld.push(article({
+    path, headline: h1 ?? title, description,
+    datePublished: meta.published, dateModified: meta.modified,
+    image: img ? new URL(img.src, Astro.site).href : undefined,
+  }));
+}
 const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo' : '#checklist') : null;
 ---
 <!doctype html>
@@ -28,18 +49,21 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   {!noindex && <link rel="canonical" href={canonical} />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content={meta ? 'article' : 'website'} />
+  <meta property="og:type" content={isArticle ? 'article' : 'website'} />
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content="KitPeregrino" />
-  <meta property="og:image" content={new URL('/og.png', Astro.site)} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="KitPeregrino: checklists para el Camino de Santiago" />
+  <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content={String(card.attributes.width)} />
+  <meta property="og:image:height" content={String(card.attributes.height)} />
+  <meta property="og:image:alt" content={cardAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={new URL('/og.png', Astro.site)} />
-  {meta && <meta property="article:modified_time" content={meta.modified} />}
+  <meta name="twitter:image" content={cardUrl} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+  {meta && isArticle && <meta property="article:published_time" content={meta.published} />}
+    {meta && isArticle && <meta property="article:modified_time" content={meta.modified} />}
   <meta property="og:locale" content="es_ES" />
   <meta name="theme-color" content="#FBF9F4" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -52,7 +76,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   <link rel="preload" href="/fonts/proza-libre-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/proza-libre-600.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
-  {ld.map(o => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  {ld.map(o => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>

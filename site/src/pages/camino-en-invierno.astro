@@ -10,7 +10,7 @@ import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = inviernoChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/camino-en-invierno/');
-const jsonLd = [faqPage(inviernoFaqs), itemList('Checklist: Camino de Santiago en invierno', inviernoChecklist)];
+const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invierno', inviernoChecklist)];
 ---
 <Base title="Camino de Santiago en invierno | Rutas, ropa y albergues" description="Calcula las horas de marcha, comprueba los avisos de la ruta y confirma dónde dormir. Qué llevar para el frío y cuándo está cerrado el paso por Lepoeder." jsonLd={jsonLd} crumb="Camino en invierno" h1="Cómo preparar el Camino de Santiago en invierno">
   <Hero eyebrow="Noviembre a marzo" title="Cómo preparar el Camino de Santiago en invierno" highlight="en invierno" updated={meta.modified}>

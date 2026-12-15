@@ -7,10 +7,10 @@ import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { sacoChecklist, sacoFaqs } from '../data/saco';
 import { pageMeta } from '../data/site';
-import { faqPage } from '../data/schema';
+import { faqPage, itemList } from '../data/schema';
 const total = sacoChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/saco-sabana-camino-de-santiago/');
-const jsonLd = [faqPage(sacoFaqs)];
+const jsonLd = [faqPage(sacoFaqs), itemList('Equipo para dormir en albergues', sacoChecklist)];
 const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>

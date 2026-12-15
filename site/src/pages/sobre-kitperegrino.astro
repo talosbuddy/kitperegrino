@@ -5,18 +5,18 @@ import ProseArticle from '../components/ProseArticle.astro';
 import { pageMeta } from '../data/site';
 const meta = pageMeta('/sobre-kitperegrino/');
 ---
-<Base title="Sobre KitPeregrino" description={meta.summary} crumb="Sobre KitPeregrino">
+<Base title={meta.title} description={meta.summary} crumb={meta.name}>
   <Hero eyebrow="El proyecto" title="Sobre KitPeregrino" updated={meta.modified}>
-    <p>KitPeregrino reúne guías para preparar el equipo del Camino de Santiago.</p>
+    <p>KitPeregrino te ayuda a decidir qué meter en la mochila, cuánto pesará y cuánto dinero reservar para hacer el Camino de Santiago.</p>
   </Hero>
   <section class="block">
     <ProseArticle>
       <h2>Empezar con lo que tienes</h2>
-      <p>KitPeregrino es un proyecto editorial en español. La pregunta que guía cada lista es sencilla. ¿Qué necesitas para caminar, dormir y volver a salir al día siguiente?</p>
+      <p>Despliega en casa el equipo que tienes. Piensa en una jornada completa, desde que te calzas por la mañana hasta que dejas la ropa secándose en el albergue. ¿Qué te faltaría para volver a salir al día siguiente?</p>
       <p>Puedes empezar por la <a href="/mochila-del-camino/">lista de la mochila</a>, comprobar <a href="/ropa-del-camino/">cómo organizar la colada</a> o calcular <a href="/calculadora-presupuesto-camino/">cuánto te costarán las etapas</a>. Las herramientas son gratuitas y se pueden utilizar sin registro.</p>
 
       <h2>De dónde sale la información</h2>
-      <p>KitPeregrino utiliza documentación pública y herramientas de inteligencia artificial para investigar, redactar y revisar las guías. Las recomendaciones son orientativas. Una comparación documental no acredita que hayamos usado el equipo en ruta.</p>
+      <p>Usamos fuentes públicas y herramientas de inteligencia artificial para investigar, redactar y revisar estas guías en español. Las fichas técnicas permiten comparar medidas y materiales. Para valorar el ajuste y la comodidad, te proponemos pruebas que puedes hacer en casa. Una comparación documental no implica que hayamos probado el producto en ruta.</p>
       <p>Consulta <a href="/como-seleccionamos/">cómo seleccionamos el equipo</a> y los <a href="/creditos-fotos/">créditos de las imágenes</a>. En las guías de viaje encontrarás enlaces a las fuentes para verificar requisitos, servicios y avisos antes de salir.</p>
     </ProseArticle>
   </section>

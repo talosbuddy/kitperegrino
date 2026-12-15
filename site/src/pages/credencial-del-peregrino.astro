@@ -7,10 +7,10 @@ import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { credencialChecklist, credencialFaqs, SRC } from '../data/credencial';
 import { pageMeta } from '../data/site';
-import { faqPage } from '../data/schema';
+import { faqPage, itemList } from '../data/schema';
 const total = credencialChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/credencial-del-peregrino/');
-const jsonLd = [faqPage(credencialFaqs)];
+const jsonLd = [faqPage(credencialFaqs), itemList('Cómo llevar y proteger la credencial', credencialChecklist)];
 const h1 = 'Credencial del peregrino: dónde conseguirla y cómo sellarla';
 const ext = { rel: 'noopener', target: '_blank' };
 ---

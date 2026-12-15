@@ -10,7 +10,7 @@ import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = veranoChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/camino-en-verano/');
-const jsonLd = [faqPage(veranoFaqs), itemList('Checklist: Camino de Santiago en verano', veranoChecklist)];
+const jsonLd = [faqPage(veranoFaqs), itemList('Equipo para el Camino en verano', veranoChecklist)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="El Camino de Santiago en verano, ¿cómo organizar las etapas?">
   <Hero eyebrow="Camino en verano" title="El Camino de Santiago en verano, ¿cómo organizar las etapas?" highlight="en verano" updated={meta.modified}>

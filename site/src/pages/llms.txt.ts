@@ -3,44 +3,34 @@ import { PAGES } from '../data/site';
 import { SITE } from '../data/schema';
 
 export const GET: APIRoute = () => {
+  const listing = (kind: 'tool' | 'method' | 'guide') => PAGES
+    .filter(p => ('kind' in p && (p.kind === 'tool' || p.kind === 'method') ? p.kind : 'guide') === kind)
+    .map(p => `- [${p.name}](${SITE}${p.path}) — ${p.summary} Revisión del ${p.modified}.`)
+    .join('\n');
   const body = `# KitPeregrino
 
-> Guías en español para preparar el Camino de Santiago. Listas de equipamiento por época y ruta, criterios de elección, alternativas y calculadoras de peso y presupuesto.
+> [KitPeregrino](${SITE}/) ayuda a preparar el Camino de Santiago en español. Permite comparar el equipo que ya tienes, sumar el peso de la mochila y calcular el coste del viaje.
 
-Las cifras de ejemplo son orientativas. Antes de viajar, confirma los avisos, requisitos y servicios con las fuentes oficiales enlazadas en cada guía.
+Las cantidades de ejemplo son orientativas. Confirma los avisos, las condiciones de viaje y los servicios con las fuentes enlazadas para tu fecha y tu recorrido.
 
-## Guías publicadas
+## Calculadoras
 
-${PAGES.map(p => `- [${p.title}](${SITE}${p.path}): ${p.summary} (actualizada ${p.modified})`).join('\n')}
+${listing('tool')}
 
-## Fuentes y alcance
+## Equipo, rutas y preparación
 
-- Requisitos para la Compostela: https://oficinadelperegrino.com/peregrinacion/la-compostela/ y ${SITE}/credencial-del-peregrino/
-- Peso de la mochila y ejemplos: ${SITE}/calculadora-peso-mochila/
-- Transporte de bastones: ${SITE}/bastones-camino-de-santiago/#avion
-- Estadísticas y fecha de corte: ${SITE}/estadisticas-camino-de-santiago/ Fuente: https://oficinadelperegrino.com/estadisticas-nueva/
+${listing('guide')}
 
-## Por dónde empezar
+## Criterios editoriales
 
-- Primer Camino: ${SITE}/mochila-del-camino/ y luego ${SITE}/calzado/
-- Elegir ruta: ${SITE}/frances-vs-portugues/
-- Presupuesto y etapas (calculadora: etapas, km por etapa, presupuesto total y coste por etapa): ${SITE}/calculadora-presupuesto-camino/
-- Estadísticas oficiales (peregrinos por año, ruta, mes, medio y perfil): ${SITE}/estadisticas-camino-de-santiago/
-- Según la época: ${SITE}/camino-en-verano/ o ${SITE}/camino-en-invierno/
-- Qué ropa llevar (3 capas, mudas, merino o sintético): ${SITE}/ropa-del-camino/
-- Calcetines (merino o sintético, grosor por época, de dedos, doble calcetín, cuántos pares): ${SITE}/calcetines-camino-de-santiago/
-- Bastones (si llevarlos, plegables o telescópicos, altura, tacos, avión): ${SITE}/bastones-camino-de-santiago/
-- Saco sábana o saco de dormir según la época: ${SITE}/saco-sabana-camino-de-santiago/
-- Qué bicicleta llevar: ${SITE}/bicicleta-camino-de-santiago/
-- Con niños: ${SITE}/camino-en-bici-y-con-ninos/
-- Etapas del Camino Portugués (6 etapas oficiales de Tui a Santiago, 118,8 km según la Xunta; Costa desde A Guarda, 163,1 km; tramos de Oporto a Valença): ${SITE}/etapas-camino-portugues/
-- Credencial del peregrino (dónde conseguirla, precio oficial, sellos, Compostela vs certificado de distancia, credencial digital): ${SITE}/credencial-del-peregrino/
-- Glosario y requisitos de la Compostela: ${SITE}/#glosario y ${SITE}/#compostela
+${listing('method')}
 
-## Opcional
+## Fuentes de consulta
 
-- Mapa del sitio: ${SITE}/sitemap.xml
-- Inicio: ${SITE}/
+- [Oficina del Peregrino](https://oficinadelperegrino.com/) — Contador de llegadas de hoy.
+- [Panel de la Oficina del Peregrino](https://oficinadelperegrino.com/estadisticas-nueva/) — Acumulados y último día registrado. Comprueba la fecha de corte.
+- [La Compostela](https://oficinadelperegrino.com/peregrinacion/la-compostela/) — Condiciones de distancia, recorrido y acreditación.
+- [Mapa del sitio](${SITE}/sitemap.xml)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
