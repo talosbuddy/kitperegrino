@@ -9,107 +9,105 @@ import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { faqs, checklist } from '../data/checklist';
 const total = checklist.reduce((s, g) => s + g.items.length, 0);
-const jsonLd = [faqPage(faqs), itemList('Checklist: Mochila del Camino', checklist)];
+const jsonLd = [faqPage(faqs), itemList('Equipo para la mochila del Camino', checklist)];
 const meta = pageMeta('/mochila-del-camino/');
 ---
 <Base title="Mochila del Camino de Santiago: qué llevar, litros y peso" description={meta.summary} jsonLd={jsonLd} crumb="Mochila del Camino" h1="Qué llevar en la mochila del Camino de Santiago: lista completa, litros y peso">
   <Hero eyebrow="Mochila del Camino" title="Qué llevar en la mochila del Camino de Santiago: lista completa, litros y peso" highlight="lista completa, litros y peso" updated={meta.modified}>
-    <p>Para caminar con tu equipo, empieza por probar una mochila de <strong>30 a 40 litros</strong> con cinturón lumbar. Ajusta la capacidad al saco que necesites y a los días entre coladas. Cuenta el peso de la mochila, la comida y el agua. Si pesas 70 kg, la referencia del 10 % equivale a unos 7 kg en total.</p>
-    <p>Aquí tienes la <a href="#que-llevar">lista completa por categorías</a>, <a href="#litros">cuántos litros elegir</a> según época y duración, <a href="#peso">cuánto debe pesar</a>, <a href="#ajuste">cómo ajustarla</a>, <a href="#no-llevar">qué no llevar</a> y el <a href="#checklist">kit del peregrino con el porqué de cada artículo</a>. Si vas en bici, las alforjas sustituyen a la mochila: mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar al Camino</a>.</p>
-    <KitButton slot="side" href="#checklist" title="Empieza por lo que tienes" label="Ver la lista por categorías">Separa lo que vas a llevar puesto, lo que irá dentro y lo que puedes pedir prestado. Incluye la mochila vacía al pesar.</KitButton>
+    <p>Para caminar de albergue en albergue, prueba una mochila de <strong>30 a 35 litros</strong> con una muda limpia, algo de abrigo y lo que necesites para dormir. Si llevas un saco voluminoso o varias capas de invierno, prueba también una de <strong>35 a 40 litros</strong>.</p>
+    <p>Empieza por la <a href="#que-llevar">lista de equipaje</a>. Después, comprueba los <a href="#litros">litros que necesitas</a>, el <a href="#peso">peso con agua y comida</a> y el <a href="#ajuste">ajuste de las correas</a>. Si vas justo de espacio, revisa <a href="#no-llevar">qué puedes dejar en casa</a>.</p>
+    <KitButton slot="side" href="#checklist" title="¿Te falta algo?" label="Ver las opciones de equipo">Compara lo que ya tienes con el uso que vas a darle. Antes de comprar, prueba a pedir prestada la pieza que te falta.</KitButton>
   </Hero>
 
   <section class="block alt" id="que-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Qué llevar</span>
-      <h2>Qué llevar en la mochila del Camino de Santiago: lista completa por categorías</h2>
-      <p>Esta es la lista base, válida todo el año. Cada categoría dice cuánto llevar y por qué, y enlaza a la guía donde lo desarrollamos. Lo que cambia con la época (abrigo, saco, agua) está en la <a href="#epoca">tabla de más abajo</a>.</p>
+      <span class="eyebrow">Antes de hacer la mochila</span>
+      <h2>Qué llevar al Camino de Santiago</h2>
+      <p>Haz dos montones. A un lado, la ropa y el calzado que llevarás puestos. Al otro, todo lo que vas a cargar, incluida la mochila vacía. Esta lista parte de un viaje a pie con noches bajo techo. Adáptala a <a href="#epoca">la época y la ruta</a>.</p>
 
-      <h3>1. Mochila y protección contra la lluvia</h3>
+      <h3>1. Mochila y lluvia</h3>
       <ul>
-        <li><strong>Mochila de 30-35 L</strong> (35-40 L en invierno), con cinturón lumbar y espalda ventilada: el cinturón pasa el peso a la cadera y los hombros no cargan con todo. Cómo elegirla, <a href="#elegir-mochila">más abajo</a>.</li>
-        <li><strong>Funda de lluvia o poncho que cubra la mochila:</strong> casi ninguna mochila es del todo impermeable. Poncho frente a chubasquero, en <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero para el Camino</a>.</li>
-        <li><strong>Bolsas estancas o de rejilla:</strong> separan ropa limpia, sucia y saco, y mantienen seco lo importante aunque se moje la mochila.</li>
+        <li><strong>Mochila con cinturón lumbar.</strong> Prueba la <a href="#elegir-mochila">talla de espalda</a> con el equipo dentro. El cinturón debe permanecer sobre las caderas al caminar.</li>
+        <li><strong>Protección exterior.</strong> Elige un <a href="/poncho-o-chubasquero-camino/">poncho que cubra la mochila o un chubasquero</a> con una funda para el equipaje.</li>
+        <li><strong>Bolsas impermeables.</strong> Separa la ropa de dormir, la documentación y la electrónica de la colada húmeda. Una bolsa de rejilla organiza la ropa, pero deja pasar el agua.</li>
       </ul>
 
       <h3>2. Calzado y calcetines</h3>
       <ul>
-        <li><strong>Zapatillas de trail o botas ligeras ya usadas</strong>. Haz una prueba con los calcetines de ruta y baja una cuesta para comprobar la talla.</li>
-        <li><strong>Chanclas</strong> para la ducha y para descansar los pies por la tarde.</li>
-        <li><strong>2-3 pares de calcetines</strong> de merino o sintéticos, nunca de algodón: retiene la humedad y roza. Grosor y cuántos pares, en <a href="/calcetines-camino-de-santiago/">calcetines para el Camino</a>.</li>
+        <li><strong>Botas o zapatillas.</strong> Pruébalas antes con la mochila cargada. En una bajada, comprueba que los dedos tengan espacio. Consulta <a href="/calzado/">cómo elegir la talla</a>.</li>
+        <li><strong>Chanclas.</strong> Útiles para la ducha. Si piensas caminar por el pueblo con ellas, prueba antes la sujeción.</li>
+        <li><strong>Calcetines.</strong> Con un par puesto y otro de recambio puedes rotarlos si se secan a tiempo. Añade un tercero si el secado se complica. Prueba <a href="/calcetines-camino-de-santiago/">qué grosor te cabe en el calzado</a>.</li>
       </ul>
 
-      <h3>3. Ropa (2-3 mudas, por capas)</h3>
+      <h3>3. Ropa para caminar y para cambiarte</h3>
       <ul>
-        <li><strong>2 camisetas técnicas de manga corta</strong> y, si hace falta, una de manga larga: se lavan a mano por la tarde y por la mañana están secas.</li>
-        <li><strong>Pantalón o mallas cómodos</strong> (los convertibles sirven en cualquier época) y <strong>ropa interior de secado rápido</strong>.</li>
-        <li><strong>Una capa media</strong> (forro polar ligero) y <strong>una capa exterior</strong> contra la lluvia y el viento.</li>
-        <li><strong>Gorra o gorro y gafas de sol.</strong> En invierno, también guantes.</li>
-        <li>Cómo combinarlo todo, en <a href="/ropa-del-camino/">ropa para el Camino de Santiago</a>.</li>
+        <li><strong>Dos camisetas y dos mudas de ropa interior.</strong> Una puesta y otra limpia si puedes lavar y secar cada noche. <a href="/ropa-del-camino/">Calcula los recambios según tu colada</a>.</li>
+        <li><strong>Pantalón cómodo.</strong> Sube un escalón alto para ver si tira de las rodillas. Decide qué vas a ponerte mientras se seca.</li>
+        <li><strong>Abrigo.</strong> Lleva una capa intermedia que te quepa bajo el impermeable. Reserva una prenda seca para descansar.</li>
+        <li><strong>Protección del sol y del frío.</strong> Gorra y gafas de sol. Añade gorro y guantes si lo pide la previsión.</li>
       </ul>
 
-      <h3>4. Para dormir y para el albergue</h3>
+      <h3>4. Para dormir en albergue</h3>
       <ul>
-        <li><strong>Saco sábana</strong> todo el año; en invierno, además un saco ligero. Qué dan los albergues y qué llevar según la época, en <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir</a>.</li>
-        <li><strong>Toalla de microfibra:</strong> pesa menos que una de algodón y se seca colgada de la mochila.</li>
-        <li><strong>Tapones para los oídos y antifaz</strong>, y un <strong>frontal</strong> para preparar la mochila sin encender la luz del dormitorio.</li>
-        <li>Candado pequeño, bolsa para la ropa sucia y pinzas o imperdibles para tender, todo en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
+        <li><strong>Saco o saco sábana.</strong> Pregunta por la ropa de cama, las normas y la temperatura del dormitorio. <a href="/saco-sabana-camino-de-santiago/">Elige la opción para esa noche</a>.</li>
+        <li><strong>Toalla.</strong> Si el alojamiento no la incluye, prueba una que ocupe poco y se seque entre duchas.</li>
+        <li><strong>Frontal y tapones.</strong> Piensa en la hora a la que saldrás y en cómo te afecta el ruido al dormir. Prepara la bolsa por la noche.</li>
+        <li><strong>Candado y pinzas.</strong> Comprueba si hay taquilla compatible y tendedero. En la <a href="/kit-de-albergue/">guía de albergues</a> tienes las preguntas para el alojamiento.</li>
       </ul>
 
       <h3>5. Botiquín y cuidado de los pies</h3>
       <ul>
-        <li><strong>Apósitos para ampollas, vaselina o crema antifricción y esparadrapo:</strong> las ampollas se previenen en cuanto notas el roce, no cuando ya han salido.</li>
-        <li><strong>Protector solar y protector labial.</strong></li>
-        <li><strong>Tu medicación personal</strong>, la que ya tomes habitualmente.</li>
-        <li>Qué llevar y cómo curar una ampolla en ruta, en <a href="/botiquin-y-ampollas/">botiquín y ampollas</a>.</li>
+        <li><strong>Material de cura.</strong> Gasas, apósitos y material para fijarlos. Si notas un roce, para y revisa el pie. Consulta <a href="/botiquin-y-ampollas/">qué hacer si aparece una ampolla</a>.</li>
+        <li><strong>Protección solar.</strong> Ten el fotoprotector a mano para reaplicarlo siguiendo las indicaciones del envase.</li>
+        <li><strong>Tu medicación habitual.</strong> Llévala contigo y comprueba las condiciones de conservación con tu farmacia.</li>
       </ul>
 
       <h3>6. Aseo</h3>
       <ul>
-        <li><strong>Neceser pequeño</strong> con cepillo y pasta de dientes, jabón o gel multiusos en formato pequeño y peine. Que quepa en una mano: lo que no lleves, no pesa.</li>
-        <li>Si lavas la ropa a mano, un trozo de jabón sirve para el cuerpo y para la colada.</li>
+        <li>Lleva cepillo, dentífrico, jabón y los artículos de higiene que uses. Prueba tu neceser un fin de semana para ajustar cantidades.</li>
+        <li>Para lavar a mano, reserva algo de detergente apto para los tejidos que lleves. Guarda los líquidos en una bolsa cerrada.</li>
       </ul>
 
       <h3>7. Agua y comida del día</h3>
       <ul>
-        <li><strong>Una botella o botella plegable:</strong> hay fuentes y bares en la mayor parte de las etapas, pero no en todas. Un litro de agua pesa un kilo, así que cuenta para el peso total. En verano, mira la <a href="/camino-en-verano/">guía del Camino en verano</a>.</li>
-        <li><strong>Algo para picar</strong> (fruta, frutos secos) para no depender de que haya un bar abierto.</li>
+        <li><strong>Agua.</strong> Antes de salir, confirma dónde podrás reponer agua potable y qué distancia hay entre paradas. Cuenta unos 1.000 g por litro, aparte del envase. <a href="/camino-en-verano/">Planifica la etapa si hace calor</a>.</li>
+        <li><strong>Comida.</strong> Prepara algo que puedas comer aunque encuentres cerrados los comercios del tramo. Incluye lo que llevarás en los bolsillos de la mochila al pesarla.</li>
       </ul>
 
       <h3>8. Documentación, dinero y móvil</h3>
       <ul>
-        <li><strong>DNI, tarjeta sanitaria y credencial del peregrino</strong>, en una riñonera o un bolsillo accesible para sellar sin descargar la mochila. Dónde pedirla y cómo llevarla seca, en la guía de la <a href="/credencial-del-peregrino/">credencial del peregrino</a>; requisitos de la Compostela en la <a href="/#compostela">portada</a>.</li>
-        <li><strong>Algo de efectivo y una tarjeta:</strong> en pueblos pequeños y albergues no siempre aceptan tarjeta.</li>
-        <li><strong>Móvil, cargador y un cable corto.</strong> No siempre hay un enchufe junto a la litera.</li>
+        <li><strong>Documentos.</strong> Ten a mano identificación válida y la documentación de tu cobertura sanitaria. Protege la <a href="/credencial-del-peregrino/">credencial del peregrino</a> del agua y revisa los <a href="/#compostela">requisitos de la Compostela</a>.</li>
+        <li><strong>Dinero.</strong> Pregunta por los medios de pago en el alojamiento y lleva efectivo para las paradas donde no puedas pagar con tarjeta.</li>
+        <li><strong>Móvil, cable y cargador.</strong> Comprueba cuánto dura la batería con la ruta descargada. Si necesitas cargar en una zona común, quédate cerca del teléfono.</li>
       </ul>
 
-      <h3>9. Opcional: bastones</h3>
+      <h3>9. Bastones, si te resultan útiles</h3>
       <ul>
-        <li><strong>Bastones plegables:</strong> quitan carga a las rodillas en las bajadas y se pliegan para guardarlos en la mochila. Si llevarlos, altura y cómo volar con ellos, en <a href="/bastones-camino-de-santiago/">bastones para el Camino</a>.</li>
+        <li>Prueba a caminar con ellos en una subida y una bajada. Comprueba también dónde los guardarás al entrar en un pueblo. Antes de volar, consulta <a href="/bastones-camino-de-santiago/">cómo transportar los bastones</a>.</li>
       </ul>
 
-      <p>En la <a href="#checklist">lista de equipo</a> verás cuándo resulta útil cada opción y cómo aprovechar lo que ya tienes.</p>
+      <p class="callout">¿Ya tienes la lista? <a href="/calculadora-peso-mochila/">Suma el peso de tu equipo</a> o revisa las <a href="#checklist">alternativas antes de comprar</a>.</p>
     </div>
   </section>
 
   <section class="block" id="litros">
     <div class="wrap">
       <span class="eyebrow">Capacidad</span>
-      <h2>Cuántos litros debe tener la mochila del Camino de Santiago</h2>
-      <p class="lead">Entre 30 y 40 litros cubren casi todos los casos. El número de etapas apenas cambia la capacidad si lavas cada tarde: lo que más ocupa es el saco de dormir y la ropa de invierno, no los días de camino.</p>
+      <h2>Cuántos litros necesitas para el Camino</h2>
+      <p class="lead">Los litros miden espacio. El saco y las prendas de abrigo pueden cambiar más la capacidad necesaria que pasar de cinco etapas a veinte. Usa estos rangos para probar mochilas con tu equipo.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Capacidad de la mochila"><table class="dt">
-        <thead><tr><th>Duración y época</th><th>Litros</th><th>Por qué</th></tr></thead>
+        <thead><tr><th scope="col">Si viajas así</th><th scope="col">Prueba con</th><th scope="col">Comprueba que…</th></tr></thead>
         <tbody>
-          <tr><td>5-7 etapas, primavera, verano u otoño</td><td>30-35 L</td><td>Bastan 2 mudas, saco sábana y una capa de lluvia. Más capacidad solo invita a llenarla.</td></tr>
-          <tr><td>Camino de varias semanas, primavera u otoño</td><td>30-35 L</td><td>Se lava cada tarde, así que no hace falta más ropa. Una capa media y el impermeable cubren los cambios de clima.</td></tr>
-          <tr><td>Invierno, o si llevas saco de dormir</td><td>35-40 L</td><td>Las capas térmicas, los guantes y un saco ligero ocupan más que el saco sábana.</td></tr>
-          <tr><td>Más de 40 L</td><td>Mejor evitarlo</td><td>Una mochila grande se acaba llenando y el peso se dispara. Si te sobra volumen, ciérralo y no lo uses.</td></tr>
+          <tr><th scope="row">Una semana con colada frecuente</th><td>30–35 L</td><td>El recambio, el saco sábana si es suficiente y el impermeable caben sin forzar las cremalleras.</td></tr>
+          <tr><th scope="row">Varias semanas con el mismo equipo</th><td>30–35 L</td><td>Puedes meter la colada húmeda separada del resto y aún queda sitio para comida.</td></tr>
+          <tr><th scope="row">Con un saco que abulta o ropa de invierno</th><td>35–40 L</td><td>Puedes cerrar la mochila con la capa de abrigo dentro. Puede que salgas con ella puesta y te la quites al caminar.</td></tr>
+          <tr><th scope="row">Con traslado de equipaje</th><td>20–25 L para el día</td><td>Tienes espacio para el agua, la comida, la protección contra el tiempo y lo que debas llevar contigo.</td></tr>
         </tbody>
       </table></div>
       <ul class="notes">
-        <li><strong>Los litros son orientativos.</strong> Cada fabricante mide el volumen a su manera: dos mochilas de «35 L» pueden no tener la misma capacidad real. Lo que cuenta es que tu ropa y tu saco quepan sin forzar y sin atar nada por fuera.</li>
-        <li><strong>Primavera y otoño:</strong> el cambio de tiempo se resuelve con una capa media y el impermeable, no con más litros.</li>
-        <li><strong>Con transporte de mochilas:</strong> la grande viaja sola y tú caminas con una mochila de día de 20-25 L (agua, chubasquero, comida y documentación).</li>
+        <li>Si ya tienes una mochila de más de 40 L, pruébala antes de comprar otra. Ajusta las cintas de compresión para que el contenido quede sujeto.</li>
+        <li>Si te cuesta cerrar una de 35 L, saca primero los duplicados. Si sigue sin caber el equipo necesario, prueba la talla siguiente.</li>
+        <li>Si envías el equipaje, confirma <a href="#transporte-mochila">la recogida y la entrega</a> con los dos alojamientos.</li>
       </ul>
     </div>
   </section>
@@ -117,10 +115,10 @@ const meta = pageMeta('/mochila-del-camino/');
   <section class="block alt" id="peso">
     <div class="wrap">
       <span class="eyebrow">Peso</span>
-      <h2>Cuánto debe pesar la mochila del Camino de Santiago</h2>
+      <h2>Cuánto debe pesar la mochila con agua y comida</h2>
       <p class="lead">El 10 % de tu peso corporal es una referencia general de la <a href="https://www.caminodesantiago.gal/documents/17639/121503/Guia%20de%20consejos%20del%20camino%20de%20Santiago.pdf?version=1.0" rel="noopener" target="_blank">guía de consejos de la Xunta de Galicia</a>. Su <a href="https://www.caminodesantiago.gal/es/preparate/consejos-y-recomendaciones" rel="noopener" target="_blank">web oficial del Camino</a> aconseja además no pasar nunca de 10 kg. Incluye la mochila vacía, el equipo, el agua y la comida. La cifra orienta la preparación y no determina qué carga puedes llevar con comodidad.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Ejemplos de peso"><table class="dt">
-        <thead><tr><th scope="col">Peso corporal</th><th scope="col">Referencia del 10 %</th><th scope="col">Equipo y mochila si el agua y la comida suman 2 kg</th></tr></thead>
+        <thead><tr><th scope="col">Peso corporal</th><th scope="col">Referencia del 10 %</th><th scope="col">Mochila y equipo si reservas 2 kg para agua y comida</th></tr></thead>
         <tbody>
           <tr><th scope="row">50 kg</th><td>5 kg</td><td>3 kg</td></tr>
           <tr><th scope="row">60 kg</th><td>6 kg</td><td>4 kg</td></tr>
@@ -131,103 +129,90 @@ const meta = pageMeta('/mochila-del-camino/');
         </tbody>
       </table></div>
       <ul class="facts">
-        <li><strong>El agua también pesa</strong>En el ejemplo, 1,5 litros de agua y 500 g de comida suman unos 2 kg. Es una cuenta de peso. Calcula la cantidad que necesitas según las condiciones y los puntos de abastecimiento confirmados.</li>
-        <li><strong>Mira el peso en vacío</strong>La mochila ya suma lo suyo antes de meter nada. Compara el peso que indica la ficha entre modelos de litros parecidos.</li>
-        <li><strong>Ajusta las mudas al lavado</strong>Si puedes lavar a diario, prueba con una puesta y una limpia. Si el secado se alarga, valora otra de reserva. Más en <a href="/ropa-del-camino/">Ropa del Camino</a>.</li>
-        <li><strong>Pésala antes de salir</strong>Cárgala como el primer día, agua incluida, con una báscula de baño o de cocina. Cada cosa que lleves «por si acaso» te pesará en todas las etapas.</li>
+        <li><strong>Suma el agua y la comida.</strong> En la tabla usamos 1,5 litros de agua y 500 g de comida para mostrar la cuenta. Sustituye ambas cantidades por las que necesites para tu etapa.</li>
+        <li><strong>Incluye la mochila vacía.</strong> Para una referencia de 7 kg, al restar 2 kg de agua y comida y 1,2 kg de mochila, quedan 3,8 kg para el resto.</li>
+        <li><strong>Revisa los recambios.</strong> ¿Lavas cada noche? Comprueba <a href="/ropa-del-camino/">cuánto tarda en secarse tu ropa</a> antes de añadir otra muda.</li>
+        <li><strong>Pesa la carga completa.</strong> Si usas una báscula de baño, compara tu peso con la mochila y sin ella. La diferencia es la carga.</li>
       </ul>
       <p class="callout" style="margin-top:1.5rem">Si la carga te incomoda, empieza por revisar los duplicados. Conserva la comida, el agua, la medicación, el abrigo y el equipo de seguridad que necesites. Prueba la mochila en un paseo antes de decidir.</p>
-      <p class="callout" style="margin-top:1rem">Haz la cuenta con tu equipo en la <a href="/calculadora-peso-mochila/">calculadora del peso de la mochila</a>: metes tu peso, marcas lo que llevas y ves en vivo si pasas del 10 %.</p>
+      <p class="callout">En la <a href="/calculadora-peso-mochila/">calculadora de peso</a> puedes cambiar los gramos de cada pieza y comparar la carga antes y después de quitar un recambio.</p>
     </div>
   </section>
 
   <section class="block" id="elegir-mochila">
     <div class="narrow prose">
       <span class="eyebrow">Cómo elegirla</span>
-      <h2>Qué mochila llevar al Camino de Santiago: las mejores según litros y peso</h2>
-      <p>Más que la marca, importa que la mochila se ajuste a tu espalda y que el cinturón lumbar cargue el peso en la cadera. Con 30-35 litros de primavera a otoño, o 35-40 en invierno, tienes margen de sobra si no la llenas.</p>
+      <h2>Cómo elegir la mejor mochila para tu espalda</h2>
+      <p>Si dudas entre dos modelos, lleva el mismo equipo a la prueba. Ajusta los dos, camina un rato y comprueba estos cuatro puntos.</p>
       <ul>
-        <li><strong>Cinturón lumbar:</strong> acolchado y que abrace los huesos de la cadera; es lo que de verdad quita peso a los hombros.</li>
-        <li><strong>Espalda ventilada:</strong> una rejilla o canales de aire hacen que la espalda llegue menos empapada a cada etapa.</li>
-        <li><strong>Talla de espalda:</strong> muchas mochilas se venden por talla o tienen el respaldo regulable; mide del hueso de la nuca a la altura de la cadera y compara con la ficha.</li>
-        <li><strong>Accesos y bolsillos:</strong> bolsillos en el cinturón para el móvil y la credencial, y laterales para la botella, evitan quitarte la mochila a cada rato.</li>
-        <li><strong>Peso en vacío:</strong> cada gramo de la mochila se suma a lo que llevas dentro. Compara el peso que indica la ficha entre modelos de litros parecidos y evita las de trekking pesadas con armazón que no vas a necesitar.</li>
-        <li><strong>Pruébala cargada</strong> antes de salir: el ajuste importa tanto como los litros. Si te duele al primer paseo, revisa talla y correas antes de comprar otra.</li>
+        <li><strong>Cinturón.</strong> El acolchado rodea las caderas y se queda en su sitio al subir un escalón. Si lo cierras al máximo y sigue suelto, prueba otra talla.</li>
+        <li><strong>Longitud de espalda.</strong> Busca la tabla de tallas del fabricante. Con el cinturón colocado, los tirantes deberían seguir la curva de tus hombros sin dejar un hueco grande.</li>
+        <li><strong>Acceso al agua.</strong> Intenta sacar la botella y volver a guardarla. Si necesitas quitarte la mochila, prueba otra posición.</li>
+        <li><strong>Peso en vacío.</strong> Compara modelos de tu talla con las mismas piezas, como la tapa y la funda. Prueba con carga antes de decidir por una diferencia de gramos.</li>
       </ul>
-      <h3>La mejor mochila para el Camino según tu caso</h3>
-      <p>No hay una sola «mejor mochila para el Camino de Santiago»: la mejor es la que encaja con tu época, tu espalda y lo que vas a llevar dentro.</p>
-      <ul>
-        <li><strong>Primavera, verano u otoño, solo con saco sábana:</strong> 30-35 L con cinturón lumbar y espalda ventilada. Prueba las opciones de la <a href="#checklist">lista</a> con el equipo dentro.</li>
-        <li><strong>Invierno o con saco de dormir:</strong> 35-40 L, porque el saco y las capas térmicas ocupan más que unas etapas de más. Qué saco llevar según la época, en <a href="/saco-sabana-camino-de-santiago/">saco sábana o saco de dormir</a>.</li>
-        <li><strong>Si envías la mochila entre etapas:</strong> una mochila de día de 20-25 L para agua, chubasquero y comida; la grande viaja en el transporte (más abajo).</li>
-        <li><strong>Espalda pequeña o grande:</strong> antes que los litros, mira que la talla de espalda te encaje; muchas mochilas tienen versión de mujer o respaldo regulable.</li>
-      </ul>
-      <p>Y para saber <strong>qué llevar en la mochila del Camino de Santiago</strong>, tienes el <a href="#que-llevar">resumen con enlaces a cada guía</a> al principio y la checklist completa, con el porqué de cada artículo, justo debajo.</p>
+      <p class="callout">Los rangos de <a href="#litros">capacidad</a> son una orientación editorial. Para el ajuste y la distribución de la carga hemos consultado las instrucciones de Deuter para <a href="https://www.deuter.com/es-es/consejos/como-ajustar-la-mochila/" rel="noopener" target="_blank">ajustar la mochila</a> y <a href="https://www.deuter.com/es-es/consejos/como-hacer-la-mochila/" rel="noopener" target="_blank">repartir la carga</a>. Consulta también las de tu modelo.</p>
       <h3 id="ajuste">Cómo ajustar la mochila, paso a paso</h3>
       <ol>
-        <li>Afloja todas las correas y carga la mochila con el peso real, agua incluida.</li>
-        <li>Cierra el <strong>cinturón lumbar</strong> sobre los huesos de la cadera y apriétalo.</li>
-        <li>Tensa las <strong>hombreras</strong> hasta que apoyen sin cargar el peso.</li>
-        <li>Ajusta los <strong>tensores de carga</strong> (encima de los hombros) para acercar la mochila a la espalda.</li>
-        <li>Cierra la <strong>cinta de pecho</strong> a la altura de las axilas, sin que apriete al respirar.</li>
-        <li>Coloca lo pesado pegado a la espalda y a media altura, y lo que uses durante la etapa, arriba o en los bolsillos.</li>
+        <li>Carga la mochila, deja las correas flojas y póntela.</li>
+        <li>Centra el cinturón sobre la parte alta de las caderas y ciérralo sin que te apriete.</li>
+        <li>Recoge la holgura de los tirantes hasta que acompañen el hombro.</li>
+        <li>Si hay tensores sobre los hombros, ajústalos poco a poco para acercar la carga.</li>
+        <li>Cierra la cinta de pecho y comprueba que puedes inspirar a fondo y mover los brazos.</li>
+        <li>Camina, sube un escalón y vuelve a comprobar si el cinturón se ha desplazado.</li>
       </ol>
-      <h3>Cómo ordenar la mochila por dentro</h3>
+      <h3>Dónde poner cada cosa</h3>
       <ul>
-        <li><strong>Abajo:</strong> lo ligero y voluminoso, como el saco sábana y la ropa de dormir.</li>
-        <li><strong>Centro, pegado a la espalda:</strong> lo más pesado (comida, neceser, ropa de repuesto) para que el peso quede cerca de tu centro de gravedad.</li>
-        <li><strong>Arriba y en bolsillos:</strong> lo que usas durante la etapa: chubasquero, gorra, protector solar, snacks.</li>
-        <li><strong>En el cinturón o la riñonera:</strong> móvil, credencial y DNI.</li>
-        <li><strong>Nada colgando por fuera:</strong> balancea la carga y se engancha o se moja.</li>
+        <li><strong>En el fondo,</strong> el saco y lo que solo usarás por la noche.</li>
+        <li><strong>Cerca de la espalda,</strong> las piezas de más peso, repartidas entre ambos lados y sin objetos duros que se claven.</li>
+        <li><strong>En la parte superior,</strong> el impermeable y lo que necesites en una parada corta.</li>
+        <li><strong>En los bolsillos,</strong> la botella accesible y la protección solar. Guarda el dinero y la documentación en un compartimento cerrado que controles.</li>
       </ul>
-      <p class="callout">Guía ampliada: <a href="/ajustar-mochila-camino/">cómo ajustar y distribuir el peso de la mochila</a>, con orden de las correas, causas de molestias y qué revisar antes de comprar otra. Para la lluvia, compara <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</p>
+      <p class="callout">Si notas que la mochila tira de los hombros, sigue la <a href="/ajustar-mochila-camino/">prueba de ajuste en movimiento</a> antes de cambiar de modelo.</p>
     </div>
   </section>
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Kit del peregrino: checklist de la mochila del Camino con {total} artículos y su porqué</h2>
-      <p class="lead">Decide qué llevar según la ruta y el alojamiento. Para cada opción tienes un uso concreto, una limitación y una alternativa que puedes probar.</p>
+      <span class="eyebrow">Equipo por categorías</span>
+      <h2>{total} opciones para completar la mochila</h2>
+      <p class="lead">Revisa solo lo que te falta. Algunas piezas resuelven la misma necesidad, como el poncho y la funda de lluvia. Compara los inconvenientes y las alternativas antes de elegir.</p>
       <Checklist checklist={checklist} />
-      <p class="callout" style="margin-top:2rem">Todo lo demás para la noche (candado, pinzas, tapones de repuesto) está en <a href="/kit-de-albergue/">Kit de albergue</a>.</p>
+      <p class="callout">¿Duermes en litera? Revisa también <a href="/kit-de-albergue/">qué llevar al albergue</a>.</p>
     </div>
   </section>
 
   <section class="block alt">
-    <div class="wrap"><KitButton variant="band" href="/calculadora-peso-mochila/" title="¿Cuánto pesa tu lista?" label="Calcular el peso">Pesa primero la mochila vacía. Añade tu ropa de recambio, el equipo para dormir y lo que consumirás en la primera etapa.</KitButton></div>
+    <div class="wrap"><KitButton variant="band" href="/calculadora-peso-mochila/" title="¿Cuánto vas a cargar?" label="Sumar el peso de mi equipo">Pesa primero la mochila vacía. Añade lo que va dentro y lo que llevarás en los bolsillos laterales.</KitButton></div>
   </section>
 
   <section class="block">
     <div class="narrow prose" id="no-llevar">
-      <span class="eyebrow">Peso muerto</span>
-      <h2>Qué NO llevar en la mochila del Camino de Santiago</h2>
+      <span class="eyebrow">Aligerar la carga</span>
+      <h2>Qué puedes dejar en casa</h2>
       <ul>
-        <li>Más de 3 mudas, vaqueros, toallas de algodón o neceseres de tamaño normal.</li>
-        <li>Libros en papel (lleva el móvil), portátil y "por si acaso" duplicados.</li>
-        <li>Saco de dormir de plumas en verano: el saco sábana es suficiente.</li>
-        <li>Esterilla, si vas a dormir en albergues: los albergues tienen litera con colchón (lo vemos en las preguntas frecuentes).</li>
-        <li>Calzado de repuesto «por si acaso»: unas chanclas ligeras bastan para la tarde; unos zapatos extra suman mucho peso.</li>
-        <li>Productos de aseo de tamaño normal, perfume y secador: lleva formatos pequeños y solo lo que usas cada día.</li>
-        <li>Más de una capa gruesa de abrigo fuera del invierno: es mejor sumar capas finas.</li>
-        <li>Herramientas, linternas grandes o «kits de supervivencia»: un frontal pequeño y un botiquín básico cubren lo habitual. Si vuelas, la navaja no pasa en cabina.</li>
+        <li><strong>Ropa de más.</strong> Haz una colada de prueba. Si seca a tiempo, elimina la muda extra que pensabas llevar para el último día.</li>
+        <li><strong>Dos soluciones para la misma lluvia.</strong> Prueba el poncho con la mochila cargada antes de añadir una funda exterior. Mantén una protección interior para lo que deba seguir seco.</li>
+        <li><strong>Envases grandes.</strong> Mide lo que usas en varios días. Si puedes reponerlo en ruta, lleva una cantidad menor.</li>
+        <li><strong>Esterilla y ropa de cama de repuesto.</strong> Si ya tienes una cama confirmada, pregunta qué incluye y qué te piden llevar.</li>
+        <li><strong>Calzado duplicado.</strong> Separa el par que necesitas al llegar de otro par completo de senderismo. Pesa los dos y decide en qué momento usarías cada uno.</li>
+        <li><strong>Cargadores repetidos.</strong> Comprueba qué dispositivos comparten conector, potencia y cable. Si necesitas cargar dos a la vez, tenlo en cuenta.</li>
       </ul>
     </div>
   </section>
 
   <section class="block alt">
     <div class="wrap">
-      <span class="eyebrow">Tabla de decisión</span>
-      <h2 id="epoca">Cómo cambia la mochila según la época y la forma de viajar</h2>
-      <p class="lead">La lista base sirve todo el año; lo que cambia es la capa de abrigo, el saco y el agua.</p>
+      <span class="eyebrow">Época y alojamiento</span>
+      <h2 id="epoca">Qué cambia con el tiempo y la forma de viajar</h2>
+      <p class="lead">Consulta la previsión de cada tramo y pregunta dónde vas a dormir. La misma semana puedes pasar de una habitación con edredón a una litera sin manta.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Equipo por época y ruta"><table class="dt">
-        <thead><tr><th>Caso</th><th>Litros</th><th>Saco</th><th>Qué añadir</th><th>Guía</th></tr></thead>
+        <thead><tr><th scope="col">Situación</th><th scope="col">Comprueba antes de salir</th><th scope="col">Qué preparar</th><th scope="col">Guía</th></tr></thead>
         <tbody>
-          <tr><td>Primavera u otoño</td><td>30-35 L</td><td>Saco sábana</td><td>Chubasquero o poncho y una capa media</td><td><a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero</a></td></tr>
-          <tr><td>Verano</td><td>30-35 L</td><td>Saco sábana</td><td>Más agua, gorra, protector solar</td><td><a href="/camino-en-verano/">Verano</a></td></tr>
-          <tr><td>Invierno</td><td>35-40 L</td><td><a href="/saco-sabana-camino-de-santiago/">Saco ligero</a></td><td>Capas térmicas, frontal, guantes</td><td><a href="/camino-en-invierno/">Invierno</a></td></tr>
-          <tr><td>Albergues públicos</td><td>Igual</td><td>Saco sábana o ligero</td><td>Tapones, antifaz, candado</td><td><a href="/kit-de-albergue/">Albergue</a></td></tr>
-          <tr><td>En bici</td><td>Alforjas</td><td>Según época</td><td>Kit de reparación y luces</td><td><a href="/bicicleta-camino-de-santiago/">Qué bicicleta llevar</a></td></tr>
+          <tr><th scope="row">Primavera u otoño</th><td>Lluvia y viento en zonas expuestas</td><td>Protección que te permita mover los brazos y acceder al agua.</td><td><a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero</a></td></tr>
+          <tr><th scope="row">Verano</th><td>Avisos de calor y puntos de agua potable confirmados</td><td>Protección solar, agua y un plan para acortar o aplazar la etapa.</td><td><a href="/camino-en-verano/">Calor en ruta</a></td></tr>
+          <tr><th scope="row">Invierno</th><td>Pasos abiertos, horas de luz y calefacción</td><td>Capas de abrigo, guantes, frontal y equipo de noche adecuado.</td><td><a href="/camino-en-invierno/">Frío y cierres</a></td></tr>
+          <tr><th scope="row">Dormitorio compartido</th><td>Normas, ropa de cama y taquillas</td><td>Saco si hace falta, tapones y un sistema para guardar tus cosas.</td><td><a href="/kit-de-albergue/">Albergues</a></td></tr>
+          <tr><th scope="row">En bicicleta</th><td>Fijaciones y paso libre de las ruedas</td><td>Equipaje sujeto a la bici, luces y repuestos compatibles.</td><td><a href="/bicicleta-camino-de-santiago/">Bici y alforjas</a></td></tr>
         </tbody>
       </table></div>
     </div>
@@ -235,91 +220,65 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block" id="perfiles">
     <div class="narrow prose">
-      <span class="eyebrow">Por perfil</span>
-      <h2>Lista de la mochila según tu perfil de peregrino</h2>
-      <p>La base es la misma para todos; lo que cambia según el perfil es cuánta ropa llevas, dónde duermes y qué extras necesitas.</p>
-      <h3>Últimos 100 km (de 5 a 7 etapas)</h3>
+      <span class="eyebrow">Tus etapas</span>
+      <h2>Cuatro viajes y cuatro ajustes a la lista</h2>
+      <h3>Los últimos 100 km</h3>
       <ul>
-        <li>La checklist base de esta página, con 2 mudas en lugar de 3.</li>
-        <li>Credencial: aquí es donde más importan los sellos. Mira los <a href="/#compostela">requisitos de la Compostela</a>.</li>
-        <li>En temporada alta, tapones y antifaz: es el tramo con más gente. Están en el <a href="/kit-de-albergue/">kit de albergue</a>.</li>
+        <li>Si vas a dormir cinco noches y haces la colada cada tarde, prueba la misma rotación de ropa que usarías en una semana entera.</li>
+        <li>Si quieres pedir la Compostela, consulta <a href="/credencial-del-peregrino/">cómo documentar el recorrido</a> antes de salir. Guarda la credencial en una funda a mano.</li>
       </ul>
-      <h3>Camino completo (varias semanas)</h3>
+      <h3>Varias semanas de marcha</h3>
       <ul>
-        <li>La checklist base con 3 mudas y una capa de abrigo, porque cruzarás varias zonas de clima.</li>
-        <li>Botiquín de pies completo: en tantas etapas las ampollas son casi seguras si no las previenes. Ver <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a>.</li>
-        <li>Calzado ya probado con muchos kilómetros: <a href="/calzado/">guía de calzado</a>.</li>
+        <li>Anota dónde podrás reponer los artículos que se gastan. En los tramos con cambios de altitud, revisa la previsión antes de decidir el abrigo.</li>
+        <li>Haz una prueba con tu <a href="/calzado/">calzado de ruta</a> dos días seguidos. Si te roza en el mismo sitio, revisa el ajuste y el <a href="/botiquin-y-ampollas/">material para los pies</a>.</li>
       </ul>
-      <h3>Peregrino que duerme en albergues públicos</h3>
+      <h3>Noches en albergues distintos</h3>
       <ul>
-        <li>Saco sábana o saco ligero según la época, chanclas, toalla de microfibra y candado.</li>
-        <li>Bolsa cerrada para la mochila por si hay chinches: lo explicamos en <a href="/kit-de-albergue/">Kit de albergue</a>.</li>
+        <li>Apunta qué ofrece cada alojamiento y decide qué necesitas para la noche con menos servicios.</li>
+        <li>Si el albergue exige dejar el equipaje fuera del dormitorio, prepara una bolsa pequeña con lo que quieras tener cerca. <a href="/kit-de-albergue/">Revisa cómo organizarte al llegar</a>.</li>
       </ul>
-      <h3>Con niños o en bici</h3>
+      <h3>Con niños o en bicicleta</h3>
       <ul>
-        <li>Con niños, el adulto suele cargar más peso; reparte y usa transporte de mochilas si hace falta. Más en <a href="/camino-en-bici-y-con-ninos/">Camino con niños</a>.</li>
-        <li>En bici, las alforjas sustituyen a la mochila y se añade kit de reparación y luces. Qué bici elegir y qué cargar en las alforjas, en la guía de <a href="/bicicleta-camino-de-santiago/">bicicleta para el Camino de Santiago</a>.</li>
+        <li>En familia, reparte primero el equipo común entre los adultos y prueba una salida con todo el material. <a href="/camino-en-bici-y-con-ninos/">Adapta la etapa al ritmo de los niños</a>.</li>
+        <li>En bici, prueba las <a href="/bicicleta-camino-de-santiago/">alforjas o bolsas de cuadro</a> cargadas. Comprueba que no toques las bolsas con los talones al pedalear.</li>
       </ul>
     </div>
   </section>
 
   <section class="block alt" id="transporte-mochila">
     <div class="narrow prose">
-      <span class="eyebrow">Transporte de mochilas</span>
-      <h2>Transporte de mochilas: cómo usarlo y qué hacer si no llega</h2>
-      <p>El transporte de mochilas lleva tu mochila de un alojamiento al siguiente mientras caminas solo con lo del día; lo ofrecen Correos (<a href="https://www.elcaminoconcorreos.com/es/" rel="noopener">El Camino con Correos</a>) y empresas privadas.</p>
+      <span class="eyebrow">Traslado entre alojamientos</span>
+      <h2>Cómo enviar la mochila y qué hacer si se retrasa</h2>
+      <p>Comprueba que el servicio cubra tu fecha, el lugar donde duermes y la siguiente parada. Por ejemplo, Correos publica la <a href="https://www.elcaminoconcorreos.com/es/transporte-mochilas" rel="noopener" target="_blank">cobertura de Paq Mochila</a> y sus <a href="https://www.elcaminoconcorreos.com/es/condiciones-paq-mochila" rel="noopener" target="_blank">condiciones de transporte</a>. Consulta del 15 de diciembre de 2026. Revisa horarios y posibles días sin servicio al reservar.</p>
       <ul>
-        <li><strong>Etiqueta:</strong> nombre, teléfono, alojamiento de destino y fecha, bien visibles y sujetos a la mochila.</li>
-        <li><strong>Lo importante va contigo:</strong> documentación, credencial, dinero, móvil, cargador y medicación, siempre en la mochila de día.</li>
-        <li><strong>Confirma el destino:</strong> avisa al alojamiento de que llega una mochila y pregunta si la aceptan; algunos albergues públicos no la recogen.</li>
-        <li><strong>Si no llega:</strong> llama primero a la empresa de transporte con tu número de envío y después al alojamiento de origen. Lleva una muda mínima en la mochila de día por si tarda.</li>
-        <li><strong>Compostela:</strong> enviar la mochila no impide recibirla; lo que cuenta es caminar la distancia y sellar la credencial.</li>
+        <li><strong>Antes de reservar.</strong> Confirma que un alojamiento pueda entregar la mochila y el siguiente pueda recibirla. Si cambias de etapa, comunica el nuevo destino al transportista dentro de plazo.</li>
+        <li><strong>Al prepararla.</strong> Coloca la etiqueta que te facilite la empresa, respeta las condiciones sobre el contenido y deja la mochila en el punto indicado. Guarda el localizador y una foto del bulto.</li>
+        <li><strong>En la mochila de día.</strong> Lleva documentación, dinero, medicación, teléfono, ropa para el tiempo previsto, agua y comida. Piensa qué necesitarías si el equipaje llegara tarde.</li>
+        <li><strong>Si no llega.</strong> Revisa la dirección de entrega de tu reserva. Pregunta en recepción y contacta con el transportista con el localizador y los dos alojamientos a mano.</li>
       </ul>
     </div>
   </section>
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes al preparar la mochila del Camino</h2>
-      <p>El error más habitual es salir con demasiado peso y con calzado sin probar; casi todo lo demás tiene arreglo por el camino.</p>
+      <span class="eyebrow">Prueba final</span>
+      <h2>Un ensayo antes de salir</h2>
+      <p>Haz una salida con la carga del primer día y, al volver, repite lo que harías al llegar al albergue.</p>
       <ol>
-        <li><strong>Olvidarse de la carga de salida.</strong> Pesa la mochila completa con agua y comida y comprueba el ajuste en un paseo.</li>
-        <li><strong>Estrenar calzado.</strong> Haz kilómetros con él antes. Lo explicamos en <a href="/calzado/">Calzado</a>.</li>
-        <li><strong>Algodón en lugar de tejido técnico.</strong> Tarda en secar y roza. Elige ropa técnica o de merino.</li>
-        <li><strong>Olvidar el botiquín de pies.</strong> Las ampollas se previenen; mira <a href="/botiquin-y-ampollas/">Botiquín y ampollas</a>.</li>
-        <li><strong>No ajustar la mochila.</strong> El peso va en la cadera, no en los hombros: aprieta el cinturón lumbar antes que las hombreras. Paso a paso en <a href="/ajustar-mochila-camino/">Ajustar la mochila</a>.</li>
-        <li><strong>Olvidar la credencial.</strong> Sin sellos no hay Compostela; consulta los <a href="/#compostela">requisitos</a>.</li>
-        <li><strong>Llevar la mochila «por si acaso» más grande.</strong> Si tiene 50 litros, se llenarán. Mejor una de 30-35 L y cerrarla sin forzar.</li>
-        <li><strong>Colgar cosas por fuera.</strong> Botas, toallas o bolsas descompensan la carga y se mojan con la lluvia.</li>
-        <li><strong>Ir sin protección contra la lluvia.</strong> Una mochila empapada pesa más y deja tu ropa y tu saco mojados. Compara <a href="/poncho-o-chubasquero-camino/">poncho o chubasquero</a>.</li>
-        <li><strong>Copiar la lista de otro sin adaptarla.</strong> La época, la ruta y tu cuerpo cambian lo que necesitas: mira <a href="/camino-en-verano/">Camino en verano</a>, <a href="/camino-en-invierno/">Camino en invierno</a> o <a href="/frances-vs-portugues/">Francés vs Portugués</a>.</li>
+        <li><strong>Camina con todo.</strong> Sube una cuesta, baja unos escalones y agáchate. Si la mochila se mueve o los dedos chocan con el calzado, reajusta y repite.</li>
+        <li><strong>Simula un chaparrón.</strong> Saca el <a href="/poncho-o-chubasquero-camino/">impermeable</a> sin sacar el saco. Comprueba que puedes cubrir también el equipaje.</li>
+        <li><strong>Lava una muda.</strong> Tiéndela a la hora a la que crees que llegarás al alojamiento y revisa cómo sigue a la mañana siguiente.</li>
+        <li><strong>Vuelve a guardar el equipo.</strong> Separa lo que siga húmedo, prepara la bolsa de noche y comprueba que todo vuelve a caber sin colgar cosas por fuera.</li>
+        <li><strong>Revisa las dudas.</strong> Aparta los duplicados. Conserva lo que necesites para protegerte, aunque el tiempo haya sido bueno durante la prueba.</li>
       </ol>
     </div>
   </section>
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Guías para completar tu mochila del Camino de Santiago</h2>
-      <p class="lead">Cada guía desarrolla una parte de la lista: qué elegir, cuánto llevar y qué evitar.</p>
-      <ul class="rel">
-        <li><a href="/calzado/">Calzado para el Camino de Santiago</a>: botas o zapatillas y cómo acertar con la talla.</li>
-        <li><a href="/calcetines-camino-de-santiago/">Calcetines para el Camino</a>: merino o sintético y cuántos pares.</li>
-        <li><a href="/botiquin-y-ampollas/">Botiquín y ampollas del Camino</a>: qué llevar y cómo curarlas.</li>
-        <li><a href="/ropa-del-camino/">Ropa para el Camino de Santiago</a>: capas, mudas y colada.</li>
-        <li><a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero para el Camino</a>: cuál protege mejor tu mochila.</li>
-        <li><a href="/bastones-camino-de-santiago/">Bastones para el Camino de Santiago</a>: si llevarlos y cómo elegirlos.</li>
-        <li><a href="/saco-sabana-camino-de-santiago/">Saco sábana o saco de dormir</a>: según la época.</li>
-        <li><a href="/kit-de-albergue/">Kit de albergue del Camino</a>: dormir bien en albergues públicos.</li>
-        <li><a href="/ajustar-mochila-camino/">Cómo ajustar la mochila del Camino</a>: correas, cadera y molestias.</li>
-        <li><a href="/camino-en-verano/">Camino de Santiago en verano</a>: calor, agua y horarios.</li>
-        <li><a href="/camino-en-invierno/">Camino de Santiago en invierno</a>: capas, luz y saco ligero.</li>
-        <li><a href="/frances-vs-portugues/">Camino Francés o Portugués</a>: qué cambia según la ruta.</li>
-        <li><a href="/etapas-camino-portugues/">Etapas del Camino Portugués</a>: km oficiales desde Tui, desde Oporto y por la Costa.</li>
-        <li><a href="/estadisticas-camino-de-santiago/">Estadísticas del Camino de Santiago</a>: peregrinos por año, ruta y mes, con datos oficiales.</li>
-        <li><a href="/bicicleta-camino-de-santiago/">Bicicleta para el Camino de Santiago</a> y <a href="/camino-en-bici-y-con-ninos/">Camino en bici y con niños</a>.</li>
-      </ul>
+      <span class="eyebrow">Para decidir con más detalle</span>
+      <h2>Guías para completar tu lista</h2>
+      <p class="lead">¿Tienes las fechas y el alojamiento? Revisa el equipo que te falta. Si aún estás eligiendo ruta, compara las <a href="/estadisticas-camino-de-santiago/">cifras mensuales de peregrinos</a> y calcula <a href="/calculadora-presupuesto-camino/">cuánto te costaría el viaje</a>.</p>
       <GuideLinks />
     </div>
   </section>
@@ -333,9 +292,7 @@ const meta = pageMeta('/mochila-del-camino/');
   .tw { overflow-x: auto; margin-top: 1.2rem; }
   .notes { margin: 1.4rem 0 0; padding-left: 1.2rem; max-width: 70ch; }
   .notes li { margin: .6rem 0; }
-  .rel { list-style: none; padding: 0; margin: 1.2rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: .6rem 2rem; }
-  .rel li { margin: 0; padding-left: 1rem; border-left: 3px solid var(--outline-variant); }
   .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
   .dt th, .dt td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
-  .dt th { background: var(--primary); color: #fff; font-weight: 600; }
+  .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
 </style>
