@@ -11,54 +11,54 @@ import { faqPage, itemList } from '../data/schema';
 const total = botiquinChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/botiquin-y-ampollas/');
 const steps: [string, string][] = [
-  ['Para y elimina el roce', 'Quítate el calzado en un lugar seguro. Revisa si hay arena, un pliegue en el calcetín o una costura que presiona.'],
-  ['Limpia con suavidad', 'Lávate las manos antes de tocar la zona. Limpia la piel con agua y jabón suave y sécala a toques.'],
-  ['Conserva la piel', 'Deja intacta la ampolla. Si se ha abierto sola, deja salir el líquido sin arrancar la piel que la recubre.'],
-  ['Protege la zona', 'Usa un apósito limpio y acolchado. Si tienes dudas sobre el tipo de apósito, pregunta en una farmacia.'],
-  ['Revisa antes de seguir', 'Evita el calzado que causó el roce. Si duele mucho, te cuesta apoyar el pie o sospechas infección, interrumpe la etapa y pide atención sanitaria.'],
+  ['Para y revisa el pie', 'Quítate el calzado en un lugar seguro. Mira si hay arena, un pliegue en el calcetín o una costura que te roza.'],
+  ['Limpia la zona', 'Lávate las manos. Lava la piel con suavidad y sécala a toques, sin frotar.'],
+  ['Deja la piel en su sitio', 'Evita pinchar la ampolla. Si se ha abierto sola, deja que salga el líquido y conserva la piel que la recubre.'],
+  ['Cubre el roce', 'Usa un apósito limpio y acolchado. Si tienes dudas sobre cuál elegir, consulta en una farmacia.'],
+  ['Revisa si necesitas ayuda', 'Evita el calzado que causó la ampolla hasta que cicatrice. Si te cuesta apoyar, duele mucho o ves signos de infección, interrumpe la etapa y pide atención sanitaria.'],
 ];
-const jsonLd = [faqPage(botiquinFaqs), itemList('Checklist: botiquín del Camino de Santiago', botiquinChecklist)];
+const jsonLd = [faqPage(botiquinFaqs), itemList('Material para el botiquín del Camino', botiquinChecklist)];
 ---
-<Base title="Botiquín para el Camino de Santiago: qué llevar y ampollas" description="Qué llevar en el botiquín para el Camino de Santiago, cómo proteger una ampolla intacta o abierta y qué señales requieren atención sanitaria." jsonLd={jsonLd} crumb="Botiquín y ampollas">
-  <Hero eyebrow="Botiquín y ampollas" title="Botiquín para el Camino de Santiago: qué llevar y cómo cuidar una ampolla en ruta" highlight="cómo cuidar una ampolla en ruta" updated={meta.modified}>
-    <p><strong>Si notas un roce, para y revisa el pie.</strong> Limpia la zona, protege la ampolla y evita pincharla o arrancar la piel. Si hay pus, fiebre, dolor intenso o enrojecimiento que avanza, busca atención sanitaria.</p>
-    <p><a href="#curar-ampolla">Qué hacer ahora</a> · <a href="#centro-de-salud">Cuándo pedir ayuda</a> · <a href="#checklist">Preparar el botiquín</a></p>
-    <aside slot="side" class="callout"><strong>Antes de salir</strong><p>Prepara tu medicación habitual para todo el viaje, la documentación sanitaria y material sencillo para proteger los pies. Ajusta la lista a tu situación con ayuda de tu farmacia.</p><a href="#emergencias">Emergencias en el Camino</a></aside>
+<Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="Botiquín para el Camino de Santiago y cuidados de las ampollas">
+  <Hero eyebrow="Botiquín y ampollas" title="Botiquín para el Camino de Santiago y cuidados de las ampollas" highlight="cuidados de las ampollas" updated={meta.modified}>
+    <p><strong>Si te roza el pie, para y revisa la zona.</strong> Limpia y protege la ampolla sin pincharla. Si hay pus, fiebre, dolor intenso o enrojecimiento que se extiende, pide atención sanitaria cuanto antes.</p>
+    <p><a href="#curar-ampolla">Cuidar una ampolla</a> · <a href="#centro-de-salud">Cuándo pedir ayuda</a> · <a href="#checklist">Preparar el botiquín</a></p>
+    <aside slot="side" class="callout"><strong>Antes de salir</strong><p>Prepara tu medicación habitual, la documentación sanitaria y material de cura sencillo. Revisa con tu farmacia qué necesitas para las etapas previstas.</p><a href="#emergencias">Qué decir al llamar al 112</a></aside>
   </Hero>
 
   <section class="block" id="curar-ampolla">
     <div class="narrow prose">
-      <span class="eyebrow">Paso a paso</span>
-      <h2>Cómo curar una ampolla en el Camino, paso a paso</h2>
-      <p>Estas pautas son para una ampolla por roce. Si desconoces la causa o tienes diabetes o problemas de circulación, consulta con un profesional sanitario cuanto antes.</p>
+      <span class="eyebrow">Ampollas por roce</span>
+      <h2>Cómo cuidar una ampolla en el pie</h2>
+      <p>Estas pautas sirven para una ampolla por rozamiento. Si no sabes qué la ha causado, tienes diabetes o problemas de circulación, consulta cuanto antes con un profesional sanitario.</p>
       <ol class="steps">
         {steps.map(([n, t]) => <li><strong>{n}.</strong> {t}</li>)}
       </ol>
       <p class="muted">Fuentes consultadas el 15 de diciembre de 2026. El <a href="https://www.nhs.uk/conditions/blisters/">NHS</a> recomienda evitar abrir la ampolla uno mismo. <a href="https://medlineplus.gov/spanish/blisters.html">MedlinePlus</a> describe excepciones. En ruta, deja que un profesional valore si hace falta drenarla. Consulta también los <a href="https://medlineplus.gov/spanish/diabeticfoot.html">cuidados del pie si tienes diabetes</a>.</p>
-      <h3 id="apositos">¿Qué son los apósitos y cuáles llevar en el botiquín?</h3>
-      <p>Un <strong>apósito</strong> es cualquier material que se pone sobre una herida o una zona dañada para protegerla: desde una tirita hasta una gasa estéril sujeta con esparadrapo. Para el Camino interesan tres tipos:</p>
+      <h3 id="apositos">Qué es un apósito y cómo elegirlo</h3>
+      <p>Un apósito cubre y protege una zona de la piel. Para elegir el formato, fíjate en el tamaño del roce, dónde está y si la ampolla sigue cerrada.</p>
       <ul>
-        <li><strong>Apósitos hidrocoloides.</strong> Pueden amortiguar el roce de una ampolla. Sigue las instrucciones del fabricante y consulta si la piel está abierta o parece infectada.</li>
-        <li><strong>Tiritas o apósitos adhesivos</strong>: para cortes y rozaduras pequeñas sin presión.</li>
-        <li><strong>Gasas estériles y esparadrapo</strong>: para heridas más grandes o para proteger una zona que empieza a calentarse.</li>
+        <li><strong>Apósito acolchado.</strong> Ayuda a proteger la ampolla del roce. Busca un tamaño que cubra la zona sin dejar el adhesivo sobre la lesión.</li>
+        <li><strong>Apósito hidrocoloide.</strong> Puede proteger la ampolla y aliviar el dolor. Sigue las instrucciones del envase y consulta antes si la piel está abierta. Si sospechas infección, pide atención sanitaria.</li>
+        <li><strong>Gasas y material de fijación.</strong> Pregunta en farmacia qué material usar para cubrir una lesión y cómo cambiarlo sin dañar la piel.</li>
       </ul>
-      <p>Si estás preparando el viaje, compara las opciones de la <a href="#checklist">lista del botiquín</a> con lo que ya tienes.</p>
+      <p>Si estás preparando el viaje, revisa la <a href="#checklist">lista del botiquín</a> y comprueba qué tienes ya en buen estado.</p>
     </div>
   </section>
 
   <section class="block alt" id="aguja-compeed-tirita">
     <div class="wrap">
-      <span class="eyebrow">Tabla de decisión</span>
-      <h2>¿Qué hago si la ampolla se ha abierto?</h2>
-      <p class="lead">Lávate las manos, limpia la zona, deja que el líquido salga sin forzar y cúbrela con un apósito limpio. Mantén la piel que queda y evita que el zapato siga rozando.</p>
+      <span class="eyebrow">Qué hacer en cada caso</span>
+      <h2>¿Qué hago si la ampolla se ha abierto sola?</h2>
+      <p class="lead">Lávate las manos, deja que salga el líquido, limpia con cuidado y cubre la zona. Evita arrancar los bordes de piel. Si aumenta el dolor o la zona está caliente e hinchada, pide atención sanitaria.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Cuidados de los pies">
         <table>
-          <thead><tr><th scope="col">Lo que ves</th><th scope="col">Qué hacer</th><th scope="col">Qué evitar</th></tr></thead>
+          <thead><tr><th scope="col">Si notas…</th><th scope="col">Qué hacer</th><th scope="col">Qué evitar</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Roce sin ampolla</th><td>Para y revisa el ajuste del calzado y el calcetín.</td><td>Seguir con el mismo punto de presión.</td></tr>
-            <tr><th scope="row">Ampolla intacta</th><td>Protégela con un apósito acolchado.</td><td>Pincharla o pasarle un hilo.</td></tr>
-            <tr><th scope="row">Ampolla abierta</th><td>Limpia y protege la zona. Consulta si tienes dudas sobre la cura.</td><td>Recortar o tirar de la piel.</td></tr>
-            <tr><th scope="row">Dolor intenso, pus, calor local, rojez que avanza o fiebre</th><td>Busca atención sanitaria cuanto antes.</td><td>Tapar la lesión y continuar la etapa sin valoración.</td></tr>
+            <tr><th scope="row">Roce sin ampolla</th><td>Para, seca el pie y revisa los pliegues y costuras.</td><td>Esperar a la siguiente localidad para mirar qué pasa.</td></tr>
+            <tr><th scope="row">Ampolla cerrada</th><td>Limpia la zona con suavidad y protégela con un apósito.</td><td>Pincharla o pasarle un hilo.</td></tr>
+            <tr><th scope="row">Ampolla abierta</th><td>Conserva la piel que la cubre. Limpia y protege la zona.</td><td>Arrancar la piel o seguir usando el calzado que la causó.</td></tr>
+            <tr><th scope="row">Dolor intenso, pus o enrojecimiento que avanza</th><td>Interrumpe la marcha y pide valoración sanitaria cuanto antes.</td><td>Tapar la lesión y aplazar la consulta hasta terminar el Camino.</td></tr>
           </tbody>
         </table>
       </div>
@@ -67,17 +67,15 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Checklist: botiquín del Camino
 
   <section class="block" id="evitar-ampollas">
     <div class="narrow prose">
-      <span class="eyebrow">Prevención</span>
-      <h2>Cómo evitar ampollas: vaselina, calcetines y rutina</h2>
-      <p>Reducir la fricción y mantener los pies secos ayuda a prevenir ampollas. Prueba los calcetines y el calzado juntos antes del viaje.</p>
+      <span class="eyebrow">Antes del primer roce</span>
+      <h2>Cómo reducir el roce al caminar</h2>
+      <p>Empieza por comprobar en casa el calzado y los calcetines. Durante la marcha, revisa el pie en cuanto notes presión o escozor.</p>
       <ol>
-        <li><strong>Vaselina o barra antifricción antes de caminar</strong>, en talones, dedos y planta; la <a href="https://www.caminodesantiago.gal/es/preparate/recomendaciones-y-guia-para-mantener-el-estado-fisico-y-la-salud" rel="noopener" target="_blank">web oficial del Camino</a> recomienda la vaselina diaria.</li>
-        <li><strong>Calcetines técnicos o de merino, secos</strong>: cámbialos al menos una vez en etapas largas y siempre que se mojen. Cuáles elegir (merino, de dedos o doble calcetín) y cuántos pares llevar, en la <a href="/calcetines-camino-de-santiago/">guía de calcetines para el Camino</a>.</li>
-        <li><strong>Calzado ya probado, con espacio para los dedos y el talón sujeto</strong>; nunca lo estrenes en ruta. Lo explicamos en <a href="/calzado/">la guía de calzado para el Camino</a>.</li>
-        <li><strong>Esparadrapo preventivo</strong> en cuanto notes una zona caliente.</li>
-        <li><strong>Bastones en las bajadas largas</strong>: frenan el cuerpo y reducen el roce de los dedos contra la puntera. Altura y técnica, en la <a href="/bastones-camino-de-santiago/">guía de bastones para el Camino</a>.</li>
-        <li><strong>Pausas cada 2 horas</strong> para descalzarte y airear los pies; sigue la <a href="/calzado/#rutina">rutina diaria de pies del peregrino</a>.</li>
-        <li><strong>Mochila ligera y bien ajustada</strong>: más peso, más presión en el pie. Ver <a href="/mochila-del-camino/">qué llevar en la mochila</a> y <a href="/ajustar-mochila-camino/">cómo ajustarla</a>. Si vas en bicicleta, el peso va en las alforjas y cambia el tipo de roce: mira <a href="/bicicleta-camino-de-santiago/">qué bicicleta llevar</a>.</li>
+        <li><strong>Prueba el calzado en bajada.</strong> Comprueba que los dedos tengan espacio y el talón quede sujeto. Haz la <a href="/calzado/">prueba de talla y horma</a>.</li>
+        <li><strong>Lleva un par seco.</strong> Si se mojan, seca los pies y cámbiate. Ajusta <a href="/calcetines-camino-de-santiago/">los recambios de calcetines</a> a los lavados y al tiempo de secado.</li>
+        <li><strong>Revisa la piel en las paradas.</strong> Corrige pliegues, arena y costuras que te presionen. Consulta la <a href="/calzado/#rutina">rutina de cuidado de los pies</a>.</li>
+        <li><strong>Si usas vaselina,</strong> pruébala primero en piel sana. La <a href="https://www.caminodesantiago.gal/es/preparate/recomendaciones-y-guia-para-mantener-el-estado-fisico-y-la-salud" rel="noopener" target="_blank">Xunta de Galicia</a> la aconseja, aunque la <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10783476/" rel="noopener" target="_blank">evidencia sobre lubricantes y prevención de ampollas</a> sigue siendo limitada.</li>
+        <li><strong>Practica con la carga real.</strong> Prueba la <a href="/mochila-del-camino/">mochila</a> y <a href="/ajustar-mochila-camino/">ajusta las correas</a>. Si llevas <a href="/bastones-camino-de-santiago/">bastones</a>, ensaya también con ellos.</li>
       </ol>
     </div>
   </section>
@@ -85,26 +83,25 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Checklist: botiquín del Camino
   <section class="block alt" id="centro-de-salud">
     <div class="narrow prose">
       <span class="eyebrow">Señales de alarma</span>
-      <h2>Cuándo ir al centro de salud</h2>
+      <h2>Cuándo buscar atención sanitaria</h2>
       <p><strong>Ante un <a href="https://medlineplus.gov/spanish/ency/article/000045.htm">sangrado intenso o que no puedes controlar</a>, llama al 112 de inmediato.</strong></p>
-      <p>Busca atención sanitaria si la lesión duele mucho, no mejora o presenta alguno de estos signos.</p>
+      <p>Pide valoración cuanto antes si la ampolla duele mucho, se repite, te impide apoyar el pie o aparece cualquiera de estas señales.</p>
       <ul>
-        <li>Pus, mal olor o líquido turbio.</li>
-        <li>Enrojecimiento, calor o hinchazón que se extiende, o una línea roja que sube por la pierna.</li>
+        <li>Pus, secreción turbia o mal olor.</li>
+        <li>Aumento del calor, de la hinchazón o del enrojecimiento alrededor de la lesión.</li>
         <li>Fiebre o malestar general.</li>
-        <li>Una herida profunda o extensa.</li>
-        <li>Si tienes diabetes, mala circulación o inmunodepresión, pide valoración aunque la lesión parezca pequeña.</li>
+        <li>Una herida amplia o profunda.</li>
       </ul>
-      <p>En caso de urgencia, llama al <strong>112</strong>. Para más información oficial consulta la <a href="https://www.cultura.gob.es/consejo-jacobeo/dam/jcr:9c7ccd21-9f94-4d92-8816-e32b5326951b/Guia%20peregrino%20castellano.pdf" rel="noopener" target="_blank">Guía de emergencias para la peregrinación por los Caminos de Santiago</a> (Xunta de Galicia, publicada por el Consejo Jacobeo) y los <a href="https://www.saludcastillayleon.es/es/camino-santiago/problemas-salud-frecuentes-peregrino" rel="noopener" target="_blank">problemas de salud frecuentes del peregrino de Sacyl</a>.</p>
-      <p class="callout"><strong>Aviso sanitario:</strong> esta guía es información práctica para peregrinos y no sustituye el consejo de un profesional sanitario. Ante cualquier duda, pregunta en tu farmacia o centro de salud.</p>
+      <p>En una emergencia, llama al <strong>112</strong>. Consulta la <a href="https://www.cultura.gob.es/consejo-jacobeo/dam/jcr:9c7ccd21-9f94-4d92-8816-e32b5326951b/Guia%20peregrino%20castellano.pdf" rel="noopener" target="_blank">Guía de emergencias para la peregrinación por los Caminos de Santiago</a> (Xunta de Galicia, publicada por el Consejo Jacobeo) y los <a href="https://www.saludcastillayleon.es/es/camino-santiago/problemas-salud-frecuentes-peregrino" rel="noopener" target="_blank">consejos de Sacyl sobre problemas de salud en el Camino</a>.</p>
+      <p class="callout">Si tienes diabetes o mala circulación, consulta ante una ampolla en el pie aunque parezca pequeña. Esta información es general. Un profesional sanitario puede valorar la lesión y recomendarte los cuidados adecuados.</p>
     </div>
   </section>
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Checklist curada</span>
-      <h2>Qué llevar en el botiquín del Camino: checklist ({total} artículos)</h2>
-      <p class="lead">Los ejemplos de abajo cubren necesidades distintas. Elige según tu viaje y comprueba dónde podrás reponer material. La disponibilidad de farmacias cambia según la etapa y el horario.</p>
+      <span class="eyebrow">Preparar el viaje</span>
+      <h2>Qué llevar en el botiquín del Camino de Santiago</h2>
+      <p class="lead">Empieza por tu medicación habitual y por material para cubrir y proteger un roce. Estas {total} opciones responden a necesidades distintas. Elige solo lo que sepas usar y confirma qué servicios tendrás en cada etapa.</p>
       <Checklist checklist={botiquinChecklist} />
       <p class="callout" style="margin-top:2rem">Guarda los medicamentos en sus envases originales con la etiqueta visible y lleva la receta o el informe que corresponda. Consulta los <a href="https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/consejosSanitarios/consejosViajero.htm">consejos para viajeros del Ministerio de Sanidad</a>.</p>
     </div>
@@ -112,22 +109,22 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Checklist: botiquín del Camino
 
   <section class="block" id="kit">
     <div class="wrap">
-      <span class="eyebrow">El kit</span>
-      <h2>Kit de botiquín del peregrino</h2>
-      <p class="lead">Toma la lista como referencia. Si ya tienes material útil, revisa su estado y evita duplicarlo. Consulta a un profesional si tienes dudas sobre medicamentos o curas.</p>
-      <KitButton variant="band" href="/calzado/" title="Revisa el ajuste del calzado" label="Comprobar el calzado">Haz una caminata corta con la mochila cargada y con los mismos calcetines que usarás en el Camino.</KitButton>
+      <span class="eyebrow">Lo que ya tienes</span>
+      <h2>Cómo revisar un botiquín de casa</h2>
+      <p>Ábrelo y comprueba las fechas, el estado de los envases y el tamaño de los apósitos. Sustituye lo caducado o deteriorado y deja las piezas de uso frecuente en un bolsillo accesible.</p>
+      <KitButton variant="band" href="/calzado/#amoldar" title="Prueba el calzado con carga" label="Hacer la prueba de ajuste">Camina con la mochila y los calcetines de ruta. Anota si aparece algún roce y revisa el ajuste antes del viaje.</KitButton>
     </div>
   </section>
 
   <section class="block" id="que-no-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Peso muerto</span>
-      <h2>Qué no llevar en el botiquín</h2>
-      <p>Aligera el material duplicado y conserva lo que necesites para tu salud. Lleva toda la medicación indicada para el viaje.</p>
+      <span class="eyebrow">Revisar el contenido</span>
+      <h2>Qué puedes dejar fuera del botiquín</h2>
+      <p>Para reducir peso, empieza por las piezas repetidas. Mantén la medicación indicada y el material que necesites para el viaje.</p>
       <ul>
-        <li>Material que no sabes utilizar o que caducó.</li>
-        <li>Dos botiquines que cubren la misma necesidad.</li>
-        <li>Medicamentos sin identificar o para los que no tienes indicación.</li>
+        <li>Material caducado, deteriorado o que no sabes utilizar.</li>
+        <li>Dos estuches con el mismo contenido. Reúne las piezas que necesites en uno solo.</li>
+        <li>Medicamentos sin identificar o sin indicaciones claras para ti. Pregunta en farmacia si tienes dudas.</li>
       </ul>
     </div>
   </section>
@@ -135,13 +132,13 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Checklist: botiquín del Camino
   <section class="block alt" id="emergencias">
     <div class="narrow prose">
       <span class="eyebrow">Emergencias</span>
-      <h2>Emergencias en el Camino: a quién llamar y qué llevar</h2>
-      <p>En España, el número de emergencias es el <strong>112</strong>: es gratuito, funciona en toda la Unión Europea y te pone en contacto con ambulancia, bomberos o policía.</p>
+      <h2>Cómo pedir ayuda en el Camino</h2>
+      <p>Si hay una emergencia en España o en otro país de la Unión Europea, <strong>llama al 112</strong>. La llamada es gratuita.</p>
       <ul>
-        <li><strong>Durante la llamada</strong>, indica qué ha ocurrido y dónde estás. Da referencias como el pueblo o el mojón más cercano y las coordenadas del móvil si las tienes.</li>
+        <li><strong>Indica qué ha pasado y dónde estás.</strong> Da el nombre de la localidad o una referencia cercana. Si tienes las coordenadas del móvil, facilítalas y sigue las indicaciones del servicio de emergencias.</li>
         <li><strong>Documentación sanitaria.</strong> Comprueba tu cobertura antes de viajar y lleva una identificación. Si tienes derecho a la <a href="https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_es">Tarjeta Sanitaria Europea</a>, llévala para estancias temporales en otros países cubiertos. No sustituye a un seguro de viaje.</li>
-        <li><strong>Para algo leve:</strong> farmacia o centro de salud del pueblo. Pregunta en el albergue cuál es el más cercano.</li>
-        <li><strong>Información de contacto:</strong> apunta en la credencial o en el móvil un contacto de emergencia y tus alergias.</li>
+        <li><strong>Para una consulta leve,</strong> localiza una farmacia o un centro de salud y confirma el horario antes de desplazarte.</li>
+        <li><strong>Prepara un contacto de emergencia.</strong> Guarda su teléfono en un lugar accesible y lleva contigo la información sanitaria que puedas necesitar.</li>
       </ul>
       <p class="muted">Más información sobre el 112 en la <a href="https://digital-strategy.ec.europa.eu/es/policies/112" rel="noopener">Comisión Europea</a> y sobre la Tarjeta Sanitaria Europea en la <a href="https://pssc.seg-social.es/tarjeta-sanitaria-europea" rel="noopener">Seguridad Social</a>.</p>
     </div>
@@ -149,23 +146,20 @@ const jsonLd = [faqPage(botiquinFaqs), itemList('Checklist: botiquín del Camino
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Errores comunes</span>
-      <h2>Errores comunes en el botiquín y cómo evitarlos</h2>
-      <p>Estos son los fallos que más se repiten en esta parte de la preparación, y cómo evitarlos antes de salir.</p>
+      <span class="eyebrow">Antes de la primera etapa</span>
+      <h2>Tres comprobaciones antes de cerrar la mochila</h2>
       <ol>
-        <li><strong>Contar con reponerlo todo de camino.</strong> Comprueba horarios y lleva lo necesario aunque una farmacia esté cerrada. Revisa el peso en la <a href="/mochila-del-camino/">lista de la mochila</a>.</li>
-        <li><strong>Arrancar la piel de la ampolla.</strong> Deja la piel como cubierta natural; si la quitas, la herida queda abierta y se infecta con más facilidad.</li>
-        <li><strong>Tapar una herida sin revisarla.</strong> Si sospechas infección, busca atención sanitaria.</li>
-        <li><strong>Seguir caminando con dolor creciente.</strong> Para, revisa el pie y protege la zona roja antes de que salga la ampolla. Más en <a href="/calzado/#rutina">la rutina diaria de pies</a>.</li>
-        <li><strong>Ignorar el calzado.</strong> Si las ampollas se repiten en el mismo sitio, el problema suele ser la talla o el calcetín. Más en <a href="/calzado/">la guía de calzado</a>.</li>
+        <li>Repasa dónde guardarás lo necesario para un roce. Debe estar a mano en la <a href="/mochila-del-camino/">mochila de marcha</a>.</li>
+        <li>Comprueba que el par de recambio sigue seco y repasa la <a href="/calzado/#rutina">rutina para los pies</a>.</li>
+        <li>Localiza las farmacias y centros de salud que podrías necesitar. Confirma la disponibilidad si dependes de algún material concreto.</li>
       </ol>
     </div>
   </section>
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías</span>
-      <h2>Más guías para preparar tu Camino</h2>
+      <span class="eyebrow">Sigue con la preparación</span>
+      <h2>Calzado, calcetines y equipo de ruta</h2>
       <GuideLinks exclude="botiquin-y-ampollas" withMochila />
     </div>
   </section>
