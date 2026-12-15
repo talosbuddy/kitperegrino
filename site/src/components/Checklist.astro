@@ -37,11 +37,11 @@ let n = 0;
 ))}
 </div>
 <style>
-.groups { display: grid; gap: 3rem; }
+.groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; overflow-wrap: anywhere; }
   .group-title { display: flex; align-items: center; gap: .7rem; font-size: 1.5rem; margin: 0 0 1.1rem; }
   .gi { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: var(--on-primary); flex: none; }
   .gc { font-family: var(--mono); font-size: .8rem; font-weight: 500; background: var(--surface-container); color: var(--on-surface); border-radius: var(--pill); padding: .15rem .65rem; }
-  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.1rem; }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 1.1rem; }
   .card { display: flex; flex-direction: column; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow: hidden; transition: border-color var(--t-state); }
   .card:hover { border-color: var(--primary); }
   .card-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: .7rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--outline-variant); }
