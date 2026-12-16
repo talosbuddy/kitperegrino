@@ -287,6 +287,23 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   section.alt { background: var(--surface-low); }
   section.block + section.block:not(.alt) { border-top: 1px solid var(--outline-variant); }
   section.alt + section.block:not(.alt) { border-top: 0; }
+  .kit-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: .15rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .kit-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding-block: .35rem;
+    font-weight: 600;
+  }
   .source-note, .prose .source-note, .prose-article .source-note {
     font-size: .84rem; line-height: 1.55; color: var(--muted-ink); margin: 1.1rem 0 0; max-width: 76ch;
   }

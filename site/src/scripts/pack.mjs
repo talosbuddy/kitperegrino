@@ -128,8 +128,9 @@ function showComparison() {
 function showNeeds() {
   const pending = result.pending;
   const list = field('needs');
+  list.hidden = !pending.length;
   list.replaceChildren();
-  write(field('remaining'), pending.length ? 'Pendiente de conseguir. Estas piezas ya cuentan en el peso. Antes de comprar, comprueba si puedes pedirlas prestadas.'
+  write(field('remaining'), pending.length ? 'Lo que te falta ya cuenta en el peso. Antes de comprar, mira si te lo pueden prestar.'
     : 'Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.');
   const shopping = pricedNeeds(result.rows);
   field('store').hidden = !shopping;
@@ -137,7 +138,7 @@ function showNeeds() {
   const link = field('budget');
   link.hash = budgetFragment(shopping, pending.length);
   if (pending.length && result.valid) {
-    const action = shopping ? 'Abrir un presupuesto con ' + price(shopping.cents) + ' de equipo'
+    const action = shopping ? 'Pasar ' + price(shopping.cents) + ' al presupuesto'
       : 'Añadir el coste al presupuesto';
     write(link, action + ' ↗');
     link.setAttribute('aria-label', action + ' (abre otra pestaña)');
@@ -149,22 +150,43 @@ function showNeeds() {
   }
   for (const item of pending) {
     const link = document.getElementById('c-' + item.id).closest('.piece').querySelector('.advice');
-    const entry = listEntry(list, (item.qty > 1 ? item.qty + ' × ' : '') + item.name);
+    const model = modelFor(item);
+    const piece = kit.find(part => part.id === item.id);
+    const line = document.createElement('span');
+    line.className = 'need-line';
+    line.textContent = model ? piece.title : (item.qty > 1 ? item.qty + ' × ' : '') + item.name;
+    const entry = listEntry(list, line);
+    if (model) {
+      const amount = document.createElement('strong');
+      amount.textContent = price(model.cents);
+      line.append(amount);
+      const option = document.createElement('span');
+      option.className = 'option';
+      option.textContent = pieceName(model) + ' · ' + weight(model.grams);
+      entry.append(option);
+    }
+    const actions = document.createElement('span');
+    actions.className = 'need-links';
     if (link) {
       const advice = link.cloneNode(true);
       advice.hidden = false;
-      entry.append(' · ', advice);
+      actions.append(advice);
     }
-    const model = modelFor(item);
-    if (model || kit.some(part => part.id === item.id)) {
+    if (piece) {
       const choice = document.createElement('a');
       choice.target = '_blank';
       choice.rel = 'noopener noreferrer';
       choice.href = model ? model.url : '/#kit-' + item.id;
-      choice.textContent = model ? pieceName(model) + ' en Decathlon ↗' : 'Comparar en el kit ↗';
-      choice.setAttribute('aria-label', choice.textContent + ' · ' + item.name + ' (abre otra pestaña)');
-      entry.append(' · ', choice);
+      const name = model ? 'Ver en Decathlon' : 'Comparar en el kit';
+      const detail = model ? piece.title + ', ' + pieceName(model) + ', ' + price(model.cents) : item.name;
+      choice.setAttribute('aria-label', name + ' · ' + detail + ' (abre otra pestaña)');
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      choice.append(name, arrow);
+      actions.append(choice);
     }
+    if (actions.children.length) entry.append(actions);
   }
 }
 

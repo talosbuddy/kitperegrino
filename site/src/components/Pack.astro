@@ -17,8 +17,11 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
       <a href="#mis-datos" id="kp-return">Recuperar mi lista</a>
     </div>
     <p class="from-kit" id="kp-from-kit" hidden>
-      <span id="kp-kit-note"></span>{' '}
-      <a href="#mi-lista">Ver pendientes</a> · <a id="kp-edit-kit" href="/#kit">Ver la selección inicial</a>
+      <span id="kp-kit-note"></span>
+      <span class="kit-actions">
+        <a href="#mi-lista">Ver pendientes</a>
+        <a id="kp-edit-kit" href="/#kit">Ver el kit inicial</a>
+      </span>
     </p>
     <noscript>
       <p class="notice">Sin JavaScript verás un ejemplo de {inKg(start.total)}. Para calcular a mano, suma los gramos de lo que irá en la mochila y divide entre mil. <a href="#agua-comida">Ver el ejemplo paso a paso</a>.</p>
@@ -165,12 +168,12 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
           <h3 id="kp-overview">{inKg(start.total)} al salir</h3>
           <div id="kp-tips">
             <p id="kp-remaining">Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.</p>
-            <ul id="kp-needs"></ul>
+            <ul id="kp-needs" role="list" hidden></ul>
             <div id="kp-basket" hidden>
               <a id="kp-budget" href="/calculadora-presupuesto-camino/#calculadora" target="_blank" rel="noopener noreferrer">Abrir el presupuesto</a>
               <p class="caption" id="kp-priced"></p>
             </div>
-            <p class="caption" id="kp-store" hidden>Precios de referencia en Decathlon España a <time datetime={checked}>{checkedLabel}</time>, sin envío. Los enlaces a la tienda se abren en otra pestaña y no generan comisión.</p>
+            <p class="caption" id="kp-store" hidden>Decathlon España, <time datetime={checked}>{checkedLabel}</time>. Precios sin envío. Enlaces sin comisión, en otra pestaña.</p>
           </div>
           <p class="caption" id="kp-hint">Confirma cuánto necesitas de agua y comida. Repasa tu documentación, tu medicación si la necesitas y la protección para el tiempo previsto.</p>
           <div class="buttons">
@@ -223,7 +226,6 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .error { color: #983b19; font-weight: 600; font-size: .95rem; }
   .pack .ph-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .45rem; margin-bottom: 1.3rem; }
   .pack .from-kit { max-width: 64ch; margin: 0 0 1.25rem; color: var(--primary); }
-  .pack .from-kit a { font-weight: 600; }
   .pack .ph-head h2 { margin: 0; }
   .pack .ph-head a, .pack .to-end { font-weight: 600; font-size: .96rem; }
   .pack .to-end { display: inline-block; margin-top: 1rem; }
@@ -270,7 +272,7 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .compare { padding: 1.2rem; }
   .pack #kp-diff { margin-bottom: .85rem; }
   .pack #kp-gap { font-weight: 600; }
-  .pack #kp-changes, .pack #kp-needs { padding-left: 1.1rem; margin: .45rem 0 0; }
+  .pack #kp-changes { padding-left: 1.1rem; margin: .45rem 0 0; }
   .pack #kp-changes { font-size: .95rem; }
   .pack .personal { margin-top: .9rem; border-bottom: 1px solid var(--outline-variant); }
   .pack .personal summary { padding: .65rem 0; font-size: .965rem; font-weight: 600; color: var(--primary); }
@@ -304,8 +306,36 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .take h3 { margin-top: .15rem; }
   .pack .take .buttons, .pack .take .caption { margin-top: 1rem; }
   .pack .take .secondary { gap: .25rem 1rem; margin: .45rem 0; }
-  .pack #kp-needs a { font-weight: 600; }
-  .pack #kp-needs li { margin-bottom: .45rem; }
+  .pack #kp-needs { list-style: none; padding: 0; margin: .85rem 0 0; }
+  .pack #kp-needs li { padding: .8rem 0; border-top: 1px solid var(--outline-variant); }
+  .pack #kp-needs li:last-child { border-bottom: 1px solid var(--outline-variant); }
+  .pack #kp-needs .need-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem;
+    color: var(--primary);
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .pack #kp-needs .need-line strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pack #kp-needs .option { color: var(--on-surface-variant); font-size: .92rem; }
+  .pack #kp-needs .need-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.25rem; }
+  .pack #kp-needs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .3rem;
+    font-weight: 600;
+    font-size: .95rem;
+  }
+  .pack #kp-needs .advice { font-weight: 500; color: var(--on-surface-variant); }
+  .pack .take #kp-priced, .pack .take #kp-store { margin-top: .35rem; }
+  .pack .take #kp-store { font-size: .86rem; line-height: 1.5; color: var(--muted-ink); }
+  @media (max-width: 24rem) {
+    .pack #kp-needs .need-links { column-gap: .85rem; }
+    .pack #kp-needs a { font-size: .9rem; }
+  }
   .pack #kp-message:not(:empty) { margin: .6rem 0; }
   @media (max-width: 980px) {
     .pack .workbench { grid-template-columns: minmax(0, 1fr) minmax(18rem, .68fr); gap: 1.25rem; }

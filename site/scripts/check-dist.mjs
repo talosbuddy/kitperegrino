@@ -20,7 +20,7 @@ for (const {src, sizes} of [...manifest.icons, {src: '/apple-touch-icon.png', si
   assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], size, src);
 }
 const inventory = new Set(readdirSync(root, { recursive: true }));
-const files = [...inventory].filter(f => /\.(html|txt|xml|js|json)$/.test(f));
+const files = [...inventory].filter(f => /\.(html|txt|xml|js|json|css)$/.test(f));
 const docs = new Map();
 const ids = new Map();
 const seen = { title: new Set(), description: new Set(), h1: new Set() };
@@ -46,6 +46,10 @@ for (const file of files) {
   assert.doesNotMatch(html, /xxxx-21|amazon\.es\/gp\/aws\/cart|productos comprobados en Amazon|kit en un clic/i, file);
   // El observador de pruebas no debe llegar a la web ni activar estadísticas.
   assert.doesNotMatch(html, /page_view|shop_click|affiliate_click|kit_change|budget_start|chart_request|sheet_request/, file + ' · medición inesperada');
+  // En un bloque is:global, Astro deja :global() intacto y el navegador ignora la regla.
+  if (/\.(css|html)$/.test(file)) {
+    assert.ok(!/:global\(/.test(html), file + ' · selector :global() sin compilar');
+  }
   if (!file.endsWith('.html')) continue;
   const unfinished = /<[^>]*\sclass="[^"]*\b(?:todo-banner|placeholder)\b[^"]*"|\[(?:NOMBRE TITULAR|NIF|DOMICILIO|EMAIL DE CONTACTO)\]/i;
   assert.ok(!unfinished.test(html), file + ' · hay contenido legal pendiente');
