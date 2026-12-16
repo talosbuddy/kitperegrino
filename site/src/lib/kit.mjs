@@ -20,6 +20,7 @@ export function selection(choices = {}) {
   return {
     items, count: carried.length, needed: pending.length,
     grams: carried.reduce((g, i) => g + i.grams, 0),
+    ownCents: carried.reduce((c, i) => c + (i.state === 'own' ? i.cents : 0), 0),
     cents: pending.reduce((c, i) => c + i.cents, 0),
     fragment: '#kit1-' + states + '-' + items[1].key + '-' + items[2].key,
   };

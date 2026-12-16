@@ -9,7 +9,10 @@ import GuideLinks from '../components/GuideLinks.astro';
 import { guides } from '../data/site';
 import Faq from '../components/Faq.astro';
 import { website, faqPage } from '../data/schema';
+import { checkedLabel } from '../data/kit.mjs';
+import { price, weight, selection } from '../lib/kit.mjs';
 const site = 'https://kitperegrino.com';
+const example = selection();
 const glosario = [
   ['Credencial', 'El documento donde guardas los sellos de cada etapa. Te identifica como peregrino y permite acreditar tu recorrido.'],
   ['Compostela', 'Certificado gratuito que expide la Catedral de Santiago a quienes peregrinan con sentido cristiano y cumplen los requisitos del recorrido.'],
@@ -31,6 +34,7 @@ const glosario = [
 ];
 const homeFaqs = [
   { q: '¿Qué incluye un kit del peregrino para el Camino de Santiago?', a: 'Para caminar de albergue en albergue puedes empezar por la mochila, la protección para la lluvia, el saco adecuado para la cama y una toalla. Completa la lista con calzado probado, ropa de recambio, aseo, documentación, agua y comida para cada etapa.' },
+  { q: '¿Cuánto cuesta un kit para el Camino de Santiago?', a: 'La mochila de 35 L, el poncho S/M, el saco sábana de algodón y la toalla de esta selección suman ' + price(example.cents) + ' y pesan ' + weight(example.grams) + '. Son precios de Decathlon España del ' + checkedLabel + ', sin envío. El calzado, la ropa y el resto de la mochila van aparte.' },
   { q: '¿Cuánto equipo necesito si es mi primer Camino?', a: 'Empieza por la ropa que ya has usado para caminar, el calzado y la mochila. Añade lo necesario para la lluvia y para dormir según el alojamiento. Sal a caminar con la carga completa antes de decidir qué te falta.' },
   { q: '¿Cuánto cuesta la Compostela?', a: 'La Compostela es gratuita. Se recoge en persona en la Oficina del Peregrino en Santiago. El certificado de distancia es un documento distinto.' },
   { q: '¿Puedo hacer el Camino por partes en distintos años?', a: 'Sí. Si quieres solicitar la Compostela, retoma la ruta donde la dejaste y conserva el orden de las etapas y las fechas de los sellos. Si haces solo la distancia mínima, sella al iniciar y terminar cada etapa.' },

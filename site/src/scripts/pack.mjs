@@ -190,6 +190,13 @@ function render() {
     'Sustituye los pesos de ejemplo por los de tu equipo.';
   write(field('caution'), caution);
   field('problems').hidden = valid;
+  const cover = result.selected.find(item => item.id === 'funda');
+  const poncho = result.pending.find(item => item.id === 'chubasquero' && modelFor(item));
+  const rain = field('rain');
+  rain.hidden = !valid || !cover || !poncho || !result.selected.some(item => item.id === 'mochila');
+  if (!rain.hidden) {
+    write(field('rain-check'), 'La funda suma ' + inG(cover.weight) + '. Prueba si el poncho cubre la mochila llena antes de decidir si necesitas las dos piezas.');
+  }
   write(field('overview'), ready ? inKg(total) + ' al salir' : caution);
   showReference();
   showComparison();
@@ -371,7 +378,9 @@ form.addEventListener('keydown', event => {
 form.addEventListener('input', event => {
   if (event.target === field('bw')) return showReference();
   const part = event.target.closest('.piece');
-  if (part?.dataset.variant) delete part.dataset.variant;
+  // El precio sigue disponible al deshacer un cambio de estado en esta visita.
+  // Un peso propio sí desvincula el modelo, aunque coincida después con el de la ficha.
+  if (part?.dataset.variant && event.target.matches('.grams input')) delete part.dataset.variant;
   if (event.target.id.startsWith('kp-new-')) {
     field('item-error').hidden = true;
     mark(field('new-name'), false);
@@ -400,6 +409,12 @@ form.addEventListener('click', event => {
   closeConfirm(false);
   switch (action.id) {
     case 'kp-add-btn': addItem(); break;
+    case 'kp-find-cover': {
+      const control = document.getElementById('c-funda');
+      control.closest('details').open = true;
+      control.focus();
+      break;
+    }
     case 'kp-pin': snapshot = result; showComparison(); break;
     case 'kp-unpin': snapshot = null; showComparison(); field('pin').focus(); break;
     case 'kp-file': file(); break;

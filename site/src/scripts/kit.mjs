@@ -79,6 +79,9 @@ function show() {
     const status = row.querySelector('[data-resolved]');
     status.hidden = !buy.hidden;
     status.textContent = item.state === 'own' ? 'Cuenta en el peso' : 'Fuera del kit';
+    const amount = row.querySelector('[data-subtotal]');
+    amount.hidden = status.hidden;
+    amount.textContent = 'Ver total · ' + price(plan.cents) + ' ↓';
     for (const note of row.querySelectorAll('[data-compare]')) {
       note.hidden = buy.hidden || item.key !== note.dataset.compare;
     }
@@ -92,14 +95,19 @@ function show() {
   node('explain').textContent = !plan.count
     ? 'Has quitado las cuatro piezas. Revisa antes de salir cómo vas a llevar tus cosas y a protegerte del frío y la lluvia.'
     : !plan.needed ? 'Ya tienes lo que has elegido. Cambia los pesos de referencia por los de tu equipo en «Mi mochila».'
+    : plan.ownCents ? 'Has descontado ' + price(plan.ownCents) + ' por usar tu equipo. Aún contamos su peso de referencia.'
     : 'Lo que ya tienes cuenta en el peso, pero se descuenta del precio.';
   node('pack').hash = plan.fragment;
   node('budget').hash = plan.fragment;
 }
 
+// Al volver de #mi-kit, el historial puede traer otra vez el enlace de entrada.
+// Solo aplicamos una selección compartida si es distinta de la que ya abrimos.
+let opened;
 function restore() {
   const plan = readSelection(window.location.hash);
-  if (!plan) return;
+  if (!plan || plan.fragment === opened) return;
+  opened = plan.fragment;
   for (const { id, key, state } of plan.items) {
     const row = node(id);
     row.querySelector('select').value = state;
@@ -113,6 +121,15 @@ node('copy').addEventListener('click', share);
 for (const el of section.querySelectorAll('fieldset, select')) el.hidden = false;
 restore();
 show();
-section.addEventListener('change', show);
+section.addEventListener('change', () => {
+  // Si se edita una lista recibida, no dejar una selección antigua en la barra.
+  // El botón de compartir copia la selección actual.
+  if (readSelection(window.location.hash)) {
+    try {
+      window.history.replaceState(window.history.state, '', '#kit');
+    } catch { /* En un navegador restringido, el cambio sigue siendo local. */ }
+  }
+  show();
+});
 window.addEventListener('pageshow', event => { if (event.persisted) show(); });
 window.addEventListener('hashchange', () => { restore(); show(); });

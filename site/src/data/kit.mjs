@@ -15,11 +15,11 @@ export const kit = [
   },
   {
     id: 'chubasquero', title: 'Poncho de lluvia', guide: '/poncho-o-chubasquero-camino/',
-    advice: 'Cubre también la mochila. Si el viento te levanta los bajos, prueba una chaqueta y una funda de mochila.',
+    advice: 'Cubre mochilas de hasta 60 L. Si el viento levanta los bajos, compara con una chaqueta y una funda.',
     options: [
-      { key: 'sm', label: 'S/M', model: 'MT500 de 60 L', grams: 340, cents: 2499,
+      { key: 'sm', label: 'S/M', height: '157–173 cm', model: 'MT500 de 60 L', grams: 340, cents: 2499,
         url: 'https://www.decathlon.es/es/p/poncho-impermeable-de-montana-y-trekking-60l-forclaz-mt500/324443/c382m8586260' },
-      { key: 'lxl', label: 'L/XL', model: 'MT500 de 60 L', grams: 380, cents: 2499,
+      { key: 'lxl', label: 'L/XL', height: '174–190 cm', model: 'MT500 de 60 L', grams: 380, cents: 2499,
         url: 'https://www.decathlon.es/es/p/poncho-impermeable-de-montana-y-trekking-60l-forclaz-mt500/324443/c382m8586260' },
     ],
   },

@@ -100,6 +100,10 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
         <div class="contents" id="lista">
           <h3>Revisa el equipo</h3>
           <p>Pesa cada pieza en gramos. <strong>«Me falta»</strong> la incluye en el peso y la anota como pendiente. Con <strong>«No lo llevo»</strong> la quitas de la suma.</p>
+          <p id="kp-rain" class="hint" hidden>
+            <span id="kp-rain-check"></span>{' '}
+            <button type="button" id="kp-find-cover" class="plain" disabled>Revisar la funda</button>
+          </p>
           <div class="sections">
             {equipment.map((group, i) => (
               <details class="box pieces" open={i === 0}>

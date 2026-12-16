@@ -36,6 +36,8 @@ test('Alternativas de saco y talla. Se paga solo lo pendiente y se pesa lo que s
   assert.equal(own.grams, 960 + 380 + 500);
   assert.equal(own.count, 3);
   assert.equal(own.needed, 2);
+  assert.equal(own.ownCents, 3499);
+  assert.equal(full.ownCents, 0);
 });
 
 test('Las 324 combinaciones viajan sin campos libres y sustituyen las cuatro filas solo una vez', () => {
@@ -48,6 +50,8 @@ test('Las 324 combinaciones viajan sin campos libres y sustituyen las cuatro fil
     const plan = selection(choices);
     fragments.add(plan.fragment);
     assert.deepEqual(readSelection(plan.fragment), plan);
+    const prices = plan.items.reduce((all, i) => all + (i.state === 'skip' ? 0 : i.cents), 0);
+    assert.equal(plan.cents + plan.ownCents, prices);
     const list = applyKit(rows, plan);
     assert.deepEqual(list, applyKit(list, plan));
     assert.equal(list.length, rows.length);

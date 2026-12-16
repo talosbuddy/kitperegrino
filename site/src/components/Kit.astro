@@ -17,8 +17,9 @@ const glance = [
   <div class="wrap kit-layout">
     <div class="pitch">
       <h2 id="kit-title">Tu kit para el Camino</h2>
-      <p>Empieza por cuatro piezas para caminar de albergue en albergue. Marca lo que ya tienes y verás cuánto te costaría el resto.</p>
-      <p class="source">Precios de referencia en España a <time datetime={checked}>{checkedLabel}</time>, sin envío. Cada pieza se compra por separado en Decathlon. Los enlaces no generan comisión.</p>
+      <p>Cuatro piezas para ir de albergue en albergue. Si ya tienes mochila, márcala y verás cuánto te cuesta el resto.</p>
+      <p class="source">Precios de Decathlon España del <time datetime={checked}>{checkedLabel}</time>, sin envío. Cada pieza se compra por separado. Los enlaces no generan comisión.</p>
+      <p class="credential">¿Buscas la credencial? <a href="/credencial-del-peregrino/#donde-conseguirla">Dónde conseguirla</a></p>
       <a class="jump" href="#mi-kit">Ver el total<span id="kit-glance"> · {price(start.cents)} · {weight(start.grams)}</span> <Arrow down /></a>
     </div>
 
@@ -42,11 +43,11 @@ const glance = [
                 <p>{advice} <a class="why" href={guide}>Cómo elegir<span class="screen"> · {title}</span></a></p>
                 {options.length > 1 && (
                   <fieldset hidden>
-                    <legend class="screen">{id === 'saco' ? 'Tejido del saco sábana' : 'Talla del poncho de lluvia'}</legend>
+                    <legend class="screen">{id === 'saco' ? 'Tejido del saco sábana' : 'Talla del poncho de lluvia según la estatura indicada por Decathlon'}</legend>
                     {options.map((variant, j) => (
                       <label>
                         <input type="radio" name={'variant-' + id} value={variant.key} checked={!j} />
-                        {variant.label}
+                        {variant.label}{'height' in variant && <span class="fit">{variant.height}</span>}
                       </label>
                     ))}
                   </fieldset>
@@ -57,7 +58,7 @@ const glance = [
                 {id === 'saco' && (
                   <p class="difference" data-compare="seda" hidden>Con <a href={cotton.url} target="_blank" rel="noopener noreferrer">el de algodón<span class="screen"> en Decathlon (abre otra pestaña)</span></a> gastas <strong>{price(silk.cents - cotton.cents)} menos</strong> y llevas {weight(cotton.grams - silk.grams)} más.</p>
                 )}
-                {id === 'chubasquero' && <noscript><p>S/M · {weight(small.grams)}. L/XL · {weight(large.grams)}.</p></noscript>}
+                {id === 'chubasquero' && <noscript><p>S/M ({small.height}) · {weight(small.grams)}. L/XL ({large.height}) · {weight(large.grams)}.</p></noscript>}
               </div>
               <div class="controls">
                 <select aria-label={'Estado · ' + title} hidden>
@@ -69,16 +70,18 @@ const glance = [
                   Ver en Decathlon<span class="screen"> · {title} (abre otra pestaña)</span><span aria-hidden="true">↗</span>
                 </a>
                 <span class="included" data-resolved hidden></span>
+                <a class="subtotal" href="#mi-kit" data-subtotal hidden>Ver total</a>
               </div>
             </li>
           );
         })}
       </ul>
       <div class="source">
-        <p>Consulta el precio final y las existencias en la tienda. Las ilustraciones representan el tipo de equipo.</p>
+        <p>Comprueba el precio final y la disponibilidad en la tienda.</p>
         <details>
-          <summary>Cómo comparamos pesos y precios</summary>
+          <summary>De dónde salen los pesos y los precios</summary>
           <p>Sumamos una unidad de cada pieza que llevas. Para la mochila y la toalla usamos el campo técnico «Peso» de la ficha, {weight(kit[0].options[0].grams)} y {weight(kit[3].options[0].grams)}. En el texto de esas mismas fichas aparecen 940 y 90 g. Pesa tu unidad para afinar el cálculo.</p>
+          <p>Las estaturas de las tallas S/M y L/XL proceden de la guía del poncho MT500. Pruébate el poncho con la mochila llena antes de elegir.</p>
           <p>Los enlaces llevan a las fichas que consultamos en Decathlon España. <a href="/como-seleccionamos/#kit">Cómo elegimos estos modelos</a>.</p>
         </details>
       </div>
@@ -105,7 +108,7 @@ const glance = [
       </details>
       <a class="complete" id="kit-pack" href="/calculadora-peso-mochila/#calculadora">Completar mi mochila <Arrow /></a>
       <a class="budget" id="kit-budget" href="/calculadora-presupuesto-camino/#calculadora">Calcular el presupuesto del viaje</a>
-      <p class="source">En «Mi mochila» podrás añadir la ropa, el agua, la comida y tus objetos personales.</p>
+      <p class="source">Añade tu ropa, el agua y la comida en «Mi mochila».</p>
       <div class="tools" id="kit-share" hidden>
         <button type="button" id="kit-copy" aria-describedby="kit-included">Copiar enlace del kit</button>
         <a href="#kit" class="adjust">Volver a elegir <span aria-hidden="true">↑</span></a>
@@ -146,6 +149,9 @@ const glance = [
   .source p + p { margin-top: .5rem; }
   .pitch .source, .selection .source { margin-top: 1rem; }
   summary { display: list-item; padding: .6rem 0; cursor: pointer; color: var(--primary); font-weight: 600; }
+  .credential { margin-top: .85rem; font-size: .92rem; color: var(--on-surface-variant); }
+  .credential a { font-weight: 600; }
+  .subtotal { display: none; }
   .included { color: var(--on-surface-variant); font-size: .9rem; }
   .shopping { border-block: 1px solid var(--outline-variant); margin: 0 0 1.15rem; }
   .shopping summary { line-height: 1.5; font-size: 1rem; min-height: 44px; }
@@ -187,6 +193,7 @@ const glance = [
   .controls, fieldset { display: flex; flex-wrap: wrap; align-items: center; }
   .controls { grid-area: choices; gap: .45rem 1.45rem; margin-top: .3rem; }
   fieldset { padding: 0; margin: .2rem 0 0; border: 0; gap: 0 1.2rem; min-width: 0; }
+  .fit { font-size: .86rem; font-weight: 400; color: var(--on-surface-variant); white-space: nowrap; }
   fieldset label { cursor: pointer; gap: .4rem; font-weight: 600; color: var(--primary); }
   input[type=radio] { margin: 0; width: 1.17rem; height: 1.17rem; cursor: pointer; }
   .shop { gap: .36rem; font-weight: 600; }
@@ -205,6 +212,8 @@ const glance = [
     .pitch > p:first-of-type { max-width: 65ch; }
     .bill .source, .bill .explain { max-width: 58ch; }
     .adjust { display: inline-flex; }
+    .included { display: none; }
+    .subtotal { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 600; }
     .jump { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; min-height: 44px; font-weight: 600; font-size: .945rem; margin-top: .35rem; }
     .complete, .budget { width: auto; margin-right: 1.4rem; }
     .figures { gap: .8rem 3rem; }
@@ -225,7 +234,7 @@ const glance = [
   }
   @media (max-width: 23rem) {
     .controls { gap: .2rem .55rem; }
-    .shop, .included { font-size: .86rem; gap: .2rem; }
+    .shop, .subtotal { font-size: .86rem; gap: .2rem; }
     select { min-width: 0; padding-inline: .35rem; }
     .part { column-gap: .5rem; }
   }
