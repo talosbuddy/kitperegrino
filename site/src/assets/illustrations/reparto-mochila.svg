@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 640 360">
+  <title>Cómo repartir el peso de una mochila</title>
+  <desc>Vista lateral con los tirantes a la izquierda. El impermeable va arriba, el recipiente con comida junto al respaldo y el saco ligero en el fondo.</desc>
+  <rect fill="#fcfaf5" width="640" height="360"/>
+  <defs>
+    <g id="comida" stroke="#183d36" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#d9dacf" stroke="none" d="M3 62 55 80l102-22-81-11z"/>
+      <path fill="#5e9d96" d="M11 22 144 19l-7 35q-2 6-7 6L65 73q-7 2-17-2L18 60q-6-2-6-11z"/>
+      <path fill="#347874" d="m14 34 44 14-1 24q-6 1-13-3L17 59q-4-1-4-8z"/>
+      <path fill="#73b4ac" d="M57 44l84-18-3 15-80 17z" stroke="none"/>
+      <path fill="#266360" d="M5 25q0-5 9-7L90 4q6-1 13 1l41 12q5 1 4 7l-1 7q-2 3-10 5L67 51q-10 2-19-2L10 37q-7-2-6-7z"/>
+      <path fill="#bbdcd0" d="M7 24q0-4 9-7L91 3q5-1 16 2l37 10q8 6-2 10L63 42q-6 1-14-2L10 28q-6-1-3-4z"/>
+      <path fill="#76b2a7" d="M21 22 97 8l33 11-71 15z"/>
+      <path fill="#f3c556" d="m78 38 32-7 1 11-3 4-24 5-6-2z"/>
+      <path fill="none" stroke-width="1.5" d="m99 15-21 4m15-1-8 2m-42 33-10-4m-3 6-7-3m100-10 9-2m-46 6 19-4"/>
+      <path fill="none" stroke-width="1.6" stroke="#edf6ea" d="m31 21 51-9m20 43 24-5m-61 8-1 9m-3-22 11-3M35 32l16 5"/>
+    </g>
+    <path id="lineas" d="M291 113C347 113 385 70 440 70 M227 184C300 183 365 184 436 184 M297 269C361 269 382 282 448 282"/>
+  </defs>
+  <g transform="translate(30 12) scale(.93)">
+    <path fill="#dedfd3" d="M45 311q46-10 140-4t179 9q20 13-65 13l-163-3q-56 2-91-15z"/>
+    <g stroke="#183d36" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+      <!-- Tirantes acolchados, elevador y ajuste inferior -->
+      <path fill="#294539" d="M154 245l-63-69-5 6 30 48 52 47 7-14z"/>
+      <path fill="#58806a" d="M169 119C132 68 61 74 66 137q2 21 22 54l15-9q-24-50-10-59 13-13 57 42l18-6z"/>
+      <path fill="#7fa184" d="M146 115C115 84 80 94 82 128q2 28 26 65l13-10q-24-33-17-54 9-12 44 29z"/>
+      <path fill="#335b4d" d="M153 122C123 89 94 112 102 145l9 23 10 15-11-3q-30-31-17-62 24-26 60-7z"/>
+      <path fill="#719478" d="M176 93 105 99q-5 2-8 7l8 3 68-4z"/>
+      <path fill="#eaba4a" d="m108 93 18 2-2 14-17-1zM101 181l16-10 5 10-16 13z"/>
+      <path fill="#24453d" d="M109 192l9-7 62 87-9 5z"/>
+      <path fill="none" stroke="#ccdec2" stroke-width="1.6" d="M97 94Q59 99 72 149m20-5 8 20M131 99l29-1"/>
+      <!-- Respaldo y cinturón -->
+      <path fill="#365849" d="M144 92q-2-33 25-32l30 2-7 239-43 1-11-27 13-64-10-76z"/>
+      <path fill="#658671" d="M142 109q-9 4-11 13l4 55q0 12 23 14l-2-78zM145 201q-6 6-8 23l-5 31 25-8 2-40z"/>
+      <path fill="none" stroke-width="2" d="m136 133 12-10m-11 20 15-12m-14 23 12-10m-10 22 7-6m-4 66 7-8m-8 20 10-11m-21-85 3 35"/>
+      <path fill="#6a8d6d" d="M171 251q-37-15-58-4l-58 24-12 27 38 6q14 0 33 4l29 4 34-8z"/>
+      <path fill="#3e6756" d="m95 273 8-13q5-6 30-7l19 8-2 32q-23 13-49-2z"/>
+      <path fill="#284c42" d="M108 270q-24 9-65 9l-3 12 63-4z"/>
+      <path fill="#f1c458" d="m37 275 21 2-2 18-21-1-7-5 2-11z"/>
+      <path fill="none" stroke-width="1.7" d="M45 281l-1 9m65-23 32 4m-12 5 12 1m-20 1-9 7m9-7-2 11"/>
+      <!-- Cuerpo de la mochila y borde de la sección -->
+      <path fill="#3c6853" d="M176 79q-13 7-13 27l1 151q-1 39 15 50 19 14 111 12 62-2 66-29l-2-75-16-95-21-34z"/>
+      <path fill="#789673" d="M166 93q-13 8-8 43l9 68-5 70q-1 34 23 35l132 1q26-5 30-24l-4-74-17-111-6-14z"/>
+      <path fill="#284e40" d="m327 152 18-3 24 110-15 18-13-25z"/>
+      <path fill="#5d8368" d="M341 188q19-9 23 0l11 57-4 23-19 1-3-38z"/>
+      <path fill="#436d51" d="M327 244l25-5 6 52q-1 26-28 25l-30-2z"/>
+      <path fill="#fcf1d7" d="M182 81q-11 2-9 39l7 75-6 79q-1 20 17 20l121 3q21-2 20-29l-3-54-16-110-12-26z"/>
+      <path fill="#d0b882" stroke="none" d="M187 99q-9 26-5 62l10 36-12 59 13 28 107-1 18 4q10-2 8-39l-23-147z"/>
+      <!-- Chaqueta impermeable accesible nada más abrir -->
+      <path fill="#dc733b" d="M182 109q12-20 42-19l77-5q13 6 9 23 8 20-5 24l-103 6q-18-1-20-13z"/>
+      <path fill="#f2a64a" d="M182 110q-3-12 14-18l62-3 29-8q15 0 19 15l-6 13-75 7-34 2z"/>
+      <path fill="none" stroke-width="1.7" d="m188 126 36-1m16 0 53-4m10-8-52 3m-45-14 20-2m36 13 14-2"/>
+      <path fill="#2b5141" d="m230 92 14-2 6 46-15 2z"/>
+      <!-- La carga densa va contra el respaldo -->
+      <g transform="translate(179 134)">
+        <path fill="#4a8f84" d="m2 15 0 68q0 11 8 12l60-1 5-67L68 6z"/>
+        <path fill="#76b2a7" stroke="none" d="m11 20 44 1 10 62-45 5z"/>
+        <path fill="#256860" d="M1 27V10q1-6 10-7h57l5 8 1 12z"/>
+        <path fill="#bbdcd0" d="M0 14V9q1-6 9-6h58l6 10z"/>
+        <path fill="#f3c556" d="m25 15 24-1 0 15-20 2-4-4z"/>
+        <path fill="none" stroke-width="2" d="M17 76l2-30m7 39 28-4"/>
+        <path fill="none" stroke="#e4edcf" stroke-width="2" d="M11 39l1 30M29 22l14-1"/>
+      </g>
+      <!-- Ropa blanda rellena el lateral -->
+      <path fill="#94ac87" d="M261 139q9-4 40-3l11 7 11 76-5 12-48 2-14-16-5-53z"/>
+      <path fill="#6d8d69" d="M256 170q22-20 27-9l7 61-16 10q-22 5-18-62z"/>
+      <path fill="none" stroke-width="1.9" d="M284 162q13-20 22-13l9 63-13 11m-32-53 4 35 6 6m14-41 5 35"/>
+      <!-- Rollo ligero de noche -->
+      <path fill="#e7a439" d="M190 239q9-8 28-6l93-4q14 4 16 27 2 34-16 35H200q-20-2-20-30z"/>
+      <path fill="#f8ce6b" d="M185 252q8-10 19-9l99-4q11 6 14 17l-15 5-99 4z"/>
+      <path fill="#ffe397" d="M206 234c-31-6-34 54-3 57 28-1 25-53 3-57z"/>
+      <path fill="none" stroke-width="2" d="M194 280q-17-27 5-36c14-4 24 29 8 35-20 4-14-30-4-23l3 10m21-18 25-1m-19 32h25m-12-6h7m30-30 20-1m-21 36 33-1"/>
+      <path fill="#315849" d="m250 231 17 0q13 30 7 60l-18 0q5-42-6-60z"/>
+      <path fill="#3e6356" d="m252 249 24-1 2 14-24 2z"/>
+      <!-- Tapa, costuras y ribetes -->
+      <path fill="#41614b" d="M165 76q-10-39 7-45l91-5q39 4 57 18 13 13 11 38l-87 5-83 8z"/>
+      <path fill="#567f5d" d="M165 49q-18-28-3-34 21-7 43 24l-11 5q-15-20-25-18l7 17z"/>
+      <path fill="#648766" d="M158 47q2-9 22-10l94-5 34 7q33 2 35 42l-12 20-8-11-16-4-38 4-38-11-31 6-38 10-9-21z"/>
+      <path fill="#a5bb8b" stroke="none" d="M163 58q2-15 26-15l95-6 29 8-125 9-21 18z"/>
+      <path fill="#345843" d="m285 72 13-4 3 30-13 1zM182 75l14-2 4 33-13 4z"/>
+      <path fill="#eabb4b" d="m284 84 19-3 2 14-20 1zM181 89l21-2 1 14-21 3z"/>
+      <path fill="none" stroke-width="1.8" d="m176 68 37-6m28-3 84-8M211 50l57-3m44 20 15 4m-1 5 9 5M351 207l7-9m-6 21 9-12m-9 26 10-14M163 139l7 56-3 44m132 63 13-1q12-1 19-9"/>
+      <path fill="none" stroke="#e4e6bd" stroke-width="1.8" stroke-dasharray="4 4" d="M174 81l38-9m34-4 30-4m-89 237 88 1m56-137 5 37m-13-84 6 25M48 285h5"/>
+    </g>
+    <!-- Las mismas tres piezas fuera de la mochila -->
+    <g transform="translate(444 6) scale(.86)">
+    <path fill="#d9dacf" d="M23 139q19-7 74-8t49 8q-8 7-72 7t-51-7"/>
+    <g stroke="#183d36" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path fill="#b95e33" d="m37 67 86-3-6 55 4 15-25 4-17-4-25 5-14-7-1-30z"/>
+      <path fill="#d9783d" d="M58 44C55 23 66 8 87 13q17 3 18 20l-5 15 22 11q4 2 7 11l20 36-20 10-9-9 2 19-28 4-17-2-17 5-25-7 6-22-8 7-21-10 16-29q7-15 11-17z"/>
+      <path fill="#f3a955" stroke="none" d="m59 45 14 11-32 58 7-36-14 10-15 14-4-3 21-39zM93 60l9-10 17 8 8 14-12-8-7 4 1 31-7-35zM65 19q13-10 27-1l6 8-18-4-10 5-8 11z"/>
+      <path fill="#b7562f" stroke="none" d="m51 128 8-35-2 27 9-21-2 23 18-6-6 10-16 5zm67-39-16 36 15-6-4-12 8 6zm-38 2 6-15-4 38-5 10zM46 69 34 107l-11-6 10-8zm78 16 4 26 15-8-9 2zM63 37q4 9 17 13l10-17 14 2-10 17-11 8-4 23-4-16-5-11-12-11z"/>
+      <path fill="#824329" d="M66 33q2-9 13-10c11 0 19 7 18 17l-8 9-9 6q-15-9-14-22z"/>
+      <path fill="#233f35" d="M70 31q9-6 20 1l4 8-14 12q-10-7-10-21z"/>
+      <path fill="#f1a64f" d="M56 33q-1-12 11-15l13-1q13-1 19 6l6 14q-7 3-15-4l-10-4q-12-4-24 4z"/>
+      <path fill="#f3a35b" d="M59 42q11 6 15 5l1 8 10-2 14-9 3 8-18 10-3 26-6 1-1-27z"/>
+      <path fill="none" d="M45 74q-1 12-4 30m79 3-5-29m-65 14-4 20m64-19 5 15M62 50l10 12m6-10v20m15-19-6 9m-19 1-3 10m35-14-4 13M19 93l15 8m94 6 15-8"/>
+      <path fill="#233e37" d="m50 84 2-6 13 16-3 4zm44 14-2-4 14-15 2 5z"/>
+      <path fill="#ebae51" d="m14 102 17 8-5 4-15-7zm116 14 16-9 4 5-15 8z"/>
+      <g fill="none" stroke-width="1.1">
+        <path d="m79 26 14 3m9 14-11 11m14 9 8 4m-48-9-9 11m34 32-1 17m3-12 1 11m-28 5-1-13m-2 14-3-5m43-7-1 11m3-13 1 10m8-47 4 5m0-7 4 6"/>
+        <path stroke="#fdd79c" d="M40 120l20 7 17-5 18 3 23-4M22 98l15-30m14 9 5-13m55 2 11 1 14 28M65 24l8-3 12 1"/>
+      </g>
+    </g>
+    </g>
+    <g transform="translate(445 146) scale(.99)"><use xlink:href="#comida"/></g>
+    <g transform="translate(444 217) scale(.9)">
+    <path fill="#d9dacf" d="M16 130q11-7 54-7t71 3l-74 17-44-3z"/>
+    <g stroke="#183d36" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <g transform="rotate(-18 80 80)">
+        <path fill="#f3cf75" d="M56 29q45-1 67 5 18 12 14 29l-5 24-19 6-8 21-33 8-29-12-19-2-2-64q8-11 34-15z"/>
+        <path fill="#d6983c" d="M43 32q23-6 28 41 2 28-17 42l-16 7-14-14-5-51q1-21 24-25z"/>
+        <path fill="#ce963d" stroke="none" d="M60 38q21 13 48 10l27 10-13 22-18-8-33 1z"/>
+        <path fill="#ffe5a7" d="M72 47q24-18 51-4c8 2 15 11 15 17l-15-6-3 15-54 8z"/>
+        <path fill="#efb34e" d="M65 60q24-6 50-2l18 11-1 43-20 11-37 5-23-8z"/>
+        <path fill="#c98e39" stroke="none" d="m75 71 20-9 13 2q-2 37-6 53l-27 4 9-9-11 1z"/>
+        <path fill="#ffe1a0" d="M74 68q26-11 56 1l5 8-7 12 4 17q-7 3-14 3l-16-3-31 6z"/>
+        <path fill="#e2a443" d="M70 87q26-8 46-5l10 3q6 3 6 13l1 14-21 12-36 5-27-6z"/>
+        <path fill="#f7c665" d="M24 50q12-23 32-9l10 8q18 16 15 49-2 30-28 32t-35-23q-9-34 6-57z"/>
+        <path fill="#fbdb94" d="M29 55q12-14 24-5 19 14 19 40-2 30-18 32-19 4-27-13-11-31 2-54z"/>
+        <path fill="none" d="M40 118Q21 87 36 62q11-11 21 6c9 20 9 40-4 44-12 2-19-23-11-37q4-6 8 4t-2 17l-2-7m34 24q25 4 44-8m-43-4 12-2m24-26 8 2M77 58l16-9"/>
+        <path fill="#295547" d="M69 28q39 27 22 99l14-1q19-59-20-98z"/>
+        <path fill="#b9cbb0" d="m95 80 15-3 1 11-16 2z"/>
+        <path fill="#375d4e" d="M95 92q-1 8 3 10l14 3 2-6-9-4v-5z"/>
+        <g fill="none" stroke-width="1.15">
+          <path d="m28 112 6 7m-11-6 5 9m-8-21-2-12m39 24-6 5m12-11-4 7m24-30 6-2m-5-4 5-2m24 37 15-3m-17 8 10-2m-3-54 11 4"/>
+          <path stroke="#fff4cc" d="M22 76q2-19 13-27m14-5q14 1 22 22m4 8 1 18m10-57 11 17m1 4 4 16m-3 35-2 11"/>
+        </g>
+      </g>
+    </g>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <use xlink:href="#lineas" stroke="#fcfaf5" stroke-width="6.8"/>
+      <use xlink:href="#lineas" stroke="#183d36" stroke-width="2.8" stroke-dasharray="5 6"/>
+    </g>
+    <g fill="#183d36" stroke="#fcfaf5" stroke-width="2.4">
+      <circle cx="291" cy="113" r="6"/><circle cx="227" cy="184" r="6"/><circle cx="297" cy="269" r="6"/>
+    </g>
+  </g>
+</svg>

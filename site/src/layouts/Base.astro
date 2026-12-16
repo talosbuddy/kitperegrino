@@ -3,7 +3,7 @@ import { PAGES, guides, hasAffiliateProgram } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
 import { getImage } from 'astro:assets';
 import { PHOTOS, canShare } from '../data/photos';
-import { laundry } from '../data/illustrations';
+import { drawings } from '../data/illustrations';
 import Arrow from '../components/Arrow.astro';
 import Logo from '../components/Logo.astro';
 interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; crumb?: string; h1?: string }
@@ -28,7 +28,7 @@ const relatedPhoto: Record<string, string> = {
 };
 const share = photo && canShare(photo) ? photo : PHOTOS[relatedPhoto[path] ?? '/'];
 if (!canShare(share)) throw new Error('Elige una foto apta para compartir en ' + path);
-const drawing = path === '/ropa-del-camino/' ? laundry : null;
+const drawing = drawings[path];
 const preview = drawing ?? share;
 const prepare = (p: Pick<typeof share, 'src'>) => getImage({
   src: p.src, width: 1200, height: 675, fit: 'cover', position: 'centre', format: 'jpg', quality: 82,
