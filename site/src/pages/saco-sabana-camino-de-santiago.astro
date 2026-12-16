@@ -8,7 +8,7 @@ import GuideLinks from '../components/GuideLinks.astro';
 import { sacoChecklist, sacoFaqs } from '../data/saco';
 import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
-import { checked, kit } from '../data/kit.mjs';
+import { checked, checkedLabel, kit } from '../data/kit.mjs';
 import { price, weight } from '../lib/kit.mjs';
 const [cotton, silk] = kit.find(item => item.id === 'saco')!.options;
 const total = sacoChecklist.reduce((s, g) => s + g.items.length, 0);
@@ -99,7 +99,7 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
           </tbody>
         </table>
       </div>
-      <p class="source-note">Fichas de Decathlon España consultadas el <time datetime={checked}>{new Date(checked + 'T12:00Z').toLocaleDateString('es-ES', { timeZone: 'UTC' })}</time>. Enlaces sin comisión. Confirma la talla, el precio final y las existencias en la tienda.</p>
+      <p class="source-note">Fichas de Decathlon España consultadas el <time datetime={checked}>{checkedLabel}</time>. Enlaces sin comisión. Confirma la talla, el precio final y las existencias en la tienda.</p>
       <p>Si necesitas más abrigo, compara las <a href="#checklist">opciones de saco de dormir</a>. Para ver la diferencia con el resto del equipo, <a href="/#kit-saco">cambia el tejido en tu kit</a>.</p>
     </div>
   </section>

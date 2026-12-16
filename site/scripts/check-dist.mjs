@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import assert from 'node:assert/strict';
+import { kit, checked } from '../src/data/kit.mjs';
 
 const root = 'dist';
 const base = 'https://kitperegrino.com';
@@ -103,6 +104,8 @@ for (const url of indexed) {
 let cards = 0;
 let internal = 0;
 let commercial = 0;
+const references = new Set(kit.flatMap(piece => piece.options.map(option => option.url)));
+const found = new Set();
 for (const [path, html] of docs) {
   for (const [, card] of html.matchAll(/<li class="card" id="equipo-[^"]+"[^>]*>(.*?)<\/li>/gs)) {
     cards++;
@@ -120,6 +123,16 @@ for (const [path, html] of docs) {
       assert.ok(target, path + ' · destino inexistente ' + href);
       if (url.hash) assert.ok(target.has(decodeURIComponent(url.hash.slice(1))), path + ' · ancla inexistente ' + href);
     }
+    if (/(^|\.)decathlon\.es$/.test(url.hostname)) {
+      assert.ok(references.has(href), path + ' · enlace de tienda sin revisar');
+      assert.equal(url.search + url.hash, '', path + ' · referencia con parámetros');
+      const rel = attr(tag, 'rel').split(/\s+/);
+      assert.ok(rel.includes('noopener') && rel.includes('noreferrer') && !rel.includes('sponsored'),
+        path + ' · revisar condiciones de la referencia');
+      assert.ok(html.includes('datetime="' + checked + '"') && /(?:sin comisión|no generan comisión)/.test(html),
+        path + ' · faltan la fecha o las condiciones de la selección');
+      found.add(href);
+    }
     if (/(^|\.)amazon\.es$/.test(url.hostname)) {
       commercial++;
       assert.match(href, /^https:\/\/www\.amazon\.es\/dp\/[A-Z0-9]{10}\?tag=[\w-]+-21$/);
@@ -129,5 +142,6 @@ for (const [path, html] of docs) {
     }
   }
 }
+assert.deepEqual(found, references, 'Hay referencias sin ficha enlazada en HTML');
 assert.ok(cards > 0 && internal > 0, 'No se detectan fichas o navegación');
-console.log(docs.size, 'páginas ·', indexed.size, 'en sitemap ·', internal, 'enlaces internos de navegación ·', cards, 'fichas ·', commercial, 'enlaces de afiliado');
+console.log(docs.size, 'páginas ·', indexed.size, 'en sitemap ·', internal, 'enlaces internos de navegación ·', cards, 'fichas ·', found.size, 'referencias sin comisión ·', commercial, 'enlaces de afiliado');

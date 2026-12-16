@@ -1,6 +1,9 @@
 // Muestra editorial española. Revisar la ficha y la variante antes de actualizar la fecha.
 // Cada enlace es directo y sin comisión. Los importes de referencia van en céntimos.
 export const checked = '2026-12-16';
+export const checkedLabel = new Date(checked + 'T12:00Z').toLocaleDateString('es-ES', {
+  dateStyle: 'medium', timeZone: 'UTC',
+});
 export const kit = [
   {
     id: 'mochila', title: 'Mochila de 35 L', guide: '/ajustar-mochila-camino/',

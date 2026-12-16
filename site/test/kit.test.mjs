@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { kit, checked } from '../src/data/kit.mjs';
-import { selection, readSelection, applyKit, modelFor, pieceName } from '../src/lib/kit.mjs';
+import { selection, readSelection, applyKit, modelFor, pieceName, pricedNeeds } from '../src/lib/kit.mjs';
 import { calculate, initial, encode, decode, checklist } from '../src/lib/pack.mjs';
 import { budget } from '../src/lib/budget.mjs';
 
@@ -59,6 +59,10 @@ test('Las 324 combinaciones viajan sin campos libres y sustituyen las cuatro fil
     const copy = calculate(decoded.settings, decoded.pieces);
     assert.equal(checklist(initial, result), checklist(decoded.settings, copy));
     assert.equal(copy.pending.reduce((c, item) => c + modelFor(item).cents, 0), plan.cents);
+    const buy = pricedNeeds(copy.pending);
+    assert.equal(buy?.cents ?? 0, plan.cents);
+    assert.equal(buy?.count ?? 0, plan.needed);
+    if (buy) assert.deepEqual(readSelection(buy.fragment), buy);
   }
   assert.equal(fragments.size, 324);
   assert.equal(rows[0].g, '100');
@@ -84,6 +88,18 @@ test('Una pieza editada o propia no se anuncia como referencia de compra', () =>
   saved.items[0].variant = 'constructor';
   const restored = decode(JSON.stringify(saved), rows);
   assert.equal(modelFor(restored.pieces[0]), null);
+});
+
+test('Solo viajan al presupuesto los modelos pendientes que siguen siendo identificables', () => {
+  const parts = applyKit(rows, selection({ saco: { key: 'seda' }, toalla: { state: 'own' } }));
+  parts[0].g = '975';
+  parts[1].state = 'skip';
+  parts.push({ name: 'Otro equipo', id: 'toalla', variant: 'm', custom: true, g: '92', state: 'need' });
+  assert.equal(pricedNeeds(parts).fragment, '#kit1-xxfx-sm-seda');
+  assert.equal(pricedNeeds(parts).cents, 4499);
+  parts[2].variant = 'sin-modelo';
+  assert.equal(pricedNeeds(parts), null);
+  assert.equal(pricedNeeds([]), null);
 });
 
 test('Presupuesto. El equipo se cuenta una vez y conserva céntimos, importes parciales y errores', () => {

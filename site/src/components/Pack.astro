@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { iconFor } from '../data/icons';
 import { equipment } from '../data/packing';
+import { checked, checkedLabel } from '../data/kit.mjs';
 import { calculate, inG, inKg, initial, states } from '../lib/pack.mjs';
 
 const stage = (id: string) => id === 'agua' || id === 'comida';
@@ -161,7 +162,11 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
           <div id="kp-tips">
             <p id="kp-remaining">Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.</p>
             <ul id="kp-needs"></ul>
-            <p class="caption" id="kp-store" hidden>Los enlaces a Decathlon abren la ficha en otra pestaña. La compra se hace allí y no recibimos comisión.</p>
+            <div id="kp-basket" hidden>
+              <a id="kp-budget" href="/calculadora-presupuesto-camino/#calculadora" target="_blank" rel="noopener noreferrer">Abrir el presupuesto</a>
+              <p class="caption" id="kp-priced"></p>
+            </div>
+            <p class="caption" id="kp-store" hidden>Precios de referencia en Decathlon España a <time datetime={checked}>{checkedLabel}</time>, sin envío. Los enlaces a la tienda se abren en otra pestaña y no generan comisión.</p>
           </div>
           <p class="caption" id="kp-hint">Confirma cuánto necesitas de agua y comida. Repasa tu documentación, tu medicación si la necesitas y la protección para el tiempo previsto.</p>
           <div class="buttons">
@@ -207,6 +212,7 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .pack h3 { margin: 0 0 .65rem; }
   .pack p { margin: 0; }
+  #kp-budget { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; font-weight: 600; }
   .pack .caption, .pack .hint, .pack .status { font-size: .94rem; color: var(--on-surface-variant); }
   .pack .status:not(:empty), .pack .error, .pack #kp-ref:not(:empty) { margin-top: .65rem; }
   .pack .error { color: #983b19; font-weight: 600; font-size: .95rem; }

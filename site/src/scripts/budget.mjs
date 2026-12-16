@@ -67,7 +67,6 @@ function setup() {
     field('equipo').value = (kit.cents / 100).toFixed(2).replace('.', ',');
     field('from-kit').hidden = false;
     field('edit-kit').hash = kit.fragment;
-    show('kit-note', 'Hemos puesto ' + price(kit.cents) + ' de tu kit en «Equipo que te falta».');
     document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
   }
   let manualDays = false;
@@ -111,6 +110,12 @@ function setup() {
     const extra = read('dextra', 'extra');
     const once = read('puntual');
     const gear = read('equipo');
+    if (kit) {
+      const current = Number.isFinite(gear) && Math.round(gear * 100) === kit.cents;
+      show('kit-note', current
+        ? 'El presupuesto incluye ' + price(kit.cents) + ' del kit en «Equipo que te falta».'
+        : 'Has cambiado el importe de equipo. La selección inicial sumaba ' + price(kit.cents) + '.');
+    }
     const nights = read('noches', 'nights');
     const estimate = invalidStage ? null : budget(...charges, journey, extra, once, st?.etapas, nights, gear);
     field('noches').placeholder = journey && !Number.isNaN(extra) ? String(journey + (extra ?? 0)) : 'Como los días';

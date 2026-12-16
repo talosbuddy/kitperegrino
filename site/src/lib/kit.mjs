@@ -52,3 +52,12 @@ export function modelFor(row) {
   if (!option || option.grams !== Number(String(row.g).replace(',', '.'))) return null;
   return { id: row.id, ...option };
 }
+
+// El presupuesto recibe solo modelos con precio que aún faltan, nunca campos propios.
+export function pricedNeeds(rows) {
+  const models = new Map(rows.map(modelFor).filter(Boolean).map(item => [item.id, item]));
+  if (!models.size) return null;
+  return selection(Object.fromEntries(kit.map(({ id }) => [
+    id, models.has(id) ? { state: 'need', key: models.get(id).key } : { state: 'skip' },
+  ])));
+}

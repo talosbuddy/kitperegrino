@@ -3,7 +3,7 @@ import {
   initial, label, maxExtras, reference, states,
 } from '../lib/pack.mjs';
 import { kit } from '../data/kit.mjs';
-import { applyKit, modelFor, pieceName, readSelection, weight } from '../lib/kit.mjs';
+import { applyKit, modelFor, pieceName, price, pricedNeeds, readSelection, weight } from '../lib/kit.mjs';
 
 const key = 'kp-peso-mochila-v2';
 const legacyKey = 'kp-peso-mochila-v1';
@@ -124,7 +124,19 @@ function showNeeds() {
   list.replaceChildren();
   write(field('remaining'), pending.length ? 'Pendiente de conseguir. Estas piezas ya cuentan en el peso. Antes de comprar, comprueba si puedes pedirlas prestadas.'
     : 'Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.');
-  field('store').hidden = true;
+  const shopping = pricedNeeds(pending);
+  field('store').hidden = !shopping;
+  field('basket').hidden = !shopping || !result.valid;
+  if (shopping && result.valid) {
+    const link = field('budget');
+    link.hash = shopping.fragment;
+    const cost = price(shopping.cents);
+    write(link, 'Abrir un presupuesto con ' + cost + ' de equipo ↗');
+    link.setAttribute('aria-label', 'Abrir un presupuesto con ' + cost + ' de equipo (abre otra pestaña)');
+    const n = shopping.needed;
+    const priced = n === 1 ? 'Incluye un modelo con precio.' : 'Incluye ' + n + ' modelos con precio.';
+    write(field('priced'), priced + (n < pending.length ? ' Añade a mano el coste de lo demás.' : ''));
+  }
   for (const item of pending) {
     const link = document.getElementById('c-' + item.id).closest('.piece').querySelector('.advice');
     const entry = listEntry(list, (item.qty > 1 ? item.qty + ' × ' : '') + item.name);
@@ -141,7 +153,6 @@ function showNeeds() {
       choice.href = model ? model.url : '/#kit-' + item.id;
       choice.textContent = model ? pieceName(model) + ' en Decathlon ↗' : 'Comparar en el kit ↗';
       choice.setAttribute('aria-label', choice.textContent + ' · ' + item.name + ' (abre otra pestaña)');
-      if (model) field('store').hidden = false;
       entry.append(' · ', choice);
     }
   }
@@ -425,7 +436,7 @@ if (plan) {
   replaceList({ pieces: applyKit(original, plan), settings: initial });
   field('from-kit').hidden = false;
   write(field('kit-note'), plan.count
-    ? 'Tu kit de ' + weight(plan.grams) + ' ya está incluido en la lista de ejemplo. Revisa los gramos y sustituye los de las piezas que ya tienes.'
+    ? 'Has empezado con ' + weight(plan.grams) + ' del kit. Cada pieza sustituye a la del ejemplo. Ajusta los gramos de lo que ya tienes.'
     : 'Has dejado fuera del ejemplo las cuatro piezas del kit. Revisa si necesitas sustituirlas.');
   field('edit-kit').hash = plan.fragment;
   document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });

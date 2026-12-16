@@ -1,3 +1,4 @@
+import { kit } from '../data/kit.mjs';
 import { price, readSelection, selection, weight } from '../lib/kit.mjs';
 
 const section = document.getElementById('kit');
@@ -15,6 +16,55 @@ function current() {
   return selection(values);
 }
 
+function shopping(plan) {
+  const links = node('links');
+  if (links.dataset.selection === plan.fragment) return;
+  links.dataset.selection = plan.fragment;
+  links.replaceChildren();
+  const box = node('shopping');
+  box.hidden = !plan.needed;
+  if (box.hidden) box.open = false;
+  for (const [i, item] of plan.items.entries()) {
+    if (item.state !== 'need') continue;
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const name = document.createElement('span');
+    const cost = document.createElement('span');
+    name.textContent = kit[i].title + (item.label ? ' · ' + item.label : '');
+    cost.textContent = price(item.cents) + ' ↗';
+    link.setAttribute('aria-label', name.textContent + ', ' + item.model + ', ' +
+      price(item.cents) + ' en Decathlon (abre otra pestaña)');
+    link.append(name, cost);
+    li.append(link);
+    links.append(li);
+  }
+  node('url').hidden = true;
+  node('url').value = '';
+  node('message').textContent = '';
+}
+
+async function share() {
+  const url = new URL('/', window.location.href);
+  const fragment = current().fragment;
+  url.hash = fragment;
+  const text = node('url');
+  text.hidden = true;
+  try {
+    await window.navigator.clipboard.writeText(url.href);
+    if (current().fragment === fragment) node('message').textContent = 'Enlace copiado con tus piezas, talla y tejido.';
+  } catch {
+    if (current().fragment !== fragment) return;
+    node('message').textContent = 'Copia este enlace para compartir tus piezas, talla y tejido.';
+    text.value = url.href;
+    text.hidden = false;
+    text.focus();
+    text.select();
+  }
+}
+
 function show() {
   const plan = current();
   for (const item of plan.items) {
@@ -23,9 +73,17 @@ function show() {
     row.querySelector('[data-price]').textContent = price(item.cents);
     row.querySelector('[data-grams]').textContent = weight(item.grams);
     row.querySelector('[data-model]').textContent = item.model;
-    row.querySelector('[data-view]').href = item.url;
-    for (const note of row.querySelectorAll('[data-compare]')) note.hidden = item.key !== note.dataset.compare;
+    const buy = row.querySelector('[data-view]');
+    buy.href = item.url;
+    buy.hidden = item.state !== 'need';
+    const status = row.querySelector('[data-resolved]');
+    status.hidden = !buy.hidden;
+    status.textContent = item.state === 'own' ? 'Cuenta en el peso' : 'Fuera del kit';
+    for (const note of row.querySelectorAll('[data-compare]')) {
+      note.hidden = buy.hidden || item.key !== note.dataset.compare;
+    }
   }
+  shopping(plan);
   node('glance').textContent = ' · ' + price(plan.cents) + ' · ' + weight(plan.grams);
   node('weight').textContent = weight(plan.grams);
   node('cost').textContent = price(plan.cents);
@@ -50,6 +108,8 @@ function restore() {
   section.scrollIntoView({ behavior: 'instant', block: 'start' });
 }
 
+node('share').hidden = false;
+node('copy').addEventListener('click', share);
 for (const el of section.querySelectorAll('fieldset, select')) el.hidden = false;
 restore();
 show();
