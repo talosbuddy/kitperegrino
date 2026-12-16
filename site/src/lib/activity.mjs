@@ -16,8 +16,8 @@ export function observe(doc, { pages, products, receive }) {
 
   const shops = new Map(products.flatMap(p => p.options.map(v => [v.url, p.id])));
   const results = new Set(['kit_copy', 'kit_manual', 'pack_save', 'pack_load', 'pack_file',
-    'pack_print', 'pack_compare', 'pack_add', 'budget_complete']);
-  const milestones = new Set(['kit_change', 'pack_change', 'budget_start', 'budget_complete']);
+    'pack_print', 'pack_compare', 'pack_add', 'budget_complete', 'budget_compare']);
+  const milestones = new Set(['kit_change', 'pack_change', 'budget_start', 'budget_complete', 'budget_compare']);
   const done = new Set();
 
   function emit(action, placement = '', category = '') {

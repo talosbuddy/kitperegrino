@@ -1,5 +1,5 @@
 import { outcome } from '../lib/activity.mjs';
-import { budget, stages, distanceNotice, num, eur, kmf } from '../lib/budget.mjs';
+import { budget, compareQuote, stages, distanceNotice, num, eur, kmf } from '../lib/budget.mjs';
 import { price, readSelection } from '../lib/kit.mjs';
 
 const field = key => document.getElementById('pc-' + key);
@@ -42,6 +42,8 @@ function read(key, type = 'money') {
     } else if (!Number.isFinite(number)) {
       error = type === 'distance' ? 'Escribe la distancia en km, por ejemplo 18,5. Usa hasta 6 cifras y 2 decimales.'
         : 'Escribe el importe en euros, por ejemplo 12,50. Usa hasta 6 cifras y 2 decimales, sin signo ni separador de miles.';
+    } else if (key === 'quote' && number === 0) {
+      error = 'Escribe el precio por persona de la oferta, mayor que 0 €.';
     } else if (type === 'distance' && number === 0) {
       error = 'Escribe una distancia mayor que 0 km.';
     }
@@ -62,6 +64,32 @@ function routeNote(route) {
   note.replaceChildren(route.dataset.note + ' ', link, '.');
 }
 
+function compare(estimate, gear) {
+  const quote = read('quote');
+  const extras = read('extras');
+  const include = field('same-gear');
+  field('gear-option').hidden = !gear;
+  if (gear && Number.isFinite(gear)) show('gear-amount', eur(gear));
+  const shared = include.checked ? gear ?? 0 : 0;
+  const result = compareQuote(estimate, quote, extras, shared);
+  let note;
+  if ([quote, extras].some(Number.isNaN)) note = 'Revisa los importes de la oferta.';
+  else if (Number.isNaN(gear)) note = 'Corrige primero el importe del equipo en el paso 2.';
+  else if (quote === null) note = 'Escribe el precio de la oferta para empezar.';
+  else if (extras === null) note = 'Añade lo que pagarás aparte. Si no queda nada, escribe 0.';
+  else if (result?.difference == null) note = 'Completa tu presupuesto por libre para ver la diferencia.';
+  else if (result.difference === 0) note = 'Las dos opciones cuestan lo mismo.';
+  else note = 'Con la oferta pagas ' + eur(Math.abs(result.difference)) +
+    (result.difference > 0 ? ' más' : ' menos') + ' por persona.';
+  const ready = result && !Number.isNaN(gear);
+  field('quote-total').hidden = !ready;
+  show('quote-price', ready ? eur(result.total) : '');
+  show('quote-formula', ready ? eur(quote) + ' de oferta + ' + eur(extras) + ' de extras' +
+    (shared ? ' + ' + eur(shared) + ' de equipo' : '') + '.' : '');
+  show('quote-note', note);
+  return Boolean(ready && result.difference !== null);
+}
+
 function setup() {
   const kit = readSelection(window.location.hash);
   if (kit) {
@@ -72,6 +100,9 @@ function setup() {
   }
   let manualDays = false;
   let complete = false;
+  let compared = false;
+  const offer = field('offer');
+  offer.hidden = false;
   const route = field('ruta');
   const tripDays = field('dviaje');
   const resetDays = field('auto-days');
@@ -144,6 +175,7 @@ function setup() {
     else if (!journey) summary = manualDays ? 'Escribe los días de viaje o vuelve a usar las etapas calculadas.' : 'Rellena el paso 1 o escribe los días de viaje en el paso 2.';
     else summary = 'Escribe al menos un importe para calcular el presupuesto.';
     show('status', summary);
+    compared = compare(estimate, gear);
   }
 
   resetDays.addEventListener('click', () => {
@@ -153,8 +185,9 @@ function setup() {
   });
   form.addEventListener('input', update);
   // Solo tras confirmar una edición. Un subtotal no es un presupuesto completo.
-  form.addEventListener('change', () => {
-    if (complete) outcome(document, 'budget_complete');
+  form.addEventListener('change', event => {
+    if (complete && !offer.contains(event.target)) outcome(document, 'budget_complete');
+    if (compared && offer.open) outcome(document, 'budget_compare');
   });
   form.addEventListener('submit', event => event.preventDefault());
   update();

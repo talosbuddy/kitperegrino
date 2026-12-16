@@ -50,6 +50,16 @@ export function budget(lodging, food, other, days, extra, once, stagesCount, nig
   };
 }
 
+// La oferta y sus extras cubren el viaje entero, por persona. Los gastos
+// diarios del cálculo por libre no se suman por segunda vez a la oferta.
+export function compareQuote(base, quote, extras, gear = 0) {
+  if (![quote, extras, gear].every(nonNegative) || quote === 0) return null;
+  const cents = hundredths(quote) + hundredths(extras) + hundredths(gear);
+  const known = base?.partial === false && Number.isFinite(base.total) &&
+    base.total >= 0 && Number.isSafeInteger(hundredths(base.total));
+  return { total: cents / 100, difference: known ? (cents - hundredths(base.total)) / 100 : null };
+}
+
 export function distanceNotice(km, bicycle, fromCoruna) {
   const min = bicycle ? 200 : 100;
   if (km >= min) return '';
