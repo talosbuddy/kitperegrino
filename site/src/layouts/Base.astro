@@ -91,7 +91,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       </a>
       <nav class="mainnav" id="mainnav" aria-label="Principal" popover>
         <a href="/#guias">Guías</a>
-        <a href="/mochila-del-camino/" aria-current={path === '/mochila-del-camino/' ? 'page' : undefined}>Equipo</a>
+        <a href="/#kit">Mi kit</a>
         <a href="/frances-vs-portugues/" aria-current={path === '/frances-vs-portugues/' ? 'page' : undefined}>Rutas</a>
         <a href="/#epoca">Cuándo ir</a>
         <a href="/calculadora-presupuesto-camino/" aria-current={path === '/calculadora-presupuesto-camino/' ? 'page' : undefined}>Presupuesto</a>
@@ -128,6 +128,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       </div>
       <nav aria-label="Equipo y descanso">
         <h2>Equipo y descanso</h2>
+          <a href="/#kit">Comparar equipo y precios</a>
         <a href="/mochila-del-camino/">Mochila del Camino</a>
         {guides.slice(0, 7).map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
         <a href="/ajustar-mochila-camino/">Cómo ajustar la mochila</a>

@@ -78,6 +78,10 @@ const jsonLd = [webApp, faqPage(faqs)];
   <section class="block" id="calculadora">
     <div class="wrap">
       <h2>Tu recorrido y tus gastos por persona</h2>
+      <p class="kit-summary" id="pc-from-kit" hidden>
+        <span id="pc-kit-note"></span>{' '}
+        <a href="#pc-equipo">Revisar el importe</a> · <a id="pc-edit-kit" href="/#kit">Ver la selección inicial</a>
+      </p>
       <form class="calc" id="kp-pc" novalidate>
         <div class="pc-grid">
           <fieldset>
@@ -144,9 +148,12 @@ const jsonLd = [webApp, faqPage(faqs)];
             <input id="pc-dextra" type="text" inputmode="numeric" placeholder="0" aria-describedby="pc-dextra-help" />
             <p class="help" id="pc-dextra-help">Suma los días de descanso y los que pasarás en destino. Si los dejas en blanco, contamos 0.</p>
 
-            <label class="lb" for="pc-puntual">Gastos puntuales del viaje (€)</label>
+            <label class="lb" for="pc-equipo">Equipo que te falta (€)</label>
+            <input id="pc-equipo" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-describedby="pc-equipo-help" />
+            <p class="help" id="pc-equipo-help">Suma una vez las compras pendientes y los gastos de envío. En blanco cuenta como 0 €.</p>
+            <label class="lb" for="pc-puntual">Otros gastos puntuales del viaje (€)</label>
             <input id="pc-puntual" type="text" inputmode="decimal" placeholder="0" aria-describedby="pc-puntual-help" />
-            <p class="help" id="pc-puntual-help">Suma la ida, la vuelta, la credencial y el equipo que te falta. Si lo dejas en blanco, contamos 0 €.</p>
+            <p class="help" id="pc-puntual-help">Suma los billetes de ida y vuelta, la credencial y cualquier otro gasto único. Si lo dejas en blanco, contamos 0 €.</p>
           </fieldset>
         </div>
         <div class="result" id="pc-result" tabindex="-1" aria-live="polite" aria-atomic="true">
@@ -226,7 +233,8 @@ const jsonLd = [webApp, faqPage(faqs)];
         <li><strong>Alojamiento.</strong> Si vas a pagar precios distintos, suma el importe de todas las noches y divídelo entre las noches de pago.</li>
         <li><strong>Comida y bebida.</strong> Si vas a cocinar, confirma antes que el alojamiento tenga cocina y utensilios disponibles.</li>
         <li><strong>Otros gastos diarios.</strong> Si lavas la ropa una sola vez, puedes incluir la colada en «Gastos puntuales del viaje» y ahorrarte la división.</li>
-        <li><strong>Ida y vuelta.</strong> Añade billetes, el precio de la <a href="/credencial-del-peregrino/">credencial</a> y el equipo que aún tengas que comprar.</li>
+        <li><strong>Equipo.</strong> En el <a href="/#kit">kit del peregrino</a> puedes separar las piezas que ya tienes de las que necesitas comprar y traer aquí su coste.</li>
+        <li><strong>Otros gastos puntuales.</strong> Suma los billetes y el precio de la <a href="/credencial-del-peregrino/">credencial</a>.</li>
       </ul>
 
       <h3 id="calculo">Ejemplo de seis días y cinco noches</h3>
@@ -278,6 +286,8 @@ const jsonLd = [webApp, faqPage(faqs)];
 </Base>
 
 <style is:global>
+  .kit-summary { margin: 0 0 1.4rem; max-width: 64ch; color: var(--primary); }
+  .kit-summary a { font-weight: 600; }
   .calc { margin-top: 2rem; }
   .calc .result { background: var(--surface-low); border-top: 1px solid var(--primary); padding: 1rem 1.2rem; margin-top: 1.4rem; overflow-wrap: anywhere; }
   .calc .pc-error { color: #962e1c; font-weight: 600; margin: .4rem 0 0; font-size: .92rem; }

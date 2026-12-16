@@ -1,4 +1,5 @@
 import { budget, stages, distanceNotice, num, eur, kmf } from '../lib/budget.mjs';
+import { price, readSelection } from '../lib/kit.mjs';
 
 const field = key => document.getElementById('pc-' + key);
 const form = document.getElementById('kp-pc');
@@ -61,6 +62,14 @@ function routeNote(route) {
 }
 
 function setup() {
+  const kit = readSelection(window.location.hash);
+  if (kit) {
+    field('equipo').value = (kit.cents / 100).toFixed(2).replace('.', ',');
+    field('from-kit').hidden = false;
+    field('edit-kit').hash = kit.fragment;
+    show('kit-note', 'Hemos puesto ' + price(kit.cents) + ' de tu kit en «Equipo que te falta».');
+    document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
   let manualDays = false;
   const route = field('ruta');
   const tripDays = field('dviaje');
@@ -101,8 +110,9 @@ function setup() {
     const journey = read('dviaje', 'days');
     const extra = read('dextra', 'extra');
     const once = read('puntual');
+    const gear = read('equipo');
     const nights = read('noches', 'nights');
-    const estimate = invalidStage ? null : budget(...charges, journey, extra, once, st?.etapas, nights);
+    const estimate = invalidStage ? null : budget(...charges, journey, extra, once, st?.etapas, nights, gear);
     field('noches').placeholder = journey && !Number.isNaN(extra) ? String(journey + (extra ?? 0)) : 'Como los días';
     const missing = ['alojamiento', 'comida', 'otros gastos'].filter((_, i) => charges[i] === null && (i !== 0 || nights !== 0));
     show('budget-label', estimate?.partial ? 'Subtotal' : 'Presupuesto total');
@@ -112,6 +122,7 @@ function setup() {
     if (estimate) {
       summary = eur(estimate.porNoche) + ' × ' + estimate.totalNoches + (estimate.totalNoches === 1 ? ' noche' : ' noches') +
         ' + ' + eur(estimate.porDiaSinAlojamiento) + ' × ' + estimate.totalDias + (estimate.totalDias === 1 ? ' día' : ' días');
+      if (gear) summary += ' + ' + eur(gear) + ' de equipo';
       if (once) summary += ' + ' + eur(once) + ' de gastos puntuales';
       summary += ' = ' + eur(estimate.total) + '.';
       if (manualDays && st && journey !== st.etapas) summary += ' El presupuesto usa los días que has escrito a mano. Puedes volver a usar las etapas calculadas.';
@@ -121,7 +132,7 @@ function setup() {
         summary += ' Falta completar ' + list + '. Escribe 0 si no tendrás ese gasto.';
       }
     } else if (invalidStage) summary = 'Revisa el paso 1 antes de calcular el presupuesto.';
-    else if ([...charges, journey, extra, once, nights].some(Number.isNaN)) summary = 'Corrige los campos marcados en el paso 2.';
+    else if ([...charges, journey, extra, once, nights, gear].some(Number.isNaN)) summary = 'Corrige los campos marcados en el paso 2.';
     else if (!journey) summary = manualDays ? 'Escribe los días de viaje o vuelve a usar las etapas calculadas.' : 'Rellena el paso 1 o escribe los días de viaje en el paso 2.';
     else summary = 'Escribe al menos un importe para calcular el presupuesto.';
     show('status', summary);

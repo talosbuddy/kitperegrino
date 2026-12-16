@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
+import Kit from '../components/Kit.astro';
 import Arrow from '../components/Arrow.astro';
 import Photo from '../components/Photo.astro';
 import { PHOTOS } from '../data/photos';
@@ -29,6 +30,7 @@ const glosario = [
   ['Peregrino', 'Quien se dirige a un lugar de peregrinación, en este caso Santiago de Compostela.'],
 ];
 const homeFaqs = [
+  { q: '¿Qué incluye un kit del peregrino para el Camino de Santiago?', a: 'Para caminar de albergue en albergue puedes empezar por la mochila, la protección para la lluvia, el saco adecuado para la cama y una toalla. Completa la lista con calzado probado, ropa de recambio, aseo, documentación, agua y comida para cada etapa.' },
   { q: '¿Cuánto equipo necesito si es mi primer Camino?', a: 'Empieza por la ropa que ya has usado para caminar, el calzado y la mochila. Añade lo necesario para la lluvia y para dormir según el alojamiento. Sal a caminar con la carga completa antes de decidir qué te falta.' },
   { q: '¿Cuánto cuesta la Compostela?', a: 'La Compostela es gratuita. Se recoge en persona en la Oficina del Peregrino en Santiago. El certificado de distancia es un documento distinto.' },
   { q: '¿Puedo hacer el Camino por partes en distintos años?', a: 'Sí. Si quieres solicitar la Compostela, retoma la ruta donde la dejaste y conserva el orden de las etapas y las fechas de los sellos. Si haces solo la distancia mínima, sella al iniciar y terminar cada etapa.' },
@@ -69,8 +71,9 @@ const preparations = [
   { title: 'Revisa tu equipo', text: 'Aparta lo que ya tienes y decide qué llevar según la ruta y el alojamiento.', url: '/mochila-del-camino/#checklist' },
 ];
 ---
-<Base title="Kit del peregrino | Qué llevar al Camino de Santiago" description="Prepara la mochila según la época y dónde duermas. Elige la ropa, calcula el peso con agua y comida y estima cuánto te costará el Camino de Santiago." jsonLd={ld}>
+<Base title="Kit del peregrino | Qué llevar al Camino de Santiago" description="Prepara tu kit del peregrino. Compara el peso y el precio de cuatro piezas, elige qué llevar al Camino de Santiago y calcula el presupuesto de tu ruta." jsonLd={ld}>
   <Cover />
+  <Kit />
   <section class="block" id="empieza">
     <div class="wrap start-here">
       <div>

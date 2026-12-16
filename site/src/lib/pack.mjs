@@ -1,3 +1,5 @@
+import { modelFor, pieceName } from './kit.mjs';
+
 // Se mantiene la aritmética fuera del DOM para probar el cálculo y la recuperación.
 export const changes = ['camisetas', 'interior', 'calcetines'];
 export const states = {
@@ -82,8 +84,12 @@ export function comparison(previous, current) {
 
 export function checklist(settings, result) {
   if (!result.valid || !result.selected.length) return '';
+  const name = item => {
+    const model = modelFor(item);
+    return item.name + (model ? ' · ' + pieceName(model) : '');
+  };
   const row = item => '[ ] ' + (item.qty > 1 ? item.qty + ' × ' : '') +
-    item.name + ' · ' + inG(item.weight) + (item.state === 'need' ? ' · Me falta' : item.state === 'own' ? ' · Ya lo tengo' : '');
+    name(item) + ' · ' + inG(item.weight) + (item.state === 'need' ? ' · Me falta' : item.state === 'own' ? ' · Ya lo tengo' : '');
   const lines = [
     'Mi mochila · KitPeregrino',
     settings.days + (+settings.days === 1 ? ' día a pie' : ' días a pie'),
@@ -96,7 +102,7 @@ export function checklist(settings, result) {
     if (section.length) lines.push(stage ? 'Agua y comida' : 'Equipo', ...section.map(row), '');
   }
   if (result.pending.length) lines.push('Pendiente de conseguir · ya incluido en el peso',
-    ...result.pending.map(item => '– ' + item.name + (item.qty > 1 ? ' × ' + item.qty : '')), '');
+    ...result.pending.map(item => '– ' + name(item) + (item.qty > 1 ? ' × ' + item.qty : '')), '');
   lines.push('Comprueba la documentación, el agua, la comida, la protección y tu medicación si la necesitas.',
     'https://kitperegrino.com/calculadora-peso-mochila/');
   return lines.join('\n');
@@ -108,6 +114,7 @@ export function encode({ days, wash, dry }, pieces) {
     version: 2, days, wash, dry,
     items: pieces.map(item => ({
       ...(item.custom ? { custom: true, name: label(item.name), stage: !!item.stage } : { id: item.id }),
+      ...(modelFor(item) ? { variant: item.variant } : {}),
       g: String(item.g), state: item.state,
     })),
   });
@@ -145,6 +152,7 @@ export function decode(text, template) {
       seen.add(old.id);
       row.state = state;
       row.g = String(grams(g) ?? row.g);
+      if (!legacy && modelFor({ ...row, variant: old.variant })) row.variant = old.variant;
     }
   }
   return { legacy, settings, pieces };

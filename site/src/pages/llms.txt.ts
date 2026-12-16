@@ -13,6 +13,10 @@ export const GET: APIRoute = () => {
 
 Confirma los avisos, las condiciones de viaje y los servicios con las fuentes enlazadas para tu fecha y tu recorrido.
 
+## Preparar el equipo
+
+- [Kit del peregrino](${SITE}/#kit) — Compara el peso y el precio de cuatro piezas para caminar de albergue en albergue. El peso incluye las piezas que ya tienes y el presupuesto solo las pendientes. Precios de referencia para España.
+
 ## Calculadoras
 
 ${listing('tool')}

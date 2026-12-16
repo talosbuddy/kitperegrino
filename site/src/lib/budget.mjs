@@ -26,18 +26,18 @@ export function stages(km, mode, kmDay, days) {
   return { etapas, media: km / etapas, ultima: etapas > 1 && rest ? rest / 100 : null };
 }
 
-export function budget(lodging, food, other, days, extra, once, stagesCount, nights = null) {
+export function budget(lodging, food, other, days, extra, once, stagesCount, nights = null, gear = null) {
   if (!dayCount(days) || days === 0 || !dayCount(extra ?? 0)) return null;
   if (stagesCount != null && (!dayCount(stagesCount) || stagesCount === 0)) return null;
   if (nights != null && !dayCount(nights)) return null;
-  if ([lodging, food, other, once].every(n => n == null)) return null;
-  const costs = [lodging, food, other, once].map(n => n ?? 0);
+  if ([lodging, food, other, once, gear].every(n => n == null)) return null;
+  const costs = [lodging, food, other, once, gear].map(n => n ?? 0);
   if (!costs.every(nonNegative)) return null;
-  const [bed, meals, rest, fixed] = costs.map(hundredths);
+  const [bed, meals, rest, fixed, equipment] = costs.map(hundredths);
   const dailyCents = meals + rest;
   const totalDias = days + (extra ?? 0);
   const totalNoches = nights ?? totalDias;
-  const totalCents = bed * totalNoches + dailyCents * totalDias + fixed;
+  const totalCents = bed * totalNoches + dailyCents * totalDias + fixed + equipment;
   if (!Number.isSafeInteger(totalCents)) return null;
   return {
     porNoche: bed / 100,

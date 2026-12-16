@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { kit, checked } from '../src/data/kit.mjs';
+import { selection, readSelection, applyKit, modelFor, pieceName } from '../src/lib/kit.mjs';
+import { calculate, initial, encode, decode, checklist } from '../src/lib/pack.mjs';
+import { budget } from '../src/lib/budget.mjs';
+
+const rows = [
+  ...['mochila', 'chubasquero', 'saco', 'toalla'].map(id => ({ id, name: id, g: '100', state: 'pack' })),
+  { id: 'agua', name: 'Agua', stage: true, g: '1500', state: 'pack' },
+];
+
+test('La selección usa fichas identificables sin afiliación, redirecciones ni parámetros', () => {
+  assert.match(checked, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(kit.map(p => p.id), rows.slice(0, 4).map(p => p.id));
+  const links = new Set();
+  for (const { options } of kit) for (const o of options) {
+    assert.match(o.url, /^https:\/\/www\.decathlon\.es\/es\/p\/[a-z\d-]+\/\d+\/[a-z\d]+$/);
+    assert.ok(o.model && o.cents > 0 && o.grams > 0 && [o.cents, o.grams].every(Number.isSafeInteger));
+    links.add(o.url);
+  }
+  assert.equal(links.size, 5);
+});
+
+test('Alternativas de saco y talla. Se paga solo lo pendiente y se pesa lo que se lleva', () => {
+  const full = selection();
+  assert.equal(full.cents, 8296);
+  assert.equal(full.grams, 1892);
+  assert.equal(full.count, 4);
+  assert.equal(full.needed, 4);
+  const silk = selection({ saco: { key: 'seda' } });
+  assert.equal(silk.cents - full.cents, 2700);
+  assert.equal(full.grams - silk.grams, 390);
+  const own = selection({ mochila: { state: 'own' }, chubasquero: { key: 'lxl' }, toalla: { state: 'skip' } });
+  assert.equal(own.cents, 2499 + 1799);
+  assert.equal(own.grams, 960 + 380 + 500);
+  assert.equal(own.count, 3);
+  assert.equal(own.needed, 2);
+});
+
+test('Las 324 combinaciones viajan sin campos libres y sustituyen las cuatro filas solo una vez', () => {
+  const fragments = new Set();
+  for (let i = 0; i < 81; i++) for (const size of ['sm', 'lxl']) for (const liner of ['algodon', 'seda']) {
+    const choices = Object.fromEntries(kit.map(({ id }, index) => [id, {
+      state: ['need', 'own', 'skip'][Math.floor(i / 3 ** index) % 3],
+      key: [undefined, size, liner, undefined][index],
+    }]));
+    const plan = selection(choices);
+    fragments.add(plan.fragment);
+    assert.deepEqual(readSelection(plan.fragment), plan);
+    const list = applyKit(rows, plan);
+    assert.deepEqual(list, applyKit(list, plan));
+    assert.equal(list.length, rows.length);
+    const result = calculate(initial, list);
+    assert.equal(result.base, plan.grams);
+    assert.equal(result.food, 1500);
+    assert.equal(result.pending.length, plan.needed);
+    const decoded = decode(encode(initial, list), rows);
+    const copy = calculate(decoded.settings, decoded.pieces);
+    assert.equal(checklist(initial, result), checklist(decoded.settings, copy));
+    assert.equal(copy.pending.reduce((c, item) => c + modelFor(item).cents, 0), plan.cents);
+  }
+  assert.equal(fragments.size, 324);
+  assert.equal(rows[0].g, '100');
+});
+
+test('No se interpreta equipo arbitrario, estados desconocidos ni enlaces de terceros', () => {
+  for (const raw of [null, '', '#kit', '#calculadora', '#kit1-fffff-sm-seda', '#kit1-ztfx-sm-seda',
+    '#kit1-tttt-sm-algodon?x=3', '#kit1-ffff-lg-seda', '#kit1-xxxx-lxl-algodon/extra',
+    '#kit1-xxxx-sm-<script>', '#kit1-ffff-sm-' + 'a'.repeat(5000)]) assert.equal(readSelection(raw), null);
+  assert.throws(() => selection({ mochila: { state: 'constructor' } }));
+  assert.throws(() => selection({ saco: { key: 'sm' } }));
+});
+
+test('Una pieza editada o propia no se anuncia como referencia de compra', () => {
+  const item = applyKit(rows, selection())[0];
+  assert.equal(pieceName(modelFor(item)), 'Quechua MH100');
+  for (const changes of [{ g: '500' }, { custom: true }, { state: 'own' }, { variant: 'https://example.org' }]) {
+    const edited = { ...item, ...changes };
+    assert.equal(modelFor(edited), null);
+    assert.ok(!encode(initial, [edited]).includes('variant'));
+  }
+  const saved = JSON.parse(encode(initial, [item]));
+  saved.items[0].variant = 'constructor';
+  const restored = decode(JSON.stringify(saved), rows);
+  assert.equal(modelFor(restored.pieces[0]), null);
+});
+
+test('Presupuesto. El equipo se cuenta una vez y conserva céntimos, importes parciales y errores', () => {
+  const gear = selection().cents / 100;
+  const total = budget(10, 20, 2, 6, 1, 25.11, 6, 5, gear);
+  assert.equal(total.total, 312.07);
+  assert.equal(budget(10, 20, 2, 6, 1, 25.11, 6, 5).total, 229.11);
+  assert.equal(budget(10, null, 2, 6, 1, 25.11, 6, 5, gear).partial, true);
+  assert.equal(budget(null, null, null, 2, null, null, 2, 1, gear).total, 82.96);
+  for (const n of [Infinity, NaN, -1, 1e6]) assert.equal(budget(10, 20, 2, 6, 1, 25, 6, 5, n), null);
+});

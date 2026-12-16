@@ -1,0 +1,54 @@
+import { kit } from '../data/kit.mjs';
+
+const codes = { need: 'f', own: 't', skip: 'x' };
+const money = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+const grams = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+export const price = cents => money.format(cents / 100);
+export const weight = g => grams.format(g) + ' g';
+export const pieceName = item => item.model + (item.id === 'chubasquero' ? ' · ' + item.label : '');
+
+export function selection(choices = {}) {
+  const items = kit.map(({ id, options }) => {
+    const { state = 'need', key = options[0].key } = choices[id] ?? {};
+    const option = options.find(o => o.key === key);
+    if (!option || !Object.hasOwn(codes, state)) throw new Error('Elección de equipo desconocida');
+    return { id, ...option, state };
+  });
+  const carried = items.filter(o => o.state !== 'skip');
+  const pending = carried.filter(o => o.state === 'need');
+  const states = items.map(o => codes[o.state]).join('');
+  return {
+    items, count: carried.length, needed: pending.length,
+    grams: carried.reduce((g, i) => g + i.grams, 0),
+    cents: pending.reduce((c, i) => c + i.cents, 0),
+    fragment: '#kit1-' + states + '-' + items[1].key + '-' + items[2].key,
+  };
+}
+
+// Las tres vistas solo intercambian opciones cerradas. Ni campos libres, ni pesos propios,
+// ni precios en la URL. Un fragmento desconocido deja el ejemplo inicial intacto.
+export function readSelection(hash) {
+  if (typeof hash !== 'string' || hash.length > 28) return null;
+  const match = /^#kit1-([ftx]{4})-(sm|lxl)-(algodon|seda)$/.exec(hash);
+  if (!match) return null;
+  const keys = [undefined, match[2], match[3], undefined];
+  const choices = Object.fromEntries(kit.map(({ id }, index) => [id, {
+    state: Object.keys(codes).find(s => codes[s] === match[1][index]), key: keys[index],
+  }]));
+  return selection(choices);
+}
+
+export function applyKit(rows, plan) {
+  return rows.map(row => {
+    const item = plan.items.find(i => i.id === row.id);
+    return item ? { ...row, g: String(item.grams), state: item.state, variant: item.key } : row;
+  });
+}
+
+// Identifica una referencia solo si sigue siendo la seleccionada y conserva su peso.
+export function modelFor(row) {
+  if (!row.variant || row.custom || row.state !== 'need') return null;
+  const option = kit.find(item => item.id === row.id)?.options.find(i => i.key === row.variant);
+  if (!option || option.grams !== Number(String(row.g).replace(',', '.'))) return null;
+  return { id: row.id, ...option };
+}

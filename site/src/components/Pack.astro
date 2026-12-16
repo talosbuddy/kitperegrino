@@ -15,6 +15,10 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
       <h2>¿Qué vas a llevar?</h2>
       <a href="#mis-datos" id="kp-return">Recuperar mi lista</a>
     </div>
+    <p class="from-kit" id="kp-from-kit" hidden>
+      <span id="kp-kit-note"></span>{' '}
+      <a href="#mi-lista">Ver pendientes</a> · <a id="kp-edit-kit" href="/#kit">Ver la selección inicial</a>
+    </p>
     <noscript>
       <p class="notice">Sin JavaScript verás un ejemplo de {inKg(start.total)}. Para calcular a mano, suma los gramos de lo que irá en la mochila y divide entre mil. <a href="#agua-comida">Ver el ejemplo paso a paso</a>.</p>
     </noscript>
@@ -157,6 +161,7 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
           <div id="kp-tips">
             <p id="kp-remaining">Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.</p>
             <ul id="kp-needs"></ul>
+            <p class="caption" id="kp-store" hidden>Los enlaces a Decathlon abren la ficha en otra pestaña. La compra se hace allí y no recibimos comisión.</p>
           </div>
           <p class="caption" id="kp-hint">Confirma cuánto necesitas de agua y comida. Repasa tu documentación, tu medicación si la necesitas y la protección para el tiempo previsto.</p>
           <div class="buttons">
@@ -206,6 +211,8 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
   .pack .status:not(:empty), .pack .error, .pack #kp-ref:not(:empty) { margin-top: .65rem; }
   .pack .error { color: #983b19; font-weight: 600; font-size: .95rem; }
   .pack .ph-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .45rem; margin-bottom: 1.3rem; }
+  .pack .from-kit { max-width: 64ch; margin: 0 0 1.25rem; color: var(--primary); }
+  .pack .from-kit a { font-weight: 600; }
   .pack .ph-head h2 { margin: 0; }
   .pack .ph-head a, .pack .to-end { font-weight: 600; font-size: .96rem; }
   .pack .to-end { display: inline-block; margin-top: 1rem; }

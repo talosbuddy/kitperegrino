@@ -2,6 +2,8 @@ import {
   calculate, changes, checklist, comparison, decode, encode, grams, inG, inKg,
   initial, label, maxExtras, reference, states,
 } from '../lib/pack.mjs';
+import { kit } from '../data/kit.mjs';
+import { applyKit, modelFor, pieceName, readSelection, weight } from '../lib/kit.mjs';
 
 const key = 'kp-peso-mochila-v2';
 const legacyKey = 'kp-peso-mochila-v1';
@@ -26,7 +28,7 @@ function mark(input, error) {
 
 function readRow(row) {
   return {
-    id: row.dataset.id,
+    id: row.dataset.id, variant: row.dataset.variant,
     name: row.querySelector('.item-name').textContent,
     stage: row.dataset.stage === '1', custom: row.parentElement === custom,
     state: row.querySelector('select').value, g: row.querySelector('input').value,
@@ -44,7 +46,8 @@ function showRow(row, item) {
     else if (!item.active) detail = 'Fuera de la suma';
     else detail = item.qty + ' × ' + (grams(item.g) === null ? '—' : inG(grams(item.g)) + ' = ' + inG(item.weight));
   }
-  write(count, detail);
+  const model = modelFor(item);
+  write(count, model ? pieceName(model) : detail);
   const input = row.querySelector('input');
   const error = row.querySelector('.error');
   const broken = result.errors.includes(item.id);
@@ -121,6 +124,7 @@ function showNeeds() {
   list.replaceChildren();
   write(field('remaining'), pending.length ? 'Pendiente de conseguir. Estas piezas ya cuentan en el peso. Antes de comprar, comprueba si puedes pedirlas prestadas.'
     : 'Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.');
+  field('store').hidden = true;
   for (const item of pending) {
     const link = document.getElementById('c-' + item.id).closest('.piece').querySelector('.advice');
     const entry = listEntry(list, (item.qty > 1 ? item.qty + ' × ' : '') + item.name);
@@ -128,6 +132,17 @@ function showNeeds() {
       const advice = link.cloneNode(true);
       advice.hidden = false;
       entry.append(' · ', advice);
+    }
+    const model = modelFor(item);
+    if (model || kit.some(part => part.id === item.id)) {
+      const choice = document.createElement('a');
+      choice.target = '_blank';
+      choice.rel = 'noopener noreferrer';
+      choice.href = model ? model.url : '/#kit-' + item.id;
+      choice.textContent = model ? pieceName(model) + ' en Decathlon ↗' : 'Comparar en el kit ↗';
+      choice.setAttribute('aria-label', choice.textContent + ' · ' + item.name + ' (abre otra pestaña)');
+      if (model) field('store').hidden = false;
+      entry.append(' · ', choice);
     }
   }
 }
@@ -224,13 +239,18 @@ function addItem() {
 function replaceList({ pieces: items, settings: plan }) {
   custom.replaceChildren();
   clearAdd();
+  field('from-kit').hidden = true;
   snapshot = null;
   field('bw').value = '';
   for (const id of ['days', 'wash', 'dry']) field(id).value = plan[id];
   for (const item of items) {
     if (item.custom) addRow(item);
     else {
-      document.getElementById('c-' + item.id).value = item.state;
+      const control = document.getElementById('c-' + item.id);
+      control.value = item.state;
+      const row = control.closest('.piece');
+      if (item.variant) row.dataset.variant = item.variant;
+      else delete row.dataset.variant;
       document.getElementById('g-' + item.id).value = String(item.g).replace('.', ',');
     }
   }
@@ -333,6 +353,8 @@ form.addEventListener('keydown', event => {
 
 form.addEventListener('input', event => {
   if (event.target === field('bw')) return showReference();
+  const part = event.target.closest('.piece');
+  if (part?.dataset.variant) delete part.dataset.variant;
   if (event.target.id.startsWith('kp-new-')) {
     field('item-error').hidden = true;
     mark(field('new-name'), false);
@@ -398,4 +420,13 @@ field('problems').addEventListener('click', event => {
 });
 
 for (const el of form.querySelectorAll('[disabled]')) el.disabled = false;
-render();
+const plan = readSelection(window.location.hash);
+if (plan) {
+  replaceList({ pieces: applyKit(original, plan), settings: initial });
+  field('from-kit').hidden = false;
+  write(field('kit-note'), plan.count
+    ? 'Tu kit de ' + weight(plan.grams) + ' ya está incluido en la lista de ejemplo. Revisa los gramos y sustituye los de las piezas que ya tienes.'
+    : 'Has dejado fuera del ejemplo las cuatro piezas del kit. Revisa si necesitas sustituirlas.');
+  field('edit-kit').hash = plan.fragment;
+  document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
+} else render();
