@@ -14,7 +14,7 @@ const jsonLd = [faqPage(calcetinesFaqs), itemList('Calcetines y recambios para e
 const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Calcetines para el Camino" title={h1} highlight="¿cuántos pares llevar?" updated={meta.modified}>
+  <Hero title={h1} updated={meta.modified}>
     <p>Empieza con <strong>dos pares si puedes lavar y secar cada noche</strong>. Uno lo llevas puesto y el otro va limpio en la mochila. Añade un tercero si suelen amanecer húmedos o si necesitas cambiarte durante la etapa.</p>
     <p>Prueba el grosor con tus <a href="/calzado/">botas o zapatillas</a>. Si al bajar una cuesta se forman arrugas o los dedos quedan apretados, cambia el ajuste antes de comprar más pares.</p>
     <KitButton slot="side" href="#checklist" title="¿Ya tienes un par que te va bien?" label="Comparar calcetines y accesorios">Lávalo a mano por la tarde. Comprueba la puntera y el talón al levantarte. Si siguen húmedos, ajusta la rotación antes de salir.</KitButton>
@@ -22,7 +22,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block" id="ampollas">
     <div class="narrow prose">
-      <span class="eyebrow">Pies húmedos y roces</span>
       <h2>Qué sabemos sobre los calcetines y las ampollas</h2>
       <p>Un <a href="https://dspace.umh.es/handle/11000/40464" rel="noopener" target="_blank">estudio de 203 caminantes del Camino Francés</a> encontró más ampollas entre quienes caminaban con los calcetines mojados. Tras ajustar los resultados, la proporción de fibras naturales o sintéticas no mostró una asociación con las ampollas. Es un estudio observacional y no permite identificar la causa de cada lesión.</p>
       <ul>
@@ -36,7 +35,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block alt" id="materiales">
     <div class="wrap">
-      <span class="eyebrow">Tejido y secado</span>
       <h2>Merino, sintético o algodón</h2>
       <p>Compara dos pares de grosor parecido. Mira la composición, dales el mismo uso y lávalos a la vez. A la mañana siguiente toca el talón y la puntera, donde suele haber más tejido.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Tejidos de calcetines">
@@ -55,7 +53,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block" id="grosor">
     <div class="wrap">
-      <span class="eyebrow">Estación y calzado</span>
       <h2>Cómo elegir el grosor</h2>
       <p>El acolchado ocupa espacio en el zapato. Si cambias de un par fino a uno grueso, repite la prueba de la puntera con el calzado atado.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Grosor por época del año">
@@ -74,7 +71,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block alt" id="costuras">
     <div class="narrow prose">
-      <span class="eyebrow">Una prueba con el par puesto</span>
       <h2>Dónde mirar si notas un roce</h2>
       <ul>
         <li><strong>Puntera.</strong> Pasa la mano por dentro. Una costura que apenas notas sentado puede apretar al bajar.</li>
@@ -88,7 +84,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block" id="dedos-y-doble-calcetin">
     <div class="narrow prose">
-      <span class="eyebrow">Si te rozan los dedos</span>
       <h2>¿Calcetines de dedos o doble calcetín?</h2>
       <p>La <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10783476/" rel="noopener" target="_blank">revisión de estudios sobre ampollas por fricción</a> recoge resultados dispares con la doble capa y evidencia insuficiente para asegurar que los calcetines de dedos eviten las ampollas. Haz la prueba en una salida breve antes de llevarlos al Camino.</p>
       <h3>Un compartimento para cada dedo</h3>
@@ -101,7 +96,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block alt" id="cuantos-pares">
     <div class="narrow prose">
-      <span class="eyebrow">Recambios</span>
       <h2>Cómo contar los pares para una semana</h2>
       <p>Cuenta cuántos pares usas entre dos lavados y añade los que seguirán húmedos cuando vuelvas a salir. Estos ejemplos suponen un par para caminar cada día y cuentan el que llevas puesto.</p>
       <ul>
@@ -109,13 +103,13 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
         <li><strong>Lavas cada tarde y tardan dos noches.</strong> Con tres pares puedes llevar uno puesto, uno limpio y otro terminando de secarse.</li>
         <li><strong>Lavas cada dos días y tardan dos noches.</strong> Prueba cuatro pares. Cuando laves los dos primeros, todavía tendrás uno limpio para el día siguiente y otro de repuesto.</li>
       </ul>
+      <p>¿Solo los calcetines tardan dos noches en secarse? Si cada par pesa 60 g, pasarías de 60 a 120 g en la mochila. <a href="/calculadora-peso-mochila/#calcetines-humedos">Compara dos y tres pares con el peso de los tuyos</a>.</p>
       <p>Si gastas dos pares al día o usas doble capa, cuenta por separado lo que usas y lo que tarda en secar. Si reservas un par para dormir, guárdalo seco y añádelo al <a href="/calculadora-peso-mochila/">peso de la mochila</a>.</p>
     </div>
   </section>
 
   <section class="block" id="lavar-y-secar">
     <div class="narrow prose">
-      <span class="eyebrow">Colada</span>
       <h2>Cómo secarlos en el albergue</h2>
       <ol>
         <li>Pregunta al llegar dónde puedes lavar y tender. La <a href="/kit-de-albergue/">guía de albergues</a> te ayuda a preparar lo que necesitarás.</li>
@@ -124,13 +118,12 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
         <li>Tiende los dos calcetines por separado, con el puño abierto y el talón sin doblar.</li>
         <li>Al salir, comprueba las zonas gruesas. Si siguen húmedas, usa el par seco, separa el mojado y vuelve a tenderlo en cuanto puedas.</li>
       </ol>
-      <p class="callout">Prueba la <a href="/ropa-del-camino/#colada">rutina de colada</a> en casa. Si el alojamiento ofrece secadora, comprueba antes si la etiqueta permite usarla.</p>
+      <p class="callout">Con la <a href="/ropa-del-camino/#prueba-de-secado">ficha de secado</a> puedes comprobar en casa si necesitas ese tercer par. Si el alojamiento ofrece secadora, comprueba antes si la etiqueta permite usarla.</p>
     </div>
   </section>
 
   <section class="block alt" id="talla">
     <div class="narrow prose">
-      <span class="eyebrow">El calcetín dentro del calzado</span>
       <h2>Cómo probar la talla en una bajada</h2>
       <p>Usa el par más grueso que piensas llevar. Ponte tus plantillas si las usas, ata los dos zapatos y comprueba tres cosas.</p>
       <ul>
@@ -144,7 +137,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Antes de comprar</span>
       <h2>Qué calcetines o accesorios merece la pena comparar</h2>
       <p class="lead">Estas {total} opciones cubren distintos problemas de ajuste y de lavado. Si tus calcetines ya se secan a tiempo y te van bien con el calzado, puedes aprovecharlos.</p>
       <Checklist checklist={calcetinesChecklist} />
@@ -154,7 +146,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block alt" id="errores">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de cerrar la mochila</span>
       <h2>Tres comprobaciones de última hora</h2>
       <ol>
         <li>Hay un par seco que puedes sacar sin vaciar la mochila.</li>
@@ -166,7 +157,6 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Para seguir preparando el viaje</span>
       <h2>Calzado, ropa y equipo para el Camino</h2>
       <GuideLinks exclude="calcetines-camino-de-santiago" withMochila />
     </div>
@@ -176,12 +166,3 @@ const h1 = 'Calcetines para el Camino de Santiago, ¿cuántos pares llevar?';
     <div class="narrow"><Faq faqs={calcetinesFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

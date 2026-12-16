@@ -1,11 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
+import Cover from '../components/Cover.astro';
+import Kit from '../components/Kit.astro';
+import Arrow from '../components/Arrow.astro';
+import Photo from '../components/Photo.astro';
+import { PHOTOS } from '../data/photos';
 import GuideLinks from '../components/GuideLinks.astro';
 import { guides } from '../data/site';
 import Faq from '../components/Faq.astro';
 import { website, faqPage } from '../data/schema';
+import { checkedLabel } from '../data/kit.mjs';
+import { price, weight, selection } from '../lib/kit.mjs';
 const site = 'https://kitperegrino.com';
+const example = selection();
 const glosario = [
   ['Credencial', 'El documento donde guardas los sellos de cada etapa. Te identifica como peregrino y permite acreditar tu recorrido.'],
   ['Compostela', 'Certificado gratuito que expide la Catedral de Santiago a quienes peregrinan con sentido cristiano y cumplen los requisitos del recorrido.'],
@@ -26,6 +33,8 @@ const glosario = [
   ['Peregrino', 'Quien se dirige a un lugar de peregrinación, en este caso Santiago de Compostela.'],
 ];
 const homeFaqs = [
+  { q: '¿Qué incluye un kit del peregrino para el Camino de Santiago?', a: 'Para caminar de albergue en albergue puedes empezar por la mochila, la protección para la lluvia, el saco adecuado para la cama y una toalla. Completa la lista con calzado probado, ropa de recambio, aseo, documentación, agua y comida para cada etapa.' },
+  { q: '¿Cuánto cuesta un kit para el Camino de Santiago?', a: 'La mochila de 35 L, el poncho S/M, el saco sábana de algodón y la toalla de esta selección suman ' + price(example.cents) + ' y pesan ' + weight(example.grams) + '. Son precios de Decathlon España del ' + checkedLabel + ', sin envío. El calzado, la ropa y el resto de la mochila van aparte.' },
   { q: '¿Cuánto equipo necesito si es mi primer Camino?', a: 'Empieza por la ropa que ya has usado para caminar, el calzado y la mochila. Añade lo necesario para la lluvia y para dormir según el alojamiento. Sal a caminar con la carga completa antes de decidir qué te falta.' },
   { q: '¿Cuánto cuesta la Compostela?', a: 'La Compostela es gratuita. Se recoge en persona en la Oficina del Peregrino en Santiago. El certificado de distancia es un documento distinto.' },
   { q: '¿Puedo hacer el Camino por partes en distintos años?', a: 'Sí. Si quieres solicitar la Compostela, retoma la ruta donde la dejaste y conserva el orden de las etapas y las fechas de los sellos. Si haces solo la distancia mínima, sella al iniciar y terminar cada etapa.' },
@@ -34,63 +43,87 @@ const homeFaqs = [
 const all = [{ slug: 'mochila-del-camino', title: 'Mochila del Camino' }, ...guides];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Guías de KitPeregrino para el Camino de Santiago', itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${site}/${g.slug}/` })) };
 const ld = [jsonLd, website(), faqPage(homeFaqs)];
-const paths = [
-  { q: 'Es mi primer Camino', a: 'Prueba el calzado y sal a caminar con lo que piensas llevar.', links: [['/mochila-del-camino/', 'Ver la lista de equipo'], ['/calzado/', 'Comprobar el calzado']] },
-  { q: 'Tengo pocos días', a: 'Compara Sarria y Tui y calcula cuántas noches pagarás.', links: [['/frances-vs-portugues/', 'Comparar las rutas'], ['/calculadora-presupuesto-camino/', 'Calcular etapas y gastos']] },
-  { q: 'Ya tengo fecha', a: 'Comprueba la temperatura, la lluvia y las horas de luz de cada etapa.', links: [['/camino-en-verano/', 'Preparar el verano'], ['/camino-en-invierno/', 'Preparar el invierno']] },
-  { q: 'Dormiré en albergues', a: 'Pregunta si hay sábanas, mantas y sitio para tender.', links: [['/kit-de-albergue/', 'Preparar la primera noche'], ['/saco-sabana-camino-de-santiago/', 'Elegir el saco']] },
-  { q: 'Me rozan las zapatillas', a: 'Revisa el ajuste, las costuras y qué hacer si aparece una ampolla.', links: [['/calcetines-camino-de-santiago/', 'Elegir calcetines'], ['/botiquin-y-ampollas/', 'Cuidar una ampolla']] },
-  { q: 'Voy en bici o en familia', a: 'Ajusta el recorrido a quien necesite más paradas y reparte la carga.', links: [['/bicicleta-camino-de-santiago/', 'Preparar la bicicleta'], ['/camino-en-bici-y-con-ninos/', 'Organizar etapas con niños']] },
+const seasons = [
+  {
+    name: 'Primavera',
+    tip: 'Mira la temperatura a primera hora y la previsión de lluvia. Prueba el impermeable con una capa de abrigo debajo.',
+    guide: 'Poncho o chubasquero',
+    url: '/poncho-o-chubasquero-camino/',
+  },
+  {
+    name: 'Verano',
+    tip: 'Localiza la sombra y los puntos de agua de la etapa. Guarda la gorra y la botella donde puedas sacarlas sin vaciar la mochila.',
+    guide: 'Caminar con calor',
+    url: '/camino-en-verano/',
+  },
+  {
+    name: 'Otoño',
+    tip: 'Comprueba a qué hora se pone el sol. Si caminas con lluvia, ¿tendrás el calzado seco a la mañana siguiente? Haz la prueba en casa.',
+    guide: 'Elegir el calzado',
+    url: '/calzado/',
+  },
+  {
+    name: 'Invierno',
+    tip: 'Consulta los cierres de ruta, las horas de luz y los albergues abiertos. Prueba a abrir la mochila con guantes y a guardar la ropa seca a cubierto.',
+    guide: 'Preparar una etapa de invierno',
+    url: '/camino-en-invierno/',
+  },
+];
+const preparations = [
+  { title: 'Elige dónde empezar', text: '¿Sarria o Tui? Compara el terreno, las distancias y las paradas de las últimas seis etapas.', url: '/frances-vs-portugues/' },
+  { title: 'Calcula lo que vas a gastar', text: 'Cuenta las noches y añade la comida, el transporte y el equipo que te falta.', url: '/calculadora-presupuesto-camino/' },
+  { title: 'Revisa tu equipo', text: 'Aparta lo que ya tienes y decide qué llevar según la ruta y el alojamiento.', url: '/mochila-del-camino/#checklist' },
 ];
 ---
-<Base title="Kit del peregrino | Qué llevar al Camino de Santiago" description="Prepara la mochila según la época y dónde duermas. Elige la ropa, calcula el peso con agua y comida y estima cuánto te costará el Camino de Santiago." jsonLd={ld}>
-  <Hero eyebrow="Kit del peregrino" title="Qué llevar al Camino de Santiago" highlight="Camino de Santiago" crumbs={false}>
-    <p>Si lavas cada tarde y la ropa se seca por la noche, puedes caminar una semana con <strong>dos camisetas</strong>, una puesta y otra limpia. Ajusta el resto de la mochila a tu ruta y a dónde vayas a dormir.</p>
-    <p class="hero-ctas"><a class="cta-main" href="/mochila-del-camino/#checklist">Ver la lista de equipo <span class="arr" aria-hidden="true">→</span></a> <a class="cta-ghost" href="/calculadora-peso-mochila/">Calcular el peso</a></p>
-    <ul slot="side" class="steps">
-      <li><b>1</b><span><strong>Revisa la ropa.</strong> Prueba a lavar una camiseta a mano y comprueba si amanece seca.</span></li>
-      <li><b>2</b><span><strong>Pregunta por la cama.</strong> Saber si hay sábanas y mantas te ayudará a elegir saco.</span></li>
-      <li><b>3</b><span><strong>Pesa la mochila.</strong> Cuenta el agua y la comida de la primera etapa.</span></li>
-    </ul>
-  </Hero>
+<Base title="Kit del peregrino | Qué llevar al Camino de Santiago" description="Prepara tu kit del peregrino. Compara el peso y el precio de cuatro piezas, elige qué llevar al Camino de Santiago y calcula el presupuesto de tu ruta." jsonLd={ld}>
+  <Cover />
+  <Kit />
   <section class="block" id="empieza">
-    <div class="wrap">
-      <span class="eyebrow">Por dónde empezar</span>
-      <h2>¿Qué tienes que decidir hoy?</h2>
-      <ul class="paths">
-        {paths.map(p => (
-          <li><strong>{p.q}</strong><span>{p.a}</span><span class="pl">{p.links.map(([h, t]) => <a href={h}>{t} <span aria-hidden="true">→</span></a>)}</span></li>
-        ))}
-      </ul>
+    <div class="wrap start-here">
+      <div>
+        <h2>Tu primer Camino</h2>
+        <ul class="choices">
+          {preparations.map(({title, text, url}) => (
+            <li>
+              <a href={url}>
+                <span>{title}</span>
+                <Arrow />
+                <p>{text}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure>
+        <Photo photo={PHOTOS['/#empieza']} sizes="(max-width: 760px) 90vw, (min-width: 1280px) 560px, 44vw" />
+        <figcaption><a href="/creditos-fotos/">Foto de {PHOTOS['/#empieza'].credit[0].author}</a></figcaption>
+      </figure>
     </div>
   </section>
-  <section class="block" id="guias">
+  <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Guías prácticas</span>
-      <h2>Qué preparar antes de salir</h2>
+      <h2>Guías del Camino de Santiago</h2>
       <GuideLinks withMochila />
     </div>
   </section>
   <section class="block" id="epoca">
     <div class="wrap">
-      <span class="eyebrow">Fechas y equipo</span>
       <h2>Cuándo hacer el Camino de Santiago</h2>
-      <p class="lead">El mismo mes puede traer viento en la costa y calor en el interior. Usa esta tabla para preparar el equipo y confirma la previsión de cada tramo antes de salir.</p>
-      <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Cuándo hacer el Camino"><table class="dt">
-        <thead><tr><th scope="col">Época</th><th scope="col">Qué comprobar</th><th scope="col">Qué probar en casa</th><th scope="col">Guía</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Primavera</th><td>Temperatura a primera hora y previsión de lluvia.</td><td>Prueba el impermeable con una capa de abrigo debajo.</td><td><a href="/poncho-o-chubasquero-camino/">Poncho o chubasquero</a></td></tr>
-          <tr><th scope="row">Verano</th><td>Horas de calor, sombra y puntos de agua disponibles.</td><td>Comprueba si puedes beber y sacar la gorra sin vaciar la mochila.</td><td><a href="/camino-en-verano/">Caminar con calor</a></td></tr>
-          <tr><th scope="row">Otoño</th><td>Hora de puesta de sol y previsión de lluvia.</td><td>Mira cuánto tarda en secar tu calzado después de una caminata con lluvia.</td><td><a href="/calzado/">Elegir el calzado</a></td></tr>
-          <tr><th scope="row">Invierno</th><td>Tramos cerrados, horas de luz y alojamientos abiertos.</td><td>Comprueba si puedes abrir la mochila con guantes y guardar el recambio seco.</td><td><a href="/camino-en-invierno/">Preparar una etapa de invierno</a></td></tr>
-        </tbody>
-      </table></div>
-      <p style="margin-top:1rem">Si prefieres fechas con menos afluencia, compara las <a href="/estadisticas-camino-de-santiago/#por-meses">llegadas a Santiago por mes</a>. Las cifras de la Oficina del Peregrino no miden la ocupación de un albergue concreto.</p>
+      <p class="lead">En las mismas fechas puedes encontrar viento en la costa y calor en el interior. Revisa la previsión de cada tramo antes de salir.</p>
+      <ul class="seasons">
+        {seasons.map(({ name, tip, guide, url }) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{tip}</p>
+            <a href={url}>{guide}<Arrow /></a>
+          </li>
+        ))}
+      </ul>
+      <p class="season-tip">Si prefieres fechas con menos afluencia, compara las <a href="/estadisticas-camino-de-santiago/#por-meses">llegadas a Santiago por mes</a>. Las cifras de la Oficina del Peregrino no miden la ocupación de un albergue concreto.</p>
     </div>
   </section>
   <section class="block alt" id="compostela">
     <div class="narrow prose">
-      <span class="eyebrow">Documentación</span>
       <h2>Qué necesitas para pedir la Compostela</h2>
       <p>La <strong>credencial</strong> es el documento que sellas durante el Camino. La <strong>Compostela</strong> es el certificado que la Catedral entrega al llegar si peregrinas con sentido cristiano y cumples los requisitos del recorrido.</p>
       <ul>
@@ -101,15 +134,17 @@ const paths = [
         <li><strong>Si viajas con niños,</strong> consulta las condiciones para menores. La Oficina tiene en cuenta si entienden el sentido religioso o espiritual de la peregrinación.</li>
       </ul>
       <p>Antes de salir, comprueba <a href="/credencial-del-peregrino/">dónde conseguir la credencial y cómo sellarla</a>. Si empiezas en A Coruña, revisa las condiciones específicas de ese itinerario.</p>
-      <p class="muted">Requisitos contrastados con la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener">Oficina del Peregrino</a> el 15 de diciembre de 2026.</p>
+      <p class="source-note">Requisitos de la <a href="https://oficinadelperegrino.com/peregrinacion/la-compostela/" rel="noopener">Oficina del Peregrino</a>, consultados el 15 de diciembre de 2026.</p>
     </div>
   </section>
   <section class="block" id="glosario">
     <div class="narrow">
-      <span class="eyebrow">Para tu primer Camino</span>
       <h2>Glosario del peregrino</h2>
-      <p class="lead">¿Qué es un hospitalero? ¿Y un albergue de donativo? Estas son algunas palabras que encontrarás al organizar la ruta.</p>
-      <dl class="glos">{glosario.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>
+      <p class="lead">¿Qué hace un hospitalero? ¿Cómo funciona un albergue de donativo?</p>
+      <details class="terms">
+        <summary>Consultar los {glosario.length} términos</summary>
+        <dl class="glos">{glosario.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      </details>
     </div>
   </section>
   <section class="block alt">
@@ -117,27 +152,72 @@ const paths = [
   </section>
 </Base>
 <style>
-  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.8rem; }
-  .cta-main { display: inline-flex; gap: .5rem; background: var(--primary); color: var(--on-primary) !important; font-weight: 600; font-size: 1.02rem; text-decoration: none; padding: .9rem 1.5rem; border-radius: var(--pill); transition: background var(--t-state); }
-  .cta-main:hover { background: var(--primary-container); }
-  .cta-ghost { color: var(--on-surface) !important; font-weight: 600; text-decoration: none; padding: .9rem 1.4rem; border-radius: var(--pill); border: 1px solid var(--outline); background: var(--surface-container); transition: background var(--t-state); }
-  .cta-ghost:hover { background: var(--surface-high); }
-  .steps { list-style: none; margin: 0; padding: 1.5rem; display: grid; gap: 1rem; background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  .steps li { display: flex; gap: 1rem; align-items: flex-start; color: var(--on-surface-variant); }
-  .steps b { flex: none; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-family: var(--mono); font-weight: 500; font-size: 1rem; }
-  .steps strong { display: block; color: var(--on-surface); font-family: var(--serif); font-weight: 600; font-size: 1.1rem; }
-  .paths { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
-  .paths li { display: flex; flex-direction: column; gap: .35rem; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
-  .paths strong { font-family: var(--serif); font-weight: 600; color: var(--on-surface); font-size: 1.15rem; }
-  .paths span { color: var(--on-surface-variant); font-size: .95rem; }
-  .paths .pl { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 0; }
-  .paths a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-weight: 600; color: var(--primary); font-size: .95rem; }
-  .glos { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.2rem; margin: 0; }
-  .glos dt { font-weight: 600; color: var(--on-surface); }
+  .start-here {
+    display: grid;
+    grid-template-columns: 1fr 1.06fr;
+    align-items: center;
+    gap: clamp(2.5rem, 8vw, 8rem);
+  }
+  .start-here h2 { font-size: clamp(2.1rem, 4vw, 3.65rem); margin: 0 0 1.5rem; }
+  .choices { margin: 0; padding: 0; list-style: none; }
+  .choices li { border-top: 1px solid var(--outline-variant); }
+  .choices a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .45rem .8rem;
+    padding: 1.2rem 0;
+    text-decoration: none;
+  }
+  .choices span { font: 600 clamp(1.3rem, 2vw, 1.55rem)/1.23 var(--serif); letter-spacing: -.015em; }
+  .choices a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .21em; }
+  .choices p { grid-column: 1; margin: 0; font-size: 1rem; line-height: 1.6; color: var(--on-surface-variant); }
+  .start-here figure { margin: 0; }
+  .start-here :global(picture) { display: block; aspect-ratio: 1.04; }
+  .start-here :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--position); }
+  figcaption { margin-top: .5rem; font-size: .79rem; text-align: right; }
+  figcaption a { color: var(--muted-ink); text-decoration: none; }
+  figcaption a:hover { text-decoration: underline; }
+  #guias h2 { max-width: none; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .glos { margin: 0; }
+  .glos div { display: grid; grid-template-columns: 1fr 2fr; gap: .25rem 1rem; padding: 1rem 0; border-top: 1px solid var(--outline-variant); }
+  .glos dt, .terms summary { font-weight: 600; color: var(--primary); }
   .glos dd { margin: 0; }
-  @media (max-width: 560px) { .glos { grid-template-columns: 1fr; } .glos dd { margin-bottom: .6rem; } }
-  .tw { overflow-x: auto; }
-  .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
-  .dt th, .dt td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
-  .dt th { background: var(--primary); color: #fff; font-weight: 600; }
+  .terms summary { padding: .8rem 0; cursor: pointer; }
+  .seasons { margin: 2rem 0 0; padding: 0; list-style: none; }
+  .seasons li {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) 3fr 1.6fr;
+    align-items: baseline;
+    gap: .55rem clamp(1.5rem, 4vw, 4rem);
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--outline-variant);
+  }
+  .seasons li:last-child { border-bottom: 1px solid var(--outline-variant); }
+  .seasons h3 { margin: 0; font-size: clamp(1.4rem, 2.2vw, 1.95rem); }
+  .seasons p { margin: 0; line-height: 1.65; }
+  .seasons a {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: .65rem;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: .99rem;
+  }
+  .seasons a :global(svg) { flex-shrink: 0; width: 1.05rem; }
+  .season-tip { max-width: 72ch; margin: 1.5rem 0 0; }
+  @media (max-width: 60rem) {
+    .seasons li { grid-template-columns: 1fr 3fr; padding-block: 1.25rem 1rem; }
+    .seasons a { grid-column: 2; }
+  }
+  @media (max-width: 36rem) {
+    .seasons li { display: block; }
+    .seasons p { margin-block: .6rem .3rem; }
+  }
+  @media (max-width: 760px) {
+    .start-here { grid-template-columns: 1fr; gap: 1rem; }
+    .start-here :global(picture) { aspect-ratio: 1.65; }
+  }
+  @media (max-width: 560px) { .glos div { grid-template-columns: 1fr; } }
 </style>

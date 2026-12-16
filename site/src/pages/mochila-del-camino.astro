@@ -13,7 +13,7 @@ const jsonLd = [faqPage(faqs), itemList('Equipo para la mochila del Camino', che
 const meta = pageMeta('/mochila-del-camino/');
 ---
 <Base title="Mochila del Camino de Santiago: qué llevar, litros y peso" description={meta.summary} jsonLd={jsonLd} crumb="Mochila del Camino" h1="Qué llevar en la mochila del Camino de Santiago: lista completa, litros y peso">
-  <Hero eyebrow="Mochila del Camino" title="Qué llevar en la mochila del Camino de Santiago: lista completa, litros y peso" highlight="lista completa, litros y peso" updated={meta.modified}>
+  <Hero title="Qué llevar en la mochila del Camino de Santiago: lista completa, litros y peso" updated={meta.modified}>
     <p>Para caminar de albergue en albergue, prueba una mochila de <strong>30 a 35 litros</strong> con una muda limpia, algo de abrigo y lo que necesites para dormir. Si llevas un saco voluminoso o varias capas de invierno, prueba también una de <strong>35 a 40 litros</strong>.</p>
     <p>Empieza por la <a href="#que-llevar">lista de equipaje</a>. Después, comprueba los <a href="#litros">litros que necesitas</a>, el <a href="#peso">peso con agua y comida</a> y el <a href="#ajuste">ajuste de las correas</a>. Si vas justo de espacio, revisa <a href="#no-llevar">qué puedes dejar en casa</a>.</p>
     <KitButton slot="side" href="#checklist" title="¿Te falta algo?" label="Ver las opciones de equipo">Compara lo que ya tienes con el uso que vas a darle. Antes de comprar, prueba a pedir prestada la pieza que te falta.</KitButton>
@@ -21,7 +21,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block alt" id="que-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de hacer la mochila</span>
       <h2>Qué llevar al Camino de Santiago</h2>
       <p>Haz dos montones. A un lado, la ropa y el calzado que llevarás puestos. Al otro, todo lo que vas a cargar, incluida la mochila vacía. Esta lista parte de un viaje a pie con noches bajo techo. Adáptala a <a href="#epoca">la época y la ruta</a>.</p>
 
@@ -92,7 +91,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block" id="litros">
     <div class="wrap">
-      <span class="eyebrow">Capacidad</span>
       <h2>Cuántos litros necesitas para el Camino</h2>
       <p class="lead">Los litros miden espacio. El saco y las prendas de abrigo pueden cambiar más la capacidad necesaria que pasar de cinco etapas a veinte. Usa estos rangos para probar mochilas con tu equipo.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Capacidad de la mochila"><table class="dt">
@@ -105,7 +103,7 @@ const meta = pageMeta('/mochila-del-camino/');
         </tbody>
       </table></div>
       <ul class="notes">
-        <li>Si ya tienes una mochila de más de 40 L, pruébala antes de comprar otra. Ajusta las cintas de compresión para que el contenido quede sujeto.</li>
+        <li>Si ya tienes una mochila de más de 40 L, pruébala antes de comprar otra. Ajusta las cintas de compresión para sujetar la carga. Si estás buscando una más pequeña, <a href="/#kit-mochila">mira cuánto pesa la de 35 L del kit</a> y compara las dos en vacío.</li>
         <li>Si te cuesta cerrar una de 35 L, saca primero los duplicados. Si sigue sin caber el equipo necesario, prueba la talla siguiente.</li>
         <li>Si envías el equipaje, confirma <a href="#transporte-mochila">la recogida y la entrega</a> con los dos alojamientos.</li>
       </ul>
@@ -114,7 +112,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block alt" id="peso">
     <div class="wrap">
-      <span class="eyebrow">Peso</span>
       <h2>Cuánto debe pesar la mochila con agua y comida</h2>
       <p class="lead">El 10 % de tu peso corporal es una referencia general de la <a href="https://www.caminodesantiago.gal/documents/17639/121503/Guia%20de%20consejos%20del%20camino%20de%20Santiago.pdf?version=1.0" rel="noopener" target="_blank">guía de consejos de la Xunta de Galicia</a>. Su <a href="https://www.caminodesantiago.gal/es/preparate/consejos-y-recomendaciones" rel="noopener" target="_blank">web oficial del Camino</a> aconseja además no pasar nunca de 10 kg. Incluye la mochila vacía, el equipo, el agua y la comida. La cifra orienta la preparación y no determina qué carga puedes llevar con comodidad.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Ejemplos de peso"><table class="dt">
@@ -141,7 +138,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block" id="elegir-mochila">
     <div class="narrow prose">
-      <span class="eyebrow">Cómo elegirla</span>
       <h2>Cómo elegir la mejor mochila para tu espalda</h2>
       <p>Si dudas entre dos modelos, lleva el mismo equipo a la prueba. Ajusta los dos, camina un rato y comprueba estos cuatro puntos.</p>
       <ul>
@@ -167,13 +163,12 @@ const meta = pageMeta('/mochila-del-camino/');
         <li><strong>En la parte superior,</strong> el impermeable y lo que necesites en una parada corta.</li>
         <li><strong>En los bolsillos,</strong> la botella accesible y la protección solar. Guarda el dinero y la documentación en un compartimento cerrado que controles.</li>
       </ul>
-      <p class="callout">Si notas que la mochila tira de los hombros, sigue la <a href="/ajustar-mochila-camino/">prueba de ajuste en movimiento</a> antes de cambiar de modelo.</p>
+      <p class="callout">¿Te tira de los hombros? <a href="/ajustar-mochila-camino/">Mira la mochila por dentro y prueba el ajuste en movimiento</a> antes de cambiar de modelo.</p>
     </div>
   </section>
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Equipo por categorías</span>
       <h2>{total} opciones para completar la mochila</h2>
       <p class="lead">Revisa solo lo que te falta. Algunas piezas resuelven la misma necesidad, como el poncho y la funda de lluvia. Compara los inconvenientes y las alternativas antes de elegir.</p>
       <Checklist checklist={checklist} />
@@ -187,7 +182,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block">
     <div class="narrow prose" id="no-llevar">
-      <span class="eyebrow">Aligerar la carga</span>
       <h2>Qué puedes dejar en casa</h2>
       <ul>
         <li><strong>Ropa de más.</strong> Haz una colada de prueba. Si seca a tiempo, elimina la muda extra que pensabas llevar para el último día.</li>
@@ -202,7 +196,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block alt">
     <div class="wrap">
-      <span class="eyebrow">Época y alojamiento</span>
       <h2 id="epoca">Qué cambia con el tiempo y la forma de viajar</h2>
       <p class="lead">Consulta la previsión de cada tramo y pregunta dónde vas a dormir. La misma semana puedes pasar de una habitación con edredón a una litera sin manta.</p>
       <div class="tw" data-scroll-table tabindex="0" role="group" aria-label="Equipo por época y ruta"><table class="dt">
@@ -220,7 +213,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block" id="perfiles">
     <div class="narrow prose">
-      <span class="eyebrow">Tus etapas</span>
       <h2>Cuatro viajes y cuatro ajustes a la lista</h2>
       <h3>Los últimos 100 km</h3>
       <ul>
@@ -247,21 +239,26 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block alt" id="transporte-mochila">
     <div class="narrow prose">
-      <span class="eyebrow">Traslado entre alojamientos</span>
       <h2>Cómo enviar la mochila y qué hacer si se retrasa</h2>
-      <p>Comprueba que el servicio cubra tu fecha, el lugar donde duermes y la siguiente parada. Por ejemplo, Correos publica la <a href="https://www.elcaminoconcorreos.com/es/transporte-mochilas" rel="noopener" target="_blank">cobertura de Paq Mochila</a> y sus <a href="https://www.elcaminoconcorreos.com/es/condiciones-paq-mochila" rel="noopener" target="_blank">condiciones de transporte</a>. Consulta del 15 de diciembre de 2026. Revisa horarios y posibles días sin servicio al reservar.</p>
+      <p>Busca un servicio que cubra tu etapa en la fecha que necesitas. Si vas a cambiar de planes sobre la marcha, revisa hasta qué hora puedes modificar la entrega.</p>
       <ul>
         <li><strong>Antes de reservar.</strong> Confirma que un alojamiento pueda entregar la mochila y el siguiente pueda recibirla. Si cambias de etapa, comunica el nuevo destino al transportista dentro de plazo.</li>
         <li><strong>Al prepararla.</strong> Coloca la etiqueta que te facilite la empresa, respeta las condiciones sobre el contenido y deja la mochila en el punto indicado. Guarda el localizador y una foto del bulto.</li>
         <li><strong>En la mochila de día.</strong> Lleva documentación, dinero, medicación, teléfono, ropa para el tiempo previsto, agua y comida. Piensa qué necesitarías si el equipaje llegara tarde.</li>
         <li><strong>Si no llega.</strong> Revisa la dirección de entrega de tu reserva. Pregunta en recepción y contacta con el transportista con el localizador y los dos alojamientos a mano.</li>
       </ul>
+      <h3 id="traslado-invierno">¿Hay traslado de mochilas en Navidad?</h3>
+      <p>Para el invierno de 2026 a 2027, Correos anuncia traslados desde Sarria y desde Tui hasta Santiago. Su página de reservas indica que no habrá servicio el <strong>24, el 25 y el 31 de diciembre de 2026 ni el 1 de enero de 2027</strong>. Si vas a cargar tú con todo, <a href="/calculadora-peso-mochila/#calculadora">calcula el peso de esa etapa</a> antes de salir.</p>
+      <p class="source-note">Consulta del 16 de diciembre de 2026. Confirma la fecha en <a href="https://www.elcaminoconcorreos.com/es/transporte-mochilas" rel="noopener" target="_blank">Paq Mochila</a>. Las <a href="https://www.elcaminoconcorreos.com/es/condiciones-paq-mochila" rel="noopener" target="_blank">condiciones generales</a> omiten el día 24 en la lista de cierres.</p>
+      <h3 id="consigna">Dónde dejar la mochila para entrar en la Catedral de Santiago</h3>
+      <p>La Catedral no admite mochilas. Pregunta en tu alojamiento si pueden guardártela antes de darte la habitación o después de dejarla. Si prefieres una consigna, deja tiempo para recoger el equipaje antes de coger el tren o el autobús.</p>
+      <p>Una opción es la de Correos en <strong>Rúa do Franco, 4</strong>. Cierra el 25 de diciembre de 2026 y el 1 y el 6 de enero de 2027. Saca la documentación y la credencial antes de dejar el equipaje. Si terminas en festivo, consulta <a href="/credencial-del-peregrino/#llegada">dónde pedir la Compostela</a>.</p>
+      <p class="source-note">Consulta del 16 de diciembre de 2026. Revisa las <a href="https://catedraldesantiago.es/visitas/" rel="noopener" target="_blank">normas de la Catedral</a> y los <a href="https://www.elcaminoconcorreos.com/es/consigna-santiago" rel="noopener" target="_blank">horarios y tarifas de la consigna de Correos</a>.</p>
     </div>
   </section>
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Prueba final</span>
       <h2>Un ensayo antes de salir</h2>
       <p>Haz una salida con la carga del primer día y, al volver, repite lo que harías al llegar al albergue.</p>
       <ol>
@@ -276,7 +273,6 @@ const meta = pageMeta('/mochila-del-camino/');
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Para decidir con más detalle</span>
       <h2>Guías para completar tu lista</h2>
       <p class="lead">¿Tienes las fechas y el alojamiento? Revisa el equipo que te falta. Si aún estás eligiendo ruta, compara las <a href="/estadisticas-camino-de-santiago/">cifras mensuales de peregrinos</a> y calcula <a href="/calculadora-presupuesto-camino/">cuánto te costaría el viaje</a>.</p>
       <GuideLinks />
@@ -292,7 +288,4 @@ const meta = pageMeta('/mochila-del-camino/');
   .tw { overflow-x: auto; margin-top: 1.2rem; }
   .notes { margin: 1.4rem 0 0; padding-left: 1.2rem; max-width: 70ch; }
   .notes li { margin: .6rem 0; }
-  .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .97rem; }
-  .dt th, .dt td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
-  .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
 </style>

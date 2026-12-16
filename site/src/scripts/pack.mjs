@@ -1,7 +1,10 @@
+import { outcome } from '../lib/activity.mjs';
 import {
   calculate, changes, checklist, comparison, decode, encode, grams, inG, inKg,
   initial, label, maxExtras, reference, states,
 } from '../lib/pack.mjs';
+import { kit } from '../data/kit.mjs';
+import { applyKit, budgetFragment, modelFor, pieceName, price, pricedNeeds, readSelection, weight } from '../lib/kit.mjs';
 
 const key = 'kp-peso-mochila-v2';
 const legacyKey = 'kp-peso-mochila-v1';
@@ -26,7 +29,7 @@ function mark(input, error) {
 
 function readRow(row) {
   return {
-    id: row.dataset.id,
+    id: row.dataset.id, variant: row.dataset.variant,
     name: row.querySelector('.item-name').textContent,
     stage: row.dataset.stage === '1', custom: row.parentElement === custom,
     state: row.querySelector('select').value, g: row.querySelector('input').value,
@@ -44,7 +47,8 @@ function showRow(row, item) {
     else if (!item.active) detail = 'Fuera de la suma';
     else detail = item.qty + ' × ' + (grams(item.g) === null ? '—' : inG(grams(item.g)) + ' = ' + inG(item.weight));
   }
-  write(count, detail);
+  const model = modelFor(item);
+  write(count, model ? pieceName(model) : detail);
   const input = row.querySelector('input');
   const error = row.querySelector('.error');
   const broken = result.errors.includes(item.id);
@@ -97,14 +101,20 @@ function listEntry(container, value) {
 }
 
 function showComparison() {
-  const diff = comparison(snapshot, result);
+  const before = snapshot?.example
+    ? calculate({ ...settings, dry: 'night' }, result.rows)
+    : snapshot;
+  const diff = comparison(before, result);
   field('diff').hidden = !diff;
   field('unpin').hidden = !snapshot;
-  write(field('pin'), snapshot ? 'Usar la carga actual' : 'Comparar con esta carga');
+  write(field('pin'), snapshot?.example ? 'Fijar esta carga' : snapshot ? 'Usar la carga actual' : 'Comparar con esta carga');
   if (!diff) return;
   const gap = diff.delta === 0 ? 'Mismo peso' : inG(Math.abs(diff.delta)) + (diff.delta > 0 ? ' más' : ' menos');
-  const note = diff.differences.length ? gap + ' frente a ' + inKg(snapshot.total) + '.'
-    : 'Has fijado ' + inKg(snapshot.total) + '. Cambia la colada, los gramos o el equipo para ver la diferencia.';
+  const note = snapshot.example
+    ? (diff.delta ? gap + ' que si todo se secara en una noche (' + inKg(before.total) + '). Comparamos con las mismas prendas y pesos.'
+      : 'Con esta lista llevas el mismo peso que si todo se secara en una noche.')
+    : diff.differences.length ? gap + ' frente a ' + inKg(before.total) + '.'
+    : 'Has fijado ' + inKg(before.total) + '. Cambia la colada, los gramos o el equipo para ver la diferencia.';
   write(field('gap'), note);
   const list = field('changes');
   list.replaceChildren();
@@ -118,17 +128,65 @@ function showComparison() {
 function showNeeds() {
   const pending = result.pending;
   const list = field('needs');
+  list.hidden = !pending.length;
   list.replaceChildren();
-  write(field('remaining'), pending.length ? 'Pendiente de conseguir. Estas piezas ya cuentan en el peso. Antes de comprar, comprueba si puedes pedirlas prestadas.'
+  write(field('remaining'), pending.length ? 'Lo que te falta ya cuenta en el peso. Antes de comprar, mira si te lo pueden prestar.'
     : 'Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.');
+  const shopping = pricedNeeds(result.rows);
+  field('store').hidden = !shopping;
+  field('basket').hidden = !pending.length || !result.valid;
+  const link = field('budget');
+  link.hash = budgetFragment(shopping, pending.length);
+  if (pending.length && result.valid) {
+    const action = shopping ? 'Pasar ' + price(shopping.cents) + ' al presupuesto'
+      : 'Añadir el coste al presupuesto';
+    write(link, action + ' ↗');
+    link.setAttribute('aria-label', action + ' (abre otra pestaña)');
+    const n = shopping?.needed ?? 0;
+    const priced = n === 1 ? 'Incluye un modelo con precio.' : 'Incluye ' + n + ' modelos con precio.';
+    write(field('priced'), n
+      ? priced + (n < pending.length ? ' Añade a mano lo que falta en «Resto del equipo».' : '')
+      : 'Calcula lo que vas a gastar en estas piezas. Podrás escribir el importe en la otra pestaña.');
+  }
   for (const item of pending) {
     const link = document.getElementById('c-' + item.id).closest('.piece').querySelector('.advice');
-    const entry = listEntry(list, (item.qty > 1 ? item.qty + ' × ' : '') + item.name);
+    const model = modelFor(item);
+    const piece = kit.find(part => part.id === item.id);
+    const line = document.createElement('span');
+    line.className = 'need-line';
+    line.textContent = model ? piece.title : (item.qty > 1 ? item.qty + ' × ' : '') + item.name;
+    const entry = listEntry(list, line);
+    if (model) {
+      const amount = document.createElement('strong');
+      amount.textContent = price(model.cents);
+      line.append(amount);
+      const option = document.createElement('span');
+      option.className = 'option';
+      option.textContent = pieceName(model) + ' · ' + weight(model.grams);
+      entry.append(option);
+    }
+    const actions = document.createElement('span');
+    actions.className = 'need-links';
     if (link) {
       const advice = link.cloneNode(true);
       advice.hidden = false;
-      entry.append(' · ', advice);
+      actions.append(advice);
     }
+    if (piece) {
+      const choice = document.createElement('a');
+      choice.target = '_blank';
+      choice.rel = 'noopener noreferrer';
+      choice.href = model ? model.url : '/#kit-' + item.id;
+      const name = model ? 'Ver en Decathlon' : 'Comparar en el kit';
+      const detail = model ? piece.title + ', ' + pieceName(model) + ', ' + price(model.cents) : item.name;
+      choice.setAttribute('aria-label', name + ' · ' + detail + ' (abre otra pestaña)');
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      choice.append(name, arrow);
+      actions.append(choice);
+    }
+    if (actions.children.length) entry.append(actions);
   }
 }
 
@@ -155,9 +213,16 @@ function render() {
   const noWater = !result.selected.some(item => item.id === 'agua');
   const caution = !valid ? 'Revisa los campos marcados antes de usar el total.' :
     !ready ? 'La lista está vacía.' : noWater ? 'Has quitado el agua del ejemplo. Comprueba que has contado toda la que necesitas.' :
-    'Pesos de ejemplo. Comprueba la carga final con una báscula.';
+    'Sustituye los pesos de ejemplo por los de tu equipo.';
   write(field('caution'), caution);
   field('problems').hidden = valid;
+  const cover = result.selected.find(item => item.id === 'funda');
+  const poncho = result.pending.find(item => item.id === 'chubasquero' && modelFor(item));
+  const rain = field('rain');
+  rain.hidden = !valid || !cover || !poncho || !result.selected.some(item => item.id === 'mochila');
+  if (!rain.hidden) {
+    write(field('rain-check'), 'La funda suma ' + inG(cover.weight) + '. Prueba si el poncho cubre la mochila llena antes de decidir si necesitas las dos piezas.');
+  }
   write(field('overview'), ready ? inKg(total) + ' al salir' : caution);
   showReference();
   showComparison();
@@ -216,6 +281,7 @@ function addItem() {
     addRow({ name, state: 'pack', stage: field('new-stage').checked, g: String(g).replace('.', ',') });
     clearAdd();
     changed();
+    outcome(document, 'pack_add');
     write(field('added'), 'Has añadido ' + name + ' · ' + inG(g) + '.');
   }
   field(!name || message === '' || full ? 'new-name' : 'new-g').focus();
@@ -224,13 +290,18 @@ function addItem() {
 function replaceList({ pieces: items, settings: plan }) {
   custom.replaceChildren();
   clearAdd();
+  field('from-kit').hidden = true;
   snapshot = null;
   field('bw').value = '';
   for (const id of ['days', 'wash', 'dry']) field(id).value = plan[id];
   for (const item of items) {
     if (item.custom) addRow(item);
     else {
-      document.getElementById('c-' + item.id).value = item.state;
+      const control = document.getElementById('c-' + item.id);
+      control.value = item.state;
+      const row = control.closest('.piece');
+      if (item.variant) row.dataset.variant = item.variant;
+      else delete row.dataset.variant;
       document.getElementById('g-' + item.id).value = String(item.g).replace('.', ',');
     }
   }
@@ -271,6 +342,7 @@ function save() {
   try {
     localStorage.setItem(key, encode(settings, result.rows));
     dirty = false;
+    outcome(document, 'pack_save');
     message('Lista guardada en este navegador. El peso corporal no se guarda.');
   } catch {
     message('El navegador no ha podido guardar la lista. Puedes descargarla en un archivo de texto.');
@@ -285,6 +357,7 @@ function load() {
     const saved = decode(raw, original);
     if (!saved) return message('No se puede leer esta copia. Tu lista en pantalla sigue igual.');
     replaceList(saved);
+    outcome(document, 'pack_load');
     message(saved.legacy
       ? 'Lista antigua recuperada. Se mantiene el peso conjunto de los dos recambios. Revisa la colada, los envases y los días. La copia antigua puede contener tu peso corporal hasta que la borres.'
       : 'Lista recuperada. Ya puedes revisar el equipo y los pesos.');
@@ -315,6 +388,7 @@ function file() {
     document.body.append(a);
     a.click();
     a.remove();
+    outcome(document, 'pack_file');
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
     write(field('export'), 'Si el archivo no aparece en tus descargas, prueba a imprimir la lista.');
   } catch {
@@ -333,6 +407,10 @@ form.addEventListener('keydown', event => {
 
 form.addEventListener('input', event => {
   if (event.target === field('bw')) return showReference();
+  const part = event.target.closest('.piece');
+  // El precio sigue disponible al deshacer un cambio de estado en esta visita.
+  // Un peso propio sí desvincula el modelo, aunque coincida después con el de la ficha.
+  if (part?.dataset.variant && event.target.matches('.grams input')) delete part.dataset.variant;
   if (event.target.id.startsWith('kp-new-')) {
     field('item-error').hidden = true;
     mark(field('new-name'), false);
@@ -361,10 +439,20 @@ form.addEventListener('click', event => {
   closeConfirm(false);
   switch (action.id) {
     case 'kp-add-btn': addItem(); break;
-    case 'kp-pin': snapshot = result; showComparison(); break;
+    case 'kp-find-cover': {
+      const control = document.getElementById('c-funda');
+      control.closest('details').open = true;
+      control.focus();
+      break;
+    }
+    case 'kp-pin':
+      snapshot = result;
+      showComparison();
+      outcome(document, 'pack_compare');
+      break;
     case 'kp-unpin': snapshot = null; showComparison(); field('pin').focus(); break;
     case 'kp-file': file(); break;
-    case 'kp-print': window.print(); break;
+    case 'kp-print': window.print(); outcome(document, 'pack_print'); break;
     case 'kp-save':
       try {
         if (localStorage.getItem(key) !== null) confirmAction('save', '¿Sustituir la lista que guardaste en este navegador?', save);
@@ -398,4 +486,21 @@ field('problems').addEventListener('click', event => {
 });
 
 for (const el of form.querySelectorAll('[disabled]')) el.disabled = false;
-render();
+const plan = readSelection(window.location.hash);
+if (plan) {
+  replaceList({ pieces: applyKit(original, plan), settings: initial });
+  field('from-kit').hidden = false;
+  write(field('kit-note'), plan.count
+    ? 'Has empezado con ' + weight(plan.grams) + ' del kit. Cada pieza sustituye a la del ejemplo. Ajusta los gramos de lo que ya tienes.'
+    : 'Has dejado fuera del ejemplo las cuatro piezas del kit. Revisa si necesitas sustituirlas.');
+  field('edit-kit').hash = plan.fragment;
+  document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
+} else {
+  // Cada guía abre una comparación en una lista nueva y deja intacta la copia guardada.
+  const hash = window.location.hash;
+  if (hash === '#secado-lento' || hash === '#calcetines-humedos') {
+    snapshot = { example: true };
+    field('dry').value = hash === '#secado-lento' ? 'two' : 'socks';
+  }
+  render();
+}

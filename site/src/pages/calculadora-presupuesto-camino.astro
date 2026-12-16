@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
-import KitButton from '../components/KitButton.astro';
 import { pageMeta } from '../data/site';
 import { faqPage, SITE } from '../data/schema';
 import { etapasFrances, fuenteFrances, porSamos, sarriaKm, cebreiroSanXil, cebreiroSamos } from '../data/etapasFrances';
@@ -29,23 +28,24 @@ const COMPOSTELA = SRC.compostela;
 const CONSULTA = '15 de diciembre de 2026';
 const nf1 = (x: number) => x.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-type Ruta = { id: string; label: string; km: number; src: string; note: string };
+type Ruta = { id: string; short: string; label: string; km: number; src: string; note?: string };
+const routeDescription = (r: Ruta) => [`${r.label}.`, r.note].filter(Boolean).join(' ');
 const rutas: Ruta[] = [
-  { id: 'fr-sarria', label: `Camino Francés desde Sarria (${nf1(sarriaKm)} km)`, km: sarriaKm, src: R.frances, note: 'Seis etapas de la Xunta desde Sarria. La calculadora divide la distancia total según el ritmo que indiques.' },
-  { id: 'fr-cebreiro-sanxil', label: 'Camino Francés desde O Cebreiro, por San Xil (155 km)', km: 155, src: R.frances, note: `La Xunta publica 155 km por San Xil. La suma de las fichas de etapa da ${nf1(cebreiroSanXil)} km.` },
-  { id: 'fr-cebreiro-samos', label: 'Camino Francés desde O Cebreiro, por Samos (162,2 km)', km: 162.2, src: R.frances, note: `La Xunta publica 162,2 km por Samos. La suma de las fichas de etapa da ${nf1(cebreiroSamos)} km.` },
-  { id: 'pt-tui', label: `Camino Portugués desde Tui (${nf1(XUNTA_CENTRAL_KM)} km)`, km: XUNTA_CENTRAL_KM, src: R.portugues, note: 'Distancia total de la ruta desde Tui según la Xunta de Galicia.' },
-  { id: 'pt-costa', label: `Camino Portugués de la Costa desde A Guarda (${nf1(XUNTA_COSTA_KM)} km)`, km: XUNTA_COSTA_KM, src: R.costa, note: 'Distancia total desde A Guarda según la Xunta de Galicia.' },
-  { id: 'no-ribadeo', label: 'Camino del Norte desde Ribadeo (190,3 km)', km: 190.3, src: R.norte, note: 'Tramo gallego del Camino del Norte con entrada por Ribadeo.' },
-  { id: 'no-abres', label: 'Camino del Norte desde Santiago de Abres (184,3 km)', km: 184.3, src: R.norte, note: 'Tramo gallego del Camino del Norte con entrada por Santiago de Abres.' },
-  { id: 'pr-sanxoan', label: 'Camino Primitivo desde Alto do Acevo, por San Xoán de Padrón (166,9 km)', km: 166.9, src: R.primitivo, note: 'Desde el Alto do Acevo por San Xoán de Padrón.' },
-  { id: 'pr-proba', label: 'Camino Primitivo desde Alto do Acevo, por A Proba de Burón (168,1 km)', km: 168.1, src: R.primitivo, note: 'Desde el Alto do Acevo por A Proba de Burón.' },
-  { id: 'in-ferrol', label: 'Camino Inglés desde Ferrol (112,4 km)', km: 112.4, src: R.ingles, note: 'El punto de salida en Ferrol da un recorrido más largo que la salida de A Coruña.' },
-  { id: 'in-coruna', label: 'Camino Inglés desde A Coruña (72,8 km)', km: 72.8, src: R.ingles, note: 'Si quieres la Compostela, consulta el caso especial de A Coruña antes de elegir esta salida.' },
-  { id: 'pl-laza', label: 'Vía de la Plata desde A Canda, por Laza (222,5 km)', km: 222.5, src: R.plata, note: 'Desde A Canda, siguiendo la variante por Laza.' },
-  { id: 'pl-verin', label: 'Vía de la Plata desde A Canda, por Verín (253,3 km)', km: 253.3, src: R.plata, note: 'Desde A Canda, siguiendo la variante por Verín.' },
-  { id: 'pl-feces', label: 'Vía de la Plata desde Feces (196,7 km)', km: 196.7, src: R.plata, note: 'Distancia de la variante con entrada en Galicia por Feces.' },
-  { id: 'inv-medulas', label: 'Camino de Invierno desde Las Médulas (239,2 km)', km: 239.2, src: R.invierno, note: 'Longitud del Camino de Invierno desde Las Médulas.' },
+  { id: 'fr-sarria', short: 'Francés · Sarria', label: `Camino Francés desde Sarria (${nf1(sarriaKm)} km)`, km: sarriaKm, src: R.frances, note: 'Suma de las seis etapas publicadas por la Xunta.' },
+  { id: 'fr-cebreiro-sanxil', short: 'O Cebreiro por San Xil', label: 'Camino Francés desde O Cebreiro, por San Xil (155 km)', km: 155, src: R.frances, note: `Las fichas de cada etapa suman ${nf1(cebreiroSanXil)} km.` },
+  { id: 'fr-cebreiro-samos', short: 'O Cebreiro por Samos', label: 'Camino Francés desde O Cebreiro, por Samos (162,2 km)', km: 162.2, src: R.frances, note: `Las fichas de cada etapa suman ${nf1(cebreiroSamos)} km.` },
+  { id: 'pt-tui', short: 'Portugués · Tui', label: `Camino Portugués desde Tui (${nf1(XUNTA_CENTRAL_KM)} km)`, km: XUNTA_CENTRAL_KM, src: R.portugues },
+  { id: 'pt-costa', short: 'Costa · A Guarda', label: `Camino Portugués de la Costa desde A Guarda (${nf1(XUNTA_COSTA_KM)} km)`, km: XUNTA_COSTA_KM, src: R.costa },
+  { id: 'no-ribadeo', short: 'Norte · Ribadeo', label: 'Camino del Norte desde Ribadeo (190,3 km)', km: 190.3, src: R.norte },
+  { id: 'no-abres', short: 'Norte · Santiago de Abres', label: 'Camino del Norte desde Santiago de Abres (184,3 km)', km: 184.3, src: R.norte },
+  { id: 'pr-sanxoan', short: 'Acevo por San Xoán', label: 'Camino Primitivo desde Alto do Acevo, por San Xoán de Padrón (166,9 km)', km: 166.9, src: R.primitivo },
+  { id: 'pr-proba', short: 'Acevo por A Proba', label: 'Camino Primitivo desde Alto do Acevo, por A Proba de Burón (168,1 km)', km: 168.1, src: R.primitivo },
+  { id: 'in-ferrol', short: 'Inglés · Ferrol', label: 'Camino Inglés desde Ferrol (112,4 km)', km: 112.4, src: R.ingles },
+  { id: 'in-coruna', short: 'Inglés · A Coruña', label: 'Camino Inglés desde A Coruña (72,8 km)', km: 72.8, src: R.ingles, note: 'Si quieres la Compostela, consulta el caso especial de A Coruña antes de elegir esta salida.' },
+  { id: 'pl-laza', short: 'A Canda por Laza', label: 'Vía de la Plata desde A Canda, por Laza (222,5 km)', km: 222.5, src: R.plata },
+  { id: 'pl-verin', short: 'A Canda por Verín', label: 'Vía de la Plata desde A Canda, por Verín (253,3 km)', km: 253.3, src: R.plata },
+  { id: 'pl-feces', short: 'Vía de la Plata · Feces', label: 'Vía de la Plata desde Feces (196,7 km)', km: 196.7, src: R.plata },
+  { id: 'inv-medulas', short: 'Invierno · Las Médulas', label: 'Camino de Invierno desde Las Médulas (239,2 km)', km: 239.2, src: R.invierno },
 ];
 
 const faqs = [
@@ -53,9 +53,10 @@ const faqs = [
   { q: '¿Cuánto cuesta dormir en un albergue público de la Xunta?', a: 'El 15 de diciembre de 2026 la tarifa publicada era de 10 € por persona y día. El resto de los alojamientos puede tener otros precios. Comprueba el importe y las condiciones antes de viajar.' },
   { q: '¿Qué hago si pago menos noches que días de marcha?', a: 'Indica el número real en «Noches que vas a pagar». Escribe 0 si no vas a pagar ninguna. Si borras el número, se volverá a contar una noche por cada día, incluidos los días extra.' },
   { q: '¿Cuántas etapas hay desde Sarria?', a: 'Las fichas de la Xunta reparten 114,8 km en seis jornadas desde Sarria hasta Santiago. Si cambias tu ritmo, el número calculado puede variar. Comprueba que tengas dónde dormir en tus nuevos finales de etapa.' },
-  { q: '¿Puedo calcular una salida que no aparece en la lista?', a: 'Sí. Elige «Otra salida o tramo con mis kilómetros» y escribe la distancia de tu recorrido. Puedes usar una coma o un punto para los decimales.' },
+  { q: '¿Puedo calcular una salida que no aparece en la lista?', a: 'Sí. Elige «Añadir mis kilómetros» y escribe la distancia de tu recorrido. Puedes usar una coma o un punto para los decimales.' },
   { q: '¿Sirve para viajar en bici?', a: 'Sí. Selecciona «En bicicleta» y escribe cuántos kilómetros harás por etapa o cuántos días vas a pedalear. Si la ruta en bici es distinta, escribe la distancia de tu itinerario.' },
   { q: '¿Por qué veo un subtotal?', a: 'Queda algún gasto diario por indicar. Si ya sabes que no lo tendrás, escribe 0. Los días extra y los gastos puntuales se cuentan como cero hasta que introduzcas una cifra.' },
+  { q: '¿Cómo comparo el precio de una agencia con ir por libre?', a: 'Calcula primero tu viaje por libre. Abre «Comparar con un viaje organizado» y escribe la oferta por persona con los suplementos. Suma como extras solo lo que quede por pagar durante todo el viaje, incluidos los billetes. Si ya has puesto un importe de equipo, puedes incluirlo en ambos viajes o solo en el que haces por libre.' },
   { q: '¿Puedo recuperar el cálculo al volver?', a: 'La calculadora no guarda el presupuesto. Si quieres compararlo más tarde, anota los importes o guarda una captura en tu dispositivo.' },
 ];
 
@@ -71,16 +72,20 @@ const webApp = {
 const jsonLd = [webApp, faqPage(faqs)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Calculadora de presupuesto y etapas" title={h1} highlight="presupuesto y etapas" updated={meta.modified}>
-    <p>Elige dónde empiezas y cuántos kilómetros quieres hacer al día, a pie o en bici. Verás <strong>cuántas etapas necesitas y cuánto te costará el viaje por persona</strong>.</p>
-    <p>Puedes cambiar las noches que vas a pagar y sumar los billetes de ida y vuelta. Si te falta algún precio diario, verás qué gastos quedan fuera de la cuenta.</p>
-    <KitButton slot="side" href="#calculadora" title="¿Cuántos días tienes?" label="Calcular etapas y gastos">Si ya sabes cuándo vuelves, indica los días de marcha para ver cuántos kilómetros te tocaría hacer de media.</KitButton>
+  <Hero title={h1} updated={meta.modified} tool>
+    <p>Elige la ruta, reparte los kilómetros y calcula cuánto gastarás por persona. Si tienes una oferta de viaje organizado, compárala con ir por libre.</p>
   </Hero>
 
   <section class="block" id="calculadora">
     <div class="wrap">
-      <span class="eyebrow">A pie o en bicicleta</span>
       <h2>Tu recorrido y tus gastos por persona</h2>
+      <p class="kit-summary" id="pc-from-kit" hidden>
+        <span id="pc-kit-note"></span>
+        <span class="kit-actions">
+          <a id="pc-review" href="#pc-equipo">Revisar el importe</a>
+          <span id="pc-edit-wrap"><a id="pc-edit-kit" href="/#kit">Volver al kit</a></span>
+        </span>
+      </p>
       <form class="calc" id="kp-pc" novalidate>
         <div class="pc-grid">
           <fieldset>
@@ -92,10 +97,10 @@ const jsonLd = [webApp, faqPage(faqs)];
 
             <label class="lb" for="pc-ruta">Ruta y punto de salida</label>
             <select id="pc-ruta" aria-describedby="pc-ruta-note">
-              {rutas.map(r => <option value={r.id} data-km={r.km} data-note={r.note} data-source={r.src} selected={r.id === 'fr-sarria'}>{r.label}</option>)}
-              <option value="manual">Otra salida o tramo con mis kilómetros</option>
+              {rutas.map(r => <option value={r.id} data-km={r.km} data-note={routeDescription(r)} data-source={r.src} selected={r.id === 'fr-sarria'}>{r.short}</option>)}
+              <option value="manual">Añadir mis kilómetros</option>
             </select>
-            <p class="help" id="pc-ruta-note">{rutas[0].note} <a href={rutas[0].src} rel="noopener" target="_blank">Ver la ruta en la web de la Xunta</a>.</p>
+            <p class="help" id="pc-ruta-note">{routeDescription(rutas[0])} <a href={rutas[0].src} rel="noopener" target="_blank">Ver la ruta en la web de la Xunta</a>.</p>
 
             <div id="pc-km-wrap" hidden>
               <label class="lb" for="pc-km">Kilómetros del recorrido</label>
@@ -117,7 +122,7 @@ const jsonLd = [webApp, faqPage(faqs)];
             </div>
             <p class="stage-summary" id="pc-stage-status" aria-live="polite">Escribe los kilómetros por etapa o indica los días que tienes.</p>
             <p class="help" id="pc-ritmo-help">El reparto es orientativo. Compara la media con las <a href="#etapas-galicia">etapas reales</a> antes de elegir dónde dormir.</p>
-            <p class="help">Si tu salida no está en la lista, elige «Otra salida o tramo con mis kilómetros».</p>
+            <p class="help">Si tu salida no está en la lista, elige «Añadir mis kilómetros».</p>
           </fieldset>
 
           <fieldset>
@@ -125,7 +130,7 @@ const jsonLd = [webApp, faqPage(faqs)];
             <p class="help first">Indica lo que pagarás por persona. Si desconoces un importe diario, déjalo en blanco y verás un subtotal. Escribe 0 si no tendrás ese gasto.</p>
             <label class="lb" for="pc-aloj">Alojamiento (€ por noche)</label>
             <input id="pc-aloj" type="text" inputmode="decimal" value="10" aria-describedby="pc-aloj-help" />
-            <p class="help" id="pc-aloj-help">Los 10 € son la tarifa por persona y día de la <a href={ALBERGUES} rel="noopener" target="_blank">red pública de la Xunta</a> a {CONSULTA}. Sustituye el ejemplo por el precio medio de tus noches.</p>
+            <p class="help" id="pc-aloj-help">Los 10 € son la tarifa por persona y día de la <a href={ALBERGUES} rel="noopener" target="_blank">red pública de la Xunta</a> a {CONSULTA}. Usa el precio medio de tus noches.</p>
           <label class="lb" for="pc-noches">Noches que vas a pagar</label>
           <input id="pc-noches" type="text" inputmode="numeric" placeholder="Como los días" aria-describedby="pc-noches-help" />
           <p class="help" id="pc-noches-help">Si lo dejas en blanco, contamos una noche por cada día de viaje, incluidos los días extra. Para seis días y cinco noches, escribe 5.</p>
@@ -147,9 +152,17 @@ const jsonLd = [webApp, faqPage(faqs)];
             <input id="pc-dextra" type="text" inputmode="numeric" placeholder="0" aria-describedby="pc-dextra-help" />
             <p class="help" id="pc-dextra-help">Suma los días de descanso y los que pasarás en destino. Si los dejas en blanco, contamos 0.</p>
 
-            <label class="lb" for="pc-puntual">Gastos puntuales del viaje (€)</label>
+            <label class="lb" id="pc-equipo-label" for="pc-equipo">Equipo que te falta (€)</label>
+            <input id="pc-equipo" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-describedby="pc-equipo-help" />
+            <p class="help" id="pc-equipo-help">Suma una vez las compras pendientes y los gastos de envío. En blanco cuenta como 0 €.</p>
+            <div id="pc-resto-wrap" hidden>
+              <label class="lb" for="pc-resto">Resto del equipo (€)</label>
+              <input id="pc-resto" type="text" inputmode="decimal" autocomplete="off" aria-describedby="pc-resto-help" />
+              <p class="help" id="pc-resto-help">Suma las piezas que no tenían precio y el envío. Si no te costarán nada, escribe 0.</p>
+            </div>
+            <label class="lb" for="pc-puntual">Otros gastos puntuales del viaje (€)</label>
             <input id="pc-puntual" type="text" inputmode="decimal" placeholder="0" aria-describedby="pc-puntual-help" />
-            <p class="help" id="pc-puntual-help">Suma la ida, la vuelta, la credencial y el equipo que te falta. Si lo dejas en blanco, contamos 0 €.</p>
+            <p class="help" id="pc-puntual-help">Suma los billetes de ida y vuelta, la credencial y cualquier otro gasto único. Si lo dejas en blanco, contamos 0 €.</p>
           </fieldset>
         </div>
         <div class="result" id="pc-result" tabindex="-1" aria-live="polite" aria-atomic="true">
@@ -161,6 +174,34 @@ const jsonLd = [webApp, faqPage(faqs)];
           </div>
           <p class="r-status" id="pc-status">Completa el paso 1 o escribe los días de viaje en el paso 2.</p>
         </div>
+        <details class="offer" id="pc-offer" hidden>
+          <summary>Comparar con un viaje organizado</summary>
+          <p>Usa las mismas fechas y noches. Si la oferta es para dos personas, divide el precio entre dos.</p>
+          <div class="offer-fields">
+            <div>
+              <label class="lb" for="pc-quote">Oferta por persona (€)</label>
+              <input id="pc-quote" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 180" aria-describedby="pc-quote-help" />
+              <p class="help" id="pc-quote-help">Incluye los suplementos que vayas a pagar a la agencia, como el de habitación individual.</p>
+            </div>
+            <div>
+              <label class="lb" for="pc-extras">Extras por persona (€)</label>
+              <input id="pc-extras" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 130" aria-describedby="pc-extras-help" />
+              <p class="help" id="pc-extras-help">Suma las comidas, los billetes y demás gastos de todo el viaje que queden fuera. El equipo se cuenta aparte. Si no hay extras, escribe 0.</p>
+            </div>
+          </div>
+          <label class="gear-option" id="pc-gear-option" hidden>
+            <input id="pc-same-gear" type="checkbox" autocomplete="off" checked />
+            <span>Sumar también los <strong id="pc-gear-amount"></strong> de equipo al viaje organizado.</span>
+          </label>
+          <div class="quote-status" aria-live="polite" aria-atomic="true">
+            <div id="pc-quote-total" hidden>
+              <p>Viaje organizado <strong id="pc-quote-price"></strong></p>
+              <p id="pc-quote-formula"></p>
+            </div>
+            <p id="pc-quote-note">Escribe el precio de la oferta para empezar.</p>
+          </div>
+          <a class="quote-example" href="#ahorrar">Qué comparar antes de reservar</a>
+        </details>
         <div class="calc-note">
         El resultado cambia al editar los campos. El coste medio por etapa incluye los gastos puntuales y los días extra.
         <div class="calc-actions">
@@ -175,14 +216,13 @@ const jsonLd = [webApp, faqPage(faqs)];
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Días de marcha</span>
       <h2 id="etapas">Cómo calcular las etapas del Camino</h2>
       <p>Una etapa es el recorrido de una jornada. Para hacer una primera estimación, elige cuál de estos dos datos conoces.</p>
       <ul>
         <li><strong>Si sabes tu ritmo diario.</strong> Divide la distancia entre los kilómetros que quieres recorrer cada día. Redondea hacia arriba. Desde Tui, 118,8 km a 20 km al día dan seis etapas.</li>
         <li><strong>Si conoces los días disponibles.</strong> Divide los kilómetros entre tus días de marcha. Con seis días desde Tui, la media es de 19,8 km por etapa.</li>
       </ul>
-      <p>En ese ejemplo la última jornada real desde Padrón tiene 25,2 km si sigues las etapas de la Xunta. Ten en cuenta las distancias entre alojamientos, el desnivel y las paradas.</p>
+      <p>La última jornada desde Padrón tiene 25,2 km si sigues las etapas de la Xunta. Ten en cuenta las distancias entre alojamientos, el desnivel y las paradas.</p>
 
       <h3 id="distancias">Distancias de las rutas hasta Santiago</h3>
       <p>Las distancias del selector proceden de la Xunta de Galicia. Revisamos los tramos el {CONSULTA}. Si sigues una variante, puedes introducir tus propios kilómetros en el <a href="#calculadora">primer paso</a>.</p>
@@ -192,8 +232,8 @@ const jsonLd = [webApp, faqPage(faqs)];
           {rutas.map(r => <tr><th scope="row">{r.label.replace(/ \([^)]*\)$/, '')}</th><td class="num">{nf1(r.km)}</td><td><a href={r.src} rel="noopener" target="_blank">Xunta de Galicia</a>{r.id === 'fr-sarria' ? ' (suma de etapas)' : ''}</td></tr>)}
         </tbody>
       </table></div>
-      <p class="src">Para Sarria sumamos las seis etapas ({etapasFrances.slice(2).map(e => nf1(e.km)).join(' + ')} = {nf1(sarriaKm)} km). Desde O Cebreiro usamos el total de la ruta que publica la Xunta. Si sumas cada ficha, salen {nf1(cebreiroSanXil)} km por San Xil y {nf1(cebreiroSamos)} km por Samos.</p>
-      <p>Si sales de Oporto, León o Saint-Jean-Pied-de-Port, elige «Otra salida o tramo con mis kilómetros» y escribe la distancia de tu itinerario.</p>
+      <p class="source-note">Para Sarria sumamos las seis etapas ({etapasFrances.slice(2).map(e => nf1(e.km)).join(' + ')} = {nf1(sarriaKm)} km). Desde O Cebreiro usamos el total de la ruta que publica la Xunta. Si sumas cada ficha, salen {nf1(cebreiroSanXil)} km por San Xil y {nf1(cebreiroSamos)} km por Samos.</p>
+      <p>Si sales de Oporto, León o Saint-Jean-Pied-de-Port, elige «Añadir mis kilómetros» y escribe la distancia de tu itinerario.</p>
 
       <h3 id="etapas-galicia">Etapas del Francés desde O Cebreiro y del Portugués desde Tui</h3>
       <div class="two">
@@ -214,7 +254,7 @@ const jsonLd = [webApp, faqPage(faqs)];
           </tbody>
         </table></div>
       </div>
-      <p class="src">Desde Tui, las seis fichas suman {nf1(etapasPortugues.reduce((s, e) => s + e.km, 0))} km. Usamos los {nf1(XUNTA_CENTRAL_KM)} km que publica la Xunta para la ruta completa. Revisa <a href="/etapas-camino-portugues/#desde-tui">cuánto tiempo reservar en cada etapa</a>.</p>
+      <p class="source-note">Desde Tui, las seis fichas suman {nf1(etapasPortugues.reduce((s, e) => s + e.km, 0))} km. Usamos los {nf1(XUNTA_CENTRAL_KM)} km que publica la Xunta para la ruta completa. Revisa <a href="/etapas-camino-portugues/#desde-tui">cuánto tiempo reservar en cada etapa</a>.</p>
       <p>¿Tienes seis días? <a href="/frances-vs-portugues/#sarria-o-tui">Compara Sarria y Tui día a día</a>.</p>
 
       <h3 id="bici">¿Y si voy en bicicleta?</h3>
@@ -224,19 +264,19 @@ const jsonLd = [webApp, faqPage(faqs)];
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">Lo que vas a pagar</span>
       <h2 id="presupuesto">Qué incluir en el presupuesto del Camino</h2>
       <p>Cuenta cada gasto una sola vez. Si pagas un paquete con cena incluida, descuenta esa cena del dinero que reservas para comer.</p>
       <ul>
         <li><strong>Alojamiento.</strong> Si vas a pagar precios distintos, suma el importe de todas las noches y divídelo entre las noches de pago.</li>
         <li><strong>Comida y bebida.</strong> Si vas a cocinar, confirma antes que el alojamiento tenga cocina y utensilios disponibles.</li>
-        <li><strong>Otros gastos diarios.</strong> Si lavas la ropa una sola vez, puedes incluir la colada en «Gastos puntuales del viaje» y ahorrarte la división.</li>
-        <li><strong>Ida y vuelta.</strong> Añade billetes, el precio de la <a href="/credencial-del-peregrino/">credencial</a> y el equipo que aún tengas que comprar.</li>
+        <li><strong>Otros gastos diarios.</strong> Si lavas la ropa una sola vez, puedes incluir la colada en «Otros gastos puntuales del viaje» y ahorrarte la división.</li>
+        <li><strong>Equipo.</strong> En el <a href="/#kit">kit del peregrino</a> puedes separar las piezas que ya tienes de las que necesitas comprar y traer aquí su coste. Si vienes de «Mi mochila» y quedan piezas sin precio, añade su importe o escribe 0 si las consigues prestadas.</li>
+        <li><strong>Otros gastos puntuales.</strong> Suma los billetes, el precio de la <a href="/credencial-del-peregrino/">credencial</a> y, si la necesitas, la <a href="/mochila-del-camino/#consigna">consigna en Santiago</a>.</li>
       </ul>
 
       <h3 id="calculo">Ejemplo de seis días y cinco noches</h3>
       <p>Multiplica el precio del alojamiento por las noches de pago. Suma el gasto en comida y otros gastos diarios multiplicado por los días de viaje, incluidos los extra. Añade los gastos puntuales al final.</p>
-      <p>Ejemplo con cifras supuestas para una persona. Cinco noches a 10 € son 50 €. Seis días a 20 € de comida y 5 € de otros gastos suman 150 €. Si los billetes cuestan 40 € en total, el viaje sale por <strong>240 €</strong>. Si haces seis etapas, son 40 € por etapa.</p>
+      <p>Por persona, cinco noches a 10 € suman 50 €. Seis días a 20 € de comida y 5 € de otros gastos suman 150 €. Si los billetes cuestan 40 € en total, el viaje sale por <strong>240 €</strong>. Si haces seis etapas, son 40 € por etapa.</p>
 
       <h3 id="ruta-epoca">Cómo cambia el presupuesto según la fecha y la ruta</h3>
       <ul>
@@ -247,20 +287,22 @@ const jsonLd = [webApp, faqPage(faqs)];
         <li><strong>Bicicleta.</strong> Añade el transporte de la bici, el embalaje si lo necesitas y lo que quieras reservar para averías.</li>
       </ul>
 
-      <h3 id="ahorrar">Cómo comparar dos presupuestos</h3>
+      <h3 id="ahorrar">¿Camino por libre o con agencia?</h3>
+      <p>Compara lo que pagarás al final del viaje. Si pensabas pagar el desayuno y el traslado de mochila, suma esos gastos a las opciones que no los cubran.</p>
+      <p>En el <a href="#calculo">ejemplo de seis días</a>, ir por libre cuesta 240 €. Imagina que te ofrecen las cinco noches con desayuno y traslado de mochila por 180 € por persona. Si además gastas 90 € en comidas y cenas y 40 € en billetes, el total es de <strong>310 € por persona</strong>. Son 70 € más que por libre. Si necesitas el mismo equipo en los dos viajes, esa diferencia se mantiene.</p>
       <ul>
-        <li>Apunta el total con tu primera opción de alojamiento.</li>
-        <li>Cambia el precio medio usando otra oferta y comprueba la diferencia por persona.</li>
-        <li>Revisa <a href="/mochila-del-camino/">qué puedes aprovechar de casa</a> antes de comprar material.</li>
-        <li>Incluye lo que te falte en el <a href="/botiquin-y-ampollas/">botiquín</a> y algo para imprevistos.</li>
-        <li>Prueba a añadir un día extra. Si fijaste el número de noches a mano, añade también la noche si la vas a pagar.</li>
+        <li><strong>Noches y habitación.</strong> Comprueba si están incluidas la noche antes de empezar y la última en Santiago. Compara una litera con otra litera o dos habitaciones equivalentes.</li>
+        <li><strong>Comidas y equipaje.</strong> Revisa cuántos desayunos y cenas cubre la oferta, qué bulto puedes enviar y entre qué alojamientos.</li>
+        <li><strong>Etapas y cambios.</strong> Si decides acortar una jornada, ¿puedes mover la reserva y el traslado de la mochila? Pide por escrito los costes de cambio y cancelación.</li>
       </ul>
+      <p>Si prefieres buscar tú los alojamientos, prueba a cambiar el precio por noche en la <a href="#calculadora">calculadora</a>. Para contrastar un precio cerrado, abre «Comparar con un viaje organizado» bajo el resultado.</p>
+      <p class="source-note">El <a href="https://portal-cec.consumo.gob.es/es/informacion-general/viajes/viajes-combinados-y-servicios-de-viaje-vinculados" rel="noopener" target="_blank">Centro Europeo del Consumidor</a> explica qué información revisar en un viaje combinado. Consulta del 16 de diciembre de 2026.</p>
 
       <h3 id="metodologia">Fuentes y límites del cálculo</h3>
       <ul>
         <li><strong>Distancias.</strong> Usamos las <a href="#distancias">fichas de la Xunta de Galicia</a> y el total publicado de cada ruta salvo para Sarria. Las etapas calculadas dependen del ritmo que elijas.</li>
         <li><strong>Alojamiento.</strong> La <a href={ALBERGUES} rel="noopener" target="_blank">red pública de la Xunta</a> cobra 10 € por persona y día. Las plazas se asignan al llegar, sin reserva y por prioridad. Primero van las personas con limitaciones físicas, después quienes van a pie, a caballo, en bici y en coche de apoyo. Consulta del {CONSULTA}.</li>
-        <li><strong>Comida, transporte y otros gastos.</strong> Introduce los importes que preveas. Los ejemplos no son tarifas de los comercios.</li>
+        <li><strong>Comida, transporte y otros gastos.</strong> Introduce los importes que preveas. Incluye también la vuelta a casa.</li>
         <li><strong>Compostela.</strong> El aviso de distancia solo compara kilómetros. Consulta las <a href="/credencial-del-peregrino/">condiciones de sellado</a> y los requisitos de la <a href={COMPOSTELA} rel="noopener" target="_blank">Oficina del Peregrino</a>. Para salidas de A Coruña, revisa los <a href="https://www.coruna.gal/tourism/en/what-to-do-in-a-coruna/the-english-way/credential?argIdioma=es" rel="noopener" target="_blank">casos especiales que recoge el Ayuntamiento</a>.</li>
         <li><strong>Privacidad.</strong> La calculadora hace las cuentas en este navegador. Los importes y distancias que introduzcas no se envían a KitPeregrino ni se guardan en la web.</li>
       </ul>
@@ -273,7 +315,6 @@ const jsonLd = [webApp, faqPage(faqs)];
 
   <section class="block">
     <div class="wrap">
-      <span class="eyebrow">Prepara el equipo</span>
       <h2>Qué llevar y cómo elegir la ruta</h2>
       <GuideLinks withMochila />
     </div>
@@ -284,21 +325,22 @@ const jsonLd = [webApp, faqPage(faqs)];
 </Base>
 
 <style is:global>
-  .calc { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 2rem); }
-  .calc .result { background: var(--surface-low); border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-top: 1.4rem; overflow-wrap: anywhere; }
+  .kit-summary { margin: 0 0 1.4rem; max-width: 64ch; color: var(--primary); }
+  .calc { margin-top: 2rem; }
+  .calc .result { background: var(--surface-low); border-top: 1px solid var(--primary); padding: 1rem 1.2rem; margin-top: 1.4rem; overflow-wrap: anywhere; }
   .calc .pc-error { color: #962e1c; font-weight: 600; margin: .4rem 0 0; font-size: .92rem; }
-  .calc .stage-summary { padding: .8rem 1rem; border-left: 3px solid var(--primary); background: var(--surface-low); }
+  .calc .stage-summary { padding: .8rem 1rem; background: var(--surface-low); border-radius: var(--radius-md); }
   .calc .use-stages { min-height: 44px; margin-top: .5rem; border: 1px solid var(--primary); font: inherit; padding: .5rem .75rem; background: var(--surface); color: var(--primary); border-radius: var(--radius-md); cursor: pointer; }
   .calc .res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem 1rem; }
   .calc .res-grid p { margin: 0; }
   .calc .res-grid .k { display: block; font-size: .82rem; color: var(--on-surface-variant); }
   .calc .res-grid b { font-family: var(--mono); font-weight: 500; font-size: 1.45rem; color: var(--on-surface); }
   .calc .r-status { margin: .7rem 0 0; font-size: .95rem; color: var(--on-surface); }
-  .calc .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
-  .calc fieldset { border: 1px solid var(--outline-variant); border-radius: var(--radius-md); padding: .6rem 1.1rem 1.1rem; margin: 0; min-width: 0; }
-  .calc legend { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; padding: 0 .4rem; }
+  .calc .pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+  .calc fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .calc legend { width: 100%; font: 600 1.4rem/1.3 var(--serif); padding: 0 0 .85rem; margin-bottom: .6rem; border-bottom: 1px solid var(--outline); }
   .calc .lb { display: block; font-weight: 600; margin: 1rem 0 .35rem; }
-  .calc input[type=text], .calc select { width: 100%; max-width: 100%; min-height: 46px; font: inherit; font-size: 1rem; padding: .5rem .7rem; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); color: var(--on-surface); }
+  .calc input[type=text], .calc select { width: 100%; max-width: 100%; min-height: 46px; font: inherit; font-size: 1rem; padding: .5rem .7rem; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface-lowest); color: var(--on-surface); }
   .calc input[type=text] { font-family: var(--mono); max-width: 14rem; }
   .calc input[type=text][aria-invalid=true] { border-color: #962e1c; }
   .calc .help { font-size: .85rem; color: var(--on-surface-variant); margin: .4rem 0 0; line-height: 1.45; }
@@ -307,20 +349,29 @@ const jsonLd = [webApp, faqPage(faqs)];
   .calc .seg label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .9rem; border: 1px solid var(--outline-variant); border-radius: var(--pill); cursor: pointer; font-size: .95rem; }
   .calc .seg label:has(input:checked) { border-color: var(--primary); background: var(--surface-low); font-weight: 600; }
   .calc .seg input { width: 1.15rem; height: 1.15rem; accent-color: var(--primary); margin: 0; }
+  .calc .offer { overflow-wrap: anywhere; border-bottom: 1px solid var(--outline); }
+  .calc .offer summary { cursor: pointer; color: var(--primary); padding-block: 1rem; font-weight: 600; line-height: 1.4; }
+  .calc .offer > p { max-width: 62ch; margin: 0; }
+  .calc .offer-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 5rem); }
+  .calc .gear-option:not([hidden]) { display: flex; align-items: center; gap: .75rem; min-height: 44px; margin-top: .75rem; cursor: pointer; }
+  .calc .gear-option input { width: 1.2rem; height: 1.2rem; flex: none; accent-color: var(--primary); }
+  .calc .quote-status { margin-top: 1.3rem; padding-left: 1rem; border-left: 3px solid var(--primary); }
+  .calc .quote-status p { margin: 0; }
+  .calc #pc-quote-price { display: inline-block; font: 500 1.32rem/1.35 var(--mono); color: var(--primary); }
+  .calc #pc-quote-formula { margin: .25rem 0 .45rem; color: var(--on-surface-variant); font-size: .92rem; }
+  .calc #pc-quote-note { font-weight: 600; }
+  .calc .quote-example { display: inline-flex; align-items: center; min-height: 44px; margin-block: .4rem; font-size: .95rem; }
   .calc .calc-actions { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; margin-top: .25rem; }
   .calc .calc-actions a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
   .calc .calc-note { margin: 1.2rem 0 0; font-size: .92rem; color: var(--on-surface-variant); background: var(--surface-container); border-radius: var(--radius-md); padding: .7rem 1rem; }
   .tw { overflow-x: auto; margin: 1rem 0; }
-  .dt { width: 100%; border-collapse: collapse; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); overflow: hidden; font-size: .95rem; }
   .dt caption { text-align: left; font-weight: 600; padding: .4rem 0 .5rem; color: var(--on-surface); }
   .dt th, .dt td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
-  .dt thead th { background: var(--primary); color: #fff; font-weight: 600; }
   .dt tbody th { font-weight: 600; color: var(--on-surface); }
   .dt .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .dt tr.tot th, .dt tr.tot td { background: var(--surface-container); font-weight: 600; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
-  .src { font-size: .88rem; color: var(--on-surface-variant); }
-  @media (max-width: 860px) { .calc .pc-grid, .two { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .calc .pc-grid, .calc .offer-fields, .two { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .calc .result { padding: .8rem; }
     .calc .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem .8rem; }
@@ -329,8 +380,6 @@ const jsonLd = [webApp, faqPage(faqs)];
     .calc .r-status { margin-top: .7rem; font-size: .94rem; line-height: 1.5; }
   }
   @media (max-width: 420px) {
-    .calc { padding: .65rem; }
-    .calc fieldset { padding: .5rem .75rem 1rem; }
     .calc .seg label { border-radius: var(--radius-md); }
   }
   @media (max-width: 560px) { .dt { font-size: .88rem; } .dt th, .dt td { padding: .5rem .45rem; } }

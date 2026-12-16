@@ -27,7 +27,7 @@ const rows: [string, string, string][] = [
 ];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Elección de ruta" title={h1} highlight="cuál elegir" updated={meta.modified}>
+  <Hero title={h1} updated={meta.modified}>
     <p>Si tienes seis días para caminar y prefieres empezar con jornadas cortas, <strong>sal de Tui por el Portugués</strong>. Si necesitas llegar a Santiago con más margen el último día, <strong>considera el Francés desde Sarria</strong>.</p>
     <p>En las etapas que propone la Xunta, el último día son {km(desdeSarria[5].km)} km desde Arca y {km(etapasCentral[5].km)} km desde Padrón. La diferencia es de {km(etapasCentral[5].km - desdeSarria[5].km)} km justo cuando quizá tengas un tren que coger.</p>
     <KitButton slot="side" href="#sarria-o-tui" title="¿Sarria o Tui?" label="Comparar las seis etapas">Mira dónde dormirías cada noche y en qué días tendrás que caminar más de 20 km.</KitButton>
@@ -35,7 +35,6 @@ const rows: [string, string, string][] = [
 
   <section class="block" id="comparativa">
     <div class="wrap">
-      <span class="eyebrow">Las dos rutas</span>
       <h2>Camino Francés y Portugués de un vistazo</h2>
       <p class="lead">Para comparar trayectos parecidos, empieza por las seis últimas etapas en Galicia. Si tienes más días, mira también las salidas desde O Cebreiro, Oporto, Francia o Lisboa.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Camino Francés y Camino Portugués">
@@ -50,7 +49,6 @@ const rows: [string, string, string][] = [
 
   <section class="block alt" id="cual-elegir">
     <div class="narrow prose">
-      <span class="eyebrow">Tiempo disponible</span>
       <h2>Qué puedes hacer en una semana, dos o un mes</h2>
       <p>Descuenta el tiempo de ida y vuelta antes de elegir la salida. Si llegas el lunes por la tarde y vuelves el domingo por la mañana, te quedan cinco días completos para caminar.</p>
       <ul>
@@ -66,7 +64,6 @@ const rows: [string, string, string][] = [
 
   <section class="block" id="sarria-o-tui">
     <div class="narrow prose">
-      <span class="eyebrow">Los últimos 100 km</span>
       <h2>Sarria o Tui en seis etapas</h2>
       <p>Desde Sarria, después de dos jornadas por encima de 20 km, llegan otras dos de menos de 15. Desde Tui puedes empezar sin superar los 19 km hasta llegar a Pontevedra.</p>
     <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Seis etapas desde Sarria y Tui">
@@ -85,7 +82,7 @@ const rows: [string, string, string][] = [
           <tfoot><tr><th scope="row">Suma</th><td>{km(sarriaKm)} km</td><td>{km(sum(etapasCentral))} km</td></tr></tfoot>
         </table>
       </div>
-      <p class="muted">Cada enlace abre la ficha de la Xunta. Para comparar jornadas sumamos las seis fichas de cada ruta. El total que publica la Xunta desde Tui es de {km(XUNTA_CENTRAL_KM)} km, distinto de la suma de las etapas.</p>
+      <p class="source-note">Cada enlace abre la ficha de la Xunta. Para comparar jornadas sumamos las seis fichas de cada ruta. El total que publica la Xunta desde Tui es de {km(XUNTA_CENTRAL_KM)} km, distinto de la suma de las etapas.</p>
     <h3>Qué comprobar si quieres la Compostela</h3>
       <ul>
         <li><strong>A pie o a caballo.</strong> Las dos salidas superan los 100 km. Debes mantener la continuidad en un mismo camino reconocido hacia Santiago, incluida la última etapa hasta la Catedral.</li>
@@ -97,7 +94,6 @@ const rows: [string, string, string][] = [
 
   <section class="block" id="dificultad">
     <div class="narrow prose">
-      <span class="eyebrow">Esfuerzo</span>
       <h2>¿Cuál de los dos Caminos es más fácil?</h2>
       <p>La jornada más larga en cada una de las salidas gallegas ronda los 25 km. Para elegir, ten en cuenta cuándo te toca hacerla y qué terreno has probado ya.</p>
       <ul>
@@ -110,11 +106,11 @@ const rows: [string, string, string][] = [
 
   <section class="block alt" id="albergues-y-ambiente">
     <div class="narrow prose">
-      <span class="eyebrow">Alojamiento</span>
       <h2>¿Dónde encontraré más gente y cómo puedo reservar?</h2>
       <p>En 2025, la <a href="https://oficinadelperegrino.com/estadisticas-nueva/" {...ext}>Oficina del Peregrino</a> registró más llegadas por el Francés que por el Portugués central o el de la Costa. Las <a href="/estadisticas-camino-de-santiago/#por-camino">cifras por ruta</a> no indican cuántas camas quedarán libres al llegar.</p>
       <ul>
         <li><strong>Si necesitas reservar.</strong> Confirma que el alojamiento acepta reservas para tu fecha y cuándo termina la recepción.</li>
+        <li><strong>Si te ofrecen el viaje organizado.</strong> Mira si incluye la primera noche en Sarria o Tui y la última en Santiago. Con las mismas fechas y tipo de habitación, <a href="/calculadora-presupuesto-camino/#ahorrar">compara el total con ir por libre</a>.</li>
         <li><strong>Si confías en un albergue público de la Xunta.</strong> La <a href={SRC.albergues} {...ext}>red pública gallega</a> no admite reservas y aplica prioridades. Localiza otra opción si vas a llegar tarde.</li>
         <li><strong>Si vas en temporada baja.</strong> Confirma la apertura, si hay mantas y qué <a href="/kit-de-albergue/">equipo para dormir</a> te hará falta.</li>
       </ul>
@@ -123,7 +119,6 @@ const rows: [string, string, string][] = [
 
   <section class="block" id="clima">
     <div class="narrow prose">
-      <span class="eyebrow">Fecha de salida</span>
       <h2>Qué mirar antes de elegir mes</h2>
       <p>Compara las <a href="/estadisticas-camino-de-santiago/#por-meses">llegadas por meses</a> como orientación sobre la afluencia. La fecha de llegada a Santiago puede quedar varias semanas después de la de salida.</p>
       <ul>
@@ -136,7 +131,6 @@ const rows: [string, string, string][] = [
 
   <section class="block alt" id="equipo">
     <div class="wrap">
-      <span class="eyebrow">Antes de comprar</span>
       <h2>Qué cambia en la mochila según el terreno</h2>
       <p class="lead">Para las dos rutas cuenta con protección solar y una muda seca. Revisa estas {total} opciones según lo que ya tienes y las condiciones de cada etapa.</p>
       <Checklist checklist={rutasChecklist} />
@@ -146,7 +140,6 @@ const rows: [string, string, string][] = [
 
   <section class="block" id="fisterra-muxia">
     <div class="narrow prose">
-      <span class="eyebrow">Después de Santiago</span>
       <h2>¿Te quedan días para Fisterra o Muxía?</h2>
       <p>Puedes seguir andando desde Santiago por el <a href="https://www.caminodesantiago.gal/documents/17639/903516/Camino%20de%20Fisterra%20y%20Mux%C3%ADa.pdf?version=1.2" {...ext}>Camino de Fisterra y Muxía de la Xunta (PDF)</a>. Antes de prolongar el viaje, mira dónde terminarás y cómo volverás desde allí.</p>
       <ul>
@@ -159,7 +152,6 @@ const rows: [string, string, string][] = [
 
   <section class="block alt" id="portugues-central-o-costa">
     <div class="narrow prose">
-      <span class="eyebrow">Variantes del Portugués</span>
       <h2>Cómo elegir entre el central, la Costa y la Variante Espiritual</h2>
       <p>Fíjate en dos decisiones que cambian las etapas del Portugués. La primera es dónde cruzar el Miño. La segunda es por dónde seguir al salir de Pontevedra.</p>
       <ul>
@@ -167,14 +159,13 @@ const rows: [string, string, string][] = [
         <li><strong>Camino de la Costa.</strong> Si sigues por A Guarda, pasarás por Oia, Baiona y Vigo antes de unirte al central en Redondela. Si vienes de Caminha, comprueba <a href="/etapas-camino-portugues/#cruzar-mino">las alternativas al ferry suspendido</a>.</li>
         <li><strong>Variante Espiritual.</strong> Puedes desviarte en la zona de Pontevedra y volver al central en Pontecesures. La <a href="https://osalnes.com/es/experiencia/variante-espiritual" {...ext}>Mancomunidad de O Salnés</a> explica las opciones por tierra y en barco desde Vilanova de Arousa.</li>
       </ul>
-      <p class="muted">Revisamos las fichas y los enlaces de ruta el 15 de diciembre de 2026. Confirma los avisos antes de salir.</p>
+      <p class="source-note">Revisamos las fichas y los enlaces de ruta el 15 de diciembre de 2026. Confirma los avisos antes de salir.</p>
       <p class="callout">Si vas a combinar tramos a pie y en barco, pregunta a la <a href={SRC.compostela} {...ext}>Oficina del Peregrino</a> cómo acreditar tu recorrido antes de organizar el viaje.</p>
     </div>
   </section>
 
   <section class="block" id="decision">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de reservar</span>
       <h2>Cuatro preguntas para tomar la decisión</h2>
       <ol>
         <li>¿Cuántos días completos tienes para andar después de descontar los viajes?</li>
@@ -187,7 +178,6 @@ const rows: [string, string, string][] = [
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Prepara el viaje</span>
       <h2>Qué llevar una vez elegida la ruta</h2>
       <GuideLinks exclude="frances-vs-portugues" withMochila />
     </div>
@@ -198,13 +188,6 @@ const rows: [string, string, string][] = [
   </section>
 </Base>
 <style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
   .dias { min-width: 0; font-variant-numeric: tabular-nums; }
   .dias caption { padding: .8rem 1rem; text-align: left; font-weight: 600; }
   .dias th:first-child { width: auto; }

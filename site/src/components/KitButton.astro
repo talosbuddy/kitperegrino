@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 interface Props { href: string; label: string; title: string; variant?: 'card' | 'band' }
 const { href, label, title, variant = 'card' } = Astro.props;
 ---
@@ -7,18 +8,22 @@ const { href, label, title, variant = 'card' } = Astro.props;
     <h2>{title}</h2>
     <p><slot /></p>
   </div>
-  <a class="btn" href={href}>{label} <span aria-hidden="true">{href.startsWith('#') ? '↓' : '→'}</span></a>
+  <a class="btn" href={href}>{label} <Arrow down={href.startsWith('#')} /></a>
 </aside>
 <style>
-  .kit { display: grid; gap: 1.15rem; align-items: center; padding: clamp(1.1rem, 3vw, 1.75rem); background: var(--surface-lowest); color: var(--on-surface); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow-wrap: anywhere; }
-  h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .45rem; max-width: none; }
-  p { margin: 0; color: var(--on-surface-variant); font-size: 1rem; }
-  .btn { display: flex; justify-content: center; align-items: center; gap: .6rem; text-align: center; background: var(--primary); color: var(--on-primary); font-weight: 600; padding: .85rem 1.2rem; border-radius: var(--pill); text-decoration: none; transition: background var(--t-state); }
-  .btn:hover { background: var(--primary-container); }
-  .band { margin: 0 auto; max-width: 980px; background: var(--primary); border-color: var(--primary); }
-  .band h2, .band p { color: #fff; }
-  .band .btn { background: var(--surface); color: var(--primary); }
-  .band .btn:hover { background: var(--surface-container); }
-  .band .btn:focus-visible { outline-color: #fff; }
+  .kit { display: grid; align-items: center; gap: .9rem; overflow-wrap: anywhere; }
+  .card { border-top: 1px solid var(--outline-variant); padding-top: 1.2rem; }
+  h2 { font-size: 1.38rem; line-height: 1.22; margin: 0 0 .4rem; max-width: none; }
+  p { margin: 0; color: var(--on-surface-variant); font-size: .99rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-self: start; gap: .7rem;
+    color: var(--primary); font-weight: 600; min-height: 44px;
+    font-size: 1rem; line-height: 1.45; text-decoration-thickness: 1.5px; text-underline-offset: .33em;
+  }
+  .band { margin: 0 auto; max-width: 70rem; padding: 1.9rem 0; border-block: 1px solid var(--outline); }
+  .band h2 { font-size: clamp(1.6rem, 2.75vw, 2rem); }
+  .band p { max-width: 56ch; }
+  .band .btn { border-radius: var(--radius-md); padding: .92rem 1.2rem; text-decoration: none; color: var(--on-primary); background: var(--primary); }
+  .band .btn:hover { background: var(--primary-container); }
   @media (min-width: 761px) { .band { grid-template-columns: minmax(0, 1fr) minmax(12rem, auto); gap: 2rem; } }
 </style>

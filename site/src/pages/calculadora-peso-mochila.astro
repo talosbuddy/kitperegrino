@@ -18,7 +18,7 @@ const faqs = [
   { q: '¿Tengo que poner mi peso para hacer la cuenta?', a: 'Puedes sumar tu equipo y comparar dos listas sin indicar tu peso. Si quieres ver la referencia del 10 %, abre la opción bajo el total. La calculadora deja ese dato fuera del guardado y la descarga.' },
   { q: '¿Dónde pongo el agua y el peso de la botella?', a: 'Pon el peso de la botella vacía en su fila y cuenta unos 1000 g por litro de agua en la siguiente. Si ya pesaste la botella llena, resta el envase para contar el agua una sola vez.' },
   { q: '¿Cuentan las botas y la ropa que llevo puesta?', a: 'Suma lo que va en la mochila, por dentro o por fuera. El primer juego de ropa queda fuera de la cuenta. Si te quitas la chaqueta y la guardas en la mochila a media mañana, comprueba el peso también con ella dentro.' },
-  { q: '¿De dónde salen los gramos de cada pieza?', a: 'Son ejemplos para hacer la primera cuenta. Sustituye cada cifra por la de tu báscula o la ficha de tu talla. Pesa el conjunto antes de salir para incluir fundas, envases y accesorios.' },
+  { q: '¿De dónde salen los gramos de cada pieza?', a: 'La lista inicial usa pesos de ejemplo. Si vienes del kit, cuenta los gramos de las fichas que has elegido. Sustituye cada cifra por la de tu báscula o la ficha de tu talla. Pesa el conjunto antes de salir para incluir fundas, envases y accesorios.' },
   { q: '¿Cómo recupero mi lista mañana?', a: 'Pulsa «Guardar aquí» y vuelve con el mismo navegador y perfil. Abre «Recuperar lista» para continuar. Si borras los datos del sitio o cierras una sesión privada, puedes perder la copia. Descarga el archivo de texto para consultarlo sin conexión.' },
   { q: '¿Qué hago si la mochila me resulta pesada?', a: 'Empieza por comprobar si has contado algo dos veces. Pesa los envases, revisa la colada y prueba con el equipo que ya tienes. Mantén el agua, la comida, la protección y tu medicación si la necesitas. Si la carga sigue siendo excesiva, valora acortar la etapa o trasladar parte del equipaje.' },
 ];
@@ -35,17 +35,14 @@ const webApp = {
 const jsonLd = [webApp, faqPage(faqs)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Mi mochila" title={h1} highlight="peso de la mochila" updated={meta.modified}>
-    <p>Calcula <strong>cuánto pesará tu mochila al salir cada mañana</strong>, con agua y comida. Elige cada cuánto vas a lavar y verás cuántos recambios meter.</p>
-    <p>Prueba dos cargas, apunta lo que te falta y descarga tu lista. Puedes hacer la cuenta sin indicar tu peso.</p>
-    <KitButton slot="side" href="#calculadora" title="¿Otro par o una muda entera?" label="Preparar mi mochila">Si solo amanecen húmedos los calcetines, comprueba cuántos gramos te ahorras llevando un par más.</KitButton>
+  <Hero title={h1} updated={meta.modified} tool>
+    <p>Ajusta los recambios según la colada, suma el agua y la comida y compara dos listas. Puedes descargar la tuya sin indicar tu peso.</p>
   </Hero>
 
   <Pack />
 
   <section class="block alt">
     <div class="narrow prose">
-      <span class="eyebrow">Un ejemplo de siete días</span>
       <h2>¿Cuántas mudas meto en la mochila?</h2>
       <p>Si lavas cada tarde y todo se seca durante la noche, prueba con un juego puesto y otro en la mochila. Pesa por separado una camiseta, una muda de ropa interior y un par de calcetines.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Peso de los recambios según el secado">
@@ -61,6 +58,8 @@ const jsonLd = [webApp, faqPage(faqs)];
       <p>En el ejemplo, la camiseta pesa 150 g, la ropa interior 60 g y cada par de calcetines 60 g. Si solo tardan en secarse los calcetines, <strong>te ahorras 210 g</strong> al llevar un par extra en vez de otra muda completa.</p>
       <p>Para calcular los recambios contamos los días entre lavados y añadimos uno a las prendas que necesitan una segunda noche de secado. Restamos del total de días el juego que llevas puesto para no incluir más recambios de los que vas a usar.</p>
       <p>Si caminas un solo día, la cuenta empieza sin recambio. Si prefieres llevar ropa seca de reserva, añádela al final de la <a href="#otros">lista de equipo</a>. Para preparar la colada, consulta <a href="/ropa-del-camino/#colada">cómo lavar y secar entre etapas</a>.</p>
+
+      <p>Para hacer la prueba en casa, <a href="/recursos/prueba-de-secado.pdf" type="application/pdf" download>descarga la ficha de secado (PDF rellenable, 88 kB)</a> y anota qué prendas siguen húmedas por la mañana.</p>
 
       <h2 id="agua-comida">Cómo pesar la mochila con agua y comida</h2>
       <p>En esta calculadora, el <strong>equipo</strong> incluye la mochila vacía, el material, el neceser y los envases como la botella de agua. En el segundo grupo van el agua y la comida de la etapa.</p>
@@ -87,6 +86,7 @@ const jsonLd = [webApp, faqPage(faqs)];
       <p>Úsalo como orientación. Incluso por debajo de esa referencia, importa cómo te sientes al caminar con la mochila. Si tienes molestias o una lesión, consulta con un profesional sanitario antes de probar la carga.</p>
 
       <h2 id="reducir-peso">Cómo comparar dos cargas antes de comprar</h2>
+      <p>Si todavía estás eligiendo equipo, <a href="/#kit">prepara tu kit</a> y trae aquí el peso de las piezas. Cada una sustituye a su equivalente en la lista.</p>
       <p>Pulsa <strong>«Comparar con esta carga»</strong>. Cambia una cosa cada vez. Si el total se mueve poco, puedes mantener la pieza que ya tienes y que sabes que te funciona.</p>
       <ul>
         <li><strong>Revisa la lluvia.</strong> Si tu poncho cubre la mochila, comprueba si necesitas además una funda. Protege la ropa seca y el saco. <a href="/poncho-o-chubasquero-camino/">Compara las dos opciones</a>.</li>
@@ -107,7 +107,6 @@ const jsonLd = [webApp, faqPage(faqs)];
 
   <section class="block">
     <div class="wrap">
-      <span class="eyebrow">Sigue preparando</span>
       <h2>Más guías para el Camino</h2>
       <GuideLinks withMochila />
     </div>

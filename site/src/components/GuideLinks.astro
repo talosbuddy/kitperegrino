@@ -1,33 +1,69 @@
 ---
-import { guides, PUBLISHED } from '../data/site';
-import { iconFor } from '../data/icons';
-import Icon from './Icon.astro';
-const ICON: Record<string,string> = { 'mochila-del-camino': 'mochila', calzado: 'calzado', 'botiquin-y-ampollas': 'botiquin', 'kit-de-albergue': 'albergue', 'camino-en-verano': 'sol', 'camino-en-invierno': 'frio', 'frances-vs-portugues': 'ruta', 'bicicleta-camino-de-santiago': 'bici', 'camino-en-bici-y-con-ninos': 'bici', 'ropa-del-camino': 'ropa', 'bastones-camino-de-santiago': 'bastones', 'saco-sabana-camino-de-santiago': 'albergue', 'calcetines-camino-de-santiago': 'calzado', 'credencial-del-peregrino': 'concha', 'etapas-camino-portugues': 'ruta' };
+import { guides } from '../data/site';
+import Arrow from './Arrow.astro';
 const { exclude, withMochila = false } = Astro.props as { exclude?: string; withMochila?: boolean };
+const home = Astro.url.pathname === '/';
 const list = [
-  ...(withMochila ? [{ slug: 'mochila-del-camino', title: 'Mochila del Camino', desc: 'Elige los litros que necesitas, reparte la carga y revisa qué puedes dejar en casa.' }] : []),
+  ...(withMochila ? [{ slug: 'mochila-del-camino', title: 'Mochila del Camino', desc: 'Elige la capacidad, reparte la carga y revisa qué puedes dejar en casa.' }] : []),
   ...guides.filter(g => g.slug !== exclude),
 ];
-const ready = (s: string) => s === 'mochila-del-camino' || PUBLISHED.has(s);
+const topics = [
+  { title: 'Equipo para caminar', slugs: ['mochila-del-camino', 'calzado', 'calcetines-camino-de-santiago', 'ropa-del-camino', 'bastones-camino-de-santiago'] },
+  { title: 'Descanso y cuidados', slugs: ['saco-sabana-camino-de-santiago', 'botiquin-y-ampollas', 'kit-de-albergue'] },
+  { title: 'Cuándo ir y qué ruta elegir', slugs: ['camino-en-verano', 'camino-en-invierno', 'frances-vs-portugues'] },
+  { title: 'Preparativos del viaje', slugs: ['bicicleta-camino-de-santiago', 'camino-en-bici-y-con-ninos', 'credencial-del-peregrino', 'etapas-camino-portugues'] },
+];
+const groups = topics.map(t => ({ title: t.title, items: list.filter(g => t.slugs.includes(g.slug)) }));
+if (list.some(g => topics.filter(t => t.slugs.includes(g.slug)).length !== 1)) throw new Error('Cada guía debe aparecer en un tema.');
 ---
-<ul class="guides">
-  {list.map(g => (
-    <li><a href={`/${g.slug}/`}>
-      <span class="gic"><Icon name={ICON[g.slug] ?? iconFor(g.title)} size={26} /></span>
-      <span class="t">{g.title}</span>
-      <span class="d">{g.desc}</span>
-      <span class:list={['st', ready(g.slug) ? 'ok' : 'soon']}>{ready(g.slug) ? <span aria-hidden="true">→</span> : 'Próximamente'}</span>
-    </a></li>
+<div class:list={['guides', { home }]}>
+  {groups.map(group => (
+    <div class="topic">
+      <h3>{group.title}</h3>
+      <ul>
+        {group.items.map(g => (
+          <li>
+            <a href={`/${g.slug}/`}>
+              <span>{g.title}</span>
+              <Arrow />
+              {home && <p>{g.desc}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   ))}
-</ul>
+</div>
 <style>
-.guides { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
-  .guides a { display: flex; flex-direction: column; gap: .35rem; height: 100%; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 1.3rem; text-decoration: none; color: var(--on-surface); transition: border-color var(--t-state), background var(--t-state); }
-  .guides a:hover { border-color: var(--primary); background: var(--surface-lowest); color: var(--on-surface); }
-  .gic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: var(--on-primary); margin-bottom: .5rem; }
-  .t { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--on-surface); line-height: 1.25; }
-  .d { font-size: .95rem; color: var(--on-surface-variant); flex: 1; }
-  .st { align-self: flex-start; margin-top: .6rem; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-container); color: var(--primary); font-weight: 600; transition: background var(--t-state), color var(--t-state), transform 260ms var(--ease); }
-  .guides a:hover .st { background: var(--primary); color: var(--on-primary); transform: translateX(4px); }
-  .st.soon { width: auto; border-radius: var(--pill); padding: 0 .75rem; font-size: .8rem; color: var(--on-secondary-container); background: var(--secondary-container); }
+  .guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 6vw, 6rem); }
+  .topic { border-top: 1px solid var(--primary); }
+  h3 { font: 600 1.45rem/1.2 var(--serif); margin: 1.25rem 0 .85rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { border-top: 1px solid var(--outline-variant); }
+  a {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .85rem;
+    align-items: center; padding: .8rem 0; font-size: 1rem; text-decoration: none; line-height: 1.45;
+  }
+  a:hover span { text-decoration: underline; text-underline-offset: .3em; }
+  a :global(svg) { width: 18px; height: 18px; }
+  .home { align-items: start; gap: 1.75rem; grid-template-columns: 1fr; }
+  .home .topic { display: grid; grid-template-columns: minmax(12rem, 1fr) 2.45fr; gap: 2rem; }
+  .home h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); margin-top: 1.55rem; }
+  .home li:first-child { border-top: 0; }
+  .home a { padding-block: 1.45rem; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr) auto; gap: .45rem 1.9rem; }
+  .home span { font-weight: 600; font-size: 1.06rem; }
+  .home p { margin: 0; color: var(--on-surface-variant); font-size: .97rem; }
+  .home :global(svg) { grid-column: 3; grid-row: 1; margin: .2rem .2rem 0 0; }
+  @media (max-width: 62rem) {
+    .home a { grid-template-columns: minmax(0, 1fr) auto; padding-block: 1.1rem; }
+    .home :global(svg) { grid-column: 2; }
+    .home p { grid-column: 1; }
+  }
+  @media (max-width: 44rem) {
+    .guides { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .home .topic { display: block; }
+    .home li:first-child { border-top: 1px solid var(--outline-variant); }
+    .home h3 { margin: 1.1rem 0; }
+    .home a { gap: .35rem .7rem; }
+  }
 </style>

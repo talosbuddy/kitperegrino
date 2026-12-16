@@ -23,7 +23,7 @@ const larga = etapasCentral.reduce((a, b) => (b.km > a.km ? b : a));
 const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Distancias y tiempos" title={h1} highlight="desde Tui" updated={meta.modified}>
+  <Hero title={h1} updated={meta.modified}>
     <p>Desde Tui tienes <strong>seis etapas hasta Santiago</strong> en la propuesta de la Xunta. La última, de Padrón a Santiago, es la más larga. Son {nf(larga.km)} km que conviene tener en cuenta antes de comprar el billete de vuelta.</p>
     <p>Si sales de <a href="#desde-oporto">Oporto</a>, elige por dónde entrar en Galicia. Por el interior llegarás a Tui. Si quieres continuar junto al mar desde A Guarda, comprueba cómo hacer el <a href="#cruzar-mino" class="cruce">cruce del Miño</a>.</p>
     <KitButton slot="side" href="#desde-tui" title="¿Tienes una semana?" label="Ver las seis etapas">Mira los kilómetros y el tiempo de cada jornada desde Tui. Cuenta aparte el viaje hasta la salida y el regreso desde Santiago.</KitButton>
@@ -31,7 +31,6 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 
   <section class="block" id="resumen">
     <div class="narrow prose">
-      <span class="eyebrow">Punto de partida</span>
       <h2>Cuántos días reservar según dónde empieces</h2>
       <ul>
         <li><strong>Desde Tui.</strong> Son {nf(XUNTA_CENTRAL_KM)} km según la <a href={SRC.xuntaCentral} {...ext}>Xunta de Galicia</a>. Si haces una de sus etapas cada día, caminarás seis días.</li>
@@ -45,7 +44,6 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 
   <section class="block alt" id="desde-tui">
     <div class="wrap">
-      <span class="eyebrow">Desde Tui</span>
       <h2>Las seis etapas de Tui a Santiago</h2>
       <p class="lead">Los enlaces llevan a las fichas de la Xunta. Usa los tiempos para comparar las jornadas y añade margen para descansar, comer o llegar al alojamiento.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Distancias y tiempos de Tui a Santiago">
@@ -57,13 +55,12 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
           </tbody>
         </table>
       </div>
-      <p class="src"><strong>Dos cifras para el mismo recorrido.</strong> La Xunta da {nf(XUNTA_CENTRAL_KM)} km para el recorrido completo y {nf(sumCentral)} km al sumar las fichas. Para organizar cada día usa la distancia de la etapa. La <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto</a> toma el total de la ruta.</p>
+      <p class="source-note"><strong>Dos cifras para el mismo recorrido.</strong> La Xunta da {nf(XUNTA_CENTRAL_KM)} km para el recorrido completo y {nf(sumCentral)} km al sumar las fichas. Para organizar cada día usa la distancia de la etapa. La <a href="/calculadora-presupuesto-camino/">calculadora de presupuesto</a> toma el total de la ruta.</p>
     </div>
   </section>
 
   <section class="block" id="consejos">
     <div class="narrow prose">
-      <span class="eyebrow">Qué prever</span>
       <h2>Dónde reservar más tiempo de camino</h2>
       {etapasCentral.map((e, i) => (
         <>
@@ -71,13 +68,12 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
           <p>{e.tip}</p>
         </>
       ))}
-      <p class="muted">El grado de dificultad de la <a href={SRC.xuntaCentral} {...ext}>Xunta</a> se refiere a cada etapa en conjunto. Puede haber tramos que te exijan más tiempo del que sugiere la media.</p>
+      <p class="source-note">El grado de dificultad de la <a href={SRC.xuntaCentral} {...ext}>Xunta</a> se refiere a cada etapa en conjunto. Puede haber tramos que te exijan más tiempo del que sugiere la media.</p>
     </div>
   </section>
 
   <section class="block alt" id="desde-oporto">
     <div class="wrap">
-      <span class="eyebrow">Desde Oporto</span>
       <h2>Cómo repartir el Camino central hasta Valença</h2>
       <p class="lead">Los tramos de <a href={SRC.ptCentral} {...ext}>Turismo do Porto e Norte</a> suman {nf(PT_CENTRAL_PORTO_VALENCA)} km de Oporto a Valença. Puedes agrupar varios en un día o dividir el más largo si encuentras dónde dormir.</p>
     <p>Los {portoSantiago} km hasta Santiago son la suma aproximada de esos tramos y los {nf(XUNTA_CENTRAL_KM)} km desde Tui. Comprueba el enlace entre Valença y Tui y los desvíos hasta cada alojamiento.</p>
@@ -97,14 +93,13 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
           <li><strong>Después de Ponte de Lima.</strong> La subida por la Serra da Labruja hasta Portela Grande exige más esfuerzo. Deja margen aunque ese día vayas a caminar menos kilómetros.</li>
           <li><strong>En la frontera.</strong> Cruzas el Miño por el puente internacional entre Valença y Tui. Desde ahí sigue la <a href="#desde-tui">tabla de etapas en Galicia</a>.</li>
         </ul>
-      <p class="muted">Los 177,8 km del <a href={SRC.portaria} {...ext}>itinerario portugués certificado</a> se cuentan desde Oliveira de Azeméis, al sur de Oporto. Si sales de Oporto, ya has dejado atrás parte de ese trazado.</p>
+      <p class="source-note">Los 177,8 km del <a href={SRC.portaria} {...ext}>itinerario portugués certificado</a> se cuentan desde Oliveira de Azeméis, al sur de Oporto. Si sales de Oporto, ya has dejado atrás parte de ese trazado.</p>
       </div>
     </div>
   </section>
 
   <section class="block" id="costa">
     <div class="wrap">
-      <span class="eyebrow">Por la Costa</span>
       <h2>De Oporto a Valença o de A Guarda a Santiago</h2>
       <p class="lead">La tabla portuguesa sigue el Miño desde Caminha hasta Valença. La gallega empieza al otro lado de la desembocadura, en A Guarda. <strong>Sumar los dos totales te daría un recorrido equivocado.</strong></p>
     <h3 id="cruzar-mino">Cómo cruzar el Miño desde Caminha</h3>
@@ -131,7 +126,7 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
           </table>
         </div>
       </div>
-      <p class="src"><strong>En Portugal,</strong> la tabla por municipios suma {nf(PT_COSTA_PORTO_VALENCA)} km. La <a href={SRC.certCosta} {...ext}>certificación portuguesa de la Costa</a> indica 137,9 km. Comprueba qué trazado vas a seguir antes de repartir los días. <strong>En Galicia,</strong> las ocho fichas suman {nf(sumCosta)} km y la Xunta publica {nf(XUNTA_COSTA_KM)} km para la ruta. Las cuatro etapas marcadas como comunes coinciden con las del Camino central.</p>
+      <p class="source-note"><strong>En Portugal,</strong> la tabla por municipios suma {nf(PT_COSTA_PORTO_VALENCA)} km. La <a href={SRC.certCosta} {...ext}>certificación portuguesa de la Costa</a> indica 137,9 km. Comprueba qué trazado vas a seguir antes de repartir los días. <strong>En Galicia,</strong> las ocho fichas suman {nf(sumCosta)} km y la Xunta publica {nf(XUNTA_COSTA_KM)} km para la ruta. Las cuatro etapas marcadas como comunes coinciden con las del Camino central.</p>
       <div class="prose" style="margin-top:1rem;max-width:var(--narrow, 46rem)">
         <h3>Qué tener en cuenta desde A Guarda</h3>
         <ul>
@@ -143,7 +138,6 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 
   <section class="block alt" id="compostela">
     <div class="narrow prose">
-      <span class="eyebrow">Requisitos y alojamiento</span>
       <h2>¿Bastan los kilómetros desde Tui o A Guarda para pedir la Compostela?</h2>
       <p>A pie o a caballo, las dos salidas superan los 100 km. La <a href={SRC.compostela} {...ext}>Oficina del Peregrino</a> pide recorrerlos de forma continua por una misma ruta reconocida hacia Santiago, incluida la última etapa hasta la Catedral. Si sales de Portugal, al menos 70 km continuos deben transcurrir en España.</p>
       <ul>
@@ -157,7 +151,6 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 
   <section class="block" id="que-llevar">
     <div class="narrow prose">
-      <span class="eyebrow">Prepara la mochila</span>
       <h2>Qué llevar al Camino Portugués</h2>
       <p>Empieza por las condiciones de tu etapa más larga y por lo que te ofrece cada alojamiento. Prueba el equipo junto, tal y como vas a usarlo.</p>
       <ul>
@@ -173,7 +166,6 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Antes de comprar</span>
       <h2>Cómo cuidar los pies y protegerte del sol y la lluvia</h2>
       <p class="lead">Compara estas {total} opciones con lo que ya te ha funcionado en las salidas de prueba. Ten en cuenta cuánto tiempo vas a caminar al sol y dónde guardarás la muda si llueve.</p>
       <Checklist checklist={etapasChecklist} />
@@ -183,7 +175,6 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
 
   <section class="block" id="errores">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de reservar</span>
       <h2>Cinco preguntas para comprobar tu itinerario</h2>
       <ol>
         <li>¿Has elegido por dónde entrarás en Galicia y cómo acreditarás el recorrido si vas a pedir la Compostela?</li>
@@ -192,13 +183,12 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
         <li>¿Has dejado tiempo para las paradas y el tramo hasta tu alojamiento?</li>
         <li>¿Hay margen entre la llegada a Santiago, la espera en la Oficina del Peregrino y la vuelta a casa?</li>
       </ol>
-      <p class="muted">Distancias, tiempos, requisitos y avisos revisados el 15 de diciembre de 2026. Confirma las condiciones de tu viaje en las fichas enlazadas antes de salir.</p>
+      <p class="source-note">Distancias, tiempos, requisitos y avisos revisados el 15 de diciembre de 2026. Confirma las condiciones de tu viaje en las fichas enlazadas antes de salir.</p>
     </div>
   </section>
 
   <section class="block alt" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Siguiente paso</span>
       <h2>Elige la ruta y ajusta el equipo</h2>
       <GuideLinks exclude="etapas-camino-portugues" withMochila />
     </div>
@@ -209,16 +199,9 @@ const tramoLargo = tramosPtCentral.reduce((a, b) => b.km > a.km ? b : a);
   </section>
 </Base>
 <style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
   .cruce { display: inline-block; }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
   caption { caption-side: top; text-align: left; padding: .85rem 1rem; font-weight: 600; font-size: .9rem; color: var(--on-surface-variant); }
-  th, td { text-align: left; vertical-align: top; padding: .75rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); }
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
   tr.total th, tr.total td { font-weight: 700; background: var(--surface-container); }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.2rem; align-items: start; }
   .tagc { font-family: var(--sans, inherit); font-size: .72rem; font-weight: 600; padding: .1rem .45rem; border-radius: 999px; background: var(--secondary-container); color: var(--on-secondary-container); margin-left: .3rem; }

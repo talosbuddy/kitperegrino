@@ -4,27 +4,25 @@ import Hero from '../components/Hero.astro';
 import ProseArticle from '../components/ProseArticle.astro';
 import { PHOTOS } from '../data/photos';
 import { PAGES } from '../data/site';
-const label = (path: string) => path === '/' ? 'Portada' : PAGES.find(page => page.path === path)?.name ?? path;
-const real = Object.entries(PHOTOS).filter(([, p]) => p.credit);
-const ai = Object.entries(PHOTOS).filter(([, p]) => !p.credit);
+const label = (path: string) => path.startsWith('/#') || path === '/' ? 'Portada' : PAGES.find(page => page.path === path)?.name ?? path;
 ---
-<Base title="Fotos e ilustraciones de KitPeregrino" description="Consulta el origen, la autoría y las licencias de las fotografías del Camino y qué ilustraciones se generaron con inteligencia artificial." noindex>
-  <Hero eyebrow="Créditos" title="Fotos e ilustraciones de las guías" crumbs={false}>
-    <p>Consulta la imagen original y su licencia junto al nombre de cada autor. Al final encontrarás las ilustraciones generadas con inteligencia artificial.</p>
+<Base title="Fotografías del Camino de Santiago | KitPeregrino" description="Consulta el origen, los autores y las licencias de las fotografías de KitPeregrino. Cada imagen enlaza con su archivo original." noindex>
+  <Hero title="Fotografías del Camino" crumbs={false}>
+    <p>En el título de cada foto encontrarás el original. Adaptamos el encuadre y el tamaño al dispositivo. Las fotos de Melide y O Porriño se muestran juntas para comparar los dos caminos.</p>
   </Hero>
   <section class="block">
     <ProseArticle>
-      <h2>Fotografías del Camino</h2>
+      <h2>Autores y licencias</h2>
       <ul>
-        {real.map(([path, p]) => p.credit!.map(c => (
-          <li><a href={c.source} rel="noopener">{p.what}</a> · {c.author} · <a href={c.licenseUrl} rel="noopener">{c.license}</a>. Recorte y ajuste de color para <a href={path}>{label(path)}</a>.</li>
+        {Object.entries(PHOTOS).map(([path, p]) => p.credit.map(c => (
+          <li>
+            <a href={c.source} rel="noopener">{c.title ?? p.what}</a>
+            {' · '}{c.author}{' · '}<a href={c.licenseUrl} rel="noopener">{c.license}</a>
+            {' · '}<a href={path}>{label(path)}</a>
+          </li>
         )))}
       </ul>
-      <h2>Ilustraciones generadas con IA</h2>
-      <p>Estas ilustraciones ayudan a reconocer el tipo de equipo. Los detalles del material pueden diferir de los modelos que encuentres en una tienda.</p>
-      <ul>
-        {ai.map(([path, p]) => <li>{p.what} · <a href={path}>{label(path)}</a>.</li>)}
-      </ul>
+      <p>En las fotos con licencia CC BY-SA, las adaptaciones conservan la misma licencia.</p>
     </ProseArticle>
   </section>
 </Base>

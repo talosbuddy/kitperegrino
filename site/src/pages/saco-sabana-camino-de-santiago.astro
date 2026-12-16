@@ -8,13 +8,16 @@ import GuideLinks from '../components/GuideLinks.astro';
 import { sacoChecklist, sacoFaqs } from '../data/saco';
 import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
+import { checked, checkedLabel, kit } from '../data/kit.mjs';
+import { price, weight } from '../lib/kit.mjs';
+const [cotton, silk] = kit.find(item => item.id === 'saco')!.options;
 const total = sacoChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/saco-sabana-camino-de-santiago/');
 const jsonLd = [faqPage(sacoFaqs), itemList('Equipo para dormir en albergues', sacoChecklist)];
 const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
-  <Hero eyebrow="Equipo para dormir" title={h1} highlight="Saco sábana o saco de dormir" updated={meta.modified}>
+  <Hero title={h1} updated={meta.modified}>
     <p>Si la cama tiene abrigo suficiente y solo necesitas una funda fina, prueba un <strong>saco sábana</strong>. Si el dormitorio es frío y no hay mantas, valora un <strong>saco de dormir</strong> adecuado a esa temperatura.</p>
     <p>Confirma las <a href="#que-dan">normas del alojamiento</a> y compara <a href="#diferencias">cuánto abriga cada opción</a>, <a href="#materiales">los tejidos</a> y <a href="#peso">el espacio que ocupará en tu mochila</a>.</p>
     <KitButton slot="side" href="#checklist" title="Piensa en la noche más fría" label="Comparar sacos y fundas">Anota si tendrás sábanas, mantas y calefacción en cada parada. Con una cama equipada y sin obligación de llevar saco, quizá puedas prescindir de ambos.</KitButton>
@@ -22,7 +25,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block" id="que-dan">
     <div class="narrow prose">
-      <span class="eyebrow">Antes de elegir</span>
       <h2>Qué ofrecen los albergues del Camino</h2>
       <p>La <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos">red pública de la Xunta de Galicia</a> indica que facilita ropa de cama desechable. Esta información, consultada el 15 de diciembre de 2026, deja dos preguntas abiertas para cada alojamiento. ¿Hay manta o edredón? ¿Es obligatorio llevar saco?</p>
       <ul>
@@ -36,7 +38,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block alt" id="por-epoca">
     <div class="wrap">
-      <span class="eyebrow">Según la etapa y la noche</span>
       <h2>Qué llevar para dormir en verano, entretiempo e invierno</h2>
       <p class="lead">Usa la época para decidir qué preguntar. La temperatura del dormitorio, la ropa de cama y tu sensibilidad al frío son las que determinan cuánto abrigo necesitas.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Saco según la época">
@@ -55,7 +56,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block" id="diferencias">
     <div class="narrow prose">
-      <span class="eyebrow">Abrigo y temperatura</span>
       <h2>En qué se diferencian los dos sacos</h2>
       <p>Al abrir un saco, fíjate en el relleno y en la información térmica de la etiqueta.</p>
       <ul>
@@ -72,7 +72,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block alt" id="materiales">
     <div class="wrap">
-      <span class="eyebrow">Si te basta una funda</span>
       <h2>Saco sábana de microfibra, algodón o seda</h2>
       <p class="lead">Compara piezas de medidas similares. Mira los gramos y las dimensiones del modelo concreto.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Tejidos del saco sábana">
@@ -87,18 +86,30 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
           </tbody>
         </table>
       </div>
-      <p>Compara estas <a href="#checklist">opciones de tejido y abrigo</a> con lo que ya tienes. Mide el ancho a la altura de los hombros y los pies si duermes de lado o sueles moverte.</p>
+      <div class="prose">
+        <h3 id="algodon-seda">¿Cuánto peso ahorras al pasar del algodón a la seda?</h3>
+        <p>En estos dos modelos, <strong>{weight(cotton.grams - silk.grams)} menos por {price(silk.cents - cotton.cents)} más</strong>. También cambia el corte. Si duermes de lado, comprueba si puedes girarte con los pies dentro antes de pagar la diferencia.</p>
+      </div>
+      <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Dos modelos de saco sábana">
+        <table>
+          <thead><tr><th scope="col">Saco sábana</th><th scope="col">Peso</th><th scope="col">Precio de referencia</th><th scope="col">Espacio para los pies</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href={cotton.url} rel="noopener noreferrer">{cotton.model}</a> · algodón</th><td>{weight(cotton.grams)}</td><td>{price(cotton.cents)}</td><td>Rectangular, 85 cm de ancho.</td></tr>
+            <tr><th scope="row"><a href={silk.url} rel="noopener noreferrer">{silk.model}</a></th><td>{weight(silk.grams)}</td><td>{price(silk.cents)}</td><td>Se estrecha hasta los 54 cm.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Fichas de Decathlon España consultadas el <time datetime={checked}>{checkedLabel}</time>. Enlaces sin comisión. Confirma la talla, el precio final y las existencias en la tienda.</p>
+      <p>Si necesitas más abrigo, compara las <a href="#checklist">opciones de saco de dormir</a>. Para ver la diferencia con el resto del equipo, <a href="/#kit-saco">cambia el tejido en tu kit</a>.</p>
     </div>
   </section>
 
   <section class="block" id="peso">
     <div class="narrow prose">
-      <span class="eyebrow">Mochila y lluvia</span>
       <h2>Cuánto pesa tu equipo de noche</h2>
       <p>Pesa el saco con su funda y la bolsa impermeable que vayas a usar. Ese conjunto es lo que cuenta para elegir <a href="/mochila-del-camino/">los litros de la mochila</a>.</p>
       <ul>
         <li><strong>Para comparar dos sacos,</strong> pesa el conjunto completo de cada uno y resta los resultados. Si uno requiere una capa de abrigo adicional, inclúyela.</li>
-        <li><strong>Ejemplo de cálculo.</strong> Si una opción pesa 700 g y otra 950 g, ahorras 250 g con la primera. Solo tiene sentido elegirla si cubre tus necesidades de abrigo.</li>
         <li><strong>Para comparar el volumen,</strong> guarda cada una en la mochila con la ropa seca, el equipo de lluvia y el resto de la carga.</li>
         <li><strong>Para repartir el peso,</strong> guarda el saco en el fondo si solo vas a usarlo al llegar. <a href="/ajustar-mochila-camino/">Revisa cómo queda la carga</a>.</li>
         <li><strong>Para mantenerlo seco,</strong> usa una bolsa impermeable en buen estado. Comprueba también <a href="/poncho-o-chubasquero-camino/">qué cubre tu impermeable</a>.</li>
@@ -108,7 +119,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block alt" id="higiene">
     <div class="narrow prose">
-      <span class="eyebrow">Dormitorio compartido</span>
       <h2>¿Un saco sábana evita las chinches?</h2>
       <p>La tela separa tu piel de la cama, pero las chinches pueden llegar al equipaje por otras vías. Revisa también dónde dejas la mochila.</p>
       <ol>
@@ -123,7 +133,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Antes de comprar</span>
       <h2>Qué saco probar y cómo protegerlo del agua</h2>
       <p class="lead">Entre estas {total} opciones encontrarás alternativas de tejido, sacos con relleno y bolsas para guardarlos. Empieza por lo que exija la cama y elige una solución que puedas llevar seca.</p>
       <Checklist checklist={sacoChecklist} />
@@ -133,7 +142,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block alt" id="errores">
     <div class="narrow prose">
-      <span class="eyebrow">Ensayo antes de salir</span>
       <h2>Prueba el saco una noche en casa</h2>
       <ol>
         <li>Duerme con la ropa que usarás en el albergue. Comprueba que puedas girarte sin tirar de las costuras.</li>
@@ -147,7 +155,6 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Planifica el resto de la noche</span>
       <h2>Más guías de albergue y equipaje</h2>
       <GuideLinks exclude="saco-sabana-camino-de-santiago" withMochila />
     </div>
@@ -157,12 +164,3 @@ const h1 = '¿Saco sábana o saco de dormir para el Camino de Santiago?';
     <div class="narrow"><Faq faqs={sacoFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>

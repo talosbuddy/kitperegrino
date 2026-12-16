@@ -5,6 +5,10 @@ import Faq from '../components/Faq.astro';
 import ProseArticle from '../components/ProseArticle.astro';
 import { pageMeta } from '../data/site';
 import { faqPage } from '../data/schema';
+import { kit, checked, checkedLabel } from '../data/kit.mjs';
+import { weight } from '../lib/kit.mjs';
+import { packing } from '../data/illustrations';
+const sample = kit[0].options[0];
 const meta = pageMeta('/ajustar-mochila-camino/');
 const faqs = [
   { q: '¿Llevo el agua dentro o fuera?', a: 'Elige el bolsillo o la bolsa interior que te permita beber con facilidad. Si usas dos botellas laterales, alterna entre ellas y comprueba que sigan bien sujetas al vaciarse.' },
@@ -14,8 +18,12 @@ const faqs = [
 const jsonLd = [faqPage(faqs)];
 ---
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="Cómo ajustar la mochila del Camino y repartir el peso">
-  <Hero eyebrow="Ajuste de mochila" title="Cómo ajustar la mochila del Camino y repartir el peso" highlight="repartir el peso" updated={meta.modified}>
+  <Hero title="Cómo ajustar la mochila del Camino y repartir el peso" updated={meta.modified}>
     <p>Llena la mochila como si fueras a salir ahora. Cierra <strong>primero el cinturón lumbar</strong>, después ajusta los tirantes y por último la cinta del pecho. Prueba a subir un escalón y a respirar hondo. ¿Se mueve la mochila o te aprieta algo?</p>
+    <figure slot="side" class="cutaway">
+      <img src={packing.vector} alt={packing.alt} width="1600" height="900" decoding="async" />
+      <figcaption><a href="#reparto">Dónde guardar cada cosa</a></figcaption>
+    </figure>
   </Hero>
 
   <section class="block">
@@ -26,16 +34,17 @@ const jsonLd = [faqPage(faqs)];
       <p>Con el cinturón apoyado sobre las caderas, mira de perfil dónde empiezan los tirantes. ¿Acompañan la curva del hombro? Un hueco amplio o una costura que se clava en la axila son motivos para revisar la talla.</p>
       <p>Si el respaldo es regulable, contrasta tu medida con la tabla del fabricante y prueba la posición correspondiente. Dos personas de la misma estatura pueden necesitar longitudes de espalda distintas.</p>
 
-      <h2>Coloca la carga para que la mochila no tire hacia atrás</h2>
+      <h2 id="reparto">Coloca la carga para que la mochila no tire hacia atrás</h2>
       <p>Extiende el equipo en el suelo. Agrupa lo que vas a necesitar durante la marcha y deja lo de la noche aparte.</p>
       <ul>
         <li><strong>En el fondo,</strong> guarda las piezas ligeras y voluminosas que solo usarás al llegar, como el saco.</li>
-        <li><strong>Junto a la espalda,</strong> centra lo más pesado. Intercala una prenda si notas contra el cuerpo la esquina de un envase.</li>
+        <li><strong>Junto a la espalda,</strong> centra lo más pesado, como el recipiente con la comida. Intercala una prenda si se te clava una esquina.</li>
         <li><strong>En los huecos,</strong> mete prendas blandas para que las piezas queden sujetas.</li>
         <li><strong>Arriba,</strong> deja a mano el impermeable, una capa de abrigo y algo de comida.</li>
         <li><strong>A los lados,</strong> reparte las botellas. Si usas una bolsa de hidratación, colócala en su compartimento y comprueba que no gotee.</li>
         <li><strong>Por separado,</strong> protege del agua el saco, la ropa seca, el móvil y los documentos. Comprueba si te conviene un <a href="/poncho-o-chubasquero-camino/">poncho o un chubasquero</a>.</li>
       </ul>
+      <p><strong>Haz una prueba antes de salir.</strong> Imagina que empieza a llover. ¿Puedes sacar el impermeable sin dejar la ropa seca en el suelo? Si tienes que vaciar media mochila, cambia el orden.</p>
       <p>Recoge las correas sueltas. Si al dar unos pasos oyes un golpe que se repite, busca el objeto que se balancea y sujétalo.</p>
 
       <h2>En qué orden ajustar las correas</h2>
@@ -81,8 +90,10 @@ const jsonLd = [faqPage(faqs)];
 
       <h2>Antes de comprar otra mochila</h2>
       <p>Pesa el equipo y revisa <a href="/mochila-del-camino/#no-llevar">qué puedes dejar en casa</a>. Comprueba qué incluye el <a href="/kit-de-albergue/">albergue</a> y ajusta el abrigo al tiempo previsto en <a href="/camino-en-verano/">verano</a> o <a href="/camino-en-invierno/">invierno</a>.</p>
-      <p>Si puedes probar otro modelo, usa el mismo contenido y recorre el mismo tramo. En <a href="/bicicleta-camino-de-santiago/">bicicleta</a>, prueba también cómo se comporta la carga sobre el cuadro o en las alforjas.</p>
-      <p>Para esta prueba hemos adaptado la <a href="https://www.deuter.com/es-es/consejos/cortes-y-ajuste-de-las-mochilas/" rel="noopener" target="_blank">guía de tallas de Deuter</a> y sus recomendaciones para <a href="https://www.deuter.com/es-es/consejos/como-ajustar-la-mochila/" rel="noopener" target="_blank">ajustar las correas</a> y <a href="https://www.deuter.com/es-es/consejos/como-hacer-la-mochila/" rel="noopener" target="_blank">colocar el peso</a>. Son indicaciones del fabricante. La prueba con tu carga te permite comprobar si encajan con tu modelo.</p>
+      <p>Si tu mochila vacía pesa 1,2 kg, <a href="/#kit-mochila">la de 35 litros del kit</a> te ahorraría <strong>{weight(1200 - sample.grams)}</strong> porque pesa {weight(sample.grams)}. Antes de cambiarla, carga ambas con el mismo equipo y recorre el mismo tramo. Si la más ligera se mueve o te roza, esos gramos pueden no compensarte.</p>
+      <p>En <a href="/bicicleta-camino-de-santiago/">bicicleta</a>, prueba también cómo se comporta la carga sobre el cuadro o en las alforjas.</p>
+      <p class="source-note">Usamos el peso de la ficha técnica de la <a href={sample.url} rel="noopener noreferrer">{sample.model} en Decathlon</a>, consultada el <time datetime={checked}>{checkedLabel}</time>. Enlace sin comisión. En la descripción figuran 940 g. Pesa la tuya para comparar.</p>
+      <p class="source-note">Para esta prueba hemos adaptado la <a href="https://www.deuter.com/es-es/consejos/cortes-y-ajuste-de-las-mochilas/" rel="noopener" target="_blank">guía de tallas de Deuter</a> y sus recomendaciones para <a href="https://www.deuter.com/es-es/consejos/como-ajustar-la-mochila/" rel="noopener" target="_blank">ajustar las correas</a> y <a href="https://www.deuter.com/es-es/consejos/como-hacer-la-mochila/" rel="noopener" target="_blank">colocar el peso</a>.</p>
       <p class="callout"><a href="/calculadora-peso-mochila/">Calcula el peso de la mochila cargada</a> antes de repetir la prueba.</p>
     </ProseArticle>
   </section>
@@ -91,3 +102,10 @@ const jsonLd = [faqPage(faqs)];
     <div class="narrow"><Faq faqs={faqs} /></div>
   </section>
 </Base>
+
+<style>
+  .cutaway { margin: 0 auto; max-width: 32rem; }
+  .cutaway img { display: block; width: 100%; height: auto; }
+  .cutaway figcaption { margin-top: .5rem; text-align: center; font-size: .94rem; }
+  .cutaway a { display: inline-flex; min-height: 44px; align-items: center; }
+</style>

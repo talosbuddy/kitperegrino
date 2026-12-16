@@ -7,24 +7,24 @@ import AffiliateNotice from './AffiliateNotice.astro';
 const { checklist } = Astro.props as { checklist: Group[] };
 const itemId = (name: string) => 'equipo-' + name.normalize('NFD').toLowerCase()
   .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-let n = 0;
 ---
 <div class="groups">
   <AffiliateNotice />
 {checklist.map(group => (
   <section class="group">
-    <h3 class="group-title"><span class="gi"><Icon name={iconFor(group.title)} size={22} /></span>{group.title} <span class="gc">{group.items.length}</span></h3>
-    <ol class="cards">
-      {group.items.map(item => { n++; const product = reviewedProduct(item.asin); return (
+    <h3 class="group-title"><Icon name={iconFor(group.title)} size={26} />{group.title}</h3>
+    <div class="columns" aria-hidden="true">
+      <span>Equipo y uso</span><span>Qué comprobar</span><span>Alternativa</span>
+    </div>
+    <ol class="cards" role="list">
+      {group.items.map(item => { const product = reviewedProduct(item.asin); return (
         <li class="card" id={itemId(item.what)}>
-          <div class="card-top">
-            <span class="pic"><Icon name={iconFor(item.what, group.title)} size={30} /></span>
-            <span class="num">{String(n).padStart(2, '0')}</span>
+          <div class="item">
+            <h4>{item.what}</h4>
+            <p class="why">Te sirve si {item.why}{item.link && <>{' '}{item.link.pre}{' '}<a href={item.link.href}>{item.link.text}</a>.</>}</p>
           </div>
-          <h4>{item.what}</h4>
-          <p class="why"><span>Te sirve si</span> {item.why}{item.link && <>{' '}{item.link.pre}{' '}<a href={item.link.href}>{item.link.text}</a>.</>}</p>
-          <p class="drawback"><span>Ten en cuenta</span> {item.drawback}</p>
-          <p class="alt"><span>Alternativa</span> {item.alternative}</p>
+          <p class="drawback"><strong>Qué comprobar</strong>{item.drawback}</p>
+          <p class="alt"><strong>Alternativa</strong>{item.alternative}</p>
           {product && (
             <div class="meta">
               <p class="pick"><strong>{product.name}</strong> · Ficha revisada el <time datetime={product.reviewedOn}>{product.reviewedOn}</time></p>
@@ -40,29 +40,33 @@ let n = 0;
 ))}
 </div>
 <style>
-.groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; overflow-wrap: anywhere; }
-  .group-title { display: flex; align-items: center; gap: .7rem; font-size: 1.5rem; margin: 0 0 1.1rem; }
-  .gi { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: var(--on-primary); flex: none; }
-  .gc { font-family: var(--mono); font-size: .8rem; font-weight: 500; background: var(--surface-container); color: var(--on-surface); border-radius: var(--pill); padding: .15rem .65rem; }
-  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 1.1rem; }
-  .card { max-width: 44rem; display: flex; flex-direction: column; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow: hidden; transition: border-color var(--t-state); }
-  .card:hover { border-color: var(--primary); }
-  .card-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: .7rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--outline-variant); }
-  .pic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--surface-lowest); border: 1px solid var(--outline-variant); color: var(--primary); }
-  .num { font-family: var(--mono); font-weight: 500; font-size: 1rem; color: var(--on-surface-variant); line-height: 1; background: var(--surface-container); border-radius: var(--pill); padding: .3rem .7rem; }
-  .card > :not(.card-top) { margin-left: 1.25rem; margin-right: 1.25rem; }
-  h4 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; margin: .9rem 0 .3rem; text-wrap: balance; color: var(--on-surface); }
-  .pick { margin: 0 0 .7rem; font-size: .92rem; color: var(--on-surface-variant); }
-  .pick strong { color: var(--on-surface); }
-  .why, .drawback, .alt { margin: 0 0 .7rem; font-size: .95rem; color: var(--on-surface-variant); }
-  .alt { margin-bottom: 1.15rem; }
-  .card:target { outline: 3px solid var(--primary); outline-offset: 3px; }
-  .why > span, .drawback > span, .alt > span { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .2px; color: var(--on-secondary-container); background: rgba(253,173,87,.4); border-radius: 6px; padding: .05rem .45rem; margin-right: .25rem; }
-  .drawback > span, .alt > span { background: var(--surface-container); color: var(--on-surface); }
-  .meta { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .9rem 0 1.1rem; border-top: 1px solid var(--outline-variant); }
-  .see { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; font-weight: 600; font-size: .9rem; text-decoration: none; color: var(--primary); background: transparent; border: 1.5px solid var(--primary); border-radius: var(--pill); padding: .45rem 1.1rem; transition: background var(--t-state), color var(--t-state); }
-  .see:hover { background: var(--primary); color: var(--on-primary); }
-  @media (max-width: 640px) { .meta { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } }
-  .see span { display: inline-block; transition: transform 260ms var(--ease); }
-  .see:hover span { transform: translate(2px, -2px); }
+  .groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.8rem; overflow-wrap: anywhere; }
+  .group-title { display: flex; align-items: center; gap: .75rem; font-size: clamp(1.45rem, 2.55vw, 1.9rem); color: var(--primary); margin: 0 0 1.3rem; }
+  .group-title :global(svg) { flex: none; }
+  .cards { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--outline-variant); }
+  .columns, .card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem clamp(1.75rem, 4vw, 4.1rem); }
+  .columns { border-top: 1px solid var(--primary); padding-block: .85rem; font-weight: 600; font-size: .92rem; color: var(--primary); }
+  .card { padding-block: 1.45rem; border-top: 1px solid var(--outline-variant); }
+  .card:target { background: #faefd1; outline: .45rem solid #faefd1; }
+  h4 { margin: 0 0 .45rem; font-size: 1.25rem; line-height: 1.24; letter-spacing: -.012em; text-wrap: pretty; }
+  p { color: var(--on-surface-variant); margin: 0; font-size: 1rem; line-height: 1.6; }
+  .drawback strong, .alt strong { display: block; color: var(--on-surface); font-size: .94rem; margin-bottom: .1rem; }
+  @media (min-width: 55rem) {
+    .drawback strong, .alt strong { position: absolute; width: 1px; height: 1px; white-space: nowrap; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (max-width: 54.999rem) {
+    .columns { display: none; }
+    .card { grid-template-columns: 1fr 1fr; }
+    .item { grid-column: 1 / -1; }
+    h4 { font-size: 1.35rem; }
+    .group-title { margin-bottom: .9rem; }
+  }
+  @media (max-width: 40rem) {
+    .card { grid-template-columns: minmax(0, 1fr); }
+    .group-title { font-size: 1.52rem; }
+  }
+  .meta { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .pick { font-size: .93rem; }
+  .see { display: inline-flex; gap: .35rem; align-items: center; padding: .6rem 1rem; min-height: 44px; font-size: .92rem; font-weight: 600; text-decoration: none; color: var(--on-primary); background: var(--primary); border-radius: var(--radius-md); }
+  .see:hover { background: var(--primary-container); }
 </style>

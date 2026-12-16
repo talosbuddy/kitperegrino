@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { budget, stages, distanceNotice, num, eur, kmf } from '../src/lib/budget.mjs';
+import { budget, compareQuote, stages, distanceNotice, num, eur, kmf } from '../src/lib/budget.mjs';
 
 test('admite coma y punto, distingue cero, ausencia y entradas erróneas', () => {
   for (const raw of ['22,50','22.5',' 22,5 ']) assert.equal(num(raw), 22.5);
@@ -79,4 +79,28 @@ test('evita presupuestos con cifras inválidas y días fraccionarios o vacíos',
   for (const d of [0, -1, null, NaN, Infinity, 2.5]) assert.equal(budget(10, 0, 0, d, 0, 0, 2), null);
   for (const d of [-1, NaN, Infinity, 0.3]) assert.equal(budget(10, 0, 0, 2, d, 0, 2), null);
   for (const n of [NaN, -1, Infinity]) assert.equal(budget(10, n, 0, 2, 0, 0, 2), null);
+});
+
+test('Una oferta se compara por persona y por viaje, con el equipo contado una vez', () => {
+  const self = gear => budget(10,20,5,6,0,40,6,5,gear);
+  assert.deepEqual(compareQuote(self(0),180,130), { total:310, difference:70 });
+  assert.deepEqual(compareQuote(self(35),180,130,35), { total:345, difference:70 });
+  assert.deepEqual(compareQuote(self(35),180,130), { total:310, difference:35 });
+  assert.deepEqual(compareQuote(self(0),240,0), { total:240, difference:0 });
+  assert.deepEqual(compareQuote(self(0),100,12.5), { total:112.5, difference:-127.5 });
+  assert.deepEqual(compareQuote(self(82.96),160.51,79.48,82.96), { total:322.95, difference:-0.01 });
+});
+
+test('No se calcula una diferencia con subtotales, cantidades inválidas o datos sin confirmar', () => {
+  const self = budget(10, null, 0, 6, 0, 40, 6, 5);
+  for (const base of [self, null, undefined, {total:NaN,partial:false}]) {
+    assert.deepEqual(compareQuote(base,180,0), {total:180, difference:null});
+  }
+  for (const n of [null,NaN,Infinity,-5,1_000_000,'31',false]) {
+    assert.equal(compareQuote(self,n,2),null);
+    assert.equal(compareQuote(self,35,n),null);
+    assert.equal(compareQuote(self,35,0,n),null);
+  }
+  assert.equal(compareQuote(self,0,15),null);
+  assert.equal(compareQuote(self,180),null);
 });

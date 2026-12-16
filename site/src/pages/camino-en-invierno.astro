@@ -13,9 +13,9 @@ const meta = pageMeta('/camino-en-invierno/');
 const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invierno', inviernoChecklist)];
 ---
 <Base title="Camino de Santiago en invierno | Rutas, ropa y albergues" description="Calcula las horas de marcha, comprueba los avisos de la ruta y confirma dónde dormir. Qué llevar para el frío y cuándo está cerrado el paso por Lepoeder." jsonLd={jsonLd} crumb="Camino en invierno" h1="Cómo preparar el Camino de Santiago en invierno">
-  <Hero eyebrow="Noviembre a marzo" title="Cómo preparar el Camino de Santiago en invierno" highlight="en invierno" updated={meta.modified}>
+  <Hero title="Cómo preparar el Camino de Santiago en invierno" updated={meta.modified}>
     <p>Para fijar el final de una etapa de invierno, <strong>confirma primero dónde puedes dormir y a qué hora anochece</strong>. Elige también una parada más cercana por si el barro o la lluvia te hacen perder tiempo.</p>
-    <p>Consulta <a href="#rutas">qué ruta elegir</a>, <a href="#luz-y-etapas">cuántos kilómetros puedes caminar con luz</a>, <a href="#albergues">qué preguntar al albergue</a> y <a href="#capas">qué ropa llevar</a>.</p>
+    <p>Consulta <a href="#rutas">qué ruta elegir</a>, <a href="#luz-y-etapas">cuántos kilómetros puedes caminar con luz</a>, <a href="#albergues">dónde buscar albergues abiertos</a> y <a href="#capas">qué ropa llevar</a>.</p>
     <aside slot="side" class="callout">
       <strong>De Saint-Jean-Pied-de-Port a Roncesvalles</strong>
       <p>El paso por Lepoeder, en la ruta de Napoleón, permanece cerrado <strong>del 1 de noviembre de 2026 al 31 de marzo de 2027</strong>. Usa la variante por Luzaide/Valcarlos e Ibañeta y revisa los avisos del día.</p>
@@ -25,7 +25,6 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block" id="capas">
     <div class="wrap">
-      <span class="eyebrow">Ropa de invierno</span>
       <h2>Qué llevar para caminar con frío</h2>
       <p class="lead">Combina una camiseta que evacue el sudor, una capa que conserve el calor y una exterior que te proteja del viento y la lluvia. Mantén un recambio seco para cambiarte al terminar.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Ropa para el frío">
@@ -35,7 +34,7 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
             <tr><th scope="row">Piel</th><td>Camiseta térmica de manga larga, sintética o de merino.</td><td>Como primera capa en días fríos.</td><td>Camina con ella y revisa el tacto en las axilas y bajo los tirantes.</td></tr>
             <tr><th scope="row">Abrigo</th><td>Forro polar o chaqueta aislante.</td><td>Cuando baje la temperatura o vayas a parar.</td><td>Comprueba que puedes ponerla y guardarla sin sacar el resto del equipaje.</td></tr>
             <tr><th scope="row">Exterior</th><td>Impermeable con capucha.</td><td>Con viento o lluvia.</td><td>Póntelo sobre las otras capas y mira a los lados con la capucha ajustada.</td></tr>
-            <tr><th scope="row">Piernas</th><td>Pantalón de senderismo y, si necesitas más abrigo, malla térmica.</td><td>Cuando el pantalón solo se queda corto frente al frío.</td><td>Sube una escalera con las dos prendas. Si tiran de las rodillas, cambia el corte o el grosor.</td></tr>
+            <tr><th scope="row">Piernas</th><td>Pantalón de senderismo y, si necesitas más abrigo, <a href="/ropa-del-camino/#malla-termica">malla térmica</a>.</td><td>Cuando el pantalón solo se queda corto frente al frío.</td><td>Sube una escalera con las dos prendas. Si tiran de las rodillas, cambia el corte o el grosor.</td></tr>
             <tr><th scope="row">Manos, cabeza y pies</th><td>Guantes, gorro y calcetines de recambio.</td><td>En las salidas frías, las paradas y los tramos expuestos.</td><td>Prueba las cremalleras con guantes y el calzado con los calcetines de invierno.</td></tr>
           </tbody>
         </table>
@@ -46,18 +45,16 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block alt" id="checklist">
     <div class="wrap">
-      <span class="eyebrow">Lista de invierno</span>
       <h2>Equipo para la lluvia, el frío y las horas de poca luz</h2>
       <p class="lead">¿Qué añadirías a tu <a href="/mochila-del-camino/">equipo habitual</a>? Compara estas {total} opciones con lo que ya usas. Haz una prueba con la ropa de abrigo y el saco dentro de sus bolsas.</p>
       <Checklist checklist={inviernoChecklist} />
-      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/" title="¿Cuánto añaden las capas de invierno?" label="Calcular el peso">Pesa por separado el abrigo, el impermeable y el saco. Revisa el conjunto con la comida y el agua de la etapa.</KitButton></div>
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/#secado-lento" title="¿Y si mañana la ropa sigue húmeda?" label="Comparar las dos cargas">Para una semana con lavado diario, si la muda tarda dos noches en secarse, llevarías un recambio más. En el ejemplo suma 270 g. Ajusta también el peso del abrigo, el impermeable y el saco.</KitButton></div>
     </div>
   </section>
 
 
   <section class="block alt" id="tiempo">
     <div class="narrow prose">
-      <span class="eyebrow">Previsión y avisos</span>
       <h2>Cómo cambia el tiempo entre Galicia y la Meseta</h2>
       <p>Compara el mismo mes en dos estaciones de AEMET. Son medias de enero de 1981 a 2010. La altitud, el viento y la exposición de cada tramo pueden cambiar mucho las condiciones.</p>
       <ul>
@@ -70,7 +67,6 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block" id="luz-y-etapas">
     <div class="narrow prose">
-      <span class="eyebrow">Horas de luz</span>
       <h2>¿Cuántos kilómetros puedes hacer antes de que anochezca?</h2>
       <p>Consulta las <a href="https://astronomia.ign.es/es/web/guest/hora-salidas-y-puestas-de-sol">horas de salida y puesta de sol del Instituto Geográfico Nacional</a>. El relieve puede acortar la luz disponible. Desde la hora a la que saldrás, descuenta las paradas y un margen para imprevistos.</p>
       <p class="callout"><strong>Ejemplo de una etapa con 9 horas de luz.</strong> Si reservas 1 hora para parar y 2 de margen, te quedan 6 para caminar. A 3 km/h recorrerías 18 km. Si el barro reduce el ritmo a 2 km/h, serían 12 km. Busca un lugar donde puedas terminar antes si el paso se ralentiza.</p>
@@ -85,10 +81,13 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block alt" id="albergues">
     <div class="wrap">
-      <span class="eyebrow">Alojamiento</span>
       <h2>Cómo comprobar qué albergues abren en invierno</h2>
-      <p>Al llamar, indica el día exacto de llegada. Pregunta si abren esa noche, a qué hora cierran, qué ropa de cama ofrecen y si hay calefacción. Anota una alternativa antes de salir.</p>
-      <p>La <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos">red pública de la Xunta de Galicia</a> indica 10 € por persona y día, acceso sin reserva y apertura de puertas de 13:00 a 22:00. Normas consultadas el 15 de diciembre de 2026. La apertura de cada establecimiento y las plazas libres pueden cambiar.</p>
+      <p>Elige dónde dormir al final de la etapa y busca una parada más cercana por si necesitas acortarla. Antes de salir, llama a los dos alojamientos y guarda sus teléfonos.</p>
+      <ul>
+        <li><strong>Camino Francés.</strong> La <a href="https://www.aprinca.com/Subir/subidas/albergues.htm">lista de invierno de Aprinca</a> reúne teléfonos y fechas de cierre. Se actualiza entre noviembre y febrero. Aprinca avisa de que desconoce los posibles cierres de la red de la Xunta.</li>
+        <li><strong>En Galicia.</strong> En el <a href="https://www.caminodesantiago.gal/es/descubre/el-camino-en-la-actualidad/la-red-de-albergues-publicos">buscador de albergues de la Xunta</a>, baja hasta el listado y elige la ruta o el municipio. Abre la ficha para consultar el contacto.</li>
+      </ul>
+      <p>Al llamar, indica el día y la hora a la que prevés llegar. Pregunta si abren esa noche, a qué hora cierran, qué ropa de cama ofrecen y si hay calefacción.</p>
       <div class="table-wrap" data-scroll-table tabindex="0" role="group" aria-label="Alojamiento en invierno">
         <table>
           <thead><tr><th scope="col">Dónde dormir</th><th scope="col">Qué puede cambiar</th><th scope="col">Qué preguntar</th></tr></thead>
@@ -99,13 +98,15 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
           </tbody>
         </table>
       </div>
+      <p class="source-note">En la red pública gallega la tarifa es de 10 € por persona y día. Las puertas se abren a las 13:00 y se cierran a las 22:00. Directorios y normas consultados el <time datetime="2026-12-16">16 de diciembre de 2026</time>.</p>
       <p>Con la temperatura del dormitorio y las mantas confirmadas, compara <a href="/saco-sabana-camino-de-santiago/">saco sábana y saco de dormir</a>. Revisa también <a href="/kit-de-albergue/">qué llevar al albergue</a>.</p>
+      <h3>Si llegas a Santiago en Navidad</h3>
+      <p>Comprueba por separado los <a href="/mochila-del-camino/#traslado-invierno">días sin traslado de mochilas</a> y los <a href="/mochila-del-camino/#consigna">cierres de la consigna</a>. Si acabas el 25 de diciembre o el 1 de enero, revisa <a href="/credencial-del-peregrino/#llegada">dónde recoger la Compostela con la Oficina cerrada</a>.</p>
     </div>
   </section>
 
   <section class="block" id="rutas">
     <div class="narrow prose">
-      <span class="eyebrow">Punto de partida</span>
       <h2>Qué ruta elegir en invierno</h2>
       <p>Si vas a pie y tienes pocos días, compara empezar en Sarria o en Tui. Para un recorrido más largo, comprueba los puertos de montaña, los servicios y la previsión por tramos. La <a href="https://www.caminodesantiago.gal/es/planifica/las-rutas/camino-frances">Xunta detalla las etapas del Camino Francés</a>.</p>
       <ul>
@@ -120,7 +121,6 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block alt" id="salud">
     <div class="narrow prose">
-      <span class="eyebrow">Cuándo pedir ayuda</span>
       <h2>Qué hacer si alguien se enfría en la etapa</h2>
       <p><strong>Si sospechas hipotermia, llama al 112.</strong> Tras la exposición al frío pueden aparecer temblores, confusión, habla poco clara o respiración lenta. Indica dónde estáis y seguid las instrucciones de emergencias.</p>
       <ul>
@@ -135,13 +135,12 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block alt" id="lluvia-galicia">
     <div class="narrow prose">
-      <span class="eyebrow">Lluvia en Galicia</span>
       <h2>Cómo llegar con una muda seca</h2>
       <p>Haz una prueba al preparar la mochila. Si tienes que sacar el impermeable en mitad de la lluvia, ¿quedan el saco y la ropa de descanso protegidos?</p>
       <ul>
         <li><strong>Dentro de la mochila.</strong> Guarda el saco y la muda seca en bolsas independientes con un cierre que hayas comprobado.</li>
         <li><strong>En los pies.</strong> Prueba la combinación de <a href="/calzado/">calzado</a> y calcetines. El agua puede entrar por la caña incluso si hay membrana impermeable.</li>
-        <li><strong>Sobre la mochila.</strong> Compara la cobertura y la movilidad de <a href="/poncho-o-chubasquero-camino/">poncho y chubasquero</a> antes de elegir.</li>
+        <li><strong>Sobre la mochila.</strong> Compara la cobertura y la movilidad de <a href="/poncho-o-chubasquero-camino/">poncho y chubasquero</a>. Si eliges el <a href="/#kit-chubasquero">poncho del kit</a>, pruébatelo con el abrigo y la mochila llena antes de quitar la funda de la lista.</li>
         <li><strong>Al llegar.</strong> Saca las plantillas si son extraíbles. Abre el calzado y deja que se ventile lejos del calor directo. Pregunta si hay tendedero.</li>
         <li><strong>Documentos y móvil.</strong> Guárdalos en fundas protegidas del agua que puedas abrir sin vaciar la mochila.</li>
       </ul>
@@ -150,7 +149,6 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block">
     <div class="narrow prose">
-      <span class="eyebrow">La víspera</span>
       <h2>Cinco preguntas antes de salir</h2>
       <ol>
         <li>¿He comprobado que el tramo está abierto y qué avisos hay para mañana?</li>
@@ -164,7 +162,6 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
 
   <section class="block" id="guias">
     <div class="wrap">
-      <span class="eyebrow">Prepara tu equipo</span>
       <h2>Guías para completar la lista</h2>
       <GuideLinks exclude="camino-en-invierno" withMochila />
     </div>
@@ -174,12 +171,3 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
     <div class="narrow"><Faq faqs={inviernoFaqs} /></div>
   </section>
 </Base>
-<style>
-  .table-wrap { overflow-x: auto; background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
-  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--outline-variant); }
-  thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
-  tbody th { font-family: var(--serif); font-weight: 600; color: var(--on-surface); width: 24%; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:nth-child(even) { background: var(--surface-low); }
-</style>
