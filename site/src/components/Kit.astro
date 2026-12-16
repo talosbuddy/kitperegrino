@@ -17,9 +17,9 @@ const glance = [
   <div class="wrap kit-layout">
     <div class="pitch">
       <h2 id="kit-title">Tu kit para el Camino</h2>
-      <p>Cuatro piezas para ir de albergue en albergue. Si ya tienes mochila, márcala y verás cuánto te cuesta el resto.</p>
-      <p class="source">Precios de Decathlon España del <time datetime={checked}>{checkedLabel}</time>, sin envío. Cada pieza se compra por separado. Los enlaces no generan comisión.</p>
-      <p class="credential">¿Buscas la credencial? <a href="/credencial-del-peregrino/#donde-conseguirla">Dónde conseguirla</a></p>
+      <p>Cuatro piezas para ir de albergue en albergue. Marca lo que ya tienes.</p>
+      <p class="source">Precios sin envío de Decathlon España, <time datetime={checked}>{checkedLabel}</time>. Piezas por separado. Enlaces sin comisión.</p>
+      <p class="credential"><a href="/credencial-del-peregrino/#donde-conseguirla">Dónde conseguir la credencial</a></p>
       <a class="jump" href="#mi-kit">Ver el total<span id="kit-glance"> · {price(start.cents)} · {weight(start.grams)}</span> <Arrow down /></a>
     </div>
 
@@ -100,21 +100,20 @@ const glance = [
           <small id="kit-carried">4 piezas</small>
         </div>
       </div>
-      <p class="explain" id="kit-explain">Lo que ya tienes cuenta en el peso, pero se descuenta del precio.</p>
+      <p class="explain" id="kit-explain">Lo que ya tienes suma peso, pero no gasto.</p>
       <details class="shopping" id="kit-shopping" hidden>
         <summary>Ver mi lista de compra</summary>
         <ul role="list" id="kit-links"></ul>
         <p id="kit-to-buy" class="buy-weight"></p>
-        <p class="source">Cada enlace abre una ficha en Decathlon. Comprueba talla, precio y envío antes de pagar.</p>
+        <p class="source">En Decathlon, revisa talla, precio y envío.</p>
       </details>
       <a class="complete" id="kit-pack" href="/calculadora-peso-mochila/#calculadora">Completar mi mochila <Arrow /></a>
       <a class="budget" id="kit-budget" href="/calculadora-presupuesto-camino/#calculadora">Calcular el presupuesto del viaje</a>
-      <p class="source">Añade tu ropa, el agua y la comida en «Mi mochila».</p>
       <div class="tools" id="kit-share" hidden>
         <button type="button" id="kit-copy" aria-describedby="kit-included">Copiar enlace del kit</button>
         <a href="#kit" class="adjust">Volver a elegir <span aria-hidden="true">↑</span></a>
-        <span class="source" id="kit-included">El enlace incluye el estado de cada pieza, la talla del poncho y el tejido del saco.</span>
         <p id="kit-message" class="source" role="status"></p>
+        <span class="source" id="kit-included">Compartes qué llevas, qué te falta, talla y tejido.</span>
         <input id="kit-url" type="text" aria-label="Enlace del kit" readonly hidden />
       </div>
     </div>
@@ -136,7 +135,7 @@ const glance = [
   .pitch { grid-area: intro; }
   .selection { grid-area: selection; }
   @media (min-width: 64rem) and (min-height: 48rem) {
-    .bill { position: sticky; top: calc(var(--mast) + 1.4rem); }
+    .bill:not(:has(#kit-url:not([hidden]))) { position: sticky; top: calc(var(--mast) + 1.4rem); }
   }
   .screen { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; white-space: nowrap; overflow: hidden; }
   [hidden] { display: none !important; }
@@ -153,6 +152,10 @@ const glance = [
   .credential { margin-top: .85rem; font-size: .92rem; color: var(--on-surface-variant); }
   .credential a { font-weight: 600; }
   .subtotal { display: none; }
+  .subtotal::after { content: ' ↓'; white-space: pre; }
+  @media (min-width: 64rem) {
+    .subtotal::after { content: ' ←'; }
+  }
   .included { color: var(--on-surface-variant); font-size: .9rem; }
   .shopping { border-block: 1px solid var(--outline-variant); margin: 0 0 1.15rem; }
   .shopping summary { line-height: 1.5; font-size: 1rem; min-height: 44px; }
@@ -164,9 +167,10 @@ const glance = [
   .tools { margin-top: .55rem; display: flex; align-items: center; gap: 0 1.1rem; flex-wrap: wrap; }
   .tools button, .tools a { padding: .25rem 0; min-height: 44px; font: inherit; font-size: .915rem; line-height: 1.5; font-weight: 600; color: var(--primary); background: transparent; border: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
   .tools a { align-items: center; gap: .35rem; }
-  .tools p, #kit-included { flex-basis: 100%; }
+  #kit-included { flex-basis: 100%; }
+  #kit-message:empty { position: absolute; }
   .tools :is(button,a):hover { color: var(--primary-container); text-decoration-thickness: 2px; }
-  .tools input { width: 100%; min-width: 0; font: inherit; font-size: 1rem; padding: .55rem; border: 1px solid var(--outline); color: var(--primary); background: var(--surface); }
+  .tools input { width: 100%; min-width: 0; min-height: 44px; margin-top: .35rem; font: inherit; font-size: 1rem; padding: .55rem; border: 1px solid var(--outline); color: var(--primary); background: var(--surface); }
   .jump, .adjust { display: none; }
   .bill { grid-area: bill; border-top: 1px solid var(--primary); padding-top: 1.45rem; }
   .figures { display: flex; flex-wrap: wrap; gap: .75rem clamp(1.25rem, 3vw, 3.6rem); }
@@ -208,6 +212,13 @@ const glance = [
   select { font-family: inherit; font-size: 1rem; min-width: 8.6rem; max-width: 100%; cursor: pointer; border: 1px solid var(--outline); border-radius: var(--radius-md); background-color: var(--surface); padding: .55rem .65rem; color: var(--on-surface); }
   select:hover { border-color: var(--primary); }
   .difference { color: var(--primary); }
+  @media (min-width: 64rem) and (max-height: 55rem) {
+    .bill { padding-top: .95rem; }
+    .explain { margin: .65rem 0 .85rem; }
+    .shopping, .shopping .source { margin-bottom: .75rem; }
+    .budget { margin-block: .2rem 0; }
+    .tools { margin-top: .15rem; }
+  }
   @media (max-width: 63.999rem) {
     .kit-layout {
       grid-template-columns: minmax(0, 1fr);

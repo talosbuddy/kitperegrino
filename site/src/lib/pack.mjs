@@ -1,4 +1,4 @@
-import { modelFor, pieceName } from './kit.mjs';
+import { kitOption, modelFor, pieceName } from './kit.mjs';
 
 // Se mantiene la aritmética fuera del DOM para probar el cálculo y la recuperación.
 export const changes = ['camisetas', 'interior', 'calcetines'];
@@ -130,7 +130,7 @@ export function encode({ days, wash, dry }, pieces) {
     version: 2, days, wash, dry,
     items: pieces.map(item => ({
       ...(item.custom ? { custom: true, name: label(item.name), stage: !!item.stage } : { id: item.id }),
-      ...(modelFor(item) ? { variant: item.variant } : {}),
+      ...(kitOption(item) ? { variant: item.variant } : {}),
       // Algunas filas están desactivadas por los días de viaje o porque no se llevan.
       // Si no se conoce su peso, al reactivarlas habrá que pesarlas.
       g: String(grams(item.g) ?? ''), state: item.state,
@@ -170,7 +170,7 @@ export function decode(text, template) {
       seen.add(old.id);
       row.state = state;
       row.g = String(grams(g) ?? '');
-      if (!legacy && modelFor({ ...row, variant: old.variant })) row.variant = old.variant;
+      if (!legacy && kitOption({ ...row, variant: old.variant })) row.variant = old.variant;
     }
   }
   return { legacy, settings, pieces };

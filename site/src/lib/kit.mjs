@@ -46,20 +46,30 @@ export function applyKit(rows, plan) {
   });
 }
 
-// Identifica una referencia solo si sigue siendo la seleccionada y conserva su peso.
-export function modelFor(row) {
-  if (!row.variant || row.custom || row.state !== 'need') return null;
+// La talla y el tejido pertenecen a la selección aunque la pieza ya sea tuya.
+// Al introducir un peso propio deja de ser un modelo concreto del kit.
+export function kitOption(row) {
+  if (!row.variant || row.custom || !Object.hasOwn(codes, row.state)) return null;
   const option = kit.find(item => item.id === row.id)?.options.find(i => i.key === row.variant);
   if (!option || option.grams !== Number(String(row.g).replace(',', '.'))) return null;
   return { id: row.id, ...option };
 }
 
-// El presupuesto recibe solo modelos con precio que aún faltan, nunca campos propios.
+export function modelFor(row) {
+  return row.state === 'need' ? kitOption(row) : null;
+}
+
+// Conserva las opciones cerradas para poder volver al kit desde el presupuesto.
+// Solo se cobran las piezas pendientes. Los pesos propios nunca van en la URL.
 export function pricedNeeds(rows) {
-  const models = new Map(rows.map(modelFor).filter(Boolean).map(item => [item.id, item]));
-  if (!models.size) return null;
+  const choices = new Map();
+  for (const row of rows) {
+    const option = kitOption(row);
+    if (option) choices.set(option.id, { state: row.state, key: option.key });
+  }
+  if (![...choices.values()].some(choice => choice.state === 'need')) return null;
   return selection(Object.fromEntries(kit.map(({ id }) => [
-    id, models.has(id) ? { state: 'need', key: models.get(id).key } : { state: 'skip' },
+    id, choices.get(id) ?? { state: 'skip' },
   ])));
 }
 

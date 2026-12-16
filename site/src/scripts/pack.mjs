@@ -131,7 +131,7 @@ function showNeeds() {
   list.replaceChildren();
   write(field('remaining'), pending.length ? 'Pendiente de conseguir. Estas piezas ya cuentan en el peso. Antes de comprar, comprueba si puedes pedirlas prestadas.'
     : 'Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.');
-  const shopping = pricedNeeds(pending);
+  const shopping = pricedNeeds(result.rows);
   field('store').hidden = !shopping;
   field('basket').hidden = !pending.length || !result.valid;
   const link = field('budget');

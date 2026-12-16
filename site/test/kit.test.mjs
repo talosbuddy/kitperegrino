@@ -80,10 +80,13 @@ test('Las 324 combinaciones viajan sin campos libres y sustituyen las cuatro fil
     const copy = calculate(decoded.settings, decoded.pieces);
     assert.equal(checklist(initial, result), checklist(decoded.settings, copy));
     assert.equal(copy.pending.reduce((c, item) => c + modelFor(item).cents, 0), plan.cents);
-    const buy = pricedNeeds(copy.pending);
+    const buy = pricedNeeds(copy.rows);
     assert.equal(buy?.cents ?? 0, plan.cents);
-    assert.equal(buy?.count ?? 0, plan.needed);
-    if (buy) assert.deepEqual(readSelection(buy.fragment), buy);
+    assert.equal(buy?.needed ?? 0, plan.needed);
+    if (buy) {
+      assert.deepEqual(readSelection(buy.fragment), plan);
+      assert.deepEqual(budgetSelection(budgetFragment(buy, plan.needed)).kit, plan);
+    } else assert.equal(plan.needed, 0);
   }
   assert.equal(fragments.size, 324);
   assert.equal(rows[0].g, '100');
@@ -97,13 +100,30 @@ test('No se interpreta equipo arbitrario, estados desconocidos ni enlaces de ter
   assert.throws(() => selection({ saco: { key: 'sm' } }));
 });
 
+test('La ida y la vuelta por el presupuesto conservan el equipo propio, incluso al recuperar una lista', () => {
+  const start = readSelection('#kit1-tffx-lxl-seda');
+  const list = applyKit(rows, start);
+  const recovered = decode(encode(initial, list), rows);
+  for (const packed of [list, recovered.pieces]) {
+    const quote = pricedNeeds(packed);
+    assert.equal(quote.cents, 6998);
+    assert.equal(quote.needed, 2);
+    const returned = budgetSelection(budgetFragment(quote, 2)).kit;
+    assert.equal(returned.grams, 1450);
+    assert.equal(returned.fragment, start.fragment);
+    assert.equal(modelFor(packed[0]), null);
+    assert.deepEqual(budgetSelection(budgetFragment(quote, 3)), { kit: start, unpriced: true });
+  }
+});
+
 test('Una pieza editada o propia no se anuncia como referencia de compra', () => {
   const item = applyKit(rows, selection())[0];
   assert.equal(pieceName(modelFor(item)), 'Quechua MH100');
   for (const changes of [{ g: '500' }, { custom: true }, { state: 'own' }, { variant: 'https://example.org' }]) {
     const edited = { ...item, ...changes };
     assert.equal(modelFor(edited), null);
-    assert.ok(!encode(initial, [edited]).includes('variant'));
+    const stored = JSON.parse(encode(initial, [edited]));
+    assert.equal(stored.items[0].variant, changes.state === 'own' ? item.variant : undefined);
   }
   const saved = JSON.parse(encode(initial, [item]));
   saved.items[0].variant = 'constructor';
@@ -111,12 +131,12 @@ test('Una pieza editada o propia no se anuncia como referencia de compra', () =>
   assert.equal(modelFor(restored.pieces[0]), null);
 });
 
-test('Solo viajan al presupuesto los modelos pendientes que siguen siendo identificables', () => {
+test('Solo se suman los modelos que faltan. Las piezas propias se conservan sin añadirlas al gasto', () => {
   const parts = applyKit(rows, selection({ saco: { key: 'seda' }, toalla: { state: 'own' } }));
   parts[0].g = '975';
   parts[1].state = 'skip';
   parts.push({ name: 'Otro equipo', id: 'toalla', variant: 'm', custom: true, g: '92', state: 'need' });
-  assert.equal(pricedNeeds(parts).fragment, '#kit1-xxfx-sm-seda');
+  assert.equal(pricedNeeds(parts).fragment, '#kit1-xxft-sm-seda');
   assert.equal(pricedNeeds(parts).cents, 4499);
   parts[2].variant = 'sin-modelo';
   assert.equal(pricedNeeds(parts), null);

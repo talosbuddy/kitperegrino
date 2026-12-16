@@ -44,6 +44,7 @@ function shopping(plan) {
     li.append(link);
     links.append(li);
   }
+  node('to-buy').hidden = plan.count === plan.needed;
   node('to-buy').textContent = !plan.needed ? ''
     : plan.needed === 1 ? 'La pieza que te falta pesa ' + weight(pendingGrams) + '.'
     : 'Las ' + plan.needed + ' piezas que te faltan pesan ' + weight(pendingGrams) + '.';
@@ -61,12 +62,12 @@ async function share() {
   try {
     await window.navigator.clipboard.writeText(url.href);
     if (current().fragment === fragment) {
-      node('message').textContent = 'Enlace copiado con tus piezas, talla y tejido.';
+      node('message').textContent = 'Enlace copiado.';
       outcome(document, 'kit_copy');
     }
   } catch {
     if (current().fragment !== fragment) return;
-    node('message').textContent = 'Copia este enlace para compartir tus piezas, talla y tejido.';
+    node('message').textContent = 'Copia el enlace del recuadro.';
     text.value = url.href;
     text.hidden = false;
     text.focus();
@@ -94,7 +95,7 @@ function show() {
     status.textContent = item.state === 'own' ? 'Cuenta en el peso' : 'Fuera del kit';
     const amount = row.querySelector('[data-subtotal]');
     amount.hidden = status.hidden && !row.hasAttribute('data-edited');
-    amount.textContent = 'Ver total · ' + price(plan.cents) + ' · ' + weight(plan.grams) + ' ↓';
+    amount.textContent = 'Ver total · ' + price(plan.cents) + ' · ' + weight(plan.grams);
     for (const note of row.querySelectorAll('[data-compare]')) {
       note.hidden = buy.hidden || item.key !== note.dataset.compare;
     }
@@ -108,8 +109,8 @@ function show() {
   node('explain').textContent = !plan.count
     ? 'Has quitado las cuatro piezas. Revisa antes de salir cómo vas a llevar tus cosas y a protegerte del frío y la lluvia.'
     : !plan.needed ? 'Ya tienes lo que has elegido. Cambia los pesos de referencia por los de tu equipo en «Mi mochila».'
-    : plan.ownCents ? 'Has descontado ' + price(plan.ownCents) + ' por usar tu equipo. Aún contamos su peso de referencia.'
-    : 'Lo que ya tienes cuenta en el peso, pero se descuenta del precio.';
+    : plan.ownCents ? 'Restamos ' + price(plan.ownCents) + ' por tu equipo. Usamos el peso de referencia.'
+    : 'Lo que ya tienes suma peso, pero no gasto.';
   node('pack').hash = plan.fragment;
   node('budget').hash = plan.fragment;
 }

@@ -104,7 +104,7 @@ function setup() {
       field('resto-wrap').hidden = false;
       field('review').hash = '#pc-resto';
       show('review', 'Completar el resto del equipo');
-      show('edit-kit', 'Ver las piezas con precio');
+      show('edit-kit', 'Volver al kit de referencia');
       show('equipo-label', 'Modelos del kit (€)');
       show('equipo-help', 'Revisa el importe de los modelos que elegiste en «Mi mochila».');
     } else {
