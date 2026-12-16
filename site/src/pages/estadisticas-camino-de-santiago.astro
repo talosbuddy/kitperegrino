@@ -63,8 +63,9 @@ const comparacion = [
   { nombre: 'Llegadas registradas en Santiago', antes: eneNov25, ahora: eneNov26 },
   { nombre: 'Noches en albergues públicos del Xacobeo', antes: xacobeo.eneNov25, ahora: xacobeo.eneNov26 },
 ].map(fila => ({ ...fila, cambio: (fila.ahora / fila.antes - 1) * 100 }));
-if (eneNov26 <= eneNov25 || xacobeo.eneNov26 >= xacobeo.eneNov25) {
-  throw new Error('Revisar el sentido de las variaciones de llegadas y noches antes de publicar');
+// Las dos imágenes descargables llevan impresos los valores de este corte.
+if (eneNov25 !== 527412 || eneNov26 !== 570727 || xacobeo.eneNov25 !== 262893 || xacobeo.eneNov26 !== 260742) {
+  throw new Error('Actualizar los gráficos de llegadas y noches y revisar el texto antes de publicar');
 }
 const escala = Math.ceil(Math.max(1, ...comparacion.map(fila => Math.abs(fila.cambio))) / 5) * 5;
 const mediaDia = (cantidad: number, dias: number) => n(Math.round(cantidad / dias));
@@ -122,7 +123,7 @@ const jsonLd = [faqPage(faqs)];
         <li>Para <strong>las llegadas de hoy</strong>, abre <a href={HOME} {...ext}>el contador de la Oficina</a> o consulta <a href="#hoy">dónde verlo</a>.</li>
       </ul>
     </div>
-    <p>Consulta los registros <a href="#por-ano">por año</a>, <a href="#por-camino">por camino</a>, <a href="#por-meses">por mes</a> o <a href="#salidas">por punto de partida</a>. Puedes comparar <a href="#a-pie-o-en-bici">las llegadas a pie y en bici</a> o ver <a href="#perfil">de dónde vienen los peregrinos</a>. ¿Estás eligiendo fechas? Compara <a href="#noches-albergues">las llegadas y las noches en albergues</a>.</p>
+    <p>Consulta los registros <a href="#por-ano">por año</a>, <a href="#por-camino">por camino</a>, <a href="#por-meses">por mes</a> o <a href="#salidas">por punto de partida</a>. También puedes ver <a href="#a-pie-o-en-bici">cuántos llegan a pie y en bici</a> y <a href="#perfil">de dónde vienen los peregrinos</a>. ¿Estás eligiendo fechas? Compara <a href="#noches-albergues">las llegadas y las noches en albergues</a>.</p>
     <p class="updated">Datos del <a href={SRC} {...ext}>panel de la Oficina del Peregrino</a> consultados el <time datetime={consulta}>{CONSULTA26}</time>. <a href="#metodologia">Cómo contamos las llegadas</a>.</p>
     <aside slot="side" class="keyfacts" aria-label="Cifras clave de 2025">
       <p class="kf-t">2025 en cifras</p>
@@ -290,6 +291,11 @@ const jsonLd = [faqPage(faqs)];
           ))}
         </dl>
         <div class="escala" aria-hidden="true"><span>−{escala} %</span><span>0 %</span><span>+{escala} %</span></div>
+        <div class="archivos">
+          <span>Descargar gráfico</span>
+          <a download href="/recursos/llegadas-y-noches-2026-11-horizontal.png" aria-label="Horizontal (PNG), descargar gráfico de llegadas y noches">Horizontal (PNG)</a>
+          <a download href="/recursos/llegadas-y-noches-2026-11-vertical.png" aria-label="Vertical (PNG), descargar gráfico de llegadas y noches">Vertical (PNG)</a>
+        </div>
       </figure>
       <p>Si duermes cuatro noches en esa red y te registras en Santiago, sumas cuatro pernoctaciones y una llegada. Las noches en pensiones o albergues privados quedan fuera del recuento del Xacobeo.</p>
       <p><strong>De agosto a septiembre de 2026</strong>, las llegadas diarias pasaron de {mediaDia(dato(meses, 'Agosto', 2), 31)} a {mediaDia(dato(meses, 'Septiembre', 2), 30)} de media. Las pernoctaciones diarias en la red pública pasaron de {mediaDia(xacobeo.agosto.noches, 31)} a {mediaDia(xacobeo.septiembre.noches, 30)}.</p>
@@ -356,7 +362,11 @@ const jsonLd = [faqPage(faqs)];
   .trazo.baja { left: auto; right: 50%; background: var(--secondary); }
   .escala { display: grid; grid-template-columns: 1fr auto 1fr; color: var(--muted-ink); font-size: .82rem; }
   .escala :last-child { text-align: right; }
-  @media print { .eje { print-color-adjust: exact; } }
+  .archivos { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.15rem; font-size: .9rem; margin-top: .8rem; }
+  .archivos span { font-weight: 600; }
+  .archivos a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 34rem) { .archivos span { width: 100%; } }
+  @media print { .eje { print-color-adjust: exact; } .archivos { display: none; } }
   .tw { overflow-x: auto; margin: 1.2rem 0 .6rem; }
   .paises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem; align-items: start; }
   .paises .tw { margin: .4rem 0; }

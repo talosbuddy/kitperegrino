@@ -45,6 +45,8 @@ export function observe(doc, { pages, products, receive }) {
     }
     if (a.origin !== doc.location.origin) return;
     if (a.pathname === '/recursos/prueba-de-secado.pdf') return emit('sheet_request', area);
+    const chart = /^\/recursos\/llegadas-y-noches-2026-11-(horizontal|vertical)\.png$/.exec(a.pathname);
+    if (chart) return emit('chart_request', area, chart[1]);
     if (a.pathname === '/' && (a.hash === '#kit' || a.hash.startsWith('#kit-') || a.hash.startsWith('#kit1-'))) return emit('kit_link', area);
     if (a.id === 'kit-pack') return emit('kit_to_pack', area);
     if (a.id === 'kit-budget') return emit('kit_to_budget', area);

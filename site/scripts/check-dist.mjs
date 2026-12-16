@@ -32,7 +32,7 @@ for (const file of files) {
   const html = readFileSync(join(root, file), 'utf8');
   assert.doesNotMatch(html, /xxxx-21|amazon\.es\/gp\/aws\/cart|productos comprobados en Amazon|kit en un clic/i, file);
   // El observador de pruebas no debe llegar a la web ni activar estadísticas.
-  assert.doesNotMatch(html, /page_view|shop_click|affiliate_click|kit_change|budget_start/, file + ' · medición inesperada');
+  assert.doesNotMatch(html, /page_view|shop_click|affiliate_click|kit_change|budget_start|chart_request|sheet_request/, file + ' · medición inesperada');
   if (!file.endsWith('.html')) continue;
   const path = '/' + file.split(sep).join('/').replace(/index\.html$/, '');
   docs.set(path, html);
@@ -121,6 +121,11 @@ for (const url of indexed) {
 let cards = 0;
 let internal = 0;
 let commercial = 0;
+const charts = new Map([
+  ['/recursos/llegadas-y-noches-2026-11-horizontal.png', [1600, 900]],
+  ['/recursos/llegadas-y-noches-2026-11-vertical.png', [1080, 1350]],
+]);
+const downloads = new Set();
 const references = new Set(kit.flatMap(piece => piece.options.map(option => option.url)));
 const found = new Set();
 for (const [path, html] of docs) {
@@ -134,6 +139,17 @@ for (const [path, html] of docs) {
     const href = attr(tag.split('>')[0], 'href').replaceAll('&amp;', '&');
     assert.ok(href && href !== '#', path + ' · enlace sin destino');
     const url = new URL(href, base + path);
+    if (url.origin === base && url.pathname.endsWith('.png')) {
+      const file = url.pathname.slice(1);
+      assert.ok(inventory.has(file.split('/').join(sep)), path + ' · PNG ausente ' + href);
+      const bytes = readFileSync(join(root, file));
+      assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', path + ' · PNG incorrecto');
+      if (charts.has(url.pathname)) {
+        assert.match(tag, /\sdownload(?:\s|=|>)/, path + ' · falta indicar la descarga');
+        assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], charts.get(url.pathname), 'Tamaño del gráfico');
+        downloads.add(url.pathname);
+      }
+    }
     if (url.origin === base && url.pathname.endsWith('.pdf')) {
       const file = url.pathname.slice(1);
       assert.ok(inventory.has(file.split('/').join(sep)), path + ' · PDF ausente ' + href);
@@ -164,6 +180,7 @@ for (const [path, html] of docs) {
     }
   }
 }
+assert.deepEqual(downloads, new Set(charts.keys()), 'Revisar las dos descargas del gráfico de albergues');
 assert.deepEqual(found, references, 'Hay referencias sin ficha enlazada en HTML');
 assert.ok(cards > 0 && internal > 0, 'No se detectan fichas o navegación');
 console.log(docs.size, 'páginas ·', indexed.size, 'en sitemap ·', internal, 'enlaces internos de navegación ·', cards, 'fichas ·', found.size, 'referencias sin comisión ·', commercial, 'enlaces de afiliado');
