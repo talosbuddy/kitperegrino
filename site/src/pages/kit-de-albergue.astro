@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { kit, checked, checkedLabel } from '../data/kit.mjs';
+import { price, weight } from '../lib/kit.mjs';
 import Hero from '../components/Hero.astro';
 import KitButton from '../components/KitButton.astro';
 import Checklist from '../components/Checklist.astro';
@@ -8,6 +11,11 @@ import GuideLinks from '../components/GuideLinks.astro';
 import { albergueChecklist, albergueFaqs } from '../data/albergue';
 import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
+const [cotton, silk] = kit[2].options;
+const [towel] = kit[3].options;
+const pairs = [cotton, silk].map(sheet => ({
+  sheet, grams: sheet.grams + towel.grams, cents: sheet.cents + towel.cents,
+}));
 const total = albergueChecklist.reduce((s, g) => s + g.items.length, 0);
 const meta = pageMeta('/kit-de-albergue/');
 const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en un albergue', albergueChecklist)];
@@ -15,7 +23,7 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
 <Base title={meta.title} description={meta.summary} jsonLd={jsonLd} crumb={meta.name} h1="Qué llevar a un albergue del Camino de Santiago">
   <Hero title="Qué llevar a un albergue del Camino de Santiago" updated={meta.modified}>
     <p>Para la primera noche, prepara <strong>ropa seca, chanclas, aseo y una toalla</strong> si el albergue no la incluye. Antes de meter el saco, pregunta qué hay en la cama, si exigen llevar uno y si el dormitorio cuenta con calefacción.</p>
-    <p><a href="#tipos">Qué preguntar al reservar</a> · <a href="#normas">Precios y horarios de la Xunta</a> · <a href="#chinches">Cómo revisar la litera</a></p>
+    <p><a href="#tipos">Qué preguntar al reservar</a> · <a href="#saco-y-toalla">Cuánto pesan el saco y la toalla</a> · <a href="#normas">Precios y horarios de la Xunta</a> · <a href="#chinches">Cómo revisar la litera</a></p>
     <KitButton slot="side" href="#checklist" title="¿Qué vas a usar esta noche?" label="Ver la lista para el albergue">Pon a mano lo que necesitas para la ducha y para dormir. Así podrás dejar la mochila cerrada si llegas cuando ya están descansando.</KitButton>
   </Hero>
 
@@ -40,7 +48,7 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
   <section class="block alt" id="checklist">
     <div class="wrap">
       <h2>Qué llevar para la ducha, la colada y el descanso</h2>
-      <p class="lead">De estas {total} opciones, elige las que resuelvan algo que te falta. Si compartes dormitorio, ensaya cómo preparar la <a href="/mochila-del-camino/">mochila</a> en silencio y guarda por separado lo que llevarás a la ducha.</p>
+      <p class="lead">Aparta lo que ya te ofrece el albergue. Revisa estas {total} opciones y prepara en una bolsa lo que vas a necesitar hasta la mañana siguiente.</p>
       <Checklist checklist={albergueChecklist} />
       <div style="margin-top:2rem"><KitButton variant="band" href="/saco-sabana-camino-de-santiago/" title="¿Necesitas abrigo o solo una sábana?" label="Comparar los dos tipos de saco">Comprueba qué incluye la cama y cuánto espacio te queda en la mochila.</KitButton></div>
     </div>
@@ -58,6 +66,34 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
       </ul>
       <p class="callout">Para consultar al albergue puedes usar este mensaje. «Hola, voy a llegar el día __. ¿Tengo que llevar saco? ¿Hay manta, sábanas y toalla? ¿A qué hora debo estar allí y cómo puedo lavar y tender la ropa? Gracias».</p>
       <p>Si haces el <a href="/bicicleta-camino-de-santiago/">Camino en bici</a>, pregunta también si podrás guardar la bicicleta y a qué hora tendrás acceso a ella por la mañana.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="saco-y-toalla" aria-labelledby="noche">
+    <div class="wrap duo">
+      <div>
+        <h2 id="noche">Un saco sábana y una toalla para el albergue</h2>
+        <p>Para una habitación templada comparamos dos modelos de Decathlon. El <a href={cotton.url} rel="noopener noreferrer">saco sábana de algodón</a> deja más sitio para mover los pies. Con <a href={silk.url} rel="noopener noreferrer">el de seda</a> ahorras <strong>{weight(cotton.grams - silk.grams)}</strong>, pero pagas {price(silk.cents - cotton.cents)} más.</p>
+        <p>Ambos precios incluyen una <a href={towel.url} rel="noopener noreferrer">toalla de microfibra de 60 × 80 cm</a>. Si ya tienes una, descuenta {price(towel.cents)} y cambia los {weight(towel.grams)} por lo que pese la tuya.</p>
+      </div>
+      <div>
+        <dl>
+          {pairs.map(({ sheet, grams, cents }) => (
+            <div class="pair">
+              <dt>
+                <b>Saco sábana de {sheet.label.toLowerCase()}</b>{' '}
+                <span>y toalla de microfibra</span>
+              </dt>
+              <dd>
+                <strong>{price(cents)}</strong>
+                <span>{weight(grams)} en total</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <a class="to-kit" href="/#kit-saco">Comparar con el resto del kit <Arrow /></a>
+        <p class="source-note">Las piezas se compran por separado. Precios sin envío. Fichas de Decathlon España del <time datetime={checked}>{checkedLabel}</time>. Enlaces sin comisión. Confirma los precios en la tienda.</p>
+      </div>
     </div>
   </section>
 
@@ -95,6 +131,7 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
         <li><strong>Cocina y colada.</strong> La cocina se puede usar, pero carece de menaje. Para secar la ropa utiliza los tendederos habilitados.</li>
         <li><strong>En otros alojamientos,</strong> comprueba las condiciones propias de cada uno. Pregunta por el precio, los horarios y si necesitarás efectivo.</li>
       </ul>
+      <p>¿Dudas entre agosto y septiembre? Compara <a href="/estadisticas-camino-de-santiago/#noches-albergues">cómo cambian las noches en la red pública</a> y las llegadas a Santiago de un mes a otro.</p>
     </div>
   </section>
 
@@ -167,3 +204,43 @@ const jsonLd = [faqPage(albergueFaqs), itemList('Equipo para pasar la noche en u
     <div class="narrow"><Faq faqs={albergueFaqs} /></div>
   </section>
 </Base>
+<style>
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.4rem clamp(3rem, 8vw, 8rem);
+    align-items: center;
+    max-width: 77rem;
+    color: var(--on-surface-variant);
+    overflow-wrap: anywhere;
+  }
+  .duo h2 { max-width: 22ch; }
+  .duo p:last-child { margin-bottom: 0; }
+  .duo dl, .pair dd { margin: 0; }
+  .duo dl { border-top: 1px solid var(--primary); }
+  .pair {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .45rem 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--outline-variant);
+    font-variant-numeric: tabular-nums;
+  }
+  .pair dt { flex: 1 1 11rem; }
+  .pair dd { text-align: end; }
+  .pair b { font-weight: 600; color: var(--primary); }
+  .pair span { display: block; margin-top: .18rem; font-size: .925rem; }
+  .pair strong { font-size: 1.25rem; font-weight: 600; color: var(--primary); }
+  .to-kit { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; margin-top: .85rem; font-weight: 600; }
+  .duo .source-note { margin-top: .65rem; }
+  @media (max-width: 55rem) {
+    .duo { max-width: 45rem; grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 25.5rem) {
+    .pair { display: block; }
+    .pair dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; text-align: start; margin-top: .4rem; }
+    .pair dt span { display: inline; }
+  }
+</style>

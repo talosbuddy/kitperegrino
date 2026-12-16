@@ -18,7 +18,8 @@ El cuerpo mide 17 px en escritorio y 16,5 px en móvil. Limitar la lectura larga
 
 ## Composición
 
-- Portada. Una sola escena, con el título en el cielo, el caminante visible y «Preparar mi mochila» en primer lugar. Comprobar el recorte real en vertical, horizontal y panorámico. Mantener una alternativa de fondo si falla la imagen.
+- Portada. Una sola escena, con el título en el cielo, el caminante visible y «Preparar mi kit» en primer lugar. Comprobar el recorte real en vertical, horizontal y panorámico. Mantener una alternativa de fondo si falla la imagen.
+- Selección. Las cuatro ilustraciones de `public/equipo/` explican categorías de equipo. Los selectores y la comparación de importes funcionan con teclado. En móvil se puede saltar al total y volver al kit desde las calculadoras.
 - Guías. Combinar el título, la respuesta y una fotografía solo cuando explique el lugar o el equipo. Las alertas estacionales tienen prioridad. Los apartados se distinguen con blancos, líneas y títulos.
 - Comparativas. Alinear equipo y uso, qué comprobar y alternativa. En móvil mantener los rótulos al pasar a una columna. Reservar las tablas desplazables para datos que requieran columnas.
 - Calculadoras. Mostrar la unidad y la etiqueta fuera del campo. Mantener juntos el total, el desglose y la acción para resolver errores. Un campo inválido impide dar un total completo.

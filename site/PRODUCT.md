@@ -18,13 +18,15 @@ Al acabar, el peregrino debe poder preparar una lista propia, conocer el peso de
 
 Una decisión práctica une la guía con el cálculo. La frecuencia de lavado y el tiempo de secado determinan las mudas. La carga suma el equipo, el agua y la comida. «Me falta» cuenta para el peso y lleva al criterio de elección de la pieza.
 
+En la portada, «Ya lo tengo» mantiene el peso y descuenta el coste. «No lo llevo» descuenta ambos. El precio orientativo se calcula solo con las piezas pendientes. Revisar la fecha y cada variante de `src/data/kit.mjs` en la ficha española antes de cambiar las cifras. Las ilustraciones de las categorías son originales. La compra se hace en la tienda. Estas referencias editoriales no llevan afiliación.
+
 ## Operating Context
 
 El usuario puede entrar por una duda concreta en una guía. Debe encontrar la respuesta, una prueba que hacer en casa y la herramienta asociada sin volver a la portada. Las listas se pueden descargar en texto e imprimir.
 
 ## Capabilities and Constraints
 
-Astro genera HTML estático. Las guías se leen sin JavaScript. Los cálculos son locales. El guardado de la mochila se solicita expresamente y excluye el peso corporal. Mantener las rutas de las guías y sus anclas de equipo al editar títulos.
+Astro genera HTML estático. Las guías se leen sin JavaScript. Los cálculos son locales. El fragmento del enlace del kit conserva solo opciones de la lista. Una combinación desconocida deja los ejemplos intactos. El guardado de la mochila se solicita expresamente y excluye el peso corporal. Mantener las rutas de las guías y sus anclas de equipo al editar títulos.
 
 ## Brand Commitments
 

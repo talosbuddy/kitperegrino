@@ -91,7 +91,7 @@ test('Se guarda solo la lista y los ajustes de colada. La copia de texto omite d
   assert.equal(copy.legacy, false);
   assert.equal(calculate(copy.settings, copy.pieces).total, 3525.5);
   const file = checklist(settings, calculate(settings, all));
-  assert.match(file, /2 × calcetines · 120 g/);
+  assert.match(file, /calcetines · 2 × 60 g = 120 g/);
   assert.match(file, /mochila · 1200 g · Me falta/);
   assert.match(file, /Guía · 95,5 g · Ya lo tengo/);
   assert.doesNotMatch(file, /libro|72,85|fuera|amazon/i);
@@ -114,6 +114,52 @@ test('Recupera el formato anterior con dos recambios sin copiar peso corporal ni
   const short = { ...initial, days: '1' };
   const skipped = encode(short, [piece('camisetas', '')]);
   assert.equal(calculate(short, decode(skipped, clothes).pieces).total, 0);
+});
+
+test('Al recuperar un peso pendiente nunca aparece un gramo nuevo ni el peso del ejemplo', () => {
+  const day = { ...initial, days: '1' };
+  const rows = [
+    piece('mochila', '', { state: 'skip' }),
+    piece('camisetas', ''),
+    piece('agua', '750,5', { stage: true }),
+    piece('extra', 'por pesar', { custom: true, name: 'Esterilla', state: 'skip' }),
+  ];
+  const raw = encode(day, rows);
+  assert.doesNotMatch(raw, /por pesar/);
+  const copy = decode(raw, gear);
+  const bag = copy.pieces.find(item => item.id === 'mochila');
+  const top = copy.pieces.find(item => item.id === 'camisetas');
+  const mat = copy.pieces.find(item => item.custom);
+  assert.deepEqual([bag.g, top.g, mat.g], ['', '', '']);
+  assert.equal(calculate(copy.settings, copy.pieces).total, 750.5);
+  mat.state = 'need';
+  assert.equal(calculate(day, copy.pieces).valid, false);
+  mat.g = '320';
+  assert.equal(calculate(day, copy.pieces).total, 1070.5);
+  assert.equal(calculate(initial, copy.pieces).valid, false);
+  bag.state = 'own';
+  assert.equal(calculate(day, copy.pieces).valid, false);
+  const old = decode(JSON.stringify({ items: [{ id: 'mochila', g: '', on: false }] }), gear);
+  assert.equal(old.pieces.find(item => item.id === 'mochila').g, '');
+});
+
+test('La lista de viaje distingue el peso unitario, los recambios y las noches de secado', () => {
+  const file = (days, wash, dry) => {
+    const plan = { days, wash, dry };
+    return checklist(plan, calculate(plan, gear));
+  };
+  const mixed = file('7', '2', 'socks');
+  assert.match(mixed, /7 días a pie · Colada cada dos días/);
+  assert.match(mixed, /Los calcetines tardan dos noches/);
+  assert.match(mixed, /muda que llevas puesta/);
+  assert.match(mixed, /camisetas · 2 × 150 g = 300 g/);
+  assert.match(mixed, /calcetines · 3 × 60 g = 180 g/);
+  assert.match(file('6', '1', 'night'), /Colada cada tarde · Secado en una noche/);
+  assert.match(file('5', '3', 'two'), /Colada cada tres días · Secado en dos noches/);
+  assert.match(file('8', 'never', 'two'), /Sin colada/);
+  assert.doesNotMatch(file('8', 'never', 'two'), /noche|secado/i);
+  assert.doesNotMatch(file('1', '2', 'socks'), /noche|colada|calcetines|camisetas/i);
+  assert.match(file('1', '2', 'socks'), /1 día a pie/);
 });
 
 test('Una copia incompleta, excesiva o dañada nunca sustituye la plantilla', () => {

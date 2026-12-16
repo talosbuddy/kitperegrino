@@ -5,6 +5,9 @@ import Faq from '../components/Faq.astro';
 import ProseArticle from '../components/ProseArticle.astro';
 import { pageMeta } from '../data/site';
 import { faqPage } from '../data/schema';
+import { kit, checked, checkedLabel } from '../data/kit.mjs';
+import { weight } from '../lib/kit.mjs';
+const [small, large] = kit[1].options;
 const meta = pageMeta('/poncho-o-chubasquero-camino/');
 const faqs = [
   { q: '¿Tiene sentido llevar poncho y chubasquero?', a: 'Pesa las dos prendas y decide en qué momento usarías cada una. Si una sola te permite caminar con las capas previstas y ya tienes resuelta la protección de la mochila, puedes ahorrar el volumen de la otra.' },
@@ -48,6 +51,11 @@ const jsonLd = [faqPage(faqs)];
       <p>Si necesitas libertad de brazos o vas a caminar por zonas expuestas al viento, prueba una chaqueta. Póntela encima del forro que llevarías en una parada fría. Comprueba que puedas cerrarla hasta arriba y mirar a ambos lados.</p>
       <p>Prepara también el equipaje. Una funda exterior deja zonas como el respaldo al descubierto. Protege por dentro el saco, el recambio y la documentación.</p>
       <p>Si sueles acabar las subidas con la camiseta húmeda, prueba a abrir las ventilaciones con la mochila puesta. Algunos tirantes quedan justo encima de las cremalleras.</p>
+
+      <h2 id="peso">¿Qué pesa menos, un poncho o una chaqueta con funda?</h2>
+      <p>Si tu chaqueta pesa 250 g y la funda de la mochila 100 g, llevas <strong>350 g</strong>. El <a href="/#kit-chubasquero">poncho del kit</a> pesa {weight(small.grams)} en talla {small.label} y {weight(large.grams)} en {large.label}. En este ejemplo, la talla pequeña queda por debajo de la suma y la grande la supera.</p>
+      <p>Haz la prueba con tu equipo. Pon la chaqueta y la funda juntas en la báscula. Si los pesos son parecidos, elige la prenda que te deje mover los brazos y mirar hacia los lados con la capucha puesta.</p>
+      <p class="source-note">Pesos por talla del <a href={small.url} rel="noopener noreferrer">poncho {small.model} en Decathlon</a>, consultados el <time datetime={checked}>{checkedLabel}</time>. Enlace sin comisión.</p>
 
       <h2>Qué mirar en la previsión</h2>
       <p>Compara la lluvia, el viento y la temperatura a lo largo de la etapa. Una mañana cálida en el valle y una parada en un alto pueden exigir capas distintas. Consulta los avisos oficiales antes de salir.</p>

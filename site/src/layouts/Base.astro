@@ -3,6 +3,7 @@ import { PAGES, guides, hasAffiliateProgram } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
 import { getImage } from 'astro:assets';
 import { PHOTOS, canShare } from '../data/photos';
+import { drawings } from '../data/illustrations';
 import Arrow from '../components/Arrow.astro';
 import Logo from '../components/Logo.astro';
 interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; crumb?: string; h1?: string }
@@ -24,16 +25,19 @@ const relatedPhoto: Record<string, string> = {
   '/estadisticas-camino-de-santiago/': '/#empieza',
   '/calculadora-presupuesto-camino/': '/mochila-del-camino/',
   '/kit-de-albergue/': '/mochila-del-camino/',
-  '/ropa-del-camino/': '/mochila-del-camino/',
 };
 const share = photo && canShare(photo) ? photo : PHOTOS[relatedPhoto[path] ?? '/'];
 if (!canShare(share)) throw new Error('Elige una foto apta para compartir en ' + path);
-const prepare = (p: typeof share) => getImage({ src: p.src, width: 1200, format: 'jpg', quality: 80 });
-const card = await prepare(share);
+const drawing = drawings[path];
+const preview = drawing ?? share;
+const prepare = (p: Pick<typeof share, 'src'>) => getImage({
+  src: p.src, width: 1200, height: 675, fit: 'cover', position: 'centre', format: 'jpg', quality: 82,
+});
+const card = await prepare(preview);
 const cardUrl = new URL(card.src, Astro.site).href;
-const cardAlt = share.alt;
+const cardAlt = preview.alt;
 if (meta && isArticle) {
-  const img = photo && photo !== share ? await prepare(photo) : photo ? card : undefined;
+  const img = photo && photo !== share ? await prepare(photo) : (photo || drawing) ? card : undefined;
   ld.push(article({
     path, headline: h1 ?? title, description,
     datePublished: meta.published, dateModified: meta.modified,
@@ -91,7 +95,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       </a>
       <nav class="mainnav" id="mainnav" aria-label="Principal" popover>
         <a href="/#guias">Guías</a>
-        <a href="/mochila-del-camino/" aria-current={path === '/mochila-del-camino/' ? 'page' : undefined}>Equipo</a>
+        <a href="/#kit">Mi kit</a>
         <a href="/frances-vs-portugues/" aria-current={path === '/frances-vs-portugues/' ? 'page' : undefined}>Rutas</a>
         <a href="/#epoca">Cuándo ir</a>
         <a href="/calculadora-presupuesto-camino/" aria-current={path === '/calculadora-presupuesto-camino/' ? 'page' : undefined}>Presupuesto</a>
@@ -128,6 +132,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       </div>
       <nav aria-label="Equipo y descanso">
         <h2>Equipo y descanso</h2>
+          <a href="/#kit">Comparar equipo y precios</a>
         <a href="/mochila-del-camino/">Mochila del Camino</a>
         {guides.slice(0, 7).map(g => <a href={`/${g.slug}/`}>{g.title}</a>)}
         <a href="/ajustar-mochila-camino/">Cómo ajustar la mochila</a>
@@ -152,6 +157,7 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
       <nav aria-label="Sobre KitPeregrino">
         <a href="/sobre-kitperegrino/">Sobre KitPeregrino</a>
         <a href="/como-seleccionamos/">Cómo elegimos el equipo</a>
+        <a href="/sobre-kitperegrino/#tus-datos">Tus listas y tus datos</a>
         <a href="/creditos-fotos/">Créditos fotográficos</a>
       </nav>
     </div>
@@ -281,6 +287,23 @@ const kitAnchor = meta && !kind ? (path === '/frances-vs-portugues/' ? '#equipo'
   section.alt { background: var(--surface-low); }
   section.block + section.block:not(.alt) { border-top: 1px solid var(--outline-variant); }
   section.alt + section.block:not(.alt) { border-top: 0; }
+  .kit-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: .15rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .kit-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding-block: .35rem;
+    font-weight: 600;
+  }
   .source-note, .prose .source-note, .prose-article .source-note {
     font-size: .84rem; line-height: 1.55; color: var(--muted-ink); margin: 1.1rem 0 0; max-width: 76ch;
   }

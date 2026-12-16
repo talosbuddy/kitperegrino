@@ -11,6 +11,15 @@ export function num(value) {
   return Number(text.replace(',', '.'));
 }
 
+// Los modelos seleccionados y las demás compras se suman una sola vez, en céntimos.
+export function equipmentCost(models, rest) {
+  if (models == null && rest == null) return null;
+  const values = [models ?? 0, rest ?? 0];
+  if (!values.every(nonNegative)) return NaN;
+  const sum = (hundredths(values[0]) + hundredths(values[1])) / 100;
+  return nonNegative(sum) ? sum : NaN;
+}
+
 export function stages(km, mode, kmDay, days) {
   if (!nonNegative(km) || hundredths(km) === 0) return null;
   if (mode === 'dias') {
@@ -26,18 +35,18 @@ export function stages(km, mode, kmDay, days) {
   return { etapas, media: km / etapas, ultima: etapas > 1 && rest ? rest / 100 : null };
 }
 
-export function budget(lodging, food, other, days, extra, once, stagesCount, nights = null) {
+export function budget(lodging, food, other, days, extra, once, stagesCount, nights = null, gear = null) {
   if (!dayCount(days) || days === 0 || !dayCount(extra ?? 0)) return null;
   if (stagesCount != null && (!dayCount(stagesCount) || stagesCount === 0)) return null;
   if (nights != null && !dayCount(nights)) return null;
-  if ([lodging, food, other, once].every(n => n == null)) return null;
-  const costs = [lodging, food, other, once].map(n => n ?? 0);
+  if ([lodging, food, other, once, gear].every(n => n == null)) return null;
+  const costs = [lodging, food, other, once, gear].map(n => n ?? 0);
   if (!costs.every(nonNegative)) return null;
-  const [bed, meals, rest, fixed] = costs.map(hundredths);
+  const [bed, meals, rest, fixed, equipment] = costs.map(hundredths);
   const dailyCents = meals + rest;
   const totalDias = days + (extra ?? 0);
   const totalNoches = nights ?? totalDias;
-  const totalCents = bed * totalNoches + dailyCents * totalDias + fixed;
+  const totalCents = bed * totalNoches + dailyCents * totalDias + fixed + equipment;
   if (!Number.isSafeInteger(totalCents)) return null;
   return {
     porNoche: bed / 100,
@@ -48,6 +57,16 @@ export function budget(lodging, food, other, days, extra, once, stagesCount, nig
     porEtapa: stagesCount ? totalCents / 100 / stagesCount : null,
     partial: (lodging == null && totalNoches > 0) || food == null || other == null
   };
+}
+
+// La oferta y sus extras cubren el viaje entero, por persona. Los gastos
+// diarios del cálculo por libre no se suman por segunda vez a la oferta.
+export function compareQuote(base, quote, extras, gear = 0) {
+  if (![quote, extras, gear].every(nonNegative) || quote === 0) return null;
+  const cents = hundredths(quote) + hundredths(extras) + hundredths(gear);
+  const known = base?.partial === false && Number.isFinite(base.total) &&
+    base.total >= 0 && Number.isSafeInteger(hundredths(base.total));
+  return { total: cents / 100, difference: known ? (cents - hundredths(base.total)) / 100 : null };
 }
 
 export function distanceNotice(km, bicycle, fromCoruna) {

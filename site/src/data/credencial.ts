@@ -1,6 +1,6 @@
 import type { Group } from './checklist';
 
-/** Fuentes oficiales consultadas el 15 de diciembre de 2026. */
+/** Fuentes oficiales consultadas el 15 y el 16 de diciembre de 2026. */
 export const SRC = {
   credencial: 'https://oficinadelperegrino.com/peregrinacion/la-credencial/',
   faqCredencial: 'https://oficinadelperegrino.com/ufaqs/donde-consigo-la-credencial-del-peregrino/',
@@ -8,6 +8,8 @@ export const SRC = {
   planificacion: 'https://oficinadelperegrino.com/preparacion/planificacion/',
   compostela: 'https://oficinadelperegrino.com/peregrinacion/la-compostela/',
   distancia: 'https://oficinadelperegrino.com/peregrinacion/certificado-de-distancia/',
+  oficina: 'https://oficinadelperegrino.com/oficina-peregrino/',
+  liturgia: 'https://catedraldesantiago.es/liturgia/',
   contacto: 'https://oficinadelperegrino.com/contacto/',
   notaPrecio: 'https://catedraldesantiago.es/nota-del-cabildo-de-la-catedral-de-santiago-a-las-asociaciones-y-otras-instituciones-que-emiten-credenciales-para-los-peregrinos-que-realizan-el-camino-de-santiago/',
   digital: 'https://catedraldesantiago.es/15907/',
@@ -38,5 +40,6 @@ export const credencialFaqs = [
   { q: '¿Necesito sellar dos veces aunque camine pocos kilómetros ese día?', a: 'Sí. El mínimo diario se aplica incluso a las etapas cortas de los últimos 100 km a pie o a caballo y de los últimos 200 km en bici. Pide un sello al salir y otro al llegar, ambos con fecha.' },
   { q: '¿Puedo sellar si duermo en una pensión?', a: 'Pregunta en tu alojamiento. También puedes buscar una parroquia o un establecimiento en el recorrido. Antes de irte, comprueba que junto al sello figura la fecha.' },
   { q: '¿Me sirve la credencial del año pasado?', a: 'Sí, la credencial oficial no caduca. Si continúas una peregrinación, vuelve al punto en el que paraste y pide un nuevo sello fechado antes de seguir.' },
+  { q: '¿Puedo recoger la Compostela otro día?', a: 'Sí. Conserva la credencial con todos los sellos. Si al terminar no pudiste recoger la Compostela, puedes volver en persona a la Oficina del Peregrino para solicitarla. Cada peregrino debe hacer su propia gestión.' },
   { q: '¿El registro por QR de Santiago sustituye a la credencial?', a: 'El registro sirve para pedir turno. Para acreditar el trayecto necesitas la credencial y sus sellos. Lleva la de papel si no tienes confirmada la opción digital en todas las etapas.' },
 ];
