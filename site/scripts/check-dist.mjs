@@ -31,6 +31,8 @@ function unique(field, pattern, html, path) {
 for (const file of files) {
   const html = readFileSync(join(root, file), 'utf8');
   assert.doesNotMatch(html, /xxxx-21|amazon\.es\/gp\/aws\/cart|productos comprobados en Amazon|kit en un clic/i, file);
+  // El observador de pruebas no debe llegar a la web ni activar estadísticas.
+  assert.doesNotMatch(html, /page_view|shop_click|affiliate_click|kit_change|budget_start/, file + ' · medición inesperada');
   if (!file.endsWith('.html')) continue;
   const path = '/' + file.split(sep).join('/').replace(/index\.html$/, '');
   docs.set(path, html);

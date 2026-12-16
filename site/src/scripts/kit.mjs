@@ -1,3 +1,4 @@
+import { outcome } from '../lib/activity.mjs';
 import { kit } from '../data/kit.mjs';
 import { price, readSelection, selection, weight } from '../lib/kit.mjs';
 
@@ -54,7 +55,10 @@ async function share() {
   text.hidden = true;
   try {
     await window.navigator.clipboard.writeText(url.href);
-    if (current().fragment === fragment) node('message').textContent = 'Enlace copiado con tus piezas, talla y tejido.';
+    if (current().fragment === fragment) {
+      node('message').textContent = 'Enlace copiado con tus piezas, talla y tejido.';
+      outcome(document, 'kit_copy');
+    }
   } catch {
     if (current().fragment !== fragment) return;
     node('message').textContent = 'Copia este enlace para compartir tus piezas, talla y tejido.';
@@ -62,6 +66,7 @@ async function share() {
     text.hidden = false;
     text.focus();
     text.select();
+    outcome(document, 'kit_manual');
   }
 }
 

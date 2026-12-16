@@ -1,3 +1,4 @@
+import { outcome } from '../lib/activity.mjs';
 import {
   calculate, changes, checklist, comparison, decode, encode, grams, inG, inKg,
   initial, label, maxExtras, reference, states,
@@ -255,6 +256,7 @@ function addItem() {
     addRow({ name, state: 'pack', stage: field('new-stage').checked, g: String(g).replace('.', ',') });
     clearAdd();
     changed();
+    outcome(document, 'pack_add');
     write(field('added'), 'Has añadido ' + name + ' · ' + inG(g) + '.');
   }
   field(!name || message === '' || full ? 'new-name' : 'new-g').focus();
@@ -315,6 +317,7 @@ function save() {
   try {
     localStorage.setItem(key, encode(settings, result.rows));
     dirty = false;
+    outcome(document, 'pack_save');
     message('Lista guardada en este navegador. El peso corporal no se guarda.');
   } catch {
     message('El navegador no ha podido guardar la lista. Puedes descargarla en un archivo de texto.');
@@ -329,6 +332,7 @@ function load() {
     const saved = decode(raw, original);
     if (!saved) return message('No se puede leer esta copia. Tu lista en pantalla sigue igual.');
     replaceList(saved);
+    outcome(document, 'pack_load');
     message(saved.legacy
       ? 'Lista antigua recuperada. Se mantiene el peso conjunto de los dos recambios. Revisa la colada, los envases y los días. La copia antigua puede contener tu peso corporal hasta que la borres.'
       : 'Lista recuperada. Ya puedes revisar el equipo y los pesos.');
@@ -359,6 +363,7 @@ function file() {
     document.body.append(a);
     a.click();
     a.remove();
+    outcome(document, 'pack_file');
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
     write(field('export'), 'Si el archivo no aparece en tus descargas, prueba a imprimir la lista.');
   } catch {
@@ -415,10 +420,14 @@ form.addEventListener('click', event => {
       control.focus();
       break;
     }
-    case 'kp-pin': snapshot = result; showComparison(); break;
+    case 'kp-pin':
+      snapshot = result;
+      showComparison();
+      outcome(document, 'pack_compare');
+      break;
     case 'kp-unpin': snapshot = null; showComparison(); field('pin').focus(); break;
     case 'kp-file': file(); break;
-    case 'kp-print': window.print(); break;
+    case 'kp-print': window.print(); outcome(document, 'pack_print'); break;
     case 'kp-save':
       try {
         if (localStorage.getItem(key) !== null) confirmAction('save', '¿Sustituir la lista que guardaste en este navegador?', save);

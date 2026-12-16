@@ -1,3 +1,4 @@
+import { outcome } from '../lib/activity.mjs';
 import { budget, stages, distanceNotice, num, eur, kmf } from '../lib/budget.mjs';
 import { price, readSelection } from '../lib/kit.mjs';
 
@@ -70,6 +71,7 @@ function setup() {
     document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
   }
   let manualDays = false;
+  let complete = false;
   const route = field('ruta');
   const tripDays = field('dviaje');
   const resetDays = field('auto-days');
@@ -119,6 +121,7 @@ function setup() {
     const nights = read('noches', 'nights');
     const estimate = invalidStage ? null : budget(...charges, journey, extra, once, st?.etapas, nights, gear);
     field('noches').placeholder = journey && !Number.isNaN(extra) ? String(journey + (extra ?? 0)) : 'Como los días';
+    complete = Boolean(estimate && !estimate.partial);
     const missing = ['alojamiento', 'comida', 'otros gastos'].filter((_, i) => charges[i] === null && (i !== 0 || nights !== 0));
     show('budget-label', estimate?.partial ? 'Subtotal' : 'Presupuesto total');
     show('r-total', estimate ? eur(estimate.total) : '—');
@@ -149,6 +152,10 @@ function setup() {
     tripDays.focus();
   });
   form.addEventListener('input', update);
+  // Solo tras confirmar una edición. Un subtotal no es un presupuesto completo.
+  form.addEventListener('change', () => {
+    if (complete) outcome(document, 'budget_complete');
+  });
   form.addEventListener('submit', event => event.preventDefault());
   update();
 }
