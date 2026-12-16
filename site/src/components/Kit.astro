@@ -190,6 +190,11 @@ const glance = [
   .model, .amount span { color: var(--on-surface-variant); font-size: .91rem; line-height: 1.5; display: block; margin-top: .24rem; }
   .amount { grid-area: amount; text-align: end; white-space: nowrap; }
   .amount strong { font-size: 1.21rem; line-height: 1.45; color: var(--primary); }
+  .part:is([data-state="own"], [data-state="skip"]) .amount strong {
+    color: var(--on-surface-variant);
+    font-size: .9rem;
+    font-weight: 500;
+  }
   .notes { grid-area: notes; font-size: .955rem; color: var(--on-surface-variant); max-width: 60ch; line-height: 1.52; }
   .why { white-space: nowrap; }
   .controls, fieldset { display: flex; flex-wrap: wrap; align-items: center; }
@@ -214,11 +219,20 @@ const glance = [
     .pitch > p:first-of-type { max-width: 65ch; }
     .bill .source, .bill .explain { max-width: 58ch; }
     .adjust { display: inline-flex; }
-    .included { display: none; }
-    .subtotal { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 600; }
     .jump { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; min-height: 44px; font-weight: 600; font-size: .945rem; margin-top: .35rem; }
     .complete, .budget { width: auto; margin-right: 1.4rem; }
     .figures { gap: .8rem 3rem; }
+  }
+  @media (max-width: 63.999rem), (max-height: 47.999rem) {
+    .included { display: none; }
+    .subtotal {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: .93rem;
+      line-height: 1.5;
+      font-weight: 600;
+    }
   }
   @media (max-width: 37.5rem) {
     .kit-layout { gap: 1rem; }

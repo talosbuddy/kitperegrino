@@ -80,8 +80,11 @@ function show() {
   for (const item of plan.items) {
     const row = node(item.id);
     row.dataset.state = item.state;
-    row.querySelector('[data-price]').textContent = price(item.cents);
-    row.querySelector('[data-grams]').textContent = weight(item.grams);
+    row.querySelector('[data-price]').textContent = item.state === 'need' ? price(item.cents)
+      : item.state === 'own' ? 'Sin gasto' : 'No se suma';
+    const grams = row.querySelector('[data-grams]');
+    grams.hidden = item.state === 'skip';
+    grams.textContent = weight(item.grams);
     row.querySelector('[data-model]').textContent = item.model;
     const buy = row.querySelector('[data-view]');
     buy.href = item.url;
@@ -90,8 +93,8 @@ function show() {
     status.hidden = !buy.hidden;
     status.textContent = item.state === 'own' ? 'Cuenta en el peso' : 'Fuera del kit';
     const amount = row.querySelector('[data-subtotal]');
-    amount.hidden = status.hidden;
-    amount.textContent = 'Ver total · ' + price(plan.cents) + ' ↓';
+    amount.hidden = status.hidden && !row.hasAttribute('data-edited');
+    amount.textContent = 'Ver total · ' + price(plan.cents) + ' · ' + weight(plan.grams) + ' ↓';
     for (const note of row.querySelectorAll('[data-compare]')) {
       note.hidden = buy.hidden || item.key !== note.dataset.compare;
     }
@@ -120,6 +123,7 @@ function restore() {
   opened = plan.fragment;
   for (const { id, key, state } of plan.items) {
     const row = node(id);
+    row.removeAttribute('data-edited');
     row.querySelector('select').value = state;
     for (const input of row.querySelectorAll('input')) input.checked = input.value === key;
   }
@@ -131,12 +135,15 @@ node('copy').addEventListener('click', share);
 for (const el of section.querySelectorAll('fieldset, select')) el.hidden = false;
 restore();
 show();
-section.addEventListener('change', () => {
+section.addEventListener('change', event => {
+  event.target.closest('[data-piece]')?.setAttribute('data-edited', '');
   // Si se edita una lista recibida, no dejar una selección antigua en la barra.
   // El botón de compartir copia la selección actual.
   if (readSelection(window.location.hash)) {
     try {
       window.history.replaceState(window.history.state, '', '#kit');
+      // Al salir el fragmento del historial, abrir de nuevo el enlace debe restaurarlo.
+      opened = undefined;
     } catch { /* En un navegador restringido, el cambio sigue siendo local. */ }
   }
   show();
