@@ -1,0 +1,71 @@
+---
+const pairs = [
+  { model: 'Terra H40 1X', front: 40, rear: 50, type: 'Un plato' },
+  { model: 'Terra H40', front: 32, rear: 36, type: 'Dos platos' },
+];
+const format = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+<div class="gears">
+  {pairs.map(({ model, front, rear, type }) => (
+    <figure>
+      <figcaption><strong>{model}</strong> · {type}</figcaption>
+      <div class="ratio">
+        {[front, rear].map((teeth, i) => (
+          <>
+            <span class="term">
+              <span class="label">{i === 0 ? 'Plato' : 'Piñón'}</span>
+              <span class="wheel">
+                <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                  <circle cx="50" cy="50" r={teeth * 0.88} stroke-width="6" pathLength={teeth} stroke-dasharray=".48 .52" />
+                  <circle cx="50" cy="50" r={teeth * 0.88 - 3.5} stroke-width="3.2" />
+                  <circle cx="50" cy="50" r={teeth * 0.88 - 8} stroke-width="1.2" />
+                </svg>
+                {teeth}
+              </span>
+            </span>
+            <span class="sign">{i === 0 ? '÷' : '='}</span>
+          </>
+        ))}
+        <span class="term">
+          <span class="label">Vueltas</span>
+          <strong class="answer">{format.format(front / rear)}</strong>
+        </span>
+      </div>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .gears {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    max-width: 46rem;
+    margin: 1.5rem 0;
+    gap: 1.5rem 2rem;
+  }
+  figure { margin: 0; min-width: 0; border-top: 1px solid var(--outline-variant); padding-top: .9rem; }
+  figcaption { color: var(--muted-ink); font-size: .95rem; }
+  figcaption strong { color: var(--primary); font: 600 1.18rem/1.3 var(--serif); }
+  .ratio {
+    display: grid;
+    grid-template-columns: 1fr 1.1rem 1fr 1.1rem 1.12fr;
+    align-items: end;
+    width: min(100%, 22rem);
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .term { min-width: 0; display: grid; justify-items: center; color: var(--primary); }
+  .term:first-child { color: var(--secondary); }
+  .label { font-size: .9rem; font-weight: 600; }
+  .wheel, .answer, .sign { display: grid; place-items: center; height: 5.5rem; }
+  .wheel { width: min(100%, 5.5rem); position: relative; font: 500 1.15rem/1 var(--mono); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sign { font: 500 1.3rem/1 var(--mono); color: var(--muted-ink); }
+  .answer { font: 600 1.8rem/1 var(--serif); }
+  @media (max-width: 23rem) {
+    .wheel, .answer, .sign { height: 4.65rem; }
+    .wheel { font-size: 1rem; }
+    .answer { font-size: 1.5rem; }
+  }
+  @media print { .gears { break-inside: avoid; } }
+</style>

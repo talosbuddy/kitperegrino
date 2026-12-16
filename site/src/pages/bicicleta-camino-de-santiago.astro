@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import KitButton from '../components/KitButton.astro';
 import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
+import GravelGears from '../components/GravelGears.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { biciChecklist, biciFaqs } from '../data/bicicleta';
 import { pageMeta } from '../data/site';
@@ -28,7 +29,7 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
         <li><strong>¿Dónde se fija el portabultos?</strong> Confirma el sistema que admite el fabricante del cuadro. Comprueba también el diámetro del tubo del portabultos y <a href="https://es.ortlieb.com/pages/mounting-quick-lock" rel="noopener" target="_blank">el tipo de gancho de la alforja</a>.</li>
         <li><strong>¿Cuánto puedes cargar?</strong> Comprueba los límites de la bici, el portabultos y cada bolsa. <a href="#alforjas">Haz la cuenta con el peso del agua y de las propias alforjas</a>.</li>
         <li><strong>¿Puedes dar una vuelta completa a los pedales?</strong> Con las bolsas montadas, comprueba que los talones pasan libres y que las correas quedan lejos de los radios. Revisa la holgura de la cubierta con el guardabarros puesto.</li>
-        <li><strong>¿Qué tal subes con el equipaje?</strong> Haz una prueba en una cuesta conocida. Si vas al límite desde el principio, <a href="#gravel-mtb-trekking">compara la marcha más corta</a> con la de una bici que ya te vaya bien.</li>
+        <li><strong>¿Qué tal subes con el equipaje?</strong> Haz una prueba en una cuesta conocida. Si dudas entre un plato y dos, mira <a href="#gravel-mtb-trekking">cómo cambia la marcha más corta en dos gravel</a>.</li>
       </ol>
       <p>Si el cuadro carece de anclajes, consulta qué alternativas autoriza el fabricante. Quizá te baste con bolsas de cuadro y de sillín. Para una sola semana, también merece la pena <a href="#alquilar-o-llevar">calcular el coste de alquilar</a>.</p>
     </div>
@@ -53,9 +54,14 @@ const jsonLd = [faqPage(biciFaqs), itemList('Equipo para viajar en bicicleta', b
       </div>
 
       <div class="prose" style="margin-top:1.6rem">
-      <h3 id="gravel-mtb-trekking">Cómo comparar la marcha más corta de dos bicis</h3>
-      <p>En una transmisión convencional, divide los dientes del plato pequeño entre los del piñón grande. Con la misma rueda, cuanto menor sea el resultado, menos avanzas con cada vuelta de pedal y más fácil resulta mover la bici en una cuesta.</p>
-      <p><strong>Ejemplo.</strong> Un plato de 30 dientes con un piñón de 36 da 0,83. Un 34 con un 34 da 1. Con ruedas iguales, la primera combinación avanza cerca de un 17 % menos por vuelta. Si cambia el tamaño de rueda, compara <a href="https://www.zona-dos.com/desarrollos-bicicleta/" rel="noopener" target="_blank">los metros por pedalada</a>.</p>
+      <h3 id="gravel-mtb-trekking">¿Un plato o dos para subir con alforjas?</h3>
+      <p>Estas dos gravel de Orbea admiten un portabultos trasero. En la versión monoplato, el piñón grande permite subir con una marcha más corta aunque el plato tenga ocho dientes más que el pequeño de la otra bici.</p>
+      <p>Divide los dientes del plato más pequeño entre los del piñón más grande. El resultado indica cuántas vueltas da la rueda trasera por cada vuelta completa de los pedales.</p>
+      <GravelGears />
+      <p><strong>Para las cuestas, prueba primero la Terra H40 1X.</strong> Con ruedas del mismo tamaño, en su marcha más corta avanza un 10 % menos por pedalada que la de dos platos. Te permite subir más despacio sin bajar el ritmo de pedaleo.</p>
+      <p><strong>Si también ruedas rápido en llano, prueba la H40 de dos platos.</strong> En su marcha más larga combina 46 dientes delante y 11 detrás, frente a los 40 y 11 de la 1X. Con la misma rueda avanzas un 15 % más por pedalada.</p>
+      <p>Lleva tus alforjas a la prueba. Si cambian las ruedas, compara <a href="https://www.zona-dos.com/desarrollos-bicicleta/" rel="noopener" target="_blank">los metros por pedalada</a> con los de tu bici antes de decidir.</p>
+      <p class="source-note">Comparación por especificaciones. Cálculos propios con las fichas de la <a href="https://www.orbea.com/es-es/terra-h40-1x">Terra H40 1X</a> y la <a href="https://www.orbea.com/es-es/terra-h40">Terra H40</a> de Orbea, consultadas el <time datetime="2026-12-16">16 de diciembre de 2026</time>. Confirma el montaje de la unidad que vas a probar.</p>
       <h3 id="segun-ruta">Qué comprobar en tu ruta</h3>
       <p>Si sales de Ponferrada por el <a href="https://www.caminodesantiago.gal/es/planifica/las-rutas/camino-frances" rel="noopener" target="_blank">Camino Francés</a>, prepara la subida hacia O Cebreiro. Si partes de Oporto por el <a href="/etapas-camino-portugues/#desde-oporto">Portugués Central</a>, revisa el paso de la Serra da Labruja. Comprueba en cada caso el itinerario ciclista y sus avisos. Una descripción para caminantes puede incluir senderos que no admitan bicicletas.</p>
       <p>Si buscas la Compostela, <a href="#rutas">elige una salida que cubra la distancia exigida en bici</a>. Si vas a pedalear con menores, revisa antes <a href="/camino-en-bici-y-con-ninos/">cómo adaptar la jornada y llevar a un niño de pasajero</a>.</p>
