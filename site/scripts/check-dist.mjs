@@ -6,6 +6,19 @@ import { kit, checked } from '../src/data/kit.mjs';
 
 const root = 'dist';
 const base = 'https://kitperegrino.com';
+const manifest = JSON.parse(readFileSync(join(root, 'site.webmanifest'), 'utf8'));
+const icon = readFileSync(join(root, 'favicon.svg'), 'utf8');
+const home = readFileSync(join(root, 'index.html'), 'utf8');
+const shell = [...icon.matchAll(/<path\b[^>]* d="([^"]+)"/g)];
+assert.equal(shell.length, 2, 'Revisar el símbolo de KitPeregrino');
+for (const [, path] of shell) assert.ok(home.includes('d="' + path + '"'), 'El icono y la marca de la portada no coinciden');
+assert.ok(manifest.icons.some(i => i.src === '/icon-512.png'), 'Falta el logo de la organización');
+for (const {src, sizes} of [...manifest.icons, {src: '/apple-touch-icon.png', sizes: '180x180'}]) {
+  const size = sizes.split('x').map(Number);
+  const bytes = readFileSync(join(root, src.slice(1)));
+  assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', src);
+  assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], size, src);
+}
 const inventory = new Set(readdirSync(root, { recursive: true }));
 const files = [...inventory].filter(f => /\.(html|txt|xml|js|json)$/.test(f));
 const docs = new Map();
