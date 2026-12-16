@@ -53,7 +53,11 @@ for (const file of files) {
   assert.ok(inventory.has(image.pathname.slice(1).split('/').join(sep)), path + ' · imagen de vista previa ausente');
   assert.equal(social.get('twitter:image'), image.href, path + ' · imagen social distinta');
   assert.ok(social.get('og:image:alt') && social.get('twitter:image:alt') === social.get('og:image:alt'), path + ' · texto de imagen');
-  assert.ok(Number(social.get('og:image:width')) > 0 && Number(social.get('og:image:height')) > 0, path + ' · dimensiones');
+  assert.equal(social.get('og:image:type'), 'image/jpeg', path + ' · tipo de imagen social');
+  assert.match(image.pathname, /\.jpe?g$/i, path + ' · extensión de la imagen social');
+  const bytes = readFileSync(join(root, image.pathname.slice(1)));
+  assert.equal(bytes.subarray(0, 3).toString('hex'), 'ffd8ff', path + ' · formato real de imagen social');
+  assert.deepEqual([social.get('og:image:width'), social.get('og:image:height')], ['1200', '675'], path + ' · dimensiones');
   const schemas = [];
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
     schemas.push(JSON.parse(json));
@@ -117,6 +121,11 @@ for (const [path, html] of docs) {
     const href = attr(tag.split('>')[0], 'href').replaceAll('&amp;', '&');
     assert.ok(href && href !== '#', path + ' · enlace sin destino');
     const url = new URL(href, base + path);
+    if (url.origin === base && url.pathname.endsWith('.pdf')) {
+      const file = url.pathname.slice(1);
+      assert.ok(inventory.has(file.split('/').join(sep)), path + ' · PDF ausente ' + href);
+      assert.equal(readFileSync(join(root, file)).subarray(0, 5).toString(), '%PDF-', path + ' · PDF incorrecto');
+    }
     if (url.origin === base && url.pathname.endsWith('/')) {
       internal++;
       const target = ids.get(url.pathname);

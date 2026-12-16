@@ -3,6 +3,7 @@ import { PAGES, guides, hasAffiliateProgram } from '../data/site';
 import { breadcrumbs, article } from '../data/schema';
 import { getImage } from 'astro:assets';
 import { PHOTOS, canShare } from '../data/photos';
+import { laundry } from '../data/illustrations';
 import Arrow from '../components/Arrow.astro';
 import Logo from '../components/Logo.astro';
 interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; crumb?: string; h1?: string }
@@ -24,16 +25,19 @@ const relatedPhoto: Record<string, string> = {
   '/estadisticas-camino-de-santiago/': '/#empieza',
   '/calculadora-presupuesto-camino/': '/mochila-del-camino/',
   '/kit-de-albergue/': '/mochila-del-camino/',
-  '/ropa-del-camino/': '/mochila-del-camino/',
 };
 const share = photo && canShare(photo) ? photo : PHOTOS[relatedPhoto[path] ?? '/'];
 if (!canShare(share)) throw new Error('Elige una foto apta para compartir en ' + path);
-const prepare = (p: typeof share) => getImage({ src: p.src, width: 1200, format: 'jpg', quality: 80 });
-const card = await prepare(share);
+const drawing = path === '/ropa-del-camino/' ? laundry : null;
+const preview = drawing ?? share;
+const prepare = (p: Pick<typeof share, 'src'>) => getImage({
+  src: p.src, width: 1200, height: 675, fit: 'cover', position: 'centre', format: 'jpg', quality: 82,
+});
+const card = await prepare(preview);
 const cardUrl = new URL(card.src, Astro.site).href;
-const cardAlt = share.alt;
+const cardAlt = preview.alt;
 if (meta && isArticle) {
-  const img = photo && photo !== share ? await prepare(photo) : photo ? card : undefined;
+  const img = photo && photo !== share ? await prepare(photo) : (photo || drawing) ? card : undefined;
   ld.push(article({
     path, headline: h1 ?? title, description,
     datePublished: meta.published, dateModified: meta.modified,

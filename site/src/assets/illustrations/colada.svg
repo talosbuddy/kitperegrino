@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 224 126">
+  <path fill="#fcfaf5" d="M0 0h224v126H0z"/>
+  <g transform="translate(11 14)" fill="none" stroke="#103828" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="147" cy="39" r="28" fill="#ffdc84" stroke="none"/>
+    <path d="M2 17C70 33 145 30 200 7"/>
+    <path stroke="#67958b" stroke-width="1.25" d="M152 75c18 2 20-13 29-9 7 5-5 12-7 4 3-6 13-2 18-12M159 80c18 2 20-13 29-9 7 5-5 12-7 4 3-6 13-2 18-12"/>
+    <g transform="translate(25 21) rotate(5)">
+      <path d="M20 1 29 0C32 7 42 7 45 0L54 1 70 9C68 17 65 21 63 26L55 23 57 66C45 69 32 70 17 67L18 23 9 27 2 11Z" fill="#db7844" stroke-width="2"/>
+      <path d="M20 1 22 18 20 21 18 51 19 12 15 5Z" fill="#b6582d" stroke="none"/>
+      <path d="M51 9 56 21 54 38 46 58 51 37Z" fill="#f8a562" stroke="none"/>
+      <path d="M30 1C31 12 43 13 45 0M18 62C35 65 53 62 56 61" stroke-width="1.2"/>
+      <path d="M42 24H49V33L45 35 42 33Z" fill="#ffbf71" stroke-width="1.15"/>
+    </g>
+    <g transform="translate(110 25) rotate(-2)">
+      <path d="M0 0H15V34C15 43 8 45 2 47L-6 51C-15 54-20 42-12 38L-1 32Z" fill="#568c7c" stroke-width="1.8"/>
+      <path d="M0 6H15V11H0Z" fill="#f6c457" stroke-width="1.25"/>
+      <path d="M-11 38C-5 40-5 45-6 50M15 31C10 32 7 36 9 42" stroke-width="1.25"/>
+    </g>
+    <g transform="translate(136 21) rotate(-8)">
+      <path d="M0 0H15V34C15 43 8 45 2 47L-6 51C-15 54-20 42-12 38L-1 32Z" fill="#94bcab" stroke-width="1.8"/>
+      <path d="M0 6H15V11H0Z" fill="#f6c457" stroke-width="1.25"/>
+      <path d="M-11 38C-5 40-5 45-6 50M15 31C10 32 7 36 9 42" stroke-width="1.25"/>
+    </g>
+    <g fill="#f7ca56" stroke-width="1.15">
+      <path transform="translate(45 24) rotate(3)" d="M-2-5H2V6H-2Z"/>
+      <path transform="translate(79 27) rotate(-4)" d="M-2-5H2V6H-2Z"/>
+      <path transform="translate(117 25) rotate(3)" d="M-2-5H2V6H-2Z"/>
+      <path transform="translate(142 21) rotate(-9)" d="M-2-5H2V6H-2Z"/>
+    </g>
+  </g>
+</svg>

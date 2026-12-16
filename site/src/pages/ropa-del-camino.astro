@@ -6,6 +6,7 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { ropaChecklist, ropaFaqs } from '../data/ropa';
+import { laundry } from '../data/illustrations';
 import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = ropaChecklist.reduce((s, g) => s + g.items.length, 0);
@@ -16,7 +17,10 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
   <Hero title="Qué ropa llevar al Camino de Santiago" updated={meta.modified}>
     <p>Para una semana con lavado diario y secado rápido, empieza con <strong>dos camisetas, dos mudas de ropa interior y dos pares de calcetines</strong>. Cuenta lo que llevas puesto. Si solo los calcetines amanecen húmedos, añade un tercer par.</p>
     <p>Completa la lista con pantalón, abrigo y protección para la lluvia. Consulta <a href="#cantidades">cuántas mudas llevar</a>, <a href="#estaciones">qué cambia con la época</a>, <a href="#pantalones">cómo elegir pantalón</a> y <a href="#mujer-verano">qué probar en verano</a>.</p>
-    <KitButton slot="side" href="/calculadora-peso-mochila/#secado-lento" title="¿Se seca de una noche a otra?" label="Comparar el peso de las mudas">Lava a mano una camiseta, ropa interior y calcetines. Tiéndelos al final de la tarde y comprueba qué sigue húmedo al levantarte.</KitButton>
+    <div slot="side" class="drying">
+      <img src={laundry.vector} alt={laundry.alt} width="320" height="180" decoding="async" />
+      <KitButton href="/calculadora-peso-mochila/#secado-lento" title="¿Se seca de una noche a otra?" label="Comparar el peso de las mudas">Haz una <a href="#prueba-de-secado">prueba en casa</a> con lo que piensas llevar. Pesa la ropa en seco y comprueba qué sigue húmedo por la mañana.</KitButton>
+    </div>
   </Hero>
 
   <section class="block" id="cantidades">
@@ -37,6 +41,17 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
       <p>En los cuatro ejemplos llevas un juego puesto. La última columna cuenta los que van dentro, incluido el recambio. Si duermes con la camiseta limpia de mañana y te va bien, evita sumar otra para la noche.</p>
       <h3>¿Cuánto pesa una muda extra?</h3>
       <p>Por ejemplo, una camiseta de 150 g, ropa interior de 60 g y un par de calcetines de 60 g suman <strong>270 g</strong>. Si lo único que tarda dos noches en secarse son los calcetines, <a href="/calculadora-peso-mochila/#calcetines-humedos">prueba con un par más</a>. Llevarías 210 g menos que con la muda completa.</p>
+      <div id="prueba-de-secado" class="worksheet">
+        <h3>Prueba de secado en casa</h3>
+        <p>Tiende las tres prendas a la vez. A la hora a la que saldrías a caminar, toca las costuras, la cintura y los talones. Si siguen húmedos, anota qué recambio necesitas. En el albergue pueden cambiar la humedad y la ventilación.</p>
+        <a href="/recursos/prueba-de-secado.pdf" type="application/pdf" download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+          </svg>
+          <span>Descargar la ficha de secado</span>
+        </a>
+        <small>PDF rellenable e imprimible · 1 página A4 · 88 kB</small>
+      </div>
       <h3>El resto de la ropa</h3>
       <ul>
         <li><strong>Pantalón.</strong> Prueba uno de senderismo y decide si te merece la pena llevar otro para cambiarte o para esperar a que se seque.</li>
@@ -194,6 +209,14 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
   </section>
 </Base>
 <style>
+  .drying img { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto .75rem; }
+  .prose .worksheet { margin: 1.8rem 0; border-block: 1px solid var(--outline-variant); padding: 1.4rem 0; }
+  .prose .worksheet h3 { margin: 0 0 .45rem; }
+  .worksheet p { margin: 0; }
+  .worksheet a { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; margin-top: .5rem; font-weight: 600; }
+  .worksheet svg { flex: none; }
+  .worksheet small { display: block; color: var(--muted-ink); font-size: .85rem; }
+  @media (max-width: 760px) { .drying img { max-width: 13.75rem; margin-inline: 0; } }
   .wash { min-width: 0; font-size: clamp(.9rem, 3.8vw, 1rem); }
   .wash th, .wash td { padding: .65rem .5rem; overflow-wrap: anywhere; }
   .wash th:first-child { width: 46%; }
