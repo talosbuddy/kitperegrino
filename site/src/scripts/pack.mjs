@@ -100,14 +100,20 @@ function listEntry(container, value) {
 }
 
 function showComparison() {
-  const diff = comparison(snapshot, result);
+  const before = snapshot?.example
+    ? calculate({ ...settings, dry: 'night' }, result.rows)
+    : snapshot;
+  const diff = comparison(before, result);
   field('diff').hidden = !diff;
   field('unpin').hidden = !snapshot;
-  write(field('pin'), snapshot ? 'Usar la carga actual' : 'Comparar con esta carga');
+  write(field('pin'), snapshot?.example ? 'Fijar esta carga' : snapshot ? 'Usar la carga actual' : 'Comparar con esta carga');
   if (!diff) return;
   const gap = diff.delta === 0 ? 'Mismo peso' : inG(Math.abs(diff.delta)) + (diff.delta > 0 ? ' más' : ' menos');
-  const note = diff.differences.length ? gap + ' frente a ' + inKg(snapshot.total) + '.'
-    : 'Has fijado ' + inKg(snapshot.total) + '. Cambia la colada, los gramos o el equipo para ver la diferencia.';
+  const note = snapshot.example
+    ? (diff.delta ? gap + ' que si todo se secara en una noche (' + inKg(before.total) + '). Comparamos con las mismas prendas y pesos.'
+      : 'Con esta lista llevas el mismo peso que si todo se secara en una noche.')
+    : diff.differences.length ? gap + ' frente a ' + inKg(before.total) + '.'
+    : 'Has fijado ' + inKg(before.total) + '. Cambia la colada, los gramos o el equipo para ver la diferencia.';
   write(field('gap'), note);
   const list = field('changes');
   list.replaceChildren();
@@ -440,4 +446,12 @@ if (plan) {
     : 'Has dejado fuera del ejemplo las cuatro piezas del kit. Revisa si necesitas sustituirlas.');
   field('edit-kit').hash = plan.fragment;
   document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
-} else render();
+} else {
+  // Cada guía abre una comparación en una lista nueva y deja intacta la copia guardada.
+  const hash = window.location.hash;
+  if (hash === '#secado-lento' || hash === '#calcetines-humedos') {
+    snapshot = { example: true };
+    field('dry').value = hash === '#secado-lento' ? 'two' : 'socks';
+  }
+  render();
+}

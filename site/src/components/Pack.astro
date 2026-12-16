@@ -26,9 +26,9 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
 
     <form id="kp-calc" autocomplete="off" novalidate>
       <div class="workbench">
-        <fieldset class="box trip" disabled>
+        <fieldset class="box trip" id="secado-lento" disabled>
           <legend class="sr">Días a pie y colada</legend>
-          <h3>¿Cuándo harás la colada?</h3>
+          <h3 id="calcetines-humedos">¿Cuándo harás la colada?</h3>
           <div class="wash-fields">
             <label>Días a pie
               <input id="kp-days" inputmode="numeric" value={initial.days} aria-describedby="kp-days-error" />

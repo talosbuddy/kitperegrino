@@ -14,9 +14,9 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
 ---
 <Base title="Qué ropa llevar al Camino de Santiago según la época" description={meta.summary} jsonLd={jsonLd} crumb="Ropa y colada" h1="Qué ropa llevar al Camino de Santiago">
   <Hero title="Qué ropa llevar al Camino de Santiago" updated={meta.modified}>
-    <p>Para una semana con lavado diario y secado rápido, empieza con <strong>dos camisetas, dos mudas de ropa interior y dos pares de calcetines</strong>. Cuenta lo que llevas puesto. Si la ropa tarda más de una noche en secarse, añade un cambio.</p>
+    <p>Para una semana con lavado diario y secado rápido, empieza con <strong>dos camisetas, dos mudas de ropa interior y dos pares de calcetines</strong>. Cuenta lo que llevas puesto. Si solo los calcetines amanecen húmedos, añade un tercer par.</p>
     <p>Completa la lista con pantalón, abrigo y protección para la lluvia. Consulta <a href="#cantidades">cuántas mudas llevar</a>, <a href="#estaciones">qué cambia con la época</a>, <a href="#pantalones">cómo elegir pantalón</a> y <a href="#mujer-verano">qué probar en verano</a>.</p>
-    <KitButton slot="side" href="#checklist" title="¿Se seca de una noche a otra?" label="Ver prendas y alternativas">Lava a mano una camiseta y tiéndela en casa al final de la tarde. Si sigue húmeda al levantarte, ya sabes qué prenda revisar primero.</KitButton>
+    <KitButton slot="side" href="/calculadora-peso-mochila/#secado-lento" title="¿Se seca de una noche a otra?" label="Comparar el peso de las mudas">Lava a mano una camiseta, ropa interior y calcetines. Tiéndelos al final de la tarde y comprueba qué sigue húmedo al levantarte.</KitButton>
   </Hero>
 
   <section class="block" id="cantidades">
@@ -35,6 +35,8 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
         </table>
       </div>
       <p>En los cuatro ejemplos llevas un juego puesto. La última columna cuenta los que van dentro, incluido el recambio. Si duermes con la camiseta limpia de mañana y te va bien, evita sumar otra para la noche.</p>
+      <h3>¿Cuánto pesa una muda extra?</h3>
+      <p>Por ejemplo, una camiseta de 150 g, ropa interior de 60 g y un par de calcetines de 60 g suman <strong>270 g</strong>. Si lo único que tarda dos noches en secarse son los calcetines, <a href="/calculadora-peso-mochila/#calcetines-humedos">prueba con un par más</a>. Llevarías 210 g menos que con la muda completa.</p>
       <h3>El resto de la ropa</h3>
       <ul>
         <li><strong>Pantalón.</strong> Prueba uno de senderismo y decide si te merece la pena llevar otro para cambiarte o para esperar a que se seque.</li>
@@ -141,7 +143,7 @@ const jsonLd = [faqPage(ropaFaqs), itemList('Prendas y accesorios para el Camino
       <h2>Prendas y accesorios para el Camino</h2>
       <p class="lead">Estas {total} opciones cubren las capas de ropa, el pantalón y la colada. Prueba las prendas juntas para comprobar si te dejan mover los brazos y si te rozan las costuras bajo los tirantes.</p>
       <Checklist checklist={ropaChecklist} />
-      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/#calculadora" title="¿Cuánto pesa otro recambio?" label="Calcular las mudas y el peso">Elige cuándo vas a lavar y qué tarda más en secarse. Prueba con un par de calcetines de reserva y luego con una muda entera.</KitButton></div>
+      <div style="margin-top:2rem"><KitButton variant="band" href="/calculadora-peso-mochila/#calculadora" title="¿Cada cuántos días vas a lavar?" label="Calcular mis recambios">Elige los días que vas a caminar y cuándo harás la colada. Puedes sustituir los pesos de ejemplo por los de tus prendas.</KitButton></div>
     </div>
   </section>
 
