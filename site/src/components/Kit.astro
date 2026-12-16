@@ -104,6 +104,7 @@ const glance = [
       <details class="shopping" id="kit-shopping" hidden>
         <summary>Ver mi lista de compra</summary>
         <ul role="list" id="kit-links"></ul>
+        <p id="kit-to-buy" class="buy-weight"></p>
         <p class="source">Cada enlace abre una ficha en Decathlon. Comprueba talla, precio y envío antes de pagar.</p>
       </details>
       <a class="complete" id="kit-pack" href="/calculadora-peso-mochila/#calculadora">Completar mi mochila <Arrow /></a>
@@ -155,6 +156,7 @@ const glance = [
   .included { color: var(--on-surface-variant); font-size: .9rem; }
   .shopping { border-block: 1px solid var(--outline-variant); margin: 0 0 1.15rem; }
   .shopping summary { line-height: 1.5; font-size: 1rem; min-height: 44px; }
+  .buy-weight { font-size: .92rem; color: var(--primary); padding-top: .5rem; }
   .shopping .source { margin: .55rem 0 1rem; }
   .shopping :global(a) { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 44px; padding: .3rem 0; font-size: .92rem; line-height: 1.5; text-decoration: none; }
   .shopping :global(a span:first-child) { text-decoration: underline; text-underline-offset: .18em; }

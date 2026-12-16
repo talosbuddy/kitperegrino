@@ -25,8 +25,10 @@ function shopping(plan) {
   const box = node('shopping');
   box.hidden = !plan.needed;
   if (box.hidden) box.open = false;
+  let pendingGrams = 0;
   for (const [i, item] of plan.items.entries()) {
     if (item.state !== 'need') continue;
+    pendingGrams += item.grams;
     const li = document.createElement('li');
     const link = document.createElement('a');
     link.href = item.url;
@@ -42,6 +44,9 @@ function shopping(plan) {
     li.append(link);
     links.append(li);
   }
+  node('to-buy').textContent = !plan.needed ? ''
+    : plan.needed === 1 ? 'La pieza que te falta pesa ' + weight(pendingGrams) + '.'
+    : 'Las ' + plan.needed + ' piezas que te faltan pesan ' + weight(pendingGrams) + '.';
   node('url').hidden = true;
   node('url').value = '';
   node('message').textContent = '';

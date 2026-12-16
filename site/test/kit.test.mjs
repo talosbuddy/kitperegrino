@@ -22,6 +22,23 @@ test('La selección usa fichas identificables sin afiliación, redirecciones ni 
   assert.equal(links.size, 5);
 });
 
+test('Los ejemplos de las guías siguen siendo ciertos cuando se revisa el material', () => {
+  const [backpack, rain, sheet] = kit;
+  const [small, large] = rain.options, [cotton, silk] = sheet.options;
+  assert.ok(backpack.options[0].grams < 1200, 'Revisar el ejemplo de ajuste de la mochila');
+  assert.equal(backpack.options[0].grams, 960, 'Revisar la diferencia entre la ficha y la descripción');
+  assert.deepEqual([small.key, large.key], ['sm', 'lxl']);
+  assert.ok(small.grams < 250 + 100 && large.grams > 250 + 100, 'Revisar el ejemplo de poncho o chaqueta con funda');
+  assert.deepEqual([cotton.key, silk.key], ['algodon', 'seda']);
+  assert.ok(cotton.grams > silk.grams && cotton.cents < silk.cents, 'Revisar la comparación del saco sábana');
+  for (const fabric of sheet.options) {
+    const plan = selection({ mochila: { state: 'own' }, chubasquero: { state: 'own' }, saco: { key: fabric.key } });
+    assert.equal(plan.needed, 2);
+    assert.equal(plan.cents, fabric.cents + kit[3].options[0].cents);
+    assert.equal(plan.grams, backpack.options[0].grams + small.grams + fabric.grams + kit[3].options[0].grams);
+  }
+});
+
 test('Alternativas de saco y talla. Se paga solo lo pendiente y se pesa lo que se lleva', () => {
   const full = selection();
   assert.equal(full.cents, 8296);
