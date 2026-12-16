@@ -82,19 +82,35 @@ export function comparison(previous, current) {
   };
 }
 
+function laundryPlan({ days, wash, dry }) {
+  if (+days === 1) return '1 día a pie';
+  const trip = +days + ' días a pie · ';
+  if (wash === 'never') return trip + 'Sin colada';
+  const schedule = { 1: 'cada tarde', 2: 'cada dos días', 3: 'cada tres días' };
+  const time = {
+    night: 'Secado en una noche',
+    socks: 'Los calcetines tardan dos noches en secarse',
+    two: 'Secado en dos noches',
+  };
+  return trip + 'Colada ' + schedule[wash] + ' · ' + time[dry];
+}
+
 export function checklist(settings, result) {
   if (!result.valid || !result.selected.length) return '';
   const name = item => {
     const model = modelFor(item);
     return item.name + (model ? ' · ' + pieceName(model) : '');
   };
-  const row = item => '[ ] ' + (item.qty > 1 ? item.qty + ' × ' : '') +
-    name(item) + ' · ' + inG(item.weight) + (item.state === 'need' ? ' · Me falta' : item.state === 'own' ? ' · Ya lo tengo' : '');
+  const row = item => {
+    const units = item.qty > 1 ? item.qty + ' × ' + inG(grams(item.g)) + ' = ' : '';
+    const status = item.state === 'need' ? ' · Me falta' : item.state === 'own' ? ' · Ya lo tengo' : '';
+    return '[ ] ' + name(item) + ' · ' + units + inG(item.weight) + status;
+  };
   const lines = [
     'Mi mochila · KitPeregrino',
-    settings.days + (+settings.days === 1 ? ' día a pie' : ' días a pie'),
+    laundryPlan(settings),
     'Al salir · ' + inKg(result.total) + ' (equipo ' + inKg(result.base) + ', agua y comida ' + inKg(result.food) + ')',
-    'Revisa los pesos de ejemplo y pesa la mochila cargada.',
+    'No se suma la muda que llevas puesta. Revisa los pesos de ejemplo y pesa la mochila cargada.',
     '',
   ];
   for (const stage of [false, true]) {
@@ -115,7 +131,9 @@ export function encode({ days, wash, dry }, pieces) {
     items: pieces.map(item => ({
       ...(item.custom ? { custom: true, name: label(item.name), stage: !!item.stage } : { id: item.id }),
       ...(modelFor(item) ? { variant: item.variant } : {}),
-      g: String(item.g), state: item.state,
+      // Algunas filas están desactivadas por los días de viaje o porque no se llevan.
+      // Si no se conoce su peso, al reactivarlas habrá que pesarlas.
+      g: String(grams(item.g) ?? ''), state: item.state,
     })),
   });
 }
@@ -145,13 +163,13 @@ export function decode(text, template) {
     if (old.custom === true) {
       const name = label(old.name);
       if (!name || pieces.length - template.length >= maxExtras) return null;
-      pieces.push({ custom: true, name, stage: old.stage === true, state, g: String(g ?? 1) });
+      pieces.push({ custom: true, name, stage: old.stage === true, state, g: String(g ?? '') });
     } else {
       const row = known.get(old.id);
       if (!row || seen.has(old.id)) return null;
       seen.add(old.id);
       row.state = state;
-      row.g = String(grams(g) ?? row.g);
+      row.g = String(grams(g) ?? '');
       if (!legacy && modelFor({ ...row, variant: old.variant })) row.variant = old.variant;
     }
   }
