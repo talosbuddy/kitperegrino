@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { kit, checked } from '../src/data/kit.mjs';
-import { selection, readSelection, applyKit, modelFor, pieceName, pricedNeeds } from '../src/lib/kit.mjs';
+import { selection, readSelection, applyKit, modelFor, pieceName, pricedNeeds, budgetFragment, budgetSelection } from '../src/lib/kit.mjs';
 import { calculate, initial, encode, decode, checklist } from '../src/lib/pack.mjs';
-import { budget } from '../src/lib/budget.mjs';
+import { budget, equipmentCost } from '../src/lib/budget.mjs';
 
 const rows = [
   ...['mochila', 'chubasquero', 'saco', 'toalla'].map(id => ({ id, name: id, g: '100', state: 'pack' })),
@@ -121,6 +121,36 @@ test('Solo viajan al presupuesto los modelos pendientes que siguen siendo identi
   parts[2].variant = 'sin-modelo';
   assert.equal(pricedNeeds(parts), null);
   assert.equal(pricedNeeds([]), null);
+});
+
+test('El presupuesto distingue los precios conocidos, pendientes y ausentes sin pasar datos personales', () => {
+  const part = selection({ mochila: { state: 'skip' }, saco: { state: 'skip' }, toalla: { state: 'skip' } });
+  assert.equal(budgetFragment(null, 0), '');
+  assert.equal(budgetFragment(null, 3), '#falta-equipo');
+  assert.equal(budgetFragment(part, 1), part.fragment);
+  assert.equal(budgetFragment(part, 2), part.fragment + '-mas');
+  assert.equal(budgetFragment(part, 51), part.fragment + '-mas');
+  assert.deepEqual(budgetSelection(part.fragment), { kit: part, unpriced: false });
+  assert.deepEqual(budgetSelection(part.fragment + '-mas'), { kit: part, unpriced: true });
+  assert.deepEqual(budgetSelection('#falta-equipo'), { kit: null, unpriced: true });
+  assert.equal(readSelection(part.fragment + '-mas'), null);
+  for (const hash of ['', undefined, '#falta-equipo-mas', '#falta-equipo-4', '#kit1-xxxx-sm-seda-mas',
+    '#kit1-tttt-sm-seda-mas', '#kit1-ffff-sm-otro-mas', part.fragment + '-mas-mas', part.fragment + '-mas=35']) {
+    assert.deepEqual(budgetSelection(hash), { kit: null, unpriced: false });
+  }
+});
+
+test('Equipo con precio y resto de compras se combinan en céntimos antes de comparar', () => {
+  assert.equal(equipmentCost(null, null), null);
+  assert.equal(equipmentCost(null, 0), 0);
+  assert.equal(equipmentCost(24.99, null), 24.99);
+  assert.equal(equipmentCost(24.99, 12.35), 37.34);
+  assert.equal(equipmentCost(0.1, 0.2), 0.3);
+  assert.equal(equipmentCost(0.01, 999999.98), 999999.99);
+  for (const cost of [-1, NaN, Infinity, 999999.99]) {
+    assert.ok(Number.isNaN(equipmentCost(24.99, cost)));
+    assert.ok(Number.isNaN(equipmentCost(cost, 24.99)));
+  }
 });
 
 test('Presupuesto. El equipo se cuenta una vez y conserva céntimos, importes parciales y errores', () => {

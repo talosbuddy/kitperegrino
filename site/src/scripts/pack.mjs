@@ -4,7 +4,7 @@ import {
   initial, label, maxExtras, reference, states,
 } from '../lib/pack.mjs';
 import { kit } from '../data/kit.mjs';
-import { applyKit, modelFor, pieceName, price, pricedNeeds, readSelection, weight } from '../lib/kit.mjs';
+import { applyKit, budgetFragment, modelFor, pieceName, price, pricedNeeds, readSelection, weight } from '../lib/kit.mjs';
 
 const key = 'kp-peso-mochila-v2';
 const legacyKey = 'kp-peso-mochila-v1';
@@ -133,16 +133,19 @@ function showNeeds() {
     : 'Si te falta algo, marca «Me falta» en la lista. Revisa primero si te lo pueden prestar.');
   const shopping = pricedNeeds(pending);
   field('store').hidden = !shopping;
-  field('basket').hidden = !shopping || !result.valid;
-  if (shopping && result.valid) {
-    const link = field('budget');
-    link.hash = shopping.fragment;
-    const cost = price(shopping.cents);
-    write(link, 'Abrir un presupuesto con ' + cost + ' de equipo ↗');
-    link.setAttribute('aria-label', 'Abrir un presupuesto con ' + cost + ' de equipo (abre otra pestaña)');
-    const n = shopping.needed;
+  field('basket').hidden = !pending.length || !result.valid;
+  const link = field('budget');
+  link.hash = budgetFragment(shopping, pending.length);
+  if (pending.length && result.valid) {
+    const action = shopping ? 'Abrir un presupuesto con ' + price(shopping.cents) + ' de equipo'
+      : 'Añadir el coste al presupuesto';
+    write(link, action + ' ↗');
+    link.setAttribute('aria-label', action + ' (abre otra pestaña)');
+    const n = shopping?.needed ?? 0;
     const priced = n === 1 ? 'Incluye un modelo con precio.' : 'Incluye ' + n + ' modelos con precio.';
-    write(field('priced'), priced + (n < pending.length ? ' Añade a mano el coste de lo demás.' : ''));
+    write(field('priced'), n
+      ? priced + (n < pending.length ? ' Añade a mano lo que falta en «Resto del equipo».' : '')
+      : 'Calcula lo que vas a gastar en estas piezas. Podrás escribir el importe en la otra pestaña.');
   }
   for (const item of pending) {
     const link = document.getElementById('c-' + item.id).closest('.piece').querySelector('.advice');

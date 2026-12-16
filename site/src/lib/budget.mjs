@@ -11,6 +11,15 @@ export function num(value) {
   return Number(text.replace(',', '.'));
 }
 
+// Los modelos seleccionados y las demás compras se suman una sola vez, en céntimos.
+export function equipmentCost(models, rest) {
+  if (models == null && rest == null) return null;
+  const values = [models ?? 0, rest ?? 0];
+  if (!values.every(nonNegative)) return NaN;
+  const sum = (hundredths(values[0]) + hundredths(values[1])) / 100;
+  return nonNegative(sum) ? sum : NaN;
+}
+
 export function stages(km, mode, kmDay, days) {
   if (!nonNegative(km) || hundredths(km) === 0) return null;
   if (mode === 'dias') {

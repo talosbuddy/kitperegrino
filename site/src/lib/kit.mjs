@@ -62,3 +62,18 @@ export function pricedNeeds(rows) {
     id, models.has(id) ? { state: 'need', key: models.get(id).key } : { state: 'skip' },
   ])));
 }
+
+// Si faltan precios, el enlace lo indica sin incluir cantidades, artículos
+// personalizados ni importes. La portada sigue aceptando solo selecciones.
+export function budgetFragment(priced, count) {
+  if (!count) return '';
+  if (!priced) return '#falta-equipo';
+  return priced.fragment + (priced.needed < count ? '-mas' : '');
+}
+
+export function budgetSelection(hash) {
+  const extra = typeof hash === 'string' && hash.endsWith('-mas');
+  const kit = readSelection(extra ? hash.slice(0, -4) : hash);
+  if (extra && !kit?.needed) return { kit: null, unpriced: false };
+  return { kit, unpriced: extra || hash === '#falta-equipo' };
+}
