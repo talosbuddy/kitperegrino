@@ -34,8 +34,18 @@ for (const file of files) {
   // El observador de pruebas no debe llegar a la web ni activar estadísticas.
   assert.doesNotMatch(html, /page_view|shop_click|affiliate_click|kit_change|budget_start|chart_request|sheet_request/, file + ' · medición inesperada');
   if (!file.endsWith('.html')) continue;
+  const unfinished = /<[^>]*\sclass="[^"]*\b(?:todo-banner|placeholder)\b[^"]*"|\[(?:NOMBRE TITULAR|NIF|DOMICILIO|EMAIL DE CONTACTO)\]/i;
+  assert.ok(!unfinished.test(html), file + ' · hay contenido legal pendiente');
   const path = '/' + file.split(sep).join('/').replace(/index\.html$/, '');
   docs.set(path, html);
+  if (path === '/calculadora-peso-mochila/') {
+    const form = html.match(/<form\b[^>]*id="kp-calc".*?<\/form>/s)?.[0] ?? '';
+    assert.match(form, /autocomplete="off"/);
+    const bw = form.match(/<input\b[^>]*id="kp-bw"[^>]*>/)?.[0] ?? '';
+    assert.equal(attr(bw, 'autocomplete'), 'off', 'No sugerir automáticamente el peso corporal');
+    assert.doesNotMatch(bw, /\sname=/, 'No enviar el peso en un formulario');
+    assert.ok(form.includes('/sobre-kitperegrino/#tus-datos'), 'Falta ayuda sobre los datos de las listas');
+  }
   const localIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   ids.set(path, new Set(localIds));
   assert.equal(ids.get(path).size, localIds.length, path + ' · id duplicado');

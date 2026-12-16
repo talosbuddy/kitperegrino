@@ -113,7 +113,7 @@ const glance = [
       <div class="tools" id="kit-share" hidden>
         <button type="button" id="kit-copy" aria-describedby="kit-included">Copiar enlace del kit</button>
         <a href="#kit" class="adjust">Volver a elegir <span aria-hidden="true">↑</span></a>
-        <span class="screen" id="kit-included">Incluye la selección de piezas, la talla del poncho y el tejido del saco sábana.</span>
+        <span class="source" id="kit-included">El enlace incluye el estado de cada pieza, la talla del poncho y el tejido del saco.</span>
         <p id="kit-message" class="source" role="status"></p>
         <input id="kit-url" type="text" aria-label="Enlace del kit" readonly hidden />
       </div>
@@ -164,7 +164,7 @@ const glance = [
   .tools { margin-top: .55rem; display: flex; align-items: center; gap: 0 1.1rem; flex-wrap: wrap; }
   .tools button, .tools a { padding: .25rem 0; min-height: 44px; font: inherit; font-size: .915rem; line-height: 1.5; font-weight: 600; color: var(--primary); background: transparent; border: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
   .tools a { align-items: center; gap: .35rem; }
-  .tools p { flex-basis: 100%; }
+  .tools p, #kit-included { flex-basis: 100%; }
   .tools :is(button,a):hover { color: var(--primary-container); text-decoration-thickness: 2px; }
   .tools input { width: 100%; min-width: 0; font: inherit; font-size: 1rem; padding: .55rem; border: 1px solid var(--outline); color: var(--primary); background: var(--surface); }
   .jump, .adjust { display: none; }

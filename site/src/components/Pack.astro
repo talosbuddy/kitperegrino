@@ -86,10 +86,10 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
             <details class="personal">
               <summary>Comparar con el 10 % de mi peso</summary>
               <label>Peso corporal en kg (opcional)
-                <input id="kp-bw" inputmode="decimal" placeholder="Ej. 65,5" aria-describedby="kp-bw-help kp-bw-error" disabled />
+                <input id="kp-bw" autocomplete="off" inputmode="decimal" placeholder="Ej. 65,5" aria-describedby="kp-bw-help kp-bw-error" disabled />
               </label>
               <p id="kp-bw-error" class="error" hidden>Usa entre 25 y 250 kg, con un máximo de dos decimales.</p>
-              <p id="kp-bw-help" class="caption">Este dato queda fuera del guardado y de la descarga.</p>
+              <p id="kp-bw-help" class="caption">Este dato queda fuera de la copia nueva y de la lista descargable.</p>
               <p id="kp-ref" aria-live="polite"></p>
               <a href="#por-que-10">Cómo interpretar el 10 %</a>
             </details>
@@ -181,7 +181,8 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
         </div>
         <div id="mis-datos">
           <h3>Para seguir otro día</h3>
-          <p>Guarda la lista y la colada en este navegador. Cualquiera que use este perfil podrá abrirlas. Tu peso corporal queda fuera. Los cambios posteriores requieren volver a guardar.</p>
+          <p>Guarda la lista y la colada en este navegador. Cualquiera que use este perfil podrá abrirlas. Si haces cambios, vuelve a guardar.</p>
+          <p class="caption">Las copias nuevas no incluyen tu peso corporal. Si usaste la calculadora antigua, <a href="/sobre-kitperegrino/#tus-datos" target="_blank" rel="noopener">consulta cómo borrar la copia anterior (otra pestaña)</a>.</p>
           <div class="buttons">
             <button id="kp-save" type="button" disabled>Guardar aquí</button>
             <button id="kp-load" type="button" disabled>Recuperar lista</button>
@@ -339,6 +340,8 @@ const start = calculate(initial, equipment.flatMap(group => group.items.map(row 
     .pack .weigh { position: static; }
   }
   @media print {
+    /* Ocultar la referencia personal también al imprimir un cálculo sin terminar. */
+    .pack .personal { display: none !important; }
     body:has(#kp-sheet:not(:empty)) :is(header.site,footer.site,main > :not(#calculadora),.pack > :not(#kp-sheet),.skip) { display: none !important; }
     #calculadora, .pack { margin: 0 !important; padding: 0 !important; }
     #kp-sheet:not(:empty) { display: block; font: 10pt/1.4 sans-serif; white-space: pre-wrap; color: #000; overflow-wrap: anywhere; }
