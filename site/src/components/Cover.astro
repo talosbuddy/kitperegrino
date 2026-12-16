@@ -1,11 +1,51 @@
 ---
-import Photo from './Photo.astro';
+import { getImage, Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import { PHOTOS } from '../data/photos';
 const cover = PHOTOS['/'];
+const photo = { src: cover.src, quality: cover.q };
+const settings = (format: 'avif' | 'webp' | 'jpg') => ({
+  ...photo, format, quality: format === 'avif' ? 67 : photo.quality,
+});
+const widths = [800, 1200, 1600, 2000, 2400, 2880];
+const sizes = '(max-aspect-ratio: 3/4) 140vh, (max-aspect-ratio: 4/3) 134vh, 100vw';
+
+// En móviles altos solo se ve la parte central. Generar el encuadre 3:4
+// a la misma resolución vertical evita enviar los laterales que corta el CSS.
+const portraitHeight = 4 * Math.floor(photo.src.height / 4);
+const portraitWidth = portraitHeight * 3 / 4;
+const portrait = await Promise.all((['avif', 'webp', 'jpg'] as const).map(format =>
+  getImage({
+    ...settings(format), fit: 'cover', position: 'centre',
+    width: portraitWidth, height: portraitHeight,
+    widths: [384, 600, 768, 960, 1200, portraitWidth].filter(w => w <= portraitWidth),
+  })
+));
+const landscape = await Promise.all((['avif', 'webp'] as const).map(format =>
+  getImage({ ...settings(format), widths })
+));
 ---
 <section class="cover" aria-labelledby="portada">
-  <Photo photo={cover} cover priority sizes="(max-aspect-ratio: 3/4) 140vh, (max-aspect-ratio: 4/3) 134vh, 100vw" />
+  <picture>
+    {portrait.map(image => (
+      <source
+        media="(max-width: 40rem) and (max-aspect-ratio: 3/5)"
+        type={image.options.format === 'jpg' ? 'image/jpeg' : `image/${image.options.format}`}
+        width={portraitWidth}
+        height={portraitHeight}
+        srcset={image.srcSet.attribute}
+        sizes="(min-height: 36rem) calc(75svh - 3rem), 75vh"
+      />
+    ))}
+    {landscape.map(image => (
+      <source type={`image/${image.options.format}`} srcset={image.srcSet.attribute} sizes={sizes} />
+    ))}
+    <Image
+      {...photo} format="jpg" alt={cover.alt} widths={widths} sizes={sizes}
+      loading="eager" fetchpriority="high" decoding="auto"
+      style={`--position: ${cover.pos}`}
+    />
+  </picture>
   <div class="wrap cover-body">
     <h1 id="portada">Qué llevar al Camino de Santiago</h1>
     <div class="intro">
@@ -25,7 +65,7 @@ const cover = PHOTOS['/'];
     color: #fffef9;
     background: linear-gradient(#edf2f2 32%, #313729 70%);
   }
-  .cover :global(picture), .cover::after {
+  .cover picture, .cover::after {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -126,6 +166,9 @@ const cover = PHOTOS['/'];
     .cover .start, .browse { font-size: .94rem; }
     .cover .start { padding: .72rem 1rem; gap: .65rem; min-height: 3.12rem; }
     .credit { margin-top: 1.6rem; font-size: .76rem; }
+  }
+  @media (max-width: 40rem) and (max-aspect-ratio: 3/5) {
+    .cover :global(img) { object-position: 54% 42%; }
   }
   @media (max-width: 24.5rem) {
     .cover .start { padding-inline: .85rem; }

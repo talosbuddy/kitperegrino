@@ -83,6 +83,17 @@ for (const file of files) {
     assert.ok(photos[0] && attr(photos[0], 'sizes') && attr(photos[0], 'srcset'), 'La portada necesita una foto adaptable');
     assert.equal(attr(photos[0], 'loading'), 'eager');
     assert.equal(attr(photos[0], 'fetchpriority'), 'high');
+    const cover = html.match(/<picture\b[^>]*>(.*?)<\/picture>/s)?.[1] ?? '';
+    const variants = [...cover.matchAll(/<source\b[^>]*>/g)].map(m => m[0]);
+    const portraits = variants.filter(tag => attr(tag, 'media'));
+    assert.deepEqual(new Set(portraits.map(tag => attr(tag, 'type'))),
+      new Set(['image/avif', 'image/webp', 'image/jpeg']), 'Formatos para la portada vertical');
+    assert.deepEqual(variants.slice(0, portraits.length), portraits, 'Las imágenes verticales deben preceder a las generales');
+    for (const tag of portraits) {
+      assert.match(attr(tag, 'media'), /max-aspect-ratio/);
+      assert.equal(+attr(tag, 'width') * 4, +attr(tag, 'height') * 3);
+      assert.ok(attr(tag, 'sizes') && attr(tag, 'srcset').includes('1200w'), 'La portada vertical debe adaptarse a pantallas de alta densidad');
+    }
     assert.ok(photos.slice(1).every(img => attr(img, 'loading') === 'lazy'), 'Limitar la carga inicial a la foto de portada');
     const section = html.match(/<section\b[^>]* id="guias"[^>]*>(.*?)<\/section>/s)?.[1];
     assert.ok(section, 'Falta la sección de guías');
