@@ -49,6 +49,33 @@ test('Un receptor por documento, solo acciones de la lista y una finalización p
   assert.deepEqual(events.map(e => e.action), ['page_view', 'budget_complete', 'page_view', 'budget_complete']);
 });
 
+test('Distingue algodón y seda sin registrar la talla ni clics cancelados, ocultos o ajenos', () => {
+  const { doc, events, config } = fixture();
+  const stop = observe(doc, config);
+  function click(href, { hidden = false, cancel = false, button = 0 } = {}) {
+    const link = { href, closest: s => s === '[hidden]' ? hidden : s === '#kit-links' };
+    const event = new Event(button ? 'auxclick' : 'click', { cancelable: true });
+    Object.defineProperties(event, {
+      button: { value: button },
+      target: { value: { closest: () => link } },
+    });
+    if (cancel) event.preventDefault();
+    doc.dispatchEvent(event);
+  }
+  const options = id => kit.find(p => p.id === id).options;
+  const cotton = options('saco').find(v => v.key === 'algodon').url;
+  click(cotton);
+  click(options('saco').find(v => v.key === 'seda').url, { button: 1 });
+  click(options('chubasquero')[0].url);
+  click(cotton, { hidden: true });
+  click(cotton, { cancel: true });
+  click(cotton, { button: 2 });
+  click('https://example.org/');
+  stop();
+  assert.deepEqual(events.slice(1), ['saco_algodon', 'saco_seda', 'chubasquero'].map(category =>
+    ({ page: '/', action: 'shop_click', placement: 'list', category })));
+});
+
 test('Un fallo del receptor no impide usar las herramientas', () => {
   const { doc, config } = fixture();
   for (const receive of [() => { throw Error('sin servicio'); }, () => Promise.reject(Error('sin red'))]) {
