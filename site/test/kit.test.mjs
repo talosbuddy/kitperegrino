@@ -4,6 +4,22 @@ import { kit, checked } from '../src/data/kit.mjs';
 import { selection, readSelection, applyKit, modelFor, pieceName, pricedNeeds, budgetFragment, budgetSelection } from '../src/lib/kit.mjs';
 import { calculate, initial, encode, decode, checklist } from '../src/lib/pack.mjs';
 import { budget, equipmentCost } from '../src/lib/budget.mjs';
+import { ponchoOnly } from '../src/lib/kit.mjs';
+
+test('La guía de invierno suma solo el poncho elegido al presupuesto y al peso del kit', () => {
+  for (const option of kit.find(p => p.id === 'chubasquero').options) {
+    const plan = ponchoOnly(option.key);
+    const saved = budgetSelection(plan.fragment);
+    assert.deepEqual(saved, { kit: plan, unpriced: false });
+    assert.equal(plan.count, 1);
+    assert.equal(plan.needed, 1);
+    assert.equal(plan.cents, option.cents);
+    assert.equal(plan.grams, option.grams);
+    assert.equal(plan.items.find(item => item.state === 'need').key, option.key);
+    assert.equal(pricedNeeds(applyKit(rows, plan)).fragment, plan.fragment);
+  }
+  assert.throws(() => ponchoOnly('otra'));
+});
 
 const rows = [
   ...['mochila', 'chubasquero', 'saco', 'toalla'].map(id => ({ id, name: id, g: '100', state: 'pack' })),

@@ -6,6 +6,9 @@ import Checklist from '../components/Checklist.astro';
 import Faq from '../components/Faq.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import { inviernoChecklist, inviernoFaqs } from '../data/invierno';
+import { kit, checked, checkedLabel } from '../data/kit.mjs';
+import { ponchoOnly, price, weight } from '../lib/kit.mjs';
+const ponchos = kit.find(p => p.id === 'chubasquero')!.options;
 import { pageMeta } from '../data/site';
 import { faqPage, itemList } from '../data/schema';
 const total = inviernoChecklist.reduce((s, g) => s + g.items.length, 0);
@@ -144,6 +147,19 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
         <li><strong>Al llegar.</strong> Saca las plantillas si son extraíbles. Abre el calzado y deja que se ventile lejos del calor directo. Pregunta si hay tendedero.</li>
         <li><strong>Documentos y móvil.</strong> Guárdalos en fundas protegidas del agua que puedas abrir sin vaciar la mochila.</li>
       </ul>
+      <aside class="poncho" aria-labelledby="solo-poncho">
+        <h3 id="solo-poncho">¿Solo te falta el poncho?</h3>
+        <p>Elige tu talla del {ponchos[0].model} para calcular el presupuesto del viaje con una sola compra. Si ya tienes un impermeable que te funciona, ahórrate el gasto.</p>
+        <div class="tallas">
+          {ponchos.map(option => (
+            <a href={'/calculadora-presupuesto-camino/' + ponchoOnly(option.key).fragment}>
+              <span>{option.label} · {option.height} · {weight(option.grams)}</span>
+              <strong>Calcular con {price(option.cents)} →</strong>
+            </a>
+          ))}
+        </div>
+        <small>Estatura y precio sin envío según Decathlon España, <time datetime={checked}>{checkedLabel}</time>. <a href="/#kit-chubasquero">Ver la ficha del poncho</a>.</small>
+      </aside>
     </div>
   </section>
 
@@ -171,3 +187,13 @@ const jsonLd = [faqPage(inviernoFaqs), itemList('Equipo para el Camino en invier
     <div class="narrow"><Faq faqs={inviernoFaqs} /></div>
   </section>
 </Base>
+<style>
+  .poncho { margin-top: 2rem; border-top: 1px solid currentColor; padding-top: 1.4rem; }
+  .poncho h3 { margin: 0 0 .6rem; }
+  .tallas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin: 1rem 0; }
+  .tallas a { display: grid; gap: .25rem; padding: .85rem 1rem; border-radius: .6rem; background: var(--primary); color: white; text-decoration: none; }
+  .tallas strong { color: inherit; }
+  .tallas span { font-size: .94rem; }
+  .tallas a:hover strong, .tallas a:focus-visible strong { text-decoration: underline; }
+  .poncho small { display: block; font-size: .875rem; line-height: 1.6; }
+</style>
