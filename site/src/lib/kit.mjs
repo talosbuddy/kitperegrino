@@ -26,6 +26,15 @@ export function selection(choices = {}) {
   };
 }
 
+export function ponchoOnly(key) {
+  return selection({
+    mochila: { state: 'skip' },
+    chubasquero: { state: 'need', key },
+    saco: { state: 'skip' },
+    toalla: { state: 'skip' },
+  });
+}
+
 // Las tres vistas solo intercambian opciones cerradas. Ni campos libres, ni pesos propios,
 // ni precios en la URL. Un fragmento desconocido deja el ejemplo inicial intacto.
 export function readSelection(hash) {

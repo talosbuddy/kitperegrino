@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import assert from 'node:assert/strict';
 import { kit, checked } from '../src/data/kit.mjs';
+import { readSelection } from '../src/lib/kit.mjs';
 
 const root = 'dist';
 const base = 'https://kitperegrino.com';
@@ -186,7 +187,9 @@ for (const [path, html] of docs) {
       internal++;
       const target = ids.get(url.pathname);
       assert.ok(target, path + ' · destino inexistente ' + href);
-      if (url.hash) assert.ok(target.has(decodeURIComponent(url.hash.slice(1))), path + ' · ancla inexistente ' + href);
+      if (url.pathname === '/calculadora-presupuesto-camino/' && url.hash.startsWith('#kit1-')) {
+        assert.ok(readSelection(url.hash) && target.has('pc-equipo'), path + ' · selección inválida ' + href);
+      } else if (url.hash) assert.ok(target.has(decodeURIComponent(url.hash.slice(1))), path + ' · ancla inexistente ' + href);
     }
     if (/(^|\.)decathlon\.es$/.test(url.hostname)) {
       assert.ok(references.has(href), path + ' · enlace de tienda sin revisar');
