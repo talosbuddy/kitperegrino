@@ -6,6 +6,12 @@ import { kit, checked } from '../src/data/kit.mjs';
 import { readSelection } from '../src/lib/kit.mjs';
 
 const root = 'dist';
+const stats = readFileSync(join(root, 'estadisticas-camino-de-santiago', 'index.html'), 'utf8');
+const answer = stats.split('id="cuantos-peregrinos"')[1]?.split('</ul>')[0] ?? '';
+assert.match(answer, /href="https:\/\/oficinadelperegrino\.com\/"[^>]*>Ver las llegadas de hoy/);
+assert.match(answer, /datetime="2026-12-26"[^>]*>26 de diciembre de 2026<\/time> se registraron <strong[^>]*>131 llegadas/);
+assert.match(stats, /2026 hasta el 26 de diciembre<\/th>(?:(?!<\/tr>)[\s\S])*?573\.777<\/td>/);
+assert.ok(stats.includes('Desgloses por mes, ruta y perfil hasta el 14 de diciembre de 2026'));
 const base = 'https://kitperegrino.com';
 const manifest = JSON.parse(readFileSync(join(root, 'site.webmanifest'), 'utf8'));
 const icon = readFileSync(join(root, 'favicon.svg'), 'utf8');

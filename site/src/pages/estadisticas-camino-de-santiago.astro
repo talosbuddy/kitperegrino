@@ -32,7 +32,13 @@ const n = (x: number) => nf.format(x);
 const pct = (x: number, t: number) => x > 0 && x / t * 100 < 0.05 ? '< 0,1 %' : (x / t * 100).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
 const varPct = (a: number, b: number) => { const v = (a - b) / b * 100; return (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %'; };
 const [T25, T26] = totales;
-const years = [...historico.filter(([year]) => year < 2025), [2025, T25], [2026, T26]];
+// La portada del panel se actualiza antes que nuestra revisión de los desgloses.
+const avance = { consulta: '2026-12-27', fecha: '2026-12-26', dia: 131, acumulado: 573777 };
+if (avance.fecha < String(corte) || avance.fecha > avance.consulta || avance.dia > avance.acumulado) {
+  throw new Error('Revisar fechas y recuentos del panel general');
+}
+const fechaAvance = fmt(avance.fecha);
+const years = [...historico.filter(([year]) => year < 2025), [2025, T25], [2026, avance.acumulado]];
 function total(year: number) {
   const match = years.find(([y]) => y === year);
   if (!match) throw new Error('Falta el total de ' + year);
@@ -100,7 +106,7 @@ const MOTIVO_LABEL: Record<string, string> = { 'Religioso': 'Religioso', 'Otros'
 
 const faqs = [
   { q: '¿Cuántos peregrinos hicieron el Camino de Santiago en 2025?', a: `La Oficina del Peregrino registró ${n(T25)} en 2025. Supone un ${varPct(T25, T24).slice(1)} más que en 2024, cuando registró ${n(T24)}. Son las cifras del panel consultado el ${CONSULTA26}.` },
-  { q: '¿Cuántos peregrinos van en 2026?', a: `Hasta el ${CORTE}, la Oficina sumaba ${n(T26)} registros. Para comparar periodos completos, de enero a noviembre se registraron ${n(eneNov26)} en 2026 frente a ${n(eneNov25)} en 2025.` },
+  { q: '¿Cuántos peregrinos van en 2026?', a: `Hasta el ${fechaAvance}, la Oficina sumaba ${n(avance.acumulado)} registros. Para comparar periodos completos, de enero a noviembre se registraron ${n(eneNov26)} en 2026 frente a ${n(eneNov25)} en 2025.` },
   { q: '¿Cuántas personas hacen el Camino de Santiago al año?', a: `Como referencia, la Oficina anotó ${n(total(2023))} llegadas en 2023, ${n(T24)} en 2024 y ${n(T25)} en 2025. Quien recorre una parte del Camino y no se registra en Santiago queda fuera del recuento.` },
   { q: '¿Dónde veo cuántos peregrinos han llegado hoy a Santiago?', a: `En la portada de la Oficina del Peregrino, busca «Hoy han llegado». El contador puede cambiar mientras avanza el día. En Estadísticas, mira la fecha de «Último día» antes de utilizar la cifra del panel.` },
   { q: '¿Cuál es el Camino más recorrido?', a: `En 2025 el Francés encabezó el registro con ${n(frances25)} llegadas, el ${pct(frances25, T25)} del total. El Portugués y el Portugués por la Costa figuran por separado. Entre ambos sumaron ${n(portugues25 + costa25)}.` },
@@ -113,18 +119,19 @@ const faqs = [
 ];
 const jsonLd = [faqPage(faqs)];
 ---
-<Base title={meta.title} description={`Número de peregrinos 2026: ${n(T26)} hasta el ${CORTE_CORTO} y ${n(T25)} en 2025 (Oficina del Peregrino). Por año, camino y mes, y cómo ver el dato de hoy.`} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
+<Base title={meta.title} description={`Consulta las llegadas de hoy en la Oficina del Peregrino. Hasta el ${fechaAvance} se registraron ${n(avance.acumulado)} peregrinos. Cifras por ruta y mes.`} jsonLd={jsonLd} crumb={meta.name} h1={h1}>
   <Hero title={h1}>
     <div class="answer" id="cuantos-peregrinos">
       <h2 class="answer-t">¿Cuántos peregrinos llegan a Santiago?</h2>
       <ul>
-        <li><strong>{n(T26)} en 2026</strong> hasta el {CORTE}. Es un recuento provisional.</li>
+        <li><a href={HOME} {...ext}>Ver las llegadas de hoy en la Oficina del Peregrino</a>. Busca «Hoy han llegado». La cifra cambia durante el día.</li>
+        <li>El <time datetime={avance.fecha}>{fechaAvance}</time> se registraron <strong>{n(avance.dia)} llegadas</strong>. <a class="fecha-panel" href="#hoy">Cómo leer el panel</a>.</li>
+        <li><strong>{n(avance.acumulado)} en 2026</strong> hasta el {fmt(avance.fecha, false)}.</li>
         <li><strong>{n(T25)} en 2025</strong>, un {varPct(T25, T24).slice(1)} más que en 2024.</li>
-        <li>Para <strong>las llegadas de hoy</strong>, abre <a href={HOME} {...ext}>el contador de la Oficina</a> o consulta <a href="#hoy">dónde verlo</a>.</li>
       </ul>
     </div>
     <p>Consulta los registros <a href="#por-ano">por año</a>, <a href="#por-camino">por camino</a>, <a href="#por-meses">por mes</a> o <a href="#salidas">por punto de partida</a>. También puedes ver <a href="#a-pie-o-en-bici">cuántos llegan a pie y en bici</a> y <a href="#perfil">de dónde vienen los peregrinos</a>. ¿Estás eligiendo fechas? Compara <a href="#noches-albergues">las llegadas y las noches en albergues</a>.</p>
-    <p class="updated">Datos del <a href={SRC} {...ext}>panel de la Oficina del Peregrino</a> consultados el <time datetime={consulta}>{CONSULTA26}</time>. <a href="#metodologia">Cómo contamos las llegadas</a>.</p>
+    <p class="updated"><a href={SRC} {...ext}>Panel oficial</a> consultado el <time datetime={avance.consulta}>{fmt(avance.consulta)}</time>. Desgloses por mes, ruta y perfil hasta el {CORTE}. <a href="#metodologia">Cómo contamos las llegadas</a>.</p>
     <aside slot="side" class="keyfacts" aria-label="Cifras clave de 2025">
       <p class="kf-t">2025 en cifras</p>
       <dl>
@@ -148,11 +155,11 @@ const jsonLd = [faqPage(faqs)];
         <tbody>
           {serie.map(([y, v]) => {
             const prev = years.find(r => r[0] === y - 1)?.[1];
-            return <tr><th scope="row">{y === 2026 ? `2026 hasta el ${CORTE_CORTO}` : y}</th><td class="num"><span class="bar" style={`--w:${Math.round(v / maxSerie * 100)}%`} aria-hidden="true"></span>{n(v)}</td><td class={y === 2026 ? 'lim' : 'num'}>{y === 2026 ? 'Año en curso' : prev ? varPct(v, prev) : '—'}</td></tr>;
+            return <tr><th scope="row">{y === 2026 ? `2026 hasta el ${fmt(avance.fecha, false)}` : y}</th><td class="num"><span class="bar" style={`--w:${Math.round(v / maxSerie * 100)}%`} aria-hidden="true"></span>{n(v)}</td><td class={y === 2026 ? 'lim' : 'num'}>{y === 2026 ? 'Año en curso' : prev ? varPct(v, prev) : '—'}</td></tr>;
           })}
         </tbody>
       </table></div>
-      <p class="source-note">Usamos la <a href={SRC} {...ext}>serie de la Oficina del Peregrino</a> consultada el {CONSULTA} hasta 2024 y la revisión del {CONSULTA26} para 2025 y 2026. La variación de 2010 toma como base los {n(total(2009))} registros de 2009.</p>
+      <p class="source-note">Usamos la <a href={SRC} {...ext}>serie de la Oficina del Peregrino</a> consultada el {CONSULTA} hasta 2024 y las consultas del {CONSULTA26} para 2025 y del {fmt(avance.consulta)} para 2026. La variación de 2010 toma como base los {n(total(2009))} registros de 2009.</p>
     </div>
   </section>
 
@@ -315,7 +322,7 @@ const jsonLd = [faqPage(faqs)];
       <h2>Cómo leer los datos y comprobar la fuente</h2>
       <ul>
         <li><strong>Qué se cuenta.</strong> Son registros de la <a href={SRC} {...ext}>Oficina de Acogida al Peregrino</a>. Quien camina sin registrarse en Santiago queda fuera. Una misma persona puede peregrinar más de una vez.</li>
-        <li><strong>Qué fechas usamos.</strong> La serie hasta 2024 procede de la consulta del {CONSULTA}. Para 2025 y 2026 usamos el panel consultado el {CONSULTA26} con datos hasta el {CORTE}.</li>
+        <li><strong>Qué fechas usamos.</strong> La serie hasta 2024 procede de la consulta del {CONSULTA}. El total de 2026 y el dato diario llegan hasta el {fechaAvance}. Para 2025 y los desgloses de 2026 usamos el panel consultado el {CONSULTA26} con datos hasta el {CORTE}.</li>
         <li><strong>Cómo reproducir la consulta.</strong> En el panel, elige el año, deja todos los meses y abre la vista de tabla. Revisa si hay filtros activos. Un desglose puede incluir menos registros que el total de la portada del informe.</li>
         <li><strong>Cómo calculamos los porcentajes.</strong> Dividimos los registros de cada grupo entre el total del mismo periodo. Redondeamos a una décima. La variación compara el cambio con el valor del periodo anterior.</li>
         <li><strong>Por qué puede cambiar un año cerrado.</strong> En la consulta del {CONSULTA} el total de 2025 era {n(T25anterior)}. El {CONSULTA26} pasó a {n(T25)}. Conserva la fecha si vas a citar una cifra.</li>
@@ -331,7 +338,7 @@ const jsonLd = [faqPage(faqs)];
       <p>Entra en la <a href={HOME} {...ext}>portada de la Oficina del Peregrino</a> y busca <strong>«Hoy han llegado»</strong>. El contador puede cambiar mientras avanza el día. Si lo vas a compartir, apunta la hora de consulta.</p>
       <ol>
         <li>Para ver el último día publicado en el informe, abre el <a href={SRC} {...ext}>panel de estadísticas</a>.</li>
-        <li>Busca la fecha que acompaña a «Último día». El {CONSULTA26} mostraba el {CORTE}.</li>
+        <li>Busca la fecha que acompaña a «Último día». El {fmt(avance.consulta)} mostraba {n(avance.dia)} llegadas del {fechaAvance}.</li>
         <li>Distingue ese recuento de las llegadas acumuladas del mes y del año.</li>
       </ol>
       <p>Si estás eligiendo fechas, compara <a href="#por-meses">los meses completos</a> antes de reservar. Un solo día puede ser poco representativo.</p>
@@ -350,6 +357,7 @@ const jsonLd = [faqPage(faqs)];
   </section>
 </Base>
 <style>
+  .fecha-panel { display: inline-block; }
   .cambios { margin: 1.65rem 0; padding-block: 1.2rem; border-block: 1px solid var(--outline-variant); break-inside: avoid; font-variant-numeric: tabular-nums; }
   .cambios figcaption { font: 600 1.1rem/1.35 var(--serif); color: var(--primary); }
   .cambios dl { margin: 1.35rem 0 .4rem; display: grid; gap: 1.3rem; }
