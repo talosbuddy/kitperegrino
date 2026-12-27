@@ -1,6 +1,7 @@
 import { outcome } from '../lib/activity.mjs';
 import { budget, compareQuote, equipmentCost, stages, distanceNotice, num, eur, kmf } from '../lib/budget.mjs';
-import { budgetSelection, price } from '../lib/kit.mjs';
+import { applyBudgetLink } from '../lib/budget-link.mjs';
+import { price } from '../lib/kit.mjs';
 
 const field = key => document.getElementById('pc-' + key);
 const form = document.getElementById('kp-pc');
@@ -92,32 +93,25 @@ function compare(estimate, gear, missingGear) {
 }
 
 function setup() {
-  const { kit, unpriced } = budgetSelection(window.location.hash);
-  const splitGear = Boolean(kit && unpriced);
-  if (kit) {
-    field('equipo').value = (kit.cents / 100).toFixed(2).replace('.', ',');
-    field('edit-kit').hash = kit.fragment;
-  }
-  if (unpriced) {
-    field('equipo').placeholder = '';
-    if (splitGear) {
-      field('resto-wrap').hidden = false;
-      field('review').hash = '#pc-resto';
-      show('review', 'Completar el resto del equipo');
-      show('edit-kit', 'Volver al kit de referencia');
-      show('equipo-label', 'Modelos del kit (€)');
-      show('equipo-help', 'Revisa el importe de los modelos que elegiste en «Mi mochila».');
-    } else {
-      field('edit-wrap').hidden = true;
-      show('review', 'Anotar el importe');
-      show('kit-note', 'Tienes piezas pendientes en «Mi mochila».');
-      show('equipo-help', 'Suma las piezas que te faltan y el envío. Si te las prestan o ya las tienes, escribe 0.');
-    }
-  }
-  if (kit || unpriced) {
-    field('from-kit').hidden = false;
+  let kit = null;
+  let unpriced = false;
+  let splitGear = false;
+  let currentHash = '';
+  function loadKit() {
+    const hash = window.location.hash;
+    if (hash === currentHash) return;
+    const selection = applyBudgetLink(hash, field, show);
+    if (!selection) return;
+    currentHash = hash;
+    ({ kit, unpriced, splitGear } = selection);
+    mark(field('resto'), '');
     document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
+    return true;
   }
+  loadKit();
+  window.addEventListener('hashchange', () => {
+    if (loadKit()) update();
+  });
   let manualDays = false;
   let complete = false;
   let compared = false;
