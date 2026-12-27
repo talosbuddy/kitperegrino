@@ -125,7 +125,7 @@ const jsonLd = [faqPage(faqs)];
       <h2 class="answer-t">¿Cuántos peregrinos llegan a Santiago?</h2>
       <ul>
         <li><a href={HOME} {...ext}>Ver las llegadas de hoy en la Oficina del Peregrino</a>. Busca «Hoy han llegado». La cifra cambia durante el día.</li>
-        <li>El <time datetime={avance.fecha}>{fechaAvance}</time> se registraron <strong>{n(avance.dia)} llegadas</strong>. <a href="#hoy">Cómo comprobar la fecha</a>.</li>
+        <li>El <time datetime={avance.fecha}>{fechaAvance}</time> se registraron <strong>{n(avance.dia)} llegadas</strong>. <a class="fecha-panel" href="#hoy">Cómo leer el panel</a>.</li>
         <li><strong>{n(avance.acumulado)} en 2026</strong> hasta el {fmt(avance.fecha, false)}.</li>
         <li><strong>{n(T25)} en 2025</strong>, un {varPct(T25, T24).slice(1)} más que en 2024.</li>
       </ul>
@@ -357,6 +357,7 @@ const jsonLd = [faqPage(faqs)];
   </section>
 </Base>
 <style>
+  .fecha-panel { display: inline-block; }
   .cambios { margin: 1.65rem 0; padding-block: 1.2rem; border-block: 1px solid var(--outline-variant); break-inside: avoid; font-variant-numeric: tabular-nums; }
   .cambios figcaption { font: 600 1.1rem/1.35 var(--serif); color: var(--primary); }
   .cambios dl { margin: 1.35rem 0 .4rem; display: grid; gap: 1.3rem; }
