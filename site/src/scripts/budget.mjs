@@ -1,6 +1,6 @@
 import { outcome } from '../lib/activity.mjs';
 import { budget, compareQuote, equipmentCost, stages, distanceNotice, num, eur, kmf } from '../lib/budget.mjs';
-import { applyBudgetLink } from '../lib/budget-link.mjs';
+import { applyBudgetLink, walkingRoute } from '../lib/budget-link.mjs';
 import { price } from '../lib/kit.mjs';
 
 const field = key => document.getElementById('pc-' + key);
@@ -97,21 +97,26 @@ function setup() {
   let unpriced = false;
   let splitGear = false;
   let currentHash = '';
-  function loadKit() {
+  function loadLink() {
     const hash = window.location.hash;
     if (hash === currentHash) return;
-    const selection = applyBudgetLink(hash, field, show);
-    if (!selection) return;
+    const departure = walkingRoute(hash);
+    if (departure) {
+      route.value = departure;
+      form.querySelector('input[name="pc-modo"][value="pie"]').checked = true;
+      form.querySelector('input[name="pc-ritmo"][value="dias"]').checked = true;
+      field('dias').value = '6';
+      manualDays = false;
+    } else {
+      const selection = applyBudgetLink(hash, field, show);
+      if (!selection) return;
+      ({ kit, unpriced, splitGear } = selection);
+      mark(field('resto'), '');
+    }
     currentHash = hash;
-    ({ kit, unpriced, splitGear } = selection);
-    mark(field('resto'), '');
     document.getElementById('calculadora').scrollIntoView({ behavior: 'instant', block: 'start' });
     return true;
   }
-  loadKit();
-  window.addEventListener('hashchange', () => {
-    if (loadKit()) update();
-  });
   let manualDays = false;
   let complete = false;
   let compared = false;
@@ -120,6 +125,10 @@ function setup() {
   const route = field('ruta');
   const tripDays = field('dviaje');
   const resetDays = field('auto-days');
+  loadLink();
+  window.addEventListener('hashchange', () => {
+    if (loadLink()) update();
+  });
 
   function update(event) {
     const manual = route.value === 'manual';

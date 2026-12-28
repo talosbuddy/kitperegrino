@@ -83,6 +83,12 @@ const rows: [string, string, string][] = [
         </table>
       </div>
       <p class="source-note">Cada enlace abre la ficha de la Xunta. Para comparar jornadas sumamos las seis fichas de cada ruta. El total que publica la Xunta desde Tui es de {km(XUNTA_CENTRAL_KM)} km, distinto de la suma de las etapas.</p>
+      <h3>¿Cuánto te costarán los seis días?</h3>
+      <p>Elige tu salida para abrir la calculadora con seis días a pie. Ajusta las noches que vas a pagar y añade los billetes en gastos puntuales. Si llegas el primer día y vuelves al terminar la sexta etapa, cuenta cinco noches.</p>
+      <div class="presupuestos">
+        <a href="/calculadora-presupuesto-camino/#seis-etapas-sarria">Presupuesto desde Sarria</a>
+        <a href="/calculadora-presupuesto-camino/#seis-etapas-tui">Presupuesto desde Tui</a>
+      </div>
     <h3>Qué comprobar si quieres la Compostela</h3>
       <ul>
         <li><strong>A pie o a caballo.</strong> Las dos salidas superan los 100 km. Debes mantener la continuidad en un mismo camino reconocido hacia Santiago, incluida la última etapa hasta la Catedral.</li>
@@ -188,6 +194,8 @@ const rows: [string, string, string][] = [
   </section>
 </Base>
 <style>
+  .presupuestos { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .presupuestos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
   .dias { min-width: 0; font-variant-numeric: tabular-nums; }
   .dias caption { padding: .8rem 1rem; text-align: left; font-weight: 600; }
   .dias th:first-child { width: auto; }

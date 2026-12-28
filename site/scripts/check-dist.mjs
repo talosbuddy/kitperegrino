@@ -4,6 +4,7 @@ import { join, sep } from 'node:path';
 import assert from 'node:assert/strict';
 import { kit, checked } from '../src/data/kit.mjs';
 import { readSelection } from '../src/lib/kit.mjs';
+import { walkingRoute } from '../src/lib/budget-link.mjs';
 
 const root = 'dist';
 const stats = readFileSync(join(root, 'estadisticas-camino-de-santiago', 'index.html'), 'utf8');
@@ -195,6 +196,10 @@ for (const [path, html] of docs) {
       assert.ok(target, path + ' · destino inexistente ' + href);
       if (url.pathname === '/calculadora-presupuesto-camino/' && url.hash.startsWith('#kit1-')) {
         assert.ok(readSelection(url.hash) && target.has('pc-equipo'), path + ' · selección inválida ' + href);
+      } else if (url.pathname === '/calculadora-presupuesto-camino/' && walkingRoute(url.hash)) {
+        assert.ok(target.has('pc-dias') && target.has('pc-ruta'));
+        assert.ok(readFileSync(join(root, 'calculadora-presupuesto-camino/index.html'), 'utf8')
+          .includes('<option value="' + walkingRoute(url.hash) + '"'), 'Salida ausente ' + href);
       } else if (url.hash) assert.ok(target.has(decodeURIComponent(url.hash.slice(1))), path + ' · ancla inexistente ' + href);
     }
     if (/(^|\.)decathlon\.es$/.test(url.hostname)) {
