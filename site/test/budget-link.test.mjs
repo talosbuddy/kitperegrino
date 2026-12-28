@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBudgetLink } from '../src/lib/budget-link.mjs';
+import { applyBudgetLink, walkingRoute } from '../src/lib/budget-link.mjs';
+
+test('solo las dos salidas de la comparativa activan las seis etapas a pie', () => {
+  assert.equal(walkingRoute('#seis-etapas-sarria'), 'fr-sarria');
+  assert.equal(walkingRoute('#seis-etapas-tui'), 'pt-tui');
+  for (const hash of ['', '#ahorrar', '#kit1-xfxx-sm-algodon', '#seis-etapas-tui-extra', '#seis-etapas']) {
+    assert.equal(walkingRoute(hash), null);
+  }
+});
 
 test('cambiar de kit actualiza la talla, el importe y el enlace de vuelta sin tocar el viaje', () => {
   const fields = {};

@@ -1,5 +1,11 @@
 import { budgetSelection } from './kit.mjs';
 
+export function walkingRoute(hash) {
+  if (hash === '#seis-etapas-sarria') return 'fr-sarria';
+  if (hash === '#seis-etapas-tui') return 'pt-tui';
+  return null;
+}
+
 // Los enlaces internos del formulario también cambian el fragmento.
 // Solo otra selección válida debe sustituir los importes de equipo.
 export function applyBudgetLink(hash, field, show) {
