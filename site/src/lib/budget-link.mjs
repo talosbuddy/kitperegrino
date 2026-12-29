@@ -6,6 +6,12 @@ export function walkingRoute(hash) {
   return null;
 }
 
+export function travelPreset(hash) {
+  if (hash === '#calcular-en-bici') return { route: 'manual', mode: 'bici', pace: 'km' };
+  const route = walkingRoute(hash);
+  return route ? { route, mode: 'pie', pace: 'dias', days: '6' } : null;
+}
+
 // Los enlaces internos del formulario también cambian el fragmento.
 // Solo otra selección válida debe sustituir los importes de equipo.
 export function applyBudgetLink(hash, field, show) {
