@@ -1,6 +1,6 @@
 import { outcome } from '../lib/activity.mjs';
 import { budget, compareQuote, equipmentCost, stages, distanceNotice, num, eur, kmf } from '../lib/budget.mjs';
-import { applyBudgetLink, walkingRoute } from '../lib/budget-link.mjs';
+import { applyBudgetLink, travelPreset } from '../lib/budget-link.mjs';
 import { price } from '../lib/kit.mjs';
 
 const field = key => document.getElementById('pc-' + key);
@@ -100,12 +100,12 @@ function setup() {
   function loadLink() {
     const hash = window.location.hash;
     if (hash === currentHash) return;
-    const departure = walkingRoute(hash);
-    if (departure) {
-      route.value = departure;
-      form.querySelector('input[name="pc-modo"][value="pie"]').checked = true;
-      form.querySelector('input[name="pc-ritmo"][value="dias"]').checked = true;
-      field('dias').value = '6';
+    const preset = travelPreset(hash);
+    if (preset) {
+      route.value = preset.route;
+      form.querySelector(`input[name="pc-modo"][value="${preset.mode}"]`).checked = true;
+      form.querySelector(`input[name="pc-ritmo"][value="${preset.pace}"]`).checked = true;
+      if (preset.days) field('dias').value = preset.days;
       manualDays = false;
     } else {
       const selection = applyBudgetLink(hash, field, show);
@@ -133,6 +133,7 @@ function setup() {
   function update(event) {
     const manual = route.value === 'manual';
     const bicycle = radio('modo') === 'bici';
+    field('bike-cost').hidden = !bicycle;
     const pace = radio('ritmo');
     const chosen = route.selectedOptions[0];
     if (!event || event.target === route) routeNote(chosen);

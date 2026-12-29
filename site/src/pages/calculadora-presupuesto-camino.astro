@@ -162,7 +162,7 @@ const jsonLd = [webApp, faqPage(faqs)];
             </div>
             <label class="lb" for="pc-puntual">Otros gastos puntuales del viaje (€)</label>
             <input id="pc-puntual" type="text" inputmode="decimal" placeholder="0" aria-describedby="pc-puntual-help" />
-            <p class="help" id="pc-puntual-help">Suma los billetes de ida y vuelta, la credencial y cualquier otro gasto único. Si lo dejas en blanco, contamos 0 €.</p>
+            <p class="help" id="pc-puntual-help">Suma los billetes de ida y vuelta, la credencial y cualquier otro gasto único. <span id="pc-bike-cost" hidden>Incluye aquí el total del alquiler o el transporte de la bici una sola vez. Si el billete ya incluye la bici, no sumes ningún suplemento.</span> Si lo dejas en blanco, contamos 0 €.</p>
           </fieldset>
         </div>
         <div class="result" id="pc-result" tabindex="-1" aria-live="polite" aria-atomic="true">

@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBudgetLink, walkingRoute } from '../src/lib/budget-link.mjs';
+import { applyBudgetLink, walkingRoute, travelPreset } from '../src/lib/budget-link.mjs';
+
+test('el cálculo ciclista pide kilómetros propios y respeta las anclas de lectura y equipo', () => {
+  assert.deepEqual(travelPreset('#calcular-en-bici'), { route: 'manual', mode: 'bici', pace: 'km' });
+  assert.deepEqual(travelPreset('#seis-etapas-tui'), { route: 'pt-tui', mode: 'pie', pace: 'dias', days: '6' });
+  for (const hash of ['#bici', '#calcular-en-bici-extra', '#kit1-fxxx-sm-algodon', '']) {
+    assert.equal(travelPreset(hash), null);
+  }
+});
 
 test('solo las dos salidas de la comparativa activan las seis etapas a pie', () => {
   assert.equal(walkingRoute('#seis-etapas-sarria'), 'fr-sarria');
